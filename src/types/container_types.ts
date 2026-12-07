@@ -44,6 +44,7 @@ export const ContainerBackgroundSchema = z.object({
 	opacity: z.number(),
 	gradientBackground: z.boolean(),
 	background: z.string(),
+	id: z.number(),
 })
 
 export const ContainerAttributesSchema = z.object({

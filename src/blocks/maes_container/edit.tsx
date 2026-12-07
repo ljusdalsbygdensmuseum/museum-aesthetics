@@ -9,6 +9,8 @@ import { Button, PanelBody } from '@wordpress/components'
 import { create } from '@wordpress/icons'
 import { BlockEditProps } from '@wordpress/blocks'
 
+import { AnimatePresence, motion } from 'motion/react'
+
 import ContainerBackgroundControl from '../../components/sidebar/maes-container-background-control'
 import MAESContainer from '../../components/maes-container'
 
@@ -20,11 +22,14 @@ import {
 } from '../../types/container_types'
 
 import './editor.scss'
+import { useState } from 'react'
 
 export default function Edit({
 	attributes,
 	setAttributes,
 }: BlockEditProps<ContainerAttributes>) {
+	const [visible, setVisible] = useState(true)
+
 	// could be refactored to work with multiple palettes
 	const colorPalette: Color[] = useSettings('color.palette.theme')[0]
 
@@ -63,18 +68,27 @@ export default function Edit({
 		<>
 			<InspectorControls>
 				<PanelBody title={__('Style', 'maes-domain')}>
-					{attributes.backgrounds.map((item, index) => {
-						return (
-							<ContainerBackgroundControl
-								attributes={attributes}
-								setBackground={setBackground}
-								removeBackground={removeBackground}
-								index={index}
-								colorPalette={colorPalette}
-								gradientPalette={gradientPalette}
-							/>
-						)
-					})}
+					<AnimatePresence>
+						{attributes.backgrounds.map((item, index) => {
+							return (
+								<motion.div
+									exit={{ opacity: 0, scale: 0 }}
+									animate={{ opacity: 1, scale: 1 }}
+									key={item.id}
+									layout
+								>
+									<ContainerBackgroundControl
+										attributes={attributes}
+										setBackground={setBackground}
+										removeBackground={removeBackground}
+										index={index}
+										colorPalette={colorPalette}
+										gradientPalette={gradientPalette}
+									/>
+								</motion.div>
+							)
+						})}
+					</AnimatePresence>
 
 					<Button
 						icon={create}
@@ -82,6 +96,15 @@ export default function Edit({
 						onClick={() => {
 							setAttributes((oldAttributes) => {
 								const newAttributes = structuredClone(oldAttributes)
+
+								const prevHighId =
+									oldAttributes.backgrounds && oldAttributes.backgrounds.length
+										? structuredClone(oldAttributes)
+												.backgrounds.sort((a, b) => a.id - b.id)
+												.at(-1).id
+										: 0
+								const id = prevHighId ? prevHighId + 1 : 1
+								console.log(id)
 
 								newAttributes.backgrounds.push({
 									border: {
@@ -134,6 +157,7 @@ export default function Edit({
 									rotation: 0,
 									gradientBackground: false,
 									background: 'rgba(0, 0, 0, .5)',
+									id: id,
 								})
 
 								return newAttributes

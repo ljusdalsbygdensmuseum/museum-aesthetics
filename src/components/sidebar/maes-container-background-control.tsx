@@ -10,6 +10,8 @@ import {
 import { trash } from '@wordpress/icons'
 import { __ } from '@wordpress/i18n'
 
+import { motion } from 'motion/react'
+
 import FadeControl from '../../components/sidebar/maes-fade-control'
 import DropShadowControl from '../../components/sidebar/maes-drop-shadow-control'
 import OffsetControl from '../../components/sidebar/maes-offset-control'

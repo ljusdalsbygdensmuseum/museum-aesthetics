@@ -155,6 +155,9 @@
           },
           "background": {
             "type": "string"
+          },
+          "id": {
+            "type": "number"
           }
         }
       }
