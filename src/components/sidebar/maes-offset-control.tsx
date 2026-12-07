@@ -10,7 +10,37 @@ interface Props {
 }
 
 function OffsetControl({ attribute, setBackground, index, direction }: Props) {
-	const offset = attribute.offset[direction]
+	const offset = attribute.offset ? attribute.offset[direction] : undefined
+
+	/*border: {
+		top: {
+			width: undefined,
+			color: undefined,
+			style: undefined,
+		},
+		bottom: {
+			width: undefined,
+			color: undefined,
+			style: undefined,
+		},
+		left: {
+			width: undefined,
+			color: undefined,
+			style: undefined,
+		},
+		right: {
+			width: undefined,
+			color: undefined,
+			style: undefined,
+		},
+	},
+	offset: {
+		top: undefined,
+		bottom: undefined,
+		left: undefined,
+		right: undefined,
+	} */
+
 	return (
 		<>
 			<UnitControl

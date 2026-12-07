@@ -102,34 +102,8 @@ function Edit({
               const prevHighId = oldAttributes.backgrounds && oldAttributes.backgrounds.length ? structuredClone(oldAttributes).backgrounds.sort((a, b) => a.id - b.id).at(-1).id : 0;
               const id = prevHighId ? prevHighId + 1 : 1;
               newAttributes.backgrounds.push({
-                border: {
-                  top: {
-                    width: undefined,
-                    color: undefined,
-                    style: undefined
-                  },
-                  bottom: {
-                    width: undefined,
-                    color: undefined,
-                    style: undefined
-                  },
-                  left: {
-                    width: undefined,
-                    color: undefined,
-                    style: undefined
-                  },
-                  right: {
-                    width: undefined,
-                    color: undefined,
-                    style: undefined
-                  }
-                },
-                offset: {
-                  top: undefined,
-                  bottom: undefined,
-                  left: undefined,
-                  right: undefined
-                },
+                border: undefined,
+                offset: undefined,
                 fade: {
                   horizontal: {
                     toggle: false,
@@ -790,7 +764,35 @@ function OffsetControl({
   index,
   direction
 }) {
-  const offset = attribute.offset[direction];
+  const offset = attribute.offset ? attribute.offset[direction] : undefined;
+  /*border: {
+      top: {
+          width: undefined,
+          color: undefined,
+          style: undefined,
+      },
+      bottom: {
+          width: undefined,
+          color: undefined,
+          style: undefined,
+      },
+      left: {
+          width: undefined,
+          color: undefined,
+          style: undefined,
+      },
+      right: {
+          width: undefined,
+          color: undefined,
+          style: undefined,
+      },
+  },
+  offset: {
+      top: undefined,
+      bottom: undefined,
+      left: undefined,
+      right: undefined,
+  } */
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalUnitControl, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(direction.charAt(0).toUpperCase() + direction.slice(1), 'maes-domain'),
