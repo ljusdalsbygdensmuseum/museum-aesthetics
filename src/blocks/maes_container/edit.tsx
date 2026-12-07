@@ -105,7 +105,6 @@ export default function Edit({
 												.at(-1).id
 										: 0
 								const id = prevHighId ? prevHighId + 1 : 1
-								console.log(id)
 
 								newAttributes.backgrounds.push({
 									border: {

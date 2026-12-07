@@ -48,7 +48,7 @@ function ContainerBackgroundControl({
 		<CollapsibleCard.Root>
 			<CollapsibleCard.Header>
 				<Card.Title>
-					{__('Background', 'maes-domain')} {index + 1}
+					{__('Background', 'maes-domain')} {attribute.id}
 				</Card.Title>
 			</CollapsibleCard.Header>
 			<CollapsibleCard.Content>

@@ -101,7 +101,6 @@ function Edit({
               const newAttributes = structuredClone(oldAttributes);
               const prevHighId = oldAttributes.backgrounds && oldAttributes.backgrounds.length ? structuredClone(oldAttributes).backgrounds.sort((a, b) => a.id - b.id).at(-1).id : 0;
               const id = prevHighId ? prevHighId + 1 : 1;
-              console.log(id);
               newAttributes.backgrounds.push({
                 border: {
                   top: {
@@ -473,7 +472,7 @@ function ContainerBackgroundControl({
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_5__.Root, {
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_6__.Header, {
       children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_2__.Title, {
-        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('Background', 'maes-domain'), " ", index + 1]
+        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('Background', 'maes-domain'), " ", attribute.id]
       })
     }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_7__.Content, {
       children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_8__.ToggleControl, {
