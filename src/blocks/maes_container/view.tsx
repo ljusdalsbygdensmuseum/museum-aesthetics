@@ -37,7 +37,7 @@ domReady(() => {
 		root.render(
 			<>
 				{ContainerAttributesSchema.parse(attributes).backgrounds.map((item) => {
-					return <MAESContainerBackground attributes={item} height={200} />
+					return <MAESContainerBackground attributes={item} />
 				})}
 			</>,
 		)

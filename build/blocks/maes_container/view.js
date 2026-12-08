@@ -14,16 +14,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+
 
 function MAESContainerBackground({
-  attributes,
-  height
+  attributes
 }) {
   var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
   const border = attributes.border;
   const offset = attributes.offset;
   const fade = attributes.fade;
   const shadow = attributes.shadow;
+  const [height, setHeight] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0);
+  const contanierRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+    if (contanierRef.current) {
+      setHeight(contanierRef.current.getBoundingClientRect().height);
+    }
+  });
   //Width when full width
   //Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
   const angleRange = attributes.rotation / 90;
@@ -59,6 +68,7 @@ function MAESContainerBackground({
       filter: `drop-shadow(${shadow.horizontal} ${shadow.vertical} ${shadow.size} ${shadow.color})`
     } : {},
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+      ref: contanierRef,
       className: 'maes-container__background',
       style: Object.assign(Object.assign({
         background: attributes.background,
@@ -175,6 +185,16 @@ function isJSON(string) {
   }
   return true;
 }
+
+/***/ },
+
+/***/ "react"
+/*!************************!*\
+  !*** external "React" ***!
+  \************************/
+(module) {
+
+module.exports = window["React"];
 
 /***/ },
 
@@ -10375,8 +10395,7 @@ _wordpress_dom_ready__WEBPACK_IMPORTED_MODULE_1___default()(() => {
     root.render((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
       children: _types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.parse(attributes).backgrounds.map(item => {
         return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_maes_container_background__WEBPACK_IMPORTED_MODULE_4__["default"], {
-          attributes: item,
-          height: 200
+          attributes: item
         });
       })
     }));
