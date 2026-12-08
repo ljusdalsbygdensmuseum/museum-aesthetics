@@ -10,5 +10,11 @@
 ?>
 
 <div <?php echo get_block_wrapper_attributes(); ?> data-attributes="<?php echo esc_attr(json_encode($attributes)) ?>">
-    <?php echo $content ?>
+    <div class='maes-collage-banner'>
+        <div class='maes-collage-banner-content'>
+            <?php echo $content ?>
+        </div>
+        <div class='wp-block-maes-collage-banner__background'></div>
+    </div>
+
 </div>
