@@ -10358,18 +10358,20 @@ __webpack_require__.r(__webpack_exports__);
 
 
 _wordpress_dom_ready__WEBPACK_IMPORTED_MODULE_1___default()(() => {
-  const elements = document.querySelectorAll('.wp-block-maes-container');
+  const elements = document.querySelectorAll('.wp-block-maes-container__background');
   elements.forEach(element => {
-    const root = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createRoot)(element);
-    if (!element.dataset.attributes || !(0,_utility_is_JSON__WEBPACK_IMPORTED_MODULE_3__.isJSON)(element.dataset.attributes)) {
+    const parent = element.closest('.wp-block-maes-container');
+    // Attributes
+    if (!parent || !parent.dataset.attributes || !(0,_utility_is_JSON__WEBPACK_IMPORTED_MODULE_3__.isJSON)(parent.dataset.attributes)) {
       throw new Error('attributes not found');
     }
-    let attributes = JSON.parse(element.dataset.attributes);
+    let attributes = JSON.parse(parent.dataset.attributes);
     console.log(attributes);
     console.log(_types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.safeParse(attributes));
     if (!_types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.safeParse(attributes)) {
       return;
     }
+    const root = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createRoot)(element);
     root.render((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
       children: _types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.parse(attributes).backgrounds.map(item => {
         return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_maes_container_background__WEBPACK_IMPORTED_MODULE_4__["default"], {

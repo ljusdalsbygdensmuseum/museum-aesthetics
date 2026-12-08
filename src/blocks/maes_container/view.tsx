@@ -9,15 +9,21 @@ import { ContainerAttributesSchema } from '../../types/container_types'
 
 domReady(() => {
 	const elements = document.querySelectorAll<HTMLElement>(
-		'.wp-block-maes-container',
+		'.wp-block-maes-container__background',
 	)
 	elements.forEach((element) => {
-		const root = createRoot(element!)
-		if (!element.dataset.attributes || !isJSON(element.dataset.attributes)) {
+		const parent = element.closest<HTMLElement>('.wp-block-maes-container')
+
+		// Attributes
+		if (
+			!parent ||
+			!parent.dataset.attributes ||
+			!isJSON(parent.dataset.attributes)
+		) {
 			throw new Error('attributes not found')
 		}
 
-		let attributes = JSON.parse(element.dataset.attributes)
+		let attributes = JSON.parse(parent.dataset.attributes)
 
 		console.log(attributes)
 		console.log(ContainerAttributesSchema.safeParse(attributes))
@@ -25,6 +31,8 @@ domReady(() => {
 		if (!ContainerAttributesSchema.safeParse(attributes)) {
 			return
 		}
+
+		const root = createRoot(element!)
 
 		root.render(
 			<>

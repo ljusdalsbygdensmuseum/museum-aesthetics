@@ -10,6 +10,9 @@
 ?>
 
 <div <?php echo get_block_wrapper_attributes(); ?> data-attributes="<?php echo esc_attr(json_encode($attributes)) ?>">
-    <?php echo $content ?>
-    <div class='wp-block-maes-container__background'></div>
+    <div class='maes-container__container'>
+        <?php echo $content ?>
+        <div class='wp-block-maes-container__background'></div>
+    </div>
+
 </div>
