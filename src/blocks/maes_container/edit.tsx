@@ -22,7 +22,6 @@ import {
 } from '../../types/container_types'
 
 import './editor.scss'
-import { useState } from 'react'
 
 export default function Edit({
 	attributes,
