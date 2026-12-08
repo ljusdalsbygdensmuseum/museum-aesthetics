@@ -1,18 +1,25 @@
-import {
-	ContainerAttributes,
-	ContainerBackground,
-} from '../types/container_types'
+import { useEffect, useRef, useState } from 'react'
+import { ContainerBackground } from '../types/container_types'
 
 interface Props {
 	attributes: ContainerBackground
-	height: number
 }
 
-function MAESContainerBackground({ attributes, height }: Props) {
+function MAESContainerBackground({ attributes }: Props) {
 	const border = attributes.border
 	const offset = attributes.offset
 	const fade = attributes.fade
 	const shadow = attributes.shadow
+
+	const [height, setHeight] = useState(0)
+
+	const contanierRef = useRef<HTMLDivElement>(null)
+
+	useEffect(() => {
+		if (contanierRef.current) {
+			setHeight(contanierRef.current.getBoundingClientRect().height)
+		}
+	})
 
 	//Width when full width
 	//Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
@@ -65,6 +72,7 @@ function MAESContainerBackground({ attributes, height }: Props) {
 			}
 		>
 			<div
+				ref={contanierRef}
 				className='maes-container__background'
 				style={{
 					background: attributes.background,

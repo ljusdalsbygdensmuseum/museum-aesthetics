@@ -141,25 +141,12 @@ class maes
     //RestAPI
     function custom_rest()
     {
-        register_rest_route('maes/v1', 'settings', array(
-            'methods' => WP_REST_Server::READABLE,
-            'callback' => array($this, 'rest_settings')
-        ));
-
         register_rest_route('maes/v1', 'media/(?P<id>\d+)', array(
             'methods' => WP_REST_Server::READABLE,
             'callback' => array($this, 'media_rest')
         ));
     }
-    function rest_settings()
-    {
-        return array(
-            'site_title' => esc_html(get_bloginfo('name')),
-            'site_url' => esc_url(get_bloginfo('url')),
-            'slogan' => esc_html(get_bloginfo('description')),
-            'logo' => esc_url(wp_get_attachment_url(get_theme_mod('custom_logo'))),
-        );
-    }
+
     function media_rest(WP_REST_Request $request)
     {
         $id = $request['id'];

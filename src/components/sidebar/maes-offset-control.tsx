@@ -11,6 +11,7 @@ interface Props {
 
 function OffsetControl({ attribute, setBackground, index, direction }: Props) {
 	const offset = attribute.offset[direction]
+
 	return (
 		<>
 			<UnitControl

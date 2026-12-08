@@ -109,31 +109,31 @@ export default function Edit({
 								newAttributes.backgrounds.push({
 									border: {
 										top: {
-											width: undefined,
-											color: undefined,
-											style: undefined,
+											width: '0px',
+											color: '',
+											style: '',
 										},
 										bottom: {
-											width: undefined,
-											color: undefined,
-											style: undefined,
+											width: '0px',
+											color: '',
+											style: '',
 										},
 										left: {
-											width: undefined,
-											color: undefined,
-											style: undefined,
+											width: '0px',
+											color: '',
+											style: '',
 										},
 										right: {
-											width: undefined,
-											color: undefined,
-											style: undefined,
+											width: '0px',
+											color: '',
+											style: '',
 										},
 									},
 									offset: {
-										top: undefined,
-										bottom: undefined,
-										left: undefined,
-										right: undefined,
+										top: '0px',
+										bottom: '0px',
+										left: '0px',
+										right: '0px',
 									},
 									fade: {
 										horizontal: {
