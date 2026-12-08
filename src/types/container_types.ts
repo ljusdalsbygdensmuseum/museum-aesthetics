@@ -16,24 +16,18 @@ export const FadeAttributeSchema = z.object({
 })
 
 export const ContainerBackgroundSchema = z.object({
-	border: z.union([
-		z.object({
-			top: BorderSchema,
-			bottom: BorderSchema,
-			left: BorderSchema,
-			right: BorderSchema,
-		}),
-		z.undefined(),
-	]),
-	offset: z.union([
-		z.object({
-			top: z.union([z.string(), z.undefined()]),
-			bottom: z.union([z.string(), z.undefined()]),
-			left: z.union([z.string(), z.undefined()]),
-			right: z.union([z.string(), z.undefined()]),
-		}),
-		z.undefined(),
-	]),
+	border: z.object({
+		top: BorderSchema,
+		bottom: BorderSchema,
+		left: BorderSchema,
+		right: BorderSchema,
+	}),
+	offset: z.object({
+		top: z.union([z.string(), z.undefined()]),
+		bottom: z.union([z.string(), z.undefined()]),
+		left: z.union([z.string(), z.undefined()]),
+		right: z.union([z.string(), z.undefined()]),
+	}),
 	fade: z.object({
 		horizontal: FadeAttributeSchema,
 		vertical: FadeAttributeSchema,

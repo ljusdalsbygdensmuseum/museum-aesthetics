@@ -107,8 +107,34 @@ export default function Edit({
 								const id = prevHighId ? prevHighId + 1 : 1
 
 								newAttributes.backgrounds.push({
-									border: undefined,
-									offset: undefined,
+									border: {
+										top: {
+											width: '0px',
+											color: '',
+											style: '',
+										},
+										bottom: {
+											width: '0px',
+											color: '',
+											style: '',
+										},
+										left: {
+											width: '0px',
+											color: '',
+											style: '',
+										},
+										right: {
+											width: '0px',
+											color: '',
+											style: '',
+										},
+									},
+									offset: {
+										top: '0px',
+										bottom: '0px',
+										left: '0px',
+										right: '0px',
+									},
 									fade: {
 										horizontal: {
 											toggle: false,

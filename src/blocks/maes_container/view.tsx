@@ -22,16 +22,16 @@ domReady(() => {
 		console.log(attributes)
 		console.log(ContainerAttributesSchema.safeParse(attributes))
 
-		/*if (!ContainerAttributesSchema.safeParse(attributes)) {
+		if (!ContainerAttributesSchema.safeParse(attributes)) {
 			return
 		}
 
 		root.render(
 			<>
 				{ContainerAttributesSchema.parse(attributes).backgrounds.map((item) => {
-					return <MAESContainerBackground attributes={item} height={'200px'} />
+					return <MAESContainerBackground attributes={item} height={200} />
 				})}
 			</>,
-		)*/
+		)
 	})
 })

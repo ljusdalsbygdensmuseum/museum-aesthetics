@@ -102,8 +102,34 @@ function Edit({
               const prevHighId = oldAttributes.backgrounds && oldAttributes.backgrounds.length ? structuredClone(oldAttributes).backgrounds.sort((a, b) => a.id - b.id).at(-1).id : 0;
               const id = prevHighId ? prevHighId + 1 : 1;
               newAttributes.backgrounds.push({
-                border: undefined,
-                offset: undefined,
+                border: {
+                  top: {
+                    width: '0px',
+                    color: '',
+                    style: ''
+                  },
+                  bottom: {
+                    width: '0px',
+                    color: '',
+                    style: ''
+                  },
+                  left: {
+                    width: '0px',
+                    color: '',
+                    style: ''
+                  },
+                  right: {
+                    width: '0px',
+                    color: '',
+                    style: ''
+                  }
+                },
+                offset: {
+                  top: '0px',
+                  bottom: '0px',
+                  left: '0px',
+                  right: '0px'
+                },
                 fade: {
                   horizontal: {
                     toggle: false,
@@ -764,35 +790,7 @@ function OffsetControl({
   index,
   direction
 }) {
-  const offset = attribute.offset ? attribute.offset[direction] : undefined;
-  /*border: {
-      top: {
-          width: undefined,
-          color: undefined,
-          style: undefined,
-      },
-      bottom: {
-          width: undefined,
-          color: undefined,
-          style: undefined,
-      },
-      left: {
-          width: undefined,
-          color: undefined,
-          style: undefined,
-      },
-      right: {
-          width: undefined,
-          color: undefined,
-          style: undefined,
-      },
-  },
-  offset: {
-      top: undefined,
-      bottom: undefined,
-      left: undefined,
-      right: undefined,
-  } */
+  const offset = attribute.offset[direction];
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalUnitControl, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(direction.charAt(0).toUpperCase() + direction.slice(1), 'maes-domain'),
@@ -1044,8 +1042,8 @@ const CollapsiblePanel = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.forward
     ref,
     props: [props, {
       style: {
-        [_CollapsiblePanelCssVars_mjs__WEBPACK_IMPORTED_MODULE_8__.collapsiblePanelHeight]: height === undefined ? 'auto' : `${height}px`,
-        [_CollapsiblePanelCssVars_mjs__WEBPACK_IMPORTED_MODULE_8__.collapsiblePanelWidth]: width === undefined ? 'auto' : `${width}px`
+        [_CollapsiblePanelCssVars_mjs__WEBPACK_IMPORTED_MODULE_8__.CollapsiblePanelCssVars.collapsiblePanelHeight]: height === undefined ? 'auto' : `${height}px`,
+        [_CollapsiblePanelCssVars_mjs__WEBPACK_IMPORTED_MODULE_8__.CollapsiblePanelCssVars.collapsiblePanelWidth]: width === undefined ? 'auto' : `${width}px`
       }
     }, elementProps, resolvedStyle ? {
       style: resolvedStyle
@@ -1076,19 +1074,21 @@ if (true) CollapsiblePanel.displayName = "CollapsiblePanel";
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   collapsiblePanelHeight: () => (/* binding */ collapsiblePanelHeight),
-/* harmony export */   collapsiblePanelWidth: () => (/* binding */ collapsiblePanelWidth)
+/* harmony export */   CollapsiblePanelCssVars: () => (/* binding */ CollapsiblePanelCssVars)
 /* harmony export */ });
-/**
- * The collapsible panel's height.
- * @type {number}
- */
-const collapsiblePanelHeight = '--collapsible-panel-height';
-/**
- * The collapsible panel's width.
- * @type {number}
- */
-const collapsiblePanelWidth = '--collapsible-panel-width';
+let CollapsiblePanelCssVars = /*#__PURE__*/function (CollapsiblePanelCssVars) {
+  /**
+   * The collapsible panel's height.
+   * @type {number}
+   */
+  CollapsiblePanelCssVars["collapsiblePanelHeight"] = "--collapsible-panel-height";
+  /**
+   * The collapsible panel's width.
+   * @type {number}
+   */
+  CollapsiblePanelCssVars["collapsiblePanelWidth"] = "--collapsible-panel-width";
+  return CollapsiblePanelCssVars;
+}({});
 
 /***/ },
 
@@ -1100,30 +1100,29 @@ const collapsiblePanelWidth = '--collapsible-panel-width';
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   closed: () => (/* binding */ closed),
-/* harmony export */   endingStyle: () => (/* binding */ endingStyle),
-/* harmony export */   open: () => (/* binding */ open),
-/* harmony export */   startingStyle: () => (/* binding */ startingStyle)
+/* harmony export */   CollapsiblePanelDataAttributes: () => (/* binding */ CollapsiblePanelDataAttributes)
 /* harmony export */ });
-/* harmony import */ var _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../internals/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs");
+/* harmony import */ var _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../internals/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/internals/stateAttributesMapping.mjs");
 
-
-/**
- * Present when the collapsible panel is open.
- */
-const open = 'data-open';
-/**
- * Present when the collapsible panel is closed.
- */
-const closed = 'data-closed';
-/**
- * Present when the panel begins animating in.
- */
-const startingStyle = _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__.startingStyle;
-/**
- * Present when the panel is animating out.
- */
-const endingStyle = _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__.endingStyle;
+let CollapsiblePanelDataAttributes = function (CollapsiblePanelDataAttributes) {
+  /**
+   * Present when the collapsible panel is open.
+   */
+  CollapsiblePanelDataAttributes["open"] = "data-open";
+  /**
+   * Present when the collapsible panel is closed.
+   */
+  CollapsiblePanelDataAttributes["closed"] = "data-closed";
+  /**
+   * Present when the panel begins animating in.
+   */
+  CollapsiblePanelDataAttributes[CollapsiblePanelDataAttributes["startingStyle"] = _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__.TransitionStatusDataAttributes.startingStyle] = "startingStyle";
+  /**
+   * Present when the panel is animating out.
+   */
+  CollapsiblePanelDataAttributes[CollapsiblePanelDataAttributes["endingStyle"] = _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__.TransitionStatusDataAttributes.endingStyle] = "endingStyle";
+  return CollapsiblePanelDataAttributes;
+}({});
 
 /***/ },
 
@@ -1142,18 +1141,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
 /* harmony import */ var _base_ui_utils_useMergedRefs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/utils/useMergedRefs */ "./node_modules/@base-ui/utils/useMergedRefs.mjs");
 /* harmony import */ var _base_ui_utils_useAnimationFrame__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @base-ui/utils/useAnimationFrame */ "./node_modules/@base-ui/utils/useAnimationFrame.mjs");
-/* harmony import */ var _base_ui_utils_useTimeout__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @base-ui/utils/useTimeout */ "./node_modules/@base-ui/utils/useTimeout.mjs");
-/* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
-/* harmony import */ var _base_ui_utils_useValueAsRef__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @base-ui/utils/useValueAsRef */ "./node_modules/@base-ui/utils/useValueAsRef.mjs");
-/* harmony import */ var _base_ui_utils_warn__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @base-ui/utils/warn */ "./node_modules/@base-ui/utils/warn.mjs");
-/* harmony import */ var _base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @base-ui/utils/owner */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
-/* harmony import */ var _internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../internals/createBaseUIEventDetails.mjs */ "./node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs");
-/* harmony import */ var _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../internals/reasons.mjs */ "./node_modules/@base-ui/react/internals/reason-parts.mjs");
-/* harmony import */ var _internals_useOpenChangeComplete_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../internals/useOpenChangeComplete.mjs */ "./node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs");
-/* harmony import */ var _internals_useAnimationsFinished_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../internals/useAnimationsFinished.mjs */ "./node_modules/@base-ui/react/internals/useAnimationsFinished.mjs");
-/* harmony import */ var _CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./CollapsiblePanelDataAttributes.mjs */ "./node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelDataAttributes.mjs");
+/* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
+/* harmony import */ var _base_ui_utils_useValueAsRef__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @base-ui/utils/useValueAsRef */ "./node_modules/@base-ui/utils/useValueAsRef.mjs");
+/* harmony import */ var _base_ui_utils_warn__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @base-ui/utils/warn */ "./node_modules/@base-ui/utils/warn.mjs");
+/* harmony import */ var _base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @base-ui/utils/owner */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+/* harmony import */ var _internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../internals/createBaseUIEventDetails.mjs */ "./node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs");
+/* harmony import */ var _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../internals/reasons.mjs */ "./node_modules/@base-ui/react/internals/reason-parts.mjs");
+/* harmony import */ var _internals_useOpenChangeComplete_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../internals/useOpenChangeComplete.mjs */ "./node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs");
+/* harmony import */ var _internals_useAnimationsFinished_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../internals/useAnimationsFinished.mjs */ "./node_modules/@base-ui/react/internals/useAnimationsFinished.mjs");
+/* harmony import */ var _CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./CollapsiblePanelDataAttributes.mjs */ "./node_modules/@base-ui/react/collapsible/panel/CollapsiblePanelDataAttributes.mjs");
 'use client';
-
 
 
 
@@ -1206,9 +1203,9 @@ function useCollapsiblePanel(parameters) {
   const [forcePanelIdle, setForcePanelIdle] = react__WEBPACK_IMPORTED_MODULE_0__.useState(false);
   const pendingTemporaryStyleRestoreRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
   const mergedPanelRef = (0,_base_ui_utils_useMergedRefs__WEBPACK_IMPORTED_MODULE_3__.useMergedRefs)(externalRef, panelRef);
-  const latestOpenRef = (0,_base_ui_utils_useValueAsRef__WEBPACK_IMPORTED_MODULE_7__.useValueAsRef)(open);
+  const latestOpenRef = (0,_base_ui_utils_useValueAsRef__WEBPACK_IMPORTED_MODULE_6__.useValueAsRef)(open);
   // Only used to handle panel close
-  const runOnceCloseAnimationsFinish = (0,_internals_useAnimationsFinished_mjs__WEBPACK_IMPORTED_MODULE_13__.useAnimationsFinished)(panelRef);
+  const runOnceCloseAnimationsFinish = (0,_internals_useAnimationsFinished_mjs__WEBPACK_IMPORTED_MODULE_12__.useAnimationsFinished)(panelRef);
   const hidden = !open && !mounted;
   const panelTransitionStatus = forcePanelIdle ? 'idle' : transitionStatus;
   const shouldPreventOpenAnimation = open && (
@@ -1226,17 +1223,17 @@ function useCollapsiblePanel(parameters) {
   // Most measured dimensions are reused later when CSS keyframe closes need a
   // pixel size after the rendered dimensions have been reset back to `auto`.
   // Passing `false` is only for clearing the current dimensions state.
-  const setDimensions = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_6__.useStableCallback)((nextDimensions, shouldCacheMeasurement = true) => {
+  const setDimensions = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_5__.useStableCallback)((nextDimensions, shouldCacheMeasurement = true) => {
     if (shouldCacheMeasurement) {
       lastMeasuredDimensionsRef.current = nextDimensions;
     }
     setDimensionsUnwrapped(nextDimensions);
   });
-  const restorePendingTemporaryStyle = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_6__.useStableCallback)(() => {
+  const restorePendingTemporaryStyle = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_5__.useStableCallback)(() => {
     pendingTemporaryStyleRestoreRef.current?.();
     pendingTemporaryStyleRestoreRef.current = null;
   });
-  const setPendingTemporaryStyleRestore = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_6__.useStableCallback)(restore => {
+  const setPendingTemporaryStyleRestore = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_5__.useStableCallback)(restore => {
     restorePendingTemporaryStyle();
     pendingTemporaryStyleRestoreRef.current = () => {
       pendingTemporaryStyleRestoreRef.current = null;
@@ -1247,7 +1244,7 @@ function useCollapsiblePanel(parameters) {
   // React.Activity unmounts Effects while preserving component state. If that
   // teardown happens while an already-open keyframe panel is visible, remember
   // to suppress the replayed open animation on the next committed reveal.
-  const markActivityResumeAnimationSuppressed = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_6__.useStableCallback)(() => {
+  const markActivityResumeAnimationSuppressed = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_5__.useStableCallback)(() => {
     if (open && mounted && animationTypeRef.current === 'css-animation') {
       shouldPreventActivityResumeAnimationRef.current = true;
     }
@@ -1268,12 +1265,6 @@ function useCollapsiblePanel(parameters) {
     };
   }, [markActivityResumeAnimationSuppressed, restorePendingTemporaryStyle]);
   (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__.useIsoLayoutEffect)(() => {
-    // A render function can remove the panel on close. Clear one-shot open animation
-    // suppression even without an element, so the next open animates normally.
-    if (!open) {
-      shouldPreventMountAnimationRef.current = false;
-      shouldPreventActivityResumeAnimationRef.current = false;
-    }
     const panel = panelRef.current;
     if (!panel) {
       return undefined;
@@ -1337,6 +1328,8 @@ function useCollapsiblePanel(parameters) {
     // deferred ending phase applies closed styles. This keeps close transitions
     // starting from a measured pixel value, including interrupted opens.
     if (!open && mounted && (transitionStatus === 'idle' || transitionStatus === 'starting')) {
+      shouldPreventMountAnimationRef.current = false;
+      shouldPreventActivityResumeAnimationRef.current = false;
       if (animationType === 'none') {
         setDimensions(EMPTY_DIMENSIONS, false);
         setMounted(false);
@@ -1369,7 +1362,7 @@ function useCollapsiblePanel(parameters) {
     }
     return undefined;
   }, [mounted, open, restorePendingTemporaryStyle, setDimensions, setMounted, setPendingTemporaryStyleRestore, shouldPreventOpenAnimation, transitionStatus]);
-  (0,_internals_useOpenChangeComplete_mjs__WEBPACK_IMPORTED_MODULE_12__.useOpenChangeComplete)({
+  (0,_internals_useOpenChangeComplete_mjs__WEBPACK_IMPORTED_MODULE_11__.useOpenChangeComplete)({
     enabled: open && mounted && panelTransitionStatus === 'idle',
     open: true,
     ref: panelRef,
@@ -1398,10 +1391,6 @@ function useCollapsiblePanel(parameters) {
     }
     const panel = panelRef.current;
     if (!panel) {
-      // A render function can drop the panel element while it closes. There is nothing left
-      // to animate, so finish closing instead of staying in the ending phase.
-      setMounted(false);
-      setDimensions(EMPTY_DIMENSIONS, false);
       return undefined;
     }
     const abortController = new AbortController();
@@ -1440,82 +1429,23 @@ function useCollapsiblePanel(parameters) {
     if (!panel) {
       return undefined;
     }
-    const revealDecisionTimeout = _base_ui_utils_useTimeout__WEBPACK_IMPORTED_MODULE_5__.Timeout.create();
-    let revertRevealFrame = -1;
-
-    // Reverting must wait until the browser has measured the match, and React
-    // cannot do it: it keeps rendering the same `hidden` and `data-starting-style`
-    // props while the panel stays closed, so it never rewrites attributes that were
-    // changed behind its back (the browser removes `hidden` as part of the reveal).
-    //
-    // Whether the open arrived is decided in a task, not a frame: `setOpen` has
-    // already scheduled React's own task by the time the timeout is queued, so the
-    // decision drains after the commit even when a busy main thread delays both,
-    // whereas a rendering update could preempt the still-queued commit and make an
-    // animation frame read a stale value. When the consumer ignores the open, no
-    // commit is ever scheduled and the decision holds. The DOM revert then runs
-    // in a frame so it stays atomic with respect to paint.
-    const scheduleRevealRevert = (revertSkippedMotion, restoreStartingStyle) => {
-      revealDecisionTimeout.start(0, () => {
-        if (latestOpenRef.current) {
-          return;
-        }
-        revertRevealFrame = _base_ui_utils_useAnimationFrame__WEBPACK_IMPORTED_MODULE_4__.AnimationFrame.request(() => {
-          if (latestOpenRef.current) {
-            return;
-          }
-          if (revertSkippedMotion) {
-            // The open never happened, so the next one is an ordinary open that
-            // should keep its author-defined motion.
-            shouldSkipNextOpenRef.current = false;
-          }
-          if (restoreStartingStyle) {
-            panel.setAttribute(_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_14__.startingStyle, '');
-          }
-          panel.setAttribute('hidden', 'until-found');
-        });
-      });
-    };
-
-    // Declared as a `const` after the null check so `panel` stays narrowed: the
-    // handler must touch the same element the listener is attached to.
-    const handleBeforeMatch = event => {
-      const eventDetails = (0,_internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_10__.createChangeEventDetails)(_internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_11__.none, event);
+    function handleBeforeMatch(event) {
+      const eventDetails = (0,_internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_9__.createChangeEventDetails)(_internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_10__.none, event);
       onOpenChange(true, eventDetails);
       if (eventDetails.isCanceled) {
-        // A canceled reveal means the panel must stay hidden, so undo the
-        // browser's removal of `hidden` and keep the content searchable.
-        scheduleRevealRevert(false, false);
         return;
       }
       shouldSkipNextOpenRef.current = true;
-
-      // The browser removes `hidden` and measures the match in the same task that
-      // dispatches this event, while the React state update below only lands in a
-      // later one. Panels kept collapsed by persisted starting styles would still
-      // be zero-sized at that point and the match highlight is dropped, so drop
-      // those styles synchronously here.
-      const hadStartingStyle = panel.hasAttribute(_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_14__.startingStyle);
-      panel.removeAttribute(_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_14__.startingStyle);
       setOpen(true);
-
-      // A controlled panel whose `onOpenChange` is ignored never receives the open
-      // state, so return it to the fully closed state once the browser has measured.
-      scheduleRevealRevert(true, hadStartingStyle);
-    };
-    const cleanupBeforeMatchListener = (0,_base_ui_utils_addEventListener__WEBPACK_IMPORTED_MODULE_1__.addEventListener)(panel, 'beforematch', handleBeforeMatch);
-    return () => {
-      revealDecisionTimeout.clear();
-      _base_ui_utils_useAnimationFrame__WEBPACK_IMPORTED_MODULE_4__.AnimationFrame.cancel(revertRevealFrame);
-      cleanupBeforeMatchListener();
-    };
-  }, [latestOpenRef, onOpenChange, setOpen]);
+    }
+    return (0,_base_ui_utils_addEventListener__WEBPACK_IMPORTED_MODULE_1__.addEventListener)(panel, 'beforematch', handleBeforeMatch);
+  }, [onOpenChange, setOpen]);
   const shouldRender = keepMounted || hiddenUntilFound || mounted || open;
   return {
     height: renderedDimensions.height,
     props: {
       ...(shouldPersistHiddenTransitionStyles ? {
-        [_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_14__.startingStyle]: ''
+        [_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_13__.CollapsiblePanelDataAttributes.startingStyle]: ''
       } : undefined),
       hidden,
       id: idParam
@@ -1534,13 +1464,13 @@ function getDimensions(element) {
   };
 }
 function getAnimationType(element, hasSuppressedMountAnimation) {
-  const panelStyles = (0,_base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_9__.getWindow)(element).getComputedStyle(element);
+  const panelStyles = (0,_base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_8__.getWindow)(element).getComputedStyle(element);
   const hasAnimation = (panelStyles.animationName.split(',').map(name => name.trim()).some(name => name !== '' && name !== 'none') || hasSuppressedMountAnimation) && hasNonZeroDuration(panelStyles.animationDuration);
   const hasTransition = hasNonZeroDuration(panelStyles.transitionDuration);
   if (hasAnimation && hasTransition) {
     /* istanbul ignore else -- `process.env.NODE_ENV` is a build-time constant under test */
     if (true) {
-      (0,_base_ui_utils_warn__WEBPACK_IMPORTED_MODULE_8__.warn)('CSS transitions and CSS animations both detected on Collapsible or Accordion panel.', 'Only one of either animation type should be used.');
+      (0,_base_ui_utils_warn__WEBPACK_IMPORTED_MODULE_7__.warn)('CSS transitions and CSS animations both detected on Collapsible or Accordion panel.', 'Only one of either animation type should be used.');
     }
     return 'css-transition';
   }
@@ -1765,7 +1695,7 @@ __webpack_require__.r(__webpack_exports__);
 function useCollapsibleRoot(parameters) {
   const {
     open: openParam,
-    defaultOpen = false,
+    defaultOpen,
     onOpenChange,
     disabled
   } = parameters;
@@ -1865,6 +1795,7 @@ const CollapsibleTrigger = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.forwa
     buttonRef
   } = (0,_internals_use_button_index_mjs__WEBPACK_IMPORTED_MODULE_4__.useButton)({
     disabled,
+    focusableWhenDisabled: true,
     native: nativeButton
   });
   const element = (0,_internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_3__.useRenderElement)('button', componentProps, {
@@ -1891,12 +1822,15 @@ if (true) CollapsibleTrigger.displayName = "CollapsibleTrigger";
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   panelOpen: () => (/* binding */ panelOpen)
+/* harmony export */   CollapsibleTriggerDataAttributes: () => (/* binding */ CollapsibleTriggerDataAttributes)
 /* harmony export */ });
-/**
- * Present when the collapsible panel is open.
- */
-const panelOpen = 'data-panel-open';
+let CollapsibleTriggerDataAttributes = /*#__PURE__*/function (CollapsibleTriggerDataAttributes) {
+  /**
+   * Present when the collapsible panel is open.
+   */
+  CollapsibleTriggerDataAttributes["panelOpen"] = "data-panel-open";
+  return CollapsibleTriggerDataAttributes;
+}({});
 
 /***/ },
 
@@ -2047,29 +1981,6 @@ function useFieldsetRootContext(optional = false) {
 
 /***/ },
 
-/***/ "./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs"
-/*!**********************************************************************************!*\
-  !*** ./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs ***!
-  \**********************************************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   endingStyle: () => (/* binding */ endingStyle),
-/* harmony export */   startingStyle: () => (/* binding */ startingStyle)
-/* harmony export */ });
-/**
- * Present when the component begins animating in.
- */
-const startingStyle = 'data-starting-style';
-
-/**
- * Present when the component is animating out.
- */
-const endingStyle = 'data-ending-style';
-
-/***/ },
-
 /***/ "./node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs"
 /*!***************************************************************************************!*\
   !*** ./node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs ***!
@@ -2112,6 +2023,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @base-ui/utils/empty */ "./node_modules/@base-ui/utils/empty.mjs");
 
 
+
 /**
  * Maps a change `reason` string to the corresponding native event type.
  */
@@ -2123,8 +2035,6 @@ __webpack_require__.r(__webpack_exports__);
 /**
  * Details of custom generic events emitted by Base UI components.
  */
-
-/** Highlight navigation uses mouse events for hover and pointer events for leaving an item. */
 
 /**
  * Creates a Base UI event details object with the given reason and utilities
@@ -2234,7 +2144,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   none: () => (/* binding */ none),
 /* harmony export */   outsidePress: () => (/* binding */ outsidePress),
 /* harmony export */   pointer: () => (/* binding */ pointer),
-/* harmony export */   popupClose: () => (/* binding */ popupClose),
 /* harmony export */   scrub: () => (/* binding */ scrub),
 /* harmony export */   siblingOpen: () => (/* binding */ siblingOpen),
 /* harmony export */   swipe: () => (/* binding */ swipe),
@@ -2272,7 +2181,6 @@ const pointer = 'pointer';
 const drag = 'drag';
 const wheel = 'wheel';
 const scrub = 'scrub';
-const popupClose = 'popup-close';
 const cancelOpen = 'cancel-open';
 const siblingOpen = 'sibling-open';
 const disabled = 'disabled';
@@ -2292,17 +2200,25 @@ const windowResize = 'window-resize';
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   TransitionStatusDataAttributes: () => (/* reexport module object */ _TransitionStatusDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__),
+/* harmony export */   TransitionStatusDataAttributes: () => (/* binding */ TransitionStatusDataAttributes),
 /* harmony export */   transitionStatusMapping: () => (/* binding */ transitionStatusMapping)
 /* harmony export */ });
-/* harmony import */ var _TransitionStatusDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TransitionStatusDataAttributes.mjs */ "./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs");
-
-
+let TransitionStatusDataAttributes = /*#__PURE__*/function (TransitionStatusDataAttributes) {
+  /**
+   * Present when the component begins animating in.
+   */
+  TransitionStatusDataAttributes["startingStyle"] = "data-starting-style";
+  /**
+   * Present when the component is animating out.
+   */
+  TransitionStatusDataAttributes["endingStyle"] = "data-ending-style";
+  return TransitionStatusDataAttributes;
+}({});
 const STARTING_HOOK = {
-  [_TransitionStatusDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__.startingStyle]: ''
+  'data-starting-style': ''
 };
 const ENDING_HOOK = {
-  [_TransitionStatusDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__.endingStyle]: ''
+  'data-ending-style': ''
 };
 const transitionStatusMapping = {
   transitionStatus(value) {
@@ -2551,10 +2467,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react-dom */ "react-dom");
 /* harmony import */ var _base_ui_utils_useAnimationFrame__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/useAnimationFrame */ "./node_modules/@base-ui/utils/useAnimationFrame.mjs");
 /* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
-/* harmony import */ var _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/utils/empty */ "./node_modules/@base-ui/utils/empty.mjs");
-/* harmony import */ var _utils_resolveRef_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/resolveRef.mjs */ "./node_modules/@base-ui/react/utils/resolveRef.mjs");
-/* harmony import */ var _utils_getFiniteAnimations_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/getFiniteAnimations.mjs */ "./node_modules/@base-ui/react/utils/getFiniteAnimations.mjs");
-/* harmony import */ var _TransitionStatusDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./TransitionStatusDataAttributes.mjs */ "./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs");
+/* harmony import */ var _utils_resolveRef_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/resolveRef.mjs */ "./node_modules/@base-ui/react/utils/resolveRef.mjs");
 'use client';
 
 
@@ -2562,44 +2475,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
-
-let pendingCallbacks = null;
-
-/**
- * Runs the callback in a synchronous flush before the browser paints, so that the
- * browser doesn't paint an intermediate frame: https://github.com/mui/base-ui/issues/979
- * Callbacks that become ready within the same microtask checkpoint (e.g. multiple elements
- * whose animations finish together) are batched into a single commit:
- * https://github.com/mui/base-ui/issues/5481
- */
-function flushBeforePaint(fn) {
-  if (!pendingCallbacks) {
-    const callbacks = [];
-    pendingCallbacks = callbacks;
-    queueMicrotask(() => {
-      pendingCallbacks = null;
-      react_dom__WEBPACK_IMPORTED_MODULE_0__.flushSync(() => {
-        for (const callback of callbacks) {
-          callback();
-        }
-      });
-    });
-  }
-  pendingCallbacks.push(fn);
-}
-
 /**
  * Executes a function once all animations have finished on the provided element.
  * If an animation is canceled, waits for any replacement animations before executing.
  * @param elementOrRef - The element to watch for animations.
  * @param waitForStartingStyleRemoved - Whether to wait for [data-starting-style] to be removed before checking for animations.
- * @param batch - Whether completions ready in the same microtask may be coalesced into a single
- * commit. A batched callback runs before earlier callbacks' React updates have committed, so only
- * opt in when the callback doesn't read state that another completion can change.
  * @returns A function that takes a callback to execute once all animations have finished, and an optional AbortSignal to abort the callback
  */
-function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false, batch = false) {
+function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false) {
   const frame = (0,_base_ui_utils_useAnimationFrame__WEBPACK_IMPORTED_MODULE_1__.useAnimationFrame)();
   return (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)((fnToExecute,
   /**
@@ -2609,34 +2492,22 @@ function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false
    */
   signal = null) => {
     frame.cancel();
-    const element = (0,_utils_resolveRef_mjs__WEBPACK_IMPORTED_MODULE_4__.resolveRef)(elementOrRef);
+    const element = (0,_utils_resolveRef_mjs__WEBPACK_IMPORTED_MODULE_3__.resolveRef)(elementOrRef);
     if (element == null) {
       return;
     }
     const resolvedElement = element;
     const done = () => {
-      if (!batch) {
-        // Synchronously flush the unmounting of the component so that the browser doesn't
-        // paint: https://github.com/mui/base-ui/issues/979
-        // Each callback gets its own commit so that later completions observe the React
-        // updates caused by earlier ones.
-        react_dom__WEBPACK_IMPORTED_MODULE_0__.flushSync(fnToExecute);
-        return;
-      }
-      flushBeforePaint(() => {
-        // Re-check at flush time: the signal may abort between queueing and the flush.
-        if (!signal?.aborted) {
-          fnToExecute();
-        }
-      });
+      // Synchronously flush the unmounting of the component so that the browser doesn't
+      // paint: https://github.com/mui/base-ui/issues/979
+      react_dom__WEBPACK_IMPORTED_MODULE_0__.flushSync(fnToExecute);
     };
     if (typeof resolvedElement.getAnimations !== 'function' || globalThis.BASE_UI_ANIMATIONS_DISABLED) {
       fnToExecute();
       return;
     }
     function exec() {
-      // Discard fulfilled Animation values so unfinished animations cannot retain their targets.
-      Promise.all((0,_utils_getFiniteAnimations_mjs__WEBPACK_IMPORTED_MODULE_5__.getFiniteAnimations)(resolvedElement).map(animation => animation.finished.then(_base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_3__.NOOP))).then(() => {
+      Promise.all(resolvedElement.getAnimations().map(animation => animation.finished)).then(() => {
         if (!signal?.aborted) {
           done();
         }
@@ -2644,7 +2515,7 @@ function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false
         if (signal?.aborted) {
           return;
         }
-        const currentAnimations = (0,_utils_getFiniteAnimations_mjs__WEBPACK_IMPORTED_MODULE_5__.getFiniteAnimations)(resolvedElement);
+        const currentAnimations = resolvedElement.getAnimations();
         if (currentAnimations.some(animation => animation.pending || animation.playState !== 'finished')) {
           // Sometimes animations can be aborted because a property they depend on changes while the animation plays.
           // In such cases, we need to re-check if any new animations have started.
@@ -2655,7 +2526,7 @@ function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false
       });
     }
     if (waitForStartingStyleRemoved) {
-      const startingStyleAttribute = _TransitionStatusDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_6__.startingStyle;
+      const startingStyleAttribute = 'data-starting-style';
 
       // If `[data-starting-style]` isn't present, fall back to waiting one more frame
       // to give "open" animations a chance to be registered.
@@ -2739,11 +2610,10 @@ function useOpenChangeComplete(parameters) {
     enabled = true,
     open,
     ref,
-    batch = false,
     onComplete: onCompleteParam
   } = parameters;
   const onComplete = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_1__.useStableCallback)(onCompleteParam);
-  const runOnceAnimationsFinish = (0,_useAnimationsFinished_mjs__WEBPACK_IMPORTED_MODULE_2__.useAnimationsFinished)(ref, open, batch);
+  const runOnceAnimationsFinish = (0,_useAnimationsFinished_mjs__WEBPACK_IMPORTED_MODULE_2__.useAnimationsFinished)(ref, open);
   react__WEBPACK_IMPORTED_MODULE_0__.useEffect(() => {
     if (!enabled) {
       return undefined;
@@ -2766,7 +2636,6 @@ function useOpenChangeComplete(parameters) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   unwrapLazyRenderProp: () => (/* binding */ unwrapLazyRenderProp),
 /* harmony export */   useRenderElement: () => (/* binding */ useRenderElement)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
@@ -2790,6 +2659,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 /**
  * Renders a Base UI element.
  *
@@ -2798,12 +2668,8 @@ __webpack_require__.r(__webpack_exports__);
  * @param params Additional parameters for rendering the element.
  */
 function useRenderElement(element, componentProps, params = {}) {
-  let renderProp = componentProps.render;
-  if (params.enabled !== false) {
-    // A pending lazy element suspends when unwrapped, so leave it wrapped while disabled.
-    renderProp = unwrapLazyRenderProp(renderProp);
-  }
-  const outProps = useRenderElementProps(componentProps, params, renderProp);
+  const renderProp = componentProps.render;
+  const outProps = useRenderElementProps(componentProps, params);
   if (params.enabled === false) {
     return null;
   }
@@ -2814,10 +2680,11 @@ function useRenderElement(element, componentProps, params = {}) {
 /**
  * Computes render element final props.
  */
-function useRenderElementProps(componentProps, params, renderProp) {
+function useRenderElementProps(componentProps, params = {}) {
   const {
     className: classNameProp,
-    style: styleProp
+    style: styleProp,
+    render: renderProp
   } = componentProps;
   const {
     state = _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_5__.EMPTY_OBJECT,
@@ -2877,23 +2744,6 @@ function resolveRenderFunctionProps(props) {
 const REACT_LAZY_TYPE = Symbol.for('react.lazy');
 const COMPONENT_IDENTIFIER_PATTERN = /^[A-Z][A-Za-z0-9$]*$/;
 const LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
-
-// Workaround for https://github.com/react/react/issues/32392
-// The Flight client hands over a lazy wrapper in place of a render element created in a
-// Server Component. The wrapper exposes no `.props` or `.ref`, so it must be unwrapped
-// before those are read. This works because the toArray() logic unwraps the lazy
-// element type in
-// https://github.com/react/react/blob/a0566250b210499b4c5677f5ac2eedbd71d51a1b/packages/react/src/ReactChildren.js#L186
-function unwrapLazyRenderProp(render) {
-  // `$$typeof` is a React internal, absent from the public element types.
-  if (render?.$$typeof !== REACT_LAZY_TYPE) {
-    return render;
-  }
-  // Keep the wrapper unless it unwraps to an element, so an invalid render prop is still
-  // reported as one instead of silently falling back to the default element.
-  const unwrapped = react__WEBPACK_IMPORTED_MODULE_0__.Children.toArray(render)[0];
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.isValidElement(unwrapped) ? unwrapped : render;
-}
 function evaluateRenderProp(element, render, props, state) {
   if (render) {
     if (typeof render === 'function') {
@@ -2904,6 +2754,14 @@ function evaluateRenderProp(element, render, props, state) {
     }
     const mergedProps = (0,_merge_props_index_mjs__WEBPACK_IMPORTED_MODULE_9__.mergeProps)(props, render.props);
     mergedProps.ref = props.ref;
+    let newElement = render;
+    // Workaround for https://github.com/react/react/issues/32392
+    // This works because the toArray() logic unwrap lazy element type in
+    // https://github.com/react/react/blob/a0566250b210499b4c5677f5ac2eedbd71d51a1b/packages/react/src/ReactChildren.js#L186
+    if (newElement?.$$typeof === REACT_LAZY_TYPE) {
+      const children = react__WEBPACK_IMPORTED_MODULE_0__.Children.toArray(render);
+      newElement = children[0];
+    }
 
     // There is a high number of indirections, the error message thrown by React.cloneElement() is
     // hard to use for developers, this logic provides a better context.
@@ -2912,16 +2770,22 @@ function evaluateRenderProp(element, render, props, state) {
     // However, React.cloneElement() throws if React.isValidElement() is false,
     // so we can throw before with custom message.
     if (true) {
-      if (! /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.isValidElement(render)) {
+      if (! /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.isValidElement(newElement)) {
         // TODO: fix mui/no-guarded-throw
         // eslint-disable-next-line mui/no-guarded-throw
         throw new Error(['Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.', 'A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.', 'https://base-ui.com/r/invalid-render-prop'].join('\n'));
       }
     }
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.cloneElement(render, mergedProps);
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.cloneElement(newElement, mergedProps);
   }
-  // `element` is always provided when there is no `render` prop.
-  return renderTag(element, props);
+  if (element) {
+    if (typeof element === 'string') {
+      return renderTag(element, props);
+    }
+  }
+  // Unreachable, but the typings on `useRenderElement` need to be reworked
+  // to annotate it correctly.
+  throw new Error( true ? 'Base UI: Render element or function are not defined.' : 0);
 }
 function warnIfRenderPropLooksLikeComponent(renderFn) {
   const functionName = renderFn.name;
@@ -2978,17 +2842,10 @@ __webpack_require__.r(__webpack_exports__);
  * Provides a status string for CSS animations.
  * @param open - a boolean that determines if the element is open.
  * @param enableIdleState - a boolean that enables the `'idle'` state between `'starting'` and `'ending'`
- * @param deferEndingState - a boolean that delays the `'ending'` state by a frame
- * @param animateInitialOpen - a boolean that makes an element which mounts already open still go
- *   through `'starting'`. Off by default so content that was open on the first render (a
- *   `defaultOpen` popup on page load, SSR'd markup) doesn't animate in.
  */
-function useTransitionStatus(open, enableIdleState = false, deferEndingState = false, animateInitialOpen = false) {
+function useTransitionStatus(open, enableIdleState = false, deferEndingState = false) {
   const [transitionStatus, setTransitionStatus] = react__WEBPACK_IMPORTED_MODULE_0__.useState(open && enableIdleState ? 'idle' : undefined);
-  // Starting at `false` while open lets the `open && !mounted` branch below run on the first
-  // render, which is what produces the `'starting'` phase. React re-renders before committing, so
-  // the element is still mounted in the same pass.
-  const [mounted, setMounted] = react__WEBPACK_IMPORTED_MODULE_0__.useState(open && !animateInitialOpen);
+  const [mounted, setMounted] = react__WEBPACK_IMPORTED_MODULE_0__.useState(open);
   if (open && !mounted) {
     setMounted(true);
     setTransitionStatus('starting');
@@ -3011,8 +2868,7 @@ function useTransitionStatus(open, enableIdleState = false, deferEndingState = f
     return undefined;
   }, [open, mounted, transitionStatus, deferEndingState]);
   (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_1__.useIsoLayoutEffect)(() => {
-    // Nothing to clear when the element mounted open or reopened after its exit settled.
-    if (!open || enableIdleState || transitionStatus === undefined) {
+    if (!open || enableIdleState) {
       return undefined;
     }
     const frame = _base_ui_utils_useAnimationFrame__WEBPACK_IMPORTED_MODULE_2__.AnimationFrame.request(() => {
@@ -3023,7 +2879,7 @@ function useTransitionStatus(open, enableIdleState = false, deferEndingState = f
     return () => {
       _base_ui_utils_useAnimationFrame__WEBPACK_IMPORTED_MODULE_2__.AnimationFrame.cancel(frame);
     };
-  }, [enableIdleState, open, transitionStatus]);
+  }, [enableIdleState, open]);
   (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_1__.useIsoLayoutEffect)(() => {
     if (!open || !enableIdleState) {
       return undefined;
@@ -3150,14 +3006,14 @@ function createInitialMergedProps(inputProps) {
   if (isPropsGetter(inputProps)) {
     // Getter-returned handlers intentionally keep their existing semantics.
     return {
-      ...inputProps(EMPTY_PROPS)
+      ...resolvePropsGetter(inputProps, EMPTY_PROPS)
     };
   }
   return copyInitialProps(inputProps);
 }
 function mergeInto(merged, inputProps) {
   if (isPropsGetter(inputProps)) {
-    return inputProps(merged);
+    return resolvePropsGetter(inputProps, merged);
   }
   return mutablyMergeInto(merged, inputProps);
 }
@@ -3220,6 +3076,12 @@ function isEventHandler(key, value) {
 }
 function isPropsGetter(inputProps) {
   return typeof inputProps === 'function';
+}
+function resolvePropsGetter(inputProps, previousProps) {
+  if (isPropsGetter(inputProps)) {
+    return inputProps(previousProps);
+  }
+  return inputProps ?? EMPTY_PROPS;
 }
 function mergeEventHandlers(ourHandler, theirHandler) {
   if (!theirHandler) {
@@ -3317,16 +3179,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const PANEL_OPEN_HOOK = {
-  [_collapsible_panel_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__.open]: ''
+  [_collapsible_panel_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__.CollapsiblePanelDataAttributes.open]: ''
 };
 const PANEL_CLOSED_HOOK = {
-  [_collapsible_panel_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__.closed]: ''
+  [_collapsible_panel_CollapsiblePanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__.CollapsiblePanelDataAttributes.closed]: ''
 };
 const triggerOpenStateMapping = {
   open(value) {
     if (value) {
       return {
-        [_collapsible_trigger_CollapsibleTriggerDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_1__.panelOpen]: ''
+        [_collapsible_trigger_CollapsibleTriggerDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_1__.CollapsibleTriggerDataAttributes.panelOpen]: ''
       };
     }
     return null;
@@ -3360,48 +3222,23 @@ __webpack_require__.r(__webpack_exports__);
  * modifier state, which `click()` always reports as unpressed. Like `click()`,
  * the untrusted click still runs native activation behavior (form submission,
  * link navigation).
- * `detail` defaults to 0 and `pointerType` to `''` (the native convention for
- * keyboard-generated clicks). When the click represents a mouse gesture, pass
- * `detail: 1` and `pointerType: 'mouse'` so consumers don't classify it as a
- * keyboard activation.
+ * `detail` defaults to 0 (the native convention for keyboard-generated clicks);
+ * pass `detail: 1` when the click represents a mouse gesture so consumers keying
+ * off `detail === 0` don't classify it as a keyboard activation.
  */
 function dispatchClickWithModifiers(target, sourceEvent, {
-  detail = 0,
-  pointerType = ''
+  detail = 0
 } = {}) {
   target.dispatchEvent(new ((0,_base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_0__.getWindow)(target).PointerEvent)('click', {
     bubbles: true,
     cancelable: true,
     composed: true,
     detail,
-    pointerType,
     shiftKey: sourceEvent.shiftKey,
     ctrlKey: sourceEvent.ctrlKey,
     altKey: sourceEvent.altKey,
     metaKey: sourceEvent.metaKey
   }));
-}
-
-/***/ },
-
-/***/ "./node_modules/@base-ui/react/utils/getFiniteAnimations.mjs"
-/*!*******************************************************************!*\
-  !*** ./node_modules/@base-ui/react/utils/getFiniteAnimations.mjs ***!
-  \*******************************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   getFiniteAnimations: () => (/* binding */ getFiniteAnimations)
-/* harmony export */ });
-/**
- * Excludes infinite animations, whose finished promises never resolve while they run.
- */
-function getFiniteAnimations(element, options) {
-  return element.getAnimations(options).filter(animation => {
-    const timing = animation.effect?.getTiming();
-    return timing?.duration !== Infinity && timing?.iterations !== Infinity;
-  });
 }
 
 /***/ },
@@ -3584,46 +3421,6 @@ function addEventListener(target, type, listener, options) {
 
 /***/ },
 
-/***/ "./node_modules/@base-ui/utils/createLogOnce.mjs"
-/*!*******************************************************!*\
-  !*** ./node_modules/@base-ui/utils/createLogOnce.mjs ***!
-  \*******************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   createLogOnce: () => (/* binding */ createLogOnce),
-/* harmony export */   reset: () => (/* binding */ reset)
-/* harmony export */ });
-let loggedMessages;
-if (true) {
-  loggedMessages = new Set();
-}
-
-/** Creates a dev-only logger that writes each unique message to `console[severity]` once. */
-function createLogOnce(severity, prefix) {
-  return function logOnce(...messages) {
-    if (true) {
-      const message = messages.join(' ');
-      const output = prefix ? `${prefix}: ${message}` : message;
-      const key = `${severity}:${output}`;
-      if (!loggedMessages.has(key)) {
-        loggedMessages.add(key);
-        if (severity === 'warn') {
-          console.warn(output);
-        } else {
-          console.error(output);
-        }
-      }
-    }
-  };
-}
-function reset() {
-  loggedMessages?.clear();
-}
-
-/***/ },
-
 /***/ "./node_modules/@base-ui/utils/empty.mjs"
 /*!***********************************************!*\
   !*** ./node_modules/@base-ui/utils/empty.mjs ***!
@@ -3637,10 +3434,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   NOOP: () => (/* binding */ NOOP)
 /* harmony export */ });
 function NOOP() {}
-
-// Typed as mutable `never[]` so it is assignable to any `T[]` fallback (for example
-// `defaultValue ?? EMPTY_ARRAY` in `useControlled` callers) without widening `T`.
-// Frozen so a write through a widened alias throws instead of mutating the shared singleton.
 const EMPTY_ARRAY = Object.freeze([]);
 const EMPTY_OBJECT = Object.freeze({});
 
@@ -3654,12 +3447,25 @@ const EMPTY_OBJECT = Object.freeze({});
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   error: () => (/* binding */ error)
+/* harmony export */   error: () => (/* binding */ error),
+/* harmony export */   reset: () => (/* binding */ reset)
 /* harmony export */ });
-/* harmony import */ var _createLogOnce_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./createLogOnce.mjs */ "./node_modules/@base-ui/utils/createLogOnce.mjs");
-
-const error = (0,_createLogOnce_mjs__WEBPACK_IMPORTED_MODULE_0__.createLogOnce)('error', 'Base UI');
-
+let set;
+if (true) {
+  set = new Set();
+}
+function error(...messages) {
+  if (true) {
+    const messageKey = messages.join(' ');
+    if (!set.has(messageKey)) {
+      set.add(messageKey);
+      console.error(`Base UI: ${messageKey}`);
+    }
+  }
+}
+function reset() {
+  set?.clear();
+}
 
 /***/ },
 
@@ -3841,9 +3647,6 @@ class Scheduler {
     if (index < 0 || index >= this.callbacks.length) {
       return;
     }
-    if (this.callbacks[index] === null) {
-      return;
-    }
     this.callbacks[index] = null;
     this.callbacksCount -= 1;
   }
@@ -3932,10 +3735,6 @@ __webpack_require__.r(__webpack_exports__);
 /* eslint-disable react-hooks/rules-of-hooks, react-hooks/exhaustive-deps */
 
 
-
-// A defined default guarantees a defined value. Otherwise, preserve `undefined`,
-// including when callers pass an explicit generic argument.
-
 function useControlled({
   controlled,
   default: defaultProp,
@@ -3946,11 +3745,8 @@ function useControlled({
   const {
     current: isControlled
   } = react__WEBPACK_IMPORTED_MODULE_0__.useRef(controlled !== undefined);
-  // Wrap the default so a function value is stored as-is instead of being called as an initializer.
-  const [valueState, setValue] = react__WEBPACK_IMPORTED_MODULE_0__.useState(() => defaultProp);
-  // Keep the initial mode, but use the initial default if a controlled value disappears.
-  // This preserves the defined-default overload while the mode-switch warning is emitted below.
-  const value = isControlled && controlled !== undefined ? controlled : valueState;
+  const [valueState, setValue] = react__WEBPACK_IMPORTED_MODULE_0__.useState(defaultProp);
+  const value = isControlled ? controlled : valueState;
   if (true) {
     react__WEBPACK_IMPORTED_MODULE_0__.useEffect(() => {
       if (isControlled !== (controlled !== undefined)) {
@@ -4002,33 +3798,6 @@ function serializeToDevModeString(input) {
 
 /***/ },
 
-/***/ "./node_modules/@base-ui/utils/useForcedRerendering.mjs"
-/*!**************************************************************!*\
-  !*** ./node_modules/@base-ui/utils/useForcedRerendering.mjs ***!
-  \**************************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   useForcedRerendering: () => (/* binding */ useForcedRerendering)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-'use client';
-
-
-
-/**
- * Returns a function that forces a rerender.
- */
-function useForcedRerendering() {
-  const [, setState] = react__WEBPACK_IMPORTED_MODULE_0__.useState({});
-  return react__WEBPACK_IMPORTED_MODULE_0__.useCallback(() => {
-    setState({});
-  }, []);
-}
-
-/***/ },
-
 /***/ "./node_modules/@base-ui/utils/useId.mjs"
 /*!***********************************************!*\
   !*** ./node_modules/@base-ui/utils/useId.mjs ***!
@@ -4041,9 +3810,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var _safeReact_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./safeReact.mjs */ "./node_modules/@base-ui/utils/safeReact.mjs");
-/* harmony import */ var _useForcedRerendering_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./useForcedRerendering.mjs */ "./node_modules/@base-ui/utils/useForcedRerendering.mjs");
 'use client';
-
 
 
 
@@ -4051,26 +3818,18 @@ let globalId = 0;
 
 // TODO React 17: Remove `useGlobalId` once React 17 support is removed
 function useGlobalId(idOverride, prefix = 'mui') {
-  const defaultId = react__WEBPACK_IMPORTED_MODULE_0__.useRef(undefined);
-  const forceRerender = (0,_useForcedRerendering_mjs__WEBPACK_IMPORTED_MODULE_2__.useForcedRerendering)();
-  const id = idOverride ?? defaultId.current;
+  const [defaultId, setDefaultId] = react__WEBPACK_IMPORTED_MODULE_0__.useState(idOverride);
+  const id = idOverride || defaultId;
   react__WEBPACK_IMPORTED_MODULE_0__.useEffect(() => {
-    if (defaultId.current == null) {
+    if (defaultId == null) {
       // Fallback to this default id when possible.
       // Use the incrementing value for client-side rendering only.
       // We can't use it server-side.
       // If you want to use random values please consider the Birthday Problem: https://en.wikipedia.org/wiki/Birthday_problem
       globalId += 1;
-      defaultId.current = `${prefix}-${globalId}`;
-      // Generate the fallback even while `idOverride` is set.
-      // Removing the override then swaps in the existing id within the same commit.
-      // Deferring generation would leave one commit with no id, breaking `htmlFor` and `aria-labelledby` links.
-      // Only rerender when the fallback is the value being rendered.
-      if (idOverride == null) {
-        forceRerender();
-      }
+      setDefaultId(`${prefix}-${globalId}`);
     }
-  }, [idOverride, prefix, forceRerender]);
+  }, [defaultId, prefix]);
   return id;
 }
 const maybeReactUseId = _safeReact_mjs__WEBPACK_IMPORTED_MODULE_1__.SafeReact.useId;
@@ -4078,12 +3837,11 @@ const maybeReactUseId = _safeReact_mjs__WEBPACK_IMPORTED_MODULE_1__.SafeReact.us
 /**
  *
  * @example <div id={useId()} />
- * @param {string | undefined} idOverride overrides the generated id when provided
- * @param {string | undefined} prefix prefixes the generated id when provided
- * @returns {string | undefined}
+ * @param idOverride
+ * @returns {string}
  */
 function useId(idOverride, prefix) {
-  // React.useId() is only available from React 18.0.0.
+  // React.useId() is only available from React 17.0.0.
   if (maybeReactUseId !== undefined) {
     const reactId = maybeReactUseId();
     return idOverride ?? (prefix ? `${prefix}-${reactId}` : reactId);
@@ -4362,65 +4120,6 @@ function assertNotCalled() {
 
 /***/ },
 
-/***/ "./node_modules/@base-ui/utils/useTimeout.mjs"
-/*!****************************************************!*\
-  !*** ./node_modules/@base-ui/utils/useTimeout.mjs ***!
-  \****************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Timeout: () => (/* binding */ Timeout),
-/* harmony export */   useTimeout: () => (/* binding */ useTimeout)
-/* harmony export */ });
-/* harmony import */ var _useRefWithInit_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useRefWithInit.mjs */ "./node_modules/@base-ui/utils/useRefWithInit.mjs");
-/* harmony import */ var _useOnMount_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useOnMount.mjs */ "./node_modules/@base-ui/utils/useOnMount.mjs");
-'use client';
-
-
-
-const EMPTY = 0;
-class Timeout {
-  static create() {
-    return new Timeout();
-  }
-  currentId = EMPTY;
-
-  /**
-   * Executes `fn` after `delay`, clearing any previously scheduled call.
-   */
-  start(delay, fn) {
-    this.clear();
-    this.currentId = setTimeout(() => {
-      this.currentId = EMPTY;
-      fn();
-    }, delay); /* Node.js types are enabled in development */
-  }
-  isStarted() {
-    return this.currentId !== EMPTY;
-  }
-  clear = () => {
-    if (this.currentId !== EMPTY) {
-      clearTimeout(this.currentId);
-      this.currentId = EMPTY;
-    }
-  };
-  disposeEffect = () => {
-    return this.clear;
-  };
-}
-
-/**
- * A `setTimeout` with automatic cleanup and guard.
- */
-function useTimeout() {
-  const timeout = (0,_useRefWithInit_mjs__WEBPACK_IMPORTED_MODULE_0__.useRefWithInit)(Timeout.create).current;
-  (0,_useOnMount_mjs__WEBPACK_IMPORTED_MODULE_1__.useOnMount)(timeout.disposeEffect);
-  return timeout;
-}
-
-/***/ },
-
 /***/ "./node_modules/@base-ui/utils/useValueAsRef.mjs"
 /*!*******************************************************!*\
   !*** ./node_modules/@base-ui/utils/useValueAsRef.mjs ***!
@@ -4474,10 +4173,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   warn: () => (/* binding */ warn)
 /* harmony export */ });
-/* harmony import */ var _createLogOnce_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./createLogOnce.mjs */ "./node_modules/@base-ui/utils/createLogOnce.mjs");
-
-const warn = (0,_createLogOnce_mjs__WEBPACK_IMPORTED_MODULE_0__.createLogOnce)('warn', 'Base UI');
-
+let set;
+if (true) {
+  set = new Set();
+}
+function warn(...messages) {
+  if (true) {
+    const messageKey = messages.join(' ');
+    if (!set.has(messageKey)) {
+      set.add(messageKey);
+      console.warn(`Base UI: ${messageKey}`);
+    }
+  }
+}
 
 /***/ },
 
@@ -6466,10 +6174,388 @@ function r(e){var t,f,n="";if("string"==typeof e||"number"==typeof e)n+=e;else i
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AnimatePresence: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.AnimatePresence),
+/* harmony export */   AnimateSharedLayout: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.AnimateSharedLayout),
+/* harmony export */   AsyncMotionValueAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.AsyncMotionValueAnimation),
+/* harmony export */   DOMKeyframesResolver: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.DOMKeyframesResolver),
+/* harmony export */   DOMVisualElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.DOMVisualElement),
+/* harmony export */   DeprecatedLayoutGroupContext: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.DeprecatedLayoutGroupContext),
+/* harmony export */   DocumentProjectionNode: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.DocumentProjectionNode),
+/* harmony export */   DragControls: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.DragControls),
+/* harmony export */   Feature: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.Feature),
+/* harmony export */   FlatTree: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.FlatTree),
+/* harmony export */   GroupAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.GroupAnimation),
+/* harmony export */   GroupAnimationWithThen: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.GroupAnimationWithThen),
+/* harmony export */   HTMLProjectionNode: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.HTMLProjectionNode),
+/* harmony export */   HTMLVisualElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.HTMLVisualElement),
+/* harmony export */   JSAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.JSAnimation),
+/* harmony export */   KeyframeResolver: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.KeyframeResolver),
+/* harmony export */   LayoutAnimationBuilder: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.LayoutAnimationBuilder),
+/* harmony export */   LayoutGroup: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.LayoutGroup),
+/* harmony export */   LayoutGroupContext: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.LayoutGroupContext),
+/* harmony export */   LazyMotion: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.LazyMotion),
+/* harmony export */   MotionConfig: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.MotionConfig),
+/* harmony export */   MotionConfigContext: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.MotionConfigContext),
+/* harmony export */   MotionContext: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.MotionContext),
+/* harmony export */   MotionGlobalConfig: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.MotionGlobalConfig),
+/* harmony export */   MotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.MotionValue),
+/* harmony export */   NativeAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.NativeAnimation),
+/* harmony export */   NativeAnimationExtended: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.NativeAnimationExtended),
+/* harmony export */   NativeAnimationWrapper: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.NativeAnimationWrapper),
+/* harmony export */   NodeStack: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.NodeStack),
+/* harmony export */   ObjectVisualElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.ObjectVisualElement),
+/* harmony export */   PopChild: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.PopChild),
+/* harmony export */   PresenceChild: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.PresenceChild),
+/* harmony export */   PresenceContext: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.PresenceContext),
+/* harmony export */   Reorder: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.Reorder),
+/* harmony export */   SVGVisualElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.SVGVisualElement),
+/* harmony export */   SubscriptionManager: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.SubscriptionManager),
+/* harmony export */   SwitchLayoutGroupContext: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.SwitchLayoutGroupContext),
+/* harmony export */   ViewTransitionBuilder: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.ViewTransitionBuilder),
+/* harmony export */   VisualElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.VisualElement),
+/* harmony export */   WillChangeMotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.WillChangeMotionValue),
+/* harmony export */   acceleratedValues: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.acceleratedValues),
+/* harmony export */   addAttrValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addAttrValue),
+/* harmony export */   addDomEvent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addDomEvent),
+/* harmony export */   addPointerEvent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addPointerEvent),
+/* harmony export */   addPointerInfo: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addPointerInfo),
+/* harmony export */   addScaleCorrector: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addScaleCorrector),
+/* harmony export */   addStyleValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addStyleValue),
+/* harmony export */   addUniqueItem: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addUniqueItem),
+/* harmony export */   addValueToWillChange: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.addValueToWillChange),
+/* harmony export */   alpha: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.alpha),
+/* harmony export */   analyseComplexValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.analyseComplexValue),
+/* harmony export */   animate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animate),
+/* harmony export */   animateMini: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateMini),
+/* harmony export */   animateMotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateMotionValue),
+/* harmony export */   animateSingleValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateSingleValue),
+/* harmony export */   animateTarget: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateTarget),
+/* harmony export */   animateValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateValue),
+/* harmony export */   animateVariant: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateVariant),
+/* harmony export */   animateView: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateView),
+/* harmony export */   animateVisualElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animateVisualElement),
+/* harmony export */   animationControls: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animationControls),
+/* harmony export */   animationMapKey: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animationMapKey),
+/* harmony export */   animations: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.animations),
+/* harmony export */   anticipate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.anticipate),
+/* harmony export */   applyAxisDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.applyAxisDelta),
+/* harmony export */   applyBoxDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.applyBoxDelta),
+/* harmony export */   applyGeneratorOptions: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.applyGeneratorOptions),
+/* harmony export */   applyPointDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.applyPointDelta),
+/* harmony export */   applyPxDefaults: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.applyPxDefaults),
+/* harmony export */   applyTreeDeltas: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.applyTreeDeltas),
+/* harmony export */   arc: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.arc),
+/* harmony export */   aspectRatio: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.aspectRatio),
+/* harmony export */   attachFollow: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.attachFollow),
+/* harmony export */   attachSpring: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.attachSpring),
+/* harmony export */   attrEffect: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.attrEffect),
+/* harmony export */   axisDeltaEquals: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.axisDeltaEquals),
+/* harmony export */   axisEquals: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.axisEquals),
+/* harmony export */   axisEqualsRounded: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.axisEqualsRounded),
+/* harmony export */   backIn: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.backIn),
+/* harmony export */   backInOut: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.backInOut),
+/* harmony export */   backOut: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.backOut),
+/* harmony export */   boxEquals: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.boxEquals),
+/* harmony export */   boxEqualsRounded: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.boxEqualsRounded),
+/* harmony export */   buildHTMLStyles: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.buildHTMLStyles),
+/* harmony export */   buildProjectionTransform: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.buildProjectionTransform),
+/* harmony export */   buildSVGAttrs: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.buildSVGAttrs),
+/* harmony export */   buildSVGPath: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.buildSVGPath),
+/* harmony export */   buildTransform: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.buildTransform),
+/* harmony export */   calcAxisDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcAxisDelta),
+/* harmony export */   calcBoxDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcBoxDelta),
+/* harmony export */   calcChildStagger: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcChildStagger),
+/* harmony export */   calcGeneratorDuration: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcGeneratorDuration),
+/* harmony export */   calcLength: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcLength),
+/* harmony export */   calcRelativeAxis: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcRelativeAxis),
+/* harmony export */   calcRelativeAxisPosition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcRelativeAxisPosition),
+/* harmony export */   calcRelativeBox: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcRelativeBox),
+/* harmony export */   calcRelativePosition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.calcRelativePosition),
+/* harmony export */   camelCaseAttributes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.camelCaseAttributes),
+/* harmony export */   camelToDash: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.camelToDash),
+/* harmony export */   cancelFrame: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.cancelFrame),
+/* harmony export */   cancelMicrotask: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.cancelMicrotask),
+/* harmony export */   cancelSync: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.cancelSync),
+/* harmony export */   checkVariantsDidChange: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.checkVariantsDidChange),
+/* harmony export */   circIn: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.circIn),
+/* harmony export */   circInOut: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.circInOut),
+/* harmony export */   circOut: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.circOut),
+/* harmony export */   clamp: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.clamp),
+/* harmony export */   cleanDirtyNodes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.cleanDirtyNodes),
+/* harmony export */   collectMotionValues: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.collectMotionValues),
+/* harmony export */   color: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.color),
+/* harmony export */   compareByDepth: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.compareByDepth),
+/* harmony export */   complex: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.complex),
+/* harmony export */   containsCSSVariable: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.containsCSSVariable),
+/* harmony export */   convertBoundingBoxToBox: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.convertBoundingBoxToBox),
+/* harmony export */   convertBoxToBoundingBox: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.convertBoxToBoundingBox),
+/* harmony export */   convertOffsetToTimes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.convertOffsetToTimes),
+/* harmony export */   copyAxisDeltaInto: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.copyAxisDeltaInto),
+/* harmony export */   copyAxisInto: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.copyAxisInto),
+/* harmony export */   copyBoxInto: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.copyBoxInto),
+/* harmony export */   correctBorderRadius: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.correctBorderRadius),
+/* harmony export */   correctBoxShadow: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.correctBoxShadow),
+/* harmony export */   correctParentTransform: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.correctParentTransform),
+/* harmony export */   createAnimationState: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createAnimationState),
+/* harmony export */   createAxis: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createAxis),
+/* harmony export */   createAxisDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createAxisDelta),
+/* harmony export */   createBox: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createBox),
+/* harmony export */   createDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createDelta),
+/* harmony export */   createGeneratorEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createGeneratorEasing),
+/* harmony export */   createProjectionNode: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createProjectionNode),
+/* harmony export */   createRenderBatcher: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createRenderBatcher),
+/* harmony export */   createScopedAnimate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.createScopedAnimate),
+/* harmony export */   cubicBezier: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.cubicBezier),
+/* harmony export */   cubicBezierAsString: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.cubicBezierAsString),
+/* harmony export */   defaultEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.defaultEasing),
+/* harmony export */   defaultOffset: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.defaultOffset),
+/* harmony export */   defaultTransformValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.defaultTransformValue),
+/* harmony export */   defaultValueTypes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.defaultValueTypes),
+/* harmony export */   degrees: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.degrees),
+/* harmony export */   delay: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.delay),
+/* harmony export */   delayInSeconds: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.delayInSeconds),
+/* harmony export */   dimensionValueTypes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.dimensionValueTypes),
+/* harmony export */   disableInstantTransitions: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.disableInstantTransitions),
+/* harmony export */   distance: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.distance),
+/* harmony export */   distance2D: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.distance2D),
+/* harmony export */   domAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.domAnimation),
+/* harmony export */   domMax: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.domMax),
+/* harmony export */   domMin: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.domMin),
+/* harmony export */   eachAxis: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.eachAxis),
+/* harmony export */   easeIn: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.easeIn),
+/* harmony export */   easeInOut: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.easeInOut),
+/* harmony export */   easeOut: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.easeOut),
+/* harmony export */   easingDefinitionToFunction: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.easingDefinitionToFunction),
+/* harmony export */   fillOffset: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.fillOffset),
+/* harmony export */   fillWildcards: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.fillWildcards),
+/* harmony export */   filterProps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.filterProps),
+/* harmony export */   findDimensionValueType: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.findDimensionValueType),
+/* harmony export */   findValueType: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.findValueType),
+/* harmony export */   flushKeyframeResolvers: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.flushKeyframeResolvers),
+/* harmony export */   followValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.followValue),
+/* harmony export */   frame: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.frame),
+/* harmony export */   frameData: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.frameData),
+/* harmony export */   frameSteps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.frameSteps),
+/* harmony export */   generateLinearEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.generateLinearEasing),
+/* harmony export */   getAnimatableNone: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getAnimatableNone),
+/* harmony export */   getAnimationMap: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getAnimationMap),
+/* harmony export */   getComputedStyle: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getComputedStyle),
+/* harmony export */   getDefaultTransition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getDefaultTransition),
+/* harmony export */   getDefaultValueType: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getDefaultValueType),
+/* harmony export */   getEasingForSegment: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getEasingForSegment),
+/* harmony export */   getFeatureDefinitions: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getFeatureDefinitions),
+/* harmony export */   getFinalKeyframe: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getFinalKeyframe),
+/* harmony export */   getMixer: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getMixer),
+/* harmony export */   getOptimisedAppearId: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getOptimisedAppearId),
+/* harmony export */   getOriginIndex: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getOriginIndex),
+/* harmony export */   getValueAsType: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getValueAsType),
+/* harmony export */   getValueTransition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getValueTransition),
+/* harmony export */   getVariableValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getVariableValue),
+/* harmony export */   getVariantContext: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getVariantContext),
+/* harmony export */   getViewAnimationLayerInfo: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getViewAnimationLayerInfo),
+/* harmony export */   getViewAnimations: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.getViewAnimations),
+/* harmony export */   globalProjectionState: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.globalProjectionState),
+/* harmony export */   has2DTranslate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.has2DTranslate),
+/* harmony export */   hasReducedMotionListener: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hasReducedMotionListener),
+/* harmony export */   hasScale: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hasScale),
+/* harmony export */   hasTransform: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hasTransform),
+/* harmony export */   hasWarned: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hasWarned),
+/* harmony export */   hex: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hex),
+/* harmony export */   hover: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hover),
+/* harmony export */   hsla: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hsla),
+/* harmony export */   hslaToRgba: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.hslaToRgba),
+/* harmony export */   inView: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.inView),
+/* harmony export */   inertia: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.inertia),
+/* harmony export */   initPrefersReducedMotion: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.initPrefersReducedMotion),
+/* harmony export */   interpolate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.interpolate),
+/* harmony export */   invariant: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.invariant),
+/* harmony export */   invisibleValues: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.invisibleValues),
+/* harmony export */   isAnimationControls: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isAnimationControls),
+/* harmony export */   isBezierDefinition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isBezierDefinition),
+/* harmony export */   isBrowser: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isBrowser),
+/* harmony export */   isCSSVariableName: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isCSSVariableName),
+/* harmony export */   isCSSVariableToken: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isCSSVariableToken),
+/* harmony export */   isControllingVariants: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isControllingVariants),
+/* harmony export */   isDeltaZero: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isDeltaZero),
+/* harmony export */   isDragActive: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isDragActive),
+/* harmony export */   isDragging: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isDragging),
+/* harmony export */   isEasingArray: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isEasingArray),
+/* harmony export */   isElementKeyboardAccessible: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isElementKeyboardAccessible),
+/* harmony export */   isElementTextInput: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isElementTextInput),
+/* harmony export */   isForcedMotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isForcedMotionValue),
+/* harmony export */   isGenerator: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isGenerator),
+/* harmony export */   isHTMLElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isHTMLElement),
+/* harmony export */   isKeyframesTarget: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isKeyframesTarget),
+/* harmony export */   isMotionComponent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isMotionComponent),
+/* harmony export */   isMotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isMotionValue),
+/* harmony export */   isNear: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isNear),
+/* harmony export */   isNodeOrChild: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isNodeOrChild),
+/* harmony export */   isNumericalString: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isNumericalString),
+/* harmony export */   isObject: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isObject),
+/* harmony export */   isPrimaryPointer: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isPrimaryPointer),
+/* harmony export */   isSVGElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isSVGElement),
+/* harmony export */   isSVGSVGElement: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isSVGSVGElement),
+/* harmony export */   isSVGTag: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isSVGTag),
+/* harmony export */   isTransitionDefined: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isTransitionDefined),
+/* harmony export */   isValidMotionProp: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isValidMotionProp),
+/* harmony export */   isVariantLabel: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isVariantLabel),
+/* harmony export */   isVariantNode: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isVariantNode),
+/* harmony export */   isWaapiSupportedEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isWaapiSupportedEasing),
+/* harmony export */   isWillChangeMotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isWillChangeMotionValue),
+/* harmony export */   isZeroValueString: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.isZeroValueString),
+/* harmony export */   keyframes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.keyframes),
 /* harmony export */   m: () => (/* binding */ m),
+/* harmony export */   makeAnimationInstant: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.makeAnimationInstant),
+/* harmony export */   makeUseVisualState: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.makeUseVisualState),
+/* harmony export */   mapEasingToNativeEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mapEasingToNativeEasing),
+/* harmony export */   mapValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mapValue),
+/* harmony export */   maxGeneratorDuration: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.maxGeneratorDuration),
+/* harmony export */   measurePageBox: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.measurePageBox),
+/* harmony export */   measureViewportBox: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.measureViewportBox),
+/* harmony export */   memo: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.memo),
+/* harmony export */   microtask: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.microtask),
+/* harmony export */   millisecondsToSeconds: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.millisecondsToSeconds),
+/* harmony export */   mirrorEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mirrorEasing),
+/* harmony export */   mix: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mix),
+/* harmony export */   mixArray: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixArray),
+/* harmony export */   mixColor: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixColor),
+/* harmony export */   mixComplex: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixComplex),
+/* harmony export */   mixImmediate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixImmediate),
+/* harmony export */   mixLinearColor: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixLinearColor),
+/* harmony export */   mixNumber: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixNumber),
+/* harmony export */   mixObject: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixObject),
+/* harmony export */   mixValues: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixValues),
+/* harmony export */   mixVisibility: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.mixVisibility),
 /* harmony export */   motion: () => (/* binding */ motion),
+/* harmony export */   motionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.motionValue),
+/* harmony export */   moveItem: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.moveItem),
+/* harmony export */   nodeGroup: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.nodeGroup),
+/* harmony export */   noop: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.noop),
+/* harmony export */   number: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.number),
+/* harmony export */   numberValueTypes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.numberValueTypes),
+/* harmony export */   observeTimeline: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.observeTimeline),
+/* harmony export */   optimizedAppearDataAttribute: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.optimizedAppearDataAttribute),
+/* harmony export */   optimizedAppearDataId: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.optimizedAppearDataId),
+/* harmony export */   parseAnimateLayoutArgs: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.parseAnimateLayoutArgs),
+/* harmony export */   parseCSSVariable: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.parseCSSVariable),
+/* harmony export */   parseValueFromTransform: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.parseValueFromTransform),
+/* harmony export */   percent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.percent),
+/* harmony export */   pipe: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.pipe),
+/* harmony export */   pixelsToPercent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.pixelsToPercent),
+/* harmony export */   positionalKeys: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.positionalKeys),
+/* harmony export */   prefersReducedMotion: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.prefersReducedMotion),
+/* harmony export */   press: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.press),
+/* harmony export */   progress: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.progress),
+/* harmony export */   progressPercentage: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.progressPercentage),
+/* harmony export */   propEffect: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.propEffect),
+/* harmony export */   propagateDirtyNodes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.propagateDirtyNodes),
+/* harmony export */   px: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.px),
+/* harmony export */   readTransformValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.readTransformValue),
+/* harmony export */   recordStats: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.recordStats),
+/* harmony export */   removeAxisDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.removeAxisDelta),
+/* harmony export */   removeAxisTransforms: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.removeAxisTransforms),
+/* harmony export */   removeBoxTransforms: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.removeBoxTransforms),
+/* harmony export */   removeItem: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.removeItem),
+/* harmony export */   removePointDelta: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.removePointDelta),
+/* harmony export */   renderHTML: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.renderHTML),
+/* harmony export */   renderSVG: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.renderSVG),
+/* harmony export */   resize: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.resize),
+/* harmony export */   resolveElements: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.resolveElements),
+/* harmony export */   resolveMotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.resolveMotionValue),
+/* harmony export */   resolveTransition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.resolveTransition),
+/* harmony export */   resolveVariant: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.resolveVariant),
+/* harmony export */   resolveVariantFromProps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.resolveVariantFromProps),
+/* harmony export */   reverseEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.reverseEasing),
+/* harmony export */   rgbUnit: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.rgbUnit),
+/* harmony export */   rgba: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.rgba),
+/* harmony export */   rootProjectionNode: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.rootProjectionNode),
+/* harmony export */   scale: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.scale),
+/* harmony export */   scaleCorrectors: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.scaleCorrectors),
+/* harmony export */   scalePoint: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.scalePoint),
+/* harmony export */   scrapeHTMLMotionValuesFromProps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.scrapeHTMLMotionValuesFromProps),
+/* harmony export */   scrapeSVGMotionValuesFromProps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.scrapeSVGMotionValuesFromProps),
+/* harmony export */   scroll: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.scroll),
+/* harmony export */   scrollInfo: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.scrollInfo),
+/* harmony export */   secondsToMilliseconds: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.secondsToMilliseconds),
+/* harmony export */   setDragLock: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.setDragLock),
+/* harmony export */   setFeatureDefinitions: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.setFeatureDefinitions),
+/* harmony export */   setStyle: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.setStyle),
+/* harmony export */   setTarget: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.setTarget),
+/* harmony export */   spring: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.spring),
+/* harmony export */   springValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.springValue),
+/* harmony export */   stagger: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.stagger),
+/* harmony export */   startOptimizedAppearAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.startOptimizedAppearAnimation),
+/* harmony export */   startWaapiAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.startWaapiAnimation),
+/* harmony export */   statsBuffer: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.statsBuffer),
+/* harmony export */   steps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.steps),
+/* harmony export */   styleEffect: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.styleEffect),
+/* harmony export */   supportedWaapiEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.supportedWaapiEasing),
+/* harmony export */   supportsBrowserAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.supportsBrowserAnimation),
+/* harmony export */   supportsFlags: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.supportsFlags),
+/* harmony export */   supportsLinearEasing: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.supportsLinearEasing),
+/* harmony export */   supportsPartialKeyframes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.supportsPartialKeyframes),
+/* harmony export */   supportsScrollTimeline: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.supportsScrollTimeline),
+/* harmony export */   supportsViewTimeline: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.supportsViewTimeline),
+/* harmony export */   svgEffect: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.svgEffect),
+/* harmony export */   sync: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.sync),
+/* harmony export */   testValueType: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.testValueType),
+/* harmony export */   time: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.time),
+/* harmony export */   transform: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transform),
+/* harmony export */   transformAxis: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformAxis),
+/* harmony export */   transformBox: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformBox),
+/* harmony export */   transformBoxPoints: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformBoxPoints),
+/* harmony export */   transformPropOrder: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformPropOrder),
+/* harmony export */   transformProps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformProps),
+/* harmony export */   transformValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformValue),
+/* harmony export */   transformValueTypes: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformValueTypes),
+/* harmony export */   transformViewBoxPoint: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.transformViewBoxPoint),
+/* harmony export */   translateAxis: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.translateAxis),
+/* harmony export */   unwrapMotionComponent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.unwrapMotionComponent),
+/* harmony export */   updateMotionValuesFromProps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.updateMotionValuesFromProps),
+/* harmony export */   useAnimate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useAnimate),
+/* harmony export */   useAnimateMini: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useAnimateMini),
+/* harmony export */   useAnimation: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useAnimation),
+/* harmony export */   useAnimationControls: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useAnimationControls),
+/* harmony export */   useAnimationFrame: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useAnimationFrame),
+/* harmony export */   useComposedRefs: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useComposedRefs),
+/* harmony export */   useCycle: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useCycle),
+/* harmony export */   useDeprecatedAnimatedState: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useDeprecatedAnimatedState),
+/* harmony export */   useDeprecatedInvertedScale: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useDeprecatedInvertedScale),
+/* harmony export */   useDomEvent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useDomEvent),
+/* harmony export */   useDragControls: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useDragControls),
+/* harmony export */   useElementScroll: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useElementScroll),
+/* harmony export */   useFollowValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useFollowValue),
+/* harmony export */   useForceUpdate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useForceUpdate),
+/* harmony export */   useInView: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useInView),
+/* harmony export */   useInstantLayoutTransition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useInstantLayoutTransition),
+/* harmony export */   useInstantTransition: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useInstantTransition),
+/* harmony export */   useIsPresent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useIsPresent),
+/* harmony export */   useIsomorphicLayoutEffect: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useIsomorphicLayoutEffect),
+/* harmony export */   useMotionTemplate: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useMotionTemplate),
+/* harmony export */   useMotionValue: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useMotionValue),
 /* harmony export */   useMotionValueEvent: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useMotionValueEvent),
-/* harmony export */   useScroll: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useScroll)
+/* harmony export */   usePageInView: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.usePageInView),
+/* harmony export */   usePresence: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.usePresence),
+/* harmony export */   usePresenceData: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.usePresenceData),
+/* harmony export */   useReducedMotion: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useReducedMotion),
+/* harmony export */   useReducedMotionConfig: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useReducedMotionConfig),
+/* harmony export */   useResetProjection: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useResetProjection),
+/* harmony export */   useScroll: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useScroll),
+/* harmony export */   useSpring: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useSpring),
+/* harmony export */   useTime: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useTime),
+/* harmony export */   useTransform: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useTransform),
+/* harmony export */   useUnmountEffect: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useUnmountEffect),
+/* harmony export */   useVelocity: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useVelocity),
+/* harmony export */   useViewportScroll: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useViewportScroll),
+/* harmony export */   useWillChange: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.useWillChange),
+/* harmony export */   variantPriorityOrder: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.variantPriorityOrder),
+/* harmony export */   variantProps: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.variantProps),
+/* harmony export */   velocityPerSecond: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.velocityPerSecond),
+/* harmony export */   vh: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.vh),
+/* harmony export */   visualElementStore: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.visualElementStore),
+/* harmony export */   vw: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.vw),
+/* harmony export */   warnOnce: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.warnOnce),
+/* harmony export */   warning: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.warning),
+/* harmony export */   wrap: () => (/* reexport safe */ framer_motion__WEBPACK_IMPORTED_MODULE_2__.wrap)
 /* harmony export */ });
 /* harmony import */ var framer_motion__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! framer-motion */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/m/proxy.mjs");
 /* harmony import */ var framer_motion__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! framer-motion */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs");
@@ -6491,6 +6577,1618 @@ const motion = framer_motion__WEBPACK_IMPORTED_MODULE_1__.motion;
 const m = framer_motion__WEBPACK_IMPORTED_MODULE_0__.m;
 
 
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/index.mjs"
+/*!********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/index.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animate: () => (/* binding */ animate),
+/* harmony export */   createScopedAnimate: () => (/* binding */ createScopedAnimate)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimationWithThen.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/array.mjs");
+/* harmony import */ var _sequence_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./sequence.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/sequence.mjs");
+/* harmony import */ var _subject_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./subject.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/subject.mjs");
+
+
+
+
+
+function isSequence(value) {
+    return Array.isArray(value) && value.some(Array.isArray);
+}
+/**
+ * Creates an animation function that is optionally scoped
+ * to a specific element.
+ */
+function createScopedAnimate(options = {}) {
+    const { scope, reduceMotion, skipAnimations } = options;
+    /**
+     * Implementation
+     */
+    function scopedAnimate(subjectOrSequence, optionsOrKeyframes, options) {
+        let animations = [];
+        let animationOnComplete;
+        const inherited = {};
+        if (reduceMotion !== undefined)
+            inherited.reduceMotion = reduceMotion;
+        if (skipAnimations !== undefined)
+            inherited.skipAnimations = skipAnimations;
+        if (isSequence(subjectOrSequence)) {
+            const { onComplete, ...sequenceOptions } = optionsOrKeyframes || {};
+            if (typeof onComplete === "function") {
+                animationOnComplete = onComplete;
+            }
+            animations = (0,_sequence_mjs__WEBPACK_IMPORTED_MODULE_2__.animateSequence)(subjectOrSequence, { ...inherited, ...sequenceOptions }, scope);
+        }
+        else {
+            // Extract top-level onComplete so it doesn't get applied per-value
+            const { onComplete, ...rest } = options || {};
+            if (typeof onComplete === "function") {
+                animationOnComplete = onComplete;
+            }
+            animations = (0,_subject_mjs__WEBPACK_IMPORTED_MODULE_3__.animateSubject)(subjectOrSequence, optionsOrKeyframes, { ...inherited, ...rest }, scope);
+        }
+        const animation = new motion_dom__WEBPACK_IMPORTED_MODULE_0__.GroupAnimationWithThen(animations);
+        if (animationOnComplete) {
+            animation.finished.then(animationOnComplete);
+        }
+        if (scope) {
+            scope.animations.push(animation);
+            animation.finished.then(() => {
+                (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.removeItem)(scope.animations, animation);
+            });
+        }
+        return animation;
+    }
+    return scopedAnimate;
+}
+const animate = createScopedAnimate();
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/resolve-subjects.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/resolve-subjects.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   resolveSubjects: () => (/* binding */ resolveSubjects)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+/* harmony import */ var _utils_is_dom_keyframes_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/is-dom-keyframes.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/utils/is-dom-keyframes.mjs");
+
+
+
+function resolveSubjects(subject, keyframes, scope, selectorCache) {
+    if (subject == null) {
+        return [];
+    }
+    if (typeof subject === "string" && (0,_utils_is_dom_keyframes_mjs__WEBPACK_IMPORTED_MODULE_1__.isDOMKeyframes)(keyframes)) {
+        return (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.resolveElements)(subject, scope, selectorCache);
+    }
+    else if (subject instanceof NodeList) {
+        return Array.from(subject);
+    }
+    else if (Array.isArray(subject)) {
+        return subject.filter((s) => s != null);
+    }
+    else {
+        return [subject];
+    }
+}
+
+
+//# sourceMappingURL=resolve-subjects.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/sequence.mjs"
+/*!***********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/sequence.mjs ***!
+  \***********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animateSequence: () => (/* binding */ animateSequence)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/spring.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _sequence_create_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../sequence/create.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/create.mjs");
+/* harmony import */ var _subject_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./subject.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/subject.mjs");
+
+
+
+
+function animateSequence(sequence, options, scope) {
+    const animations = [];
+    /**
+     * Pre-process: replace function segments with MotionValue segments,
+     * subscribe callbacks immediately
+     */
+    const processedSequence = sequence.map((segment) => {
+        if (Array.isArray(segment) && typeof segment[0] === "function") {
+            const callback = segment[0];
+            const mv = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.motionValue)(0);
+            mv.on("change", callback);
+            if (segment.length === 1) {
+                return [mv, [0, 1]];
+            }
+            else if (segment.length === 2) {
+                return [mv, [0, 1], segment[1]];
+            }
+            else {
+                return [mv, segment[1], segment[2]];
+            }
+        }
+        return segment;
+    });
+    const animationDefinitions = (0,_sequence_create_mjs__WEBPACK_IMPORTED_MODULE_2__.createAnimationsFromSequence)(processedSequence, options, scope, { spring: motion_dom__WEBPACK_IMPORTED_MODULE_0__.spring });
+    animationDefinitions.forEach(({ keyframes, transition }, subject) => {
+        animations.push(...(0,_subject_mjs__WEBPACK_IMPORTED_MODULE_3__.animateSubject)(subject, keyframes, transition));
+    });
+    return animations;
+}
+
+
+//# sourceMappingURL=sequence.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/subject.mjs"
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/subject.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animateSubject: () => (/* binding */ animateSubject)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element-target.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/animate/single-value.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var _utils_create_visual_element_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/create-visual-element.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/utils/create-visual-element.mjs");
+/* harmony import */ var _utils_is_dom_keyframes_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/is-dom-keyframes.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/utils/is-dom-keyframes.mjs");
+/* harmony import */ var _resolve_subjects_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./resolve-subjects.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/resolve-subjects.mjs");
+
+
+
+
+
+
+function isSingleValue(subject, keyframes) {
+    return ((0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.isMotionValue)(subject) ||
+        typeof subject === "number" ||
+        (typeof subject === "string" && !(0,_utils_is_dom_keyframes_mjs__WEBPACK_IMPORTED_MODULE_6__.isDOMKeyframes)(keyframes)));
+}
+/**
+ * Implementation
+ */
+function animateSubject(subject, keyframes, options, scope) {
+    const animations = [];
+    if (isSingleValue(subject, keyframes)) {
+        animations.push((0,motion_dom__WEBPACK_IMPORTED_MODULE_3__.animateSingleValue)(subject, (0,_utils_is_dom_keyframes_mjs__WEBPACK_IMPORTED_MODULE_6__.isDOMKeyframes)(keyframes)
+            ? keyframes.default || keyframes
+            : keyframes, options ? options.default || options : options));
+    }
+    else {
+        // Gracefully handle null/undefined subjects (e.g., from querySelector returning null)
+        if (subject == null) {
+            return animations;
+        }
+        const subjects = (0,_resolve_subjects_mjs__WEBPACK_IMPORTED_MODULE_7__.resolveSubjects)(subject, keyframes, scope);
+        const numSubjects = subjects.length;
+        (0,motion_utils__WEBPACK_IMPORTED_MODULE_4__.invariant)(Boolean(numSubjects), "No valid elements provided.", "no-valid-elements");
+        for (let i = 0; i < numSubjects; i++) {
+            const thisSubject = subjects[i];
+            const createVisualElement = thisSubject instanceof Element
+                ? _utils_create_visual_element_mjs__WEBPACK_IMPORTED_MODULE_5__.createDOMVisualElement
+                : _utils_create_visual_element_mjs__WEBPACK_IMPORTED_MODULE_5__.createObjectVisualElement;
+            if (!motion_dom__WEBPACK_IMPORTED_MODULE_2__.visualElementStore.has(thisSubject)) {
+                createVisualElement(thisSubject);
+            }
+            const visualElement = motion_dom__WEBPACK_IMPORTED_MODULE_2__.visualElementStore.get(thisSubject);
+            const transition = { ...options };
+            /**
+             * Resolve stagger function if provided.
+             */
+            if ("delay" in transition &&
+                typeof transition.delay === "function") {
+                transition.delay = transition.delay(i, numSubjects);
+            }
+            animations.push(...(0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.animateTarget)(visualElement, { ...keyframes, transition }, {}));
+        }
+    }
+    return animations;
+}
+
+
+//# sourceMappingURL=subject.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs"
+/*!***************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs ***!
+  \***************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animateElements: () => (/* binding */ animateElements)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/active-animations.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/apply-px-defaults.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/style-computed.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/time-conversion.mjs");
+
+
+
+function animateElements(elementOrSelector, keyframes, options, scope) {
+    // Gracefully handle null/undefined elements (e.g., from querySelector returning null)
+    if (elementOrSelector == null) {
+        return [];
+    }
+    const elements = (0,motion_dom__WEBPACK_IMPORTED_MODULE_6__.resolveElements)(elementOrSelector, scope);
+    const numElements = elements.length;
+    (0,motion_utils__WEBPACK_IMPORTED_MODULE_7__.invariant)(Boolean(numElements), "No valid elements provided.", "no-valid-elements");
+    /**
+     * WAAPI doesn't support interrupting animations.
+     *
+     * Therefore, starting animations requires a three-step process:
+     * 1. Stop existing animations (write styles to DOM)
+     * 2. Resolve keyframes (read styles from DOM)
+     * 3. Create new animations (write styles to DOM)
+     *
+     * The hybrid `animate()` function uses AsyncAnimation to resolve
+     * keyframes before creating new animations, which removes style
+     * thrashing. Here, we have much stricter filesize constraints.
+     * Therefore we do this in a synchronous way that ensures that
+     * at least within `animate()` calls there is no style thrashing.
+     *
+     * In the motion-native-animate-mini-interrupt benchmark this
+     * was 80% faster than a single loop.
+     */
+    const animationDefinitions = [];
+    /**
+     * Step 1: Build options and stop existing animations (write)
+     */
+    for (let i = 0; i < numElements; i++) {
+        const element = elements[i];
+        const elementTransition = { ...options };
+        /**
+         * Resolve stagger function if provided.
+         */
+        if (typeof elementTransition.delay === "function") {
+            elementTransition.delay = elementTransition.delay(i, numElements);
+        }
+        for (const valueName in keyframes) {
+            let valueKeyframes = keyframes[valueName];
+            if (!Array.isArray(valueKeyframes)) {
+                valueKeyframes = [valueKeyframes];
+            }
+            const valueOptions = {
+                ...(0,motion_dom__WEBPACK_IMPORTED_MODULE_2__.getValueTransition)(elementTransition, valueName),
+            };
+            valueOptions.duration && (valueOptions.duration = (0,motion_utils__WEBPACK_IMPORTED_MODULE_8__.secondsToMilliseconds)(valueOptions.duration));
+            valueOptions.delay && (valueOptions.delay = (0,motion_utils__WEBPACK_IMPORTED_MODULE_8__.secondsToMilliseconds)(valueOptions.delay));
+            /**
+             * If there's an existing animation playing on this element then stop it
+             * before creating a new one.
+             */
+            const map = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.getAnimationMap)(element);
+            const key = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.animationMapKey)(valueName, valueOptions.pseudoElement || "");
+            const currentAnimation = map.get(key);
+            currentAnimation && currentAnimation.stop();
+            animationDefinitions.push({
+                map,
+                key,
+                unresolvedKeyframes: valueKeyframes,
+                options: {
+                    ...valueOptions,
+                    element,
+                    name: valueName,
+                    allowFlatten: !elementTransition.type && !elementTransition.ease,
+                },
+            });
+        }
+    }
+    /**
+     * Step 2: Resolve keyframes (read)
+     */
+    for (let i = 0; i < animationDefinitions.length; i++) {
+        const { unresolvedKeyframes, options: animationOptions } = animationDefinitions[i];
+        const { element, name, pseudoElement } = animationOptions;
+        if (!pseudoElement && unresolvedKeyframes[0] === null) {
+            unresolvedKeyframes[0] = (0,motion_dom__WEBPACK_IMPORTED_MODULE_5__.getComputedStyle)(element, name);
+        }
+        ;(0,motion_dom__WEBPACK_IMPORTED_MODULE_4__.fillWildcards)(unresolvedKeyframes);
+        (0,motion_dom__WEBPACK_IMPORTED_MODULE_3__.applyPxDefaults)(unresolvedKeyframes, name);
+        /**
+         * If we only have one keyframe, explicitly read the initial keyframe
+         * from the computed style. This is to ensure consistency with WAAPI behaviour
+         * for restarting animations, for instance .play() after finish, when it
+         * has one vs two keyframes.
+         */
+        if (!pseudoElement && unresolvedKeyframes.length < 2) {
+            unresolvedKeyframes.unshift((0,motion_dom__WEBPACK_IMPORTED_MODULE_5__.getComputedStyle)(element, name));
+        }
+        animationOptions.keyframes = unresolvedKeyframes;
+    }
+    /**
+     * Step 3: Create new animations (write)
+     */
+    const animations = [];
+    for (let i = 0; i < animationDefinitions.length; i++) {
+        const { map, key, options: animationOptions } = animationDefinitions[i];
+        const animation = new motion_dom__WEBPACK_IMPORTED_MODULE_0__.NativeAnimation(animationOptions);
+        map.set(key, animation);
+        animation.finished.finally(() => map.delete(key));
+        animations.push(animation);
+    }
+    return animations;
+}
+
+
+//# sourceMappingURL=animate-elements.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs"
+/*!************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs ***!
+  \************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animateMini: () => (/* binding */ animateMini),
+/* harmony export */   createScopedWaapiAnimate: () => (/* binding */ createScopedWaapiAnimate)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimationWithThen.mjs");
+/* harmony import */ var _animate_elements_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./animate-elements.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs");
+
+
+
+const createScopedWaapiAnimate = (scope) => {
+    function scopedAnimate(elementOrSelector, keyframes, options) {
+        return new motion_dom__WEBPACK_IMPORTED_MODULE_0__.GroupAnimationWithThen((0,_animate_elements_mjs__WEBPACK_IMPORTED_MODULE_1__.animateElements)(elementOrSelector, keyframes, options, scope));
+    }
+    return scopedAnimate;
+};
+const animateMini = /*@__PURE__*/ createScopedWaapiAnimate();
+
+
+//# sourceMappingURL=animate-style.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/animation-controls.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/animation-controls.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animationControls: () => (/* binding */ animationControls),
+/* harmony export */   setValues: () => (/* binding */ setValues)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/setters.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+
+
+
+function stopAnimation(visualElement) {
+    visualElement.values.forEach((value) => value.stop());
+}
+function setVariants(visualElement, variantLabels) {
+    const reversedLabels = [...variantLabels].reverse();
+    reversedLabels.forEach((key) => {
+        const variant = visualElement.getVariant(key);
+        variant && (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.setTarget)(visualElement, variant);
+        if (visualElement.variantChildren) {
+            visualElement.variantChildren.forEach((child) => {
+                setVariants(child, variantLabels);
+            });
+        }
+    });
+}
+function setValues(visualElement, definition) {
+    if (Array.isArray(definition)) {
+        return setVariants(visualElement, definition);
+    }
+    else if (typeof definition === "string") {
+        return setVariants(visualElement, [definition]);
+    }
+    else {
+        (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.setTarget)(visualElement, definition);
+    }
+}
+/**
+ * @public
+ */
+function animationControls() {
+    /**
+     * Track whether the host component has mounted.
+     */
+    let hasMounted = false;
+    /**
+     * A collection of linked component animation controls.
+     */
+    const subscribers = new Set();
+    const controls = {
+        subscribe(visualElement) {
+            subscribers.add(visualElement);
+            return () => void subscribers.delete(visualElement);
+        },
+        start(definition, transitionOverride) {
+            (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.invariant)(hasMounted, "controls.start() should only be called after a component has mounted. Consider calling within a useEffect hook.");
+            const animations = [];
+            subscribers.forEach((visualElement) => {
+                animations.push((0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.animateVisualElement)(visualElement, definition, {
+                    transitionOverride,
+                }));
+            });
+            return Promise.all(animations);
+        },
+        set(definition) {
+            (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.invariant)(hasMounted, "controls.set() should only be called after a component has mounted. Consider calling within a useEffect hook.");
+            return subscribers.forEach((visualElement) => {
+                setValues(visualElement, definition);
+            });
+        },
+        stop() {
+            subscribers.forEach((visualElement) => {
+                stopAnimation(visualElement);
+            });
+        },
+        mount() {
+            hasMounted = true;
+            return () => {
+                hasMounted = false;
+                controls.stop();
+            };
+        },
+    };
+    return controls;
+}
+
+
+//# sourceMappingURL=animation-controls.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animate-style.mjs"
+/*!******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animate-style.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAnimateMini: () => (/* binding */ useAnimateMini)
+/* harmony export */ });
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _utils_use_unmount_effect_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/use-unmount-effect.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-unmount-effect.mjs");
+/* harmony import */ var _animators_waapi_animate_style_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../animators/waapi/animate-style.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs");
+"use client";
+
+
+
+
+function useAnimateMini() {
+    const scope = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__.useConstant)(() => ({
+        current: null, // Will be hydrated by React
+        animations: [],
+    }));
+    const animate = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__.useConstant)(() => (0,_animators_waapi_animate_style_mjs__WEBPACK_IMPORTED_MODULE_2__.createScopedWaapiAnimate)(scope));
+    (0,_utils_use_unmount_effect_mjs__WEBPACK_IMPORTED_MODULE_1__.useUnmountEffect)(() => {
+        scope.animations.forEach((animation) => animation.stop());
+    });
+    return [scope, animate];
+}
+
+
+//# sourceMappingURL=use-animate-style.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animate.mjs"
+/*!************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animate.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAnimate: () => (/* binding */ useAnimate)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _utils_use_unmount_effect_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/use-unmount-effect.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-unmount-effect.mjs");
+/* harmony import */ var _utils_reduced_motion_use_reduced_motion_config_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/reduced-motion/use-reduced-motion-config.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion-config.mjs");
+/* harmony import */ var _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../context/MotionConfigContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs");
+/* harmony import */ var _animate_index_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../animate/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/index.mjs");
+"use client";
+
+
+
+
+
+
+
+function useAnimate() {
+    const scope = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_1__.useConstant)(() => ({
+        current: null, // Will be hydrated by React
+        animations: [],
+    }));
+    const reduceMotion = (0,_utils_reduced_motion_use_reduced_motion_config_mjs__WEBPACK_IMPORTED_MODULE_3__.useReducedMotionConfig)() ?? undefined;
+    const { skipAnimations } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_4__.MotionConfigContext);
+    const animate = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_animate_index_mjs__WEBPACK_IMPORTED_MODULE_5__.createScopedAnimate)({ scope, reduceMotion, skipAnimations }), [scope, reduceMotion, skipAnimations]);
+    (0,_utils_use_unmount_effect_mjs__WEBPACK_IMPORTED_MODULE_2__.useUnmountEffect)(() => {
+        scope.animations.forEach((animation) => animation.stop());
+        scope.animations.length = 0;
+    });
+    return [scope, animate];
+}
+
+
+//# sourceMappingURL=use-animate.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animated-state.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animated-state.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAnimatedState: () => (/* binding */ useAnimatedState)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/VisualElement.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/models.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _motion_utils_use_visual_state_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../motion/utils/use-visual-state.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+"use client";
+
+
+
+
+
+const createObject = () => ({});
+class StateVisualElement extends motion_dom__WEBPACK_IMPORTED_MODULE_1__.VisualElement {
+    constructor() {
+        super(...arguments);
+        this.measureInstanceViewportBox = motion_dom__WEBPACK_IMPORTED_MODULE_2__.createBox;
+    }
+    build() { }
+    resetTransform() { }
+    restoreTransform() { }
+    removeValueFromRenderState() { }
+    renderInstance() { }
+    scrapeMotionValuesFromProps() {
+        return createObject();
+    }
+    getBaseTargetFromProps() {
+        return undefined;
+    }
+    readValueFromInstance(_state, key, options) {
+        return options.initialState[key] || 0;
+    }
+    sortInstanceNodePosition() {
+        return 0;
+    }
+}
+const useVisualState = (0,_motion_utils_use_visual_state_mjs__WEBPACK_IMPORTED_MODULE_4__.makeUseVisualState)({
+    scrapeMotionValuesFromProps: createObject,
+    createRenderState: createObject,
+});
+/**
+ * This is not an officially supported API and may be removed
+ * on any version.
+ */
+function useAnimatedState(initialState) {
+    const [animationState, setAnimationState] = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(initialState);
+    const visualState = useVisualState({}, false);
+    const element = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_5__.useConstant)(() => {
+        return new StateVisualElement({
+            props: {
+                onUpdate: (v) => {
+                    setAnimationState({ ...v });
+                },
+            },
+            visualState,
+            presenceContext: null,
+        }, { initialState });
+    });
+    (0,react__WEBPACK_IMPORTED_MODULE_3__.useLayoutEffect)(() => {
+        element.mount({});
+        return () => element.unmount();
+    }, [element]);
+    const startAnimation = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_5__.useConstant)(() => (animationDefinition) => {
+        return (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.animateVisualElement)(element, animationDefinition);
+    });
+    return [animationState, startAnimation];
+}
+
+
+//# sourceMappingURL=use-animated-state.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animation.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animation.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAnimation: () => (/* binding */ useAnimation),
+/* harmony export */   useAnimationControls: () => (/* binding */ useAnimationControls)
+/* harmony export */ });
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/use-isomorphic-effect.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs");
+/* harmony import */ var _animation_controls_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./animation-controls.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/animation-controls.mjs");
+"use client";
+
+
+
+
+/**
+ * Creates `LegacyAnimationControls`, which can be used to manually start, stop
+ * and sequence animations on one or more components.
+ *
+ * The returned `LegacyAnimationControls` should be passed to the `animate` property
+ * of the components you want to animate.
+ *
+ * These components can then be animated with the `start` method.
+ *
+ * ```jsx
+ * import * as React from 'react'
+ * import { motion, useAnimation } from 'framer-motion'
+ *
+ * export function MyComponent(props) {
+ *    const controls = useAnimation()
+ *
+ *    controls.start({
+ *        x: 100,
+ *        transition: { duration: 0.5 },
+ *    })
+ *
+ *    return <motion.div animate={controls} />
+ * }
+ * ```
+ *
+ * @returns Animation controller with `start` and `stop` methods
+ *
+ * @public
+ */
+function useAnimationControls() {
+    const controls = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__.useConstant)(_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_2__.animationControls);
+    (0,_utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_1__.useIsomorphicLayoutEffect)(controls.mount, []);
+    return controls;
+}
+const useAnimation = useAnimationControls;
+
+
+//# sourceMappingURL=use-animation.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/handoff.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/handoff.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   handoffOptimizedAppearAnimation: () => (/* binding */ handoffOptimizedAppearAnimation)
+/* harmony export */ });
+/* harmony import */ var _store_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./store.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store.mjs");
+/* harmony import */ var _store_id_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./store-id.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store-id.mjs");
+
+
+
+function handoffOptimizedAppearAnimation(elementId, valueName, frame) {
+    const storeId = (0,_store_id_mjs__WEBPACK_IMPORTED_MODULE_1__.appearStoreId)(elementId, valueName);
+    const optimisedAnimation = _store_mjs__WEBPACK_IMPORTED_MODULE_0__.appearAnimationStore.get(storeId);
+    if (!optimisedAnimation) {
+        return null;
+    }
+    const { animation, startTime } = optimisedAnimation;
+    function cancelAnimation() {
+        window.MotionCancelOptimisedAnimation?.(elementId, valueName, frame);
+    }
+    /**
+     * We can cancel the animation once it's finished now that we've synced
+     * with Motion.
+     *
+     * Prefer onfinish over finished as onfinish is backwards compatible with
+     * older browsers.
+     */
+    animation.onfinish = cancelAnimation;
+    if (startTime === null || window.MotionHandoffIsComplete?.(elementId)) {
+        /**
+         * If the startTime is null, this animation is the Paint Ready detection animation
+         * and we can cancel it immediately without handoff.
+         *
+         * Or if we've already handed off the animation then we're now interrupting it.
+         * In which case we need to cancel it.
+         */
+        cancelAnimation();
+        return null;
+    }
+    else {
+        return startTime;
+    }
+}
+
+
+//# sourceMappingURL=handoff.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/start.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/start.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   startOptimizedAppearAnimation: () => (/* binding */ startOptimizedAppearAnimation)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/optimized-appear/data-id.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
+/* harmony import */ var _handoff_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./handoff.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/handoff.mjs");
+/* harmony import */ var _store_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./store.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store.mjs");
+/* harmony import */ var _store_id_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./store-id.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store-id.mjs");
+
+
+
+
+
+
+/**
+ * A single time to use across all animations to manually set startTime
+ * and ensure they're all in sync.
+ */
+let startFrameTime;
+/**
+ * A dummy animation to detect when Chrome is ready to start
+ * painting the page and hold off from triggering the real animation
+ * until then. We only need one animation to detect paint ready.
+ *
+ * https://bugs.chromium.org/p/chromium/issues/detail?id=1406850
+ */
+let readyAnimation;
+/**
+ * Keep track of animations that were suspended vs cancelled so we
+ * can easily resume them when we're done measuring layout.
+ */
+const suspendedAnimations = new Set();
+function resumeSuspendedAnimations() {
+    suspendedAnimations.forEach((data) => {
+        data.animation.play();
+        data.animation.startTime = data.startTime;
+    });
+    suspendedAnimations.clear();
+}
+function startOptimizedAppearAnimation(element, name, keyframes, options, onReady) {
+    // Prevent optimised appear animations if Motion has already started animating.
+    if (window.MotionIsMounted) {
+        return;
+    }
+    const id = element.dataset[motion_dom__WEBPACK_IMPORTED_MODULE_0__.optimizedAppearDataId];
+    if (!id)
+        return;
+    window.MotionHandoffAnimation = _handoff_mjs__WEBPACK_IMPORTED_MODULE_4__.handoffOptimizedAppearAnimation;
+    const storeId = (0,_store_id_mjs__WEBPACK_IMPORTED_MODULE_6__.appearStoreId)(id, name);
+    if (!readyAnimation) {
+        readyAnimation = (0,motion_dom__WEBPACK_IMPORTED_MODULE_2__.startWaapiAnimation)(element, name, [keyframes[0], keyframes[0]], 
+        /**
+         * 10 secs is basically just a super-safe duration to give Chrome
+         * long enough to get the animation ready.
+         */
+        { duration: 10000, ease: "linear" });
+        _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearAnimationStore.set(storeId, {
+            animation: readyAnimation,
+            startTime: null,
+        });
+        /**
+         * If there's no readyAnimation then there's been no instantiation
+         * of handoff animations.
+         */
+        window.MotionHandoffAnimation = _handoff_mjs__WEBPACK_IMPORTED_MODULE_4__.handoffOptimizedAppearAnimation;
+        window.MotionHasOptimisedAnimation = (elementId, valueName) => {
+            if (!elementId)
+                return false;
+            /**
+             * Keep a map of elementIds that have started animating. We check
+             * via ID instead of Element because of hydration errors and
+             * pre-hydration checks. We also actively record IDs as they start
+             * animating rather than simply checking for data-appear-id as
+             * this attrbute might be present but not lead to an animation, for
+             * instance if the element's appear animation is on a different
+             * breakpoint.
+             */
+            if (!valueName) {
+                return _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearComplete.has(elementId);
+            }
+            const animationId = (0,_store_id_mjs__WEBPACK_IMPORTED_MODULE_6__.appearStoreId)(elementId, valueName);
+            return Boolean(_store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearAnimationStore.get(animationId));
+        };
+        window.MotionHandoffMarkAsComplete = (elementId) => {
+            if (_store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearComplete.has(elementId)) {
+                _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearComplete.set(elementId, true);
+            }
+        };
+        window.MotionHandoffIsComplete = (elementId) => {
+            return _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearComplete.get(elementId) === true;
+        };
+        /**
+         * We only need to cancel transform animations as
+         * they're the ones that will interfere with the
+         * layout animation measurements.
+         */
+        window.MotionCancelOptimisedAnimation = (elementId, valueName, frame, canResume) => {
+            const animationId = (0,_store_id_mjs__WEBPACK_IMPORTED_MODULE_6__.appearStoreId)(elementId, valueName);
+            const data = _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearAnimationStore.get(animationId);
+            if (!data)
+                return;
+            if (frame && canResume === undefined) {
+                /**
+                 * Wait until the end of the subsequent frame to cancel the animation
+                 * to ensure we don't remove the animation before the main thread has
+                 * had a chance to resolve keyframes and render.
+                 */
+                frame.postRender(() => {
+                    frame.postRender(() => {
+                        data.animation.cancel();
+                    });
+                });
+            }
+            else {
+                data.animation.cancel();
+            }
+            if (frame && canResume) {
+                suspendedAnimations.add(data);
+                frame.render(resumeSuspendedAnimations);
+            }
+            else {
+                _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearAnimationStore.delete(animationId);
+                /**
+                 * If there are no more animations left, we can remove the cancel function.
+                 * This will let us know when we can stop checking for conflicting layout animations.
+                 */
+                if (!_store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearAnimationStore.size) {
+                    window.MotionCancelOptimisedAnimation = undefined;
+                }
+            }
+        };
+        window.MotionCheckAppearSync = (visualElement, valueName, value) => {
+            const appearId = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.getOptimisedAppearId)(visualElement);
+            if (!appearId)
+                return;
+            const valueIsOptimised = window.MotionHasOptimisedAnimation?.(appearId, valueName);
+            const externalAnimationValue = visualElement.props.values?.[valueName];
+            if (!valueIsOptimised || !externalAnimationValue)
+                return;
+            const removeSyncCheck = value.on("change", (latestValue) => {
+                if (externalAnimationValue.get() !== latestValue) {
+                    window.MotionCancelOptimisedAnimation?.(appearId, valueName);
+                    removeSyncCheck();
+                }
+            });
+            return removeSyncCheck;
+        };
+    }
+    const startAnimation = () => {
+        readyAnimation.cancel();
+        const appearAnimation = (0,motion_dom__WEBPACK_IMPORTED_MODULE_2__.startWaapiAnimation)(element, name, keyframes, options);
+        /**
+         * Record the time of the first started animation. We call performance.now() once
+         * here and once in handoff to ensure we're getting
+         * close to a frame-locked time. This keeps all animations in sync.
+         */
+        if (startFrameTime === undefined) {
+            startFrameTime = performance.now();
+        }
+        appearAnimation.startTime = startFrameTime;
+        _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearAnimationStore.set(storeId, {
+            animation: appearAnimation,
+            startTime: startFrameTime,
+        });
+        if (onReady)
+            onReady(appearAnimation);
+    };
+    _store_mjs__WEBPACK_IMPORTED_MODULE_5__.appearComplete.set(id, false);
+    if (readyAnimation.ready) {
+        readyAnimation.ready.then(startAnimation).catch(motion_utils__WEBPACK_IMPORTED_MODULE_3__.noop);
+    }
+    else {
+        startAnimation();
+    }
+}
+
+
+//# sourceMappingURL=start.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store-id.mjs"
+/*!********************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store-id.mjs ***!
+  \********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   appearStoreId: () => (/* binding */ appearStoreId)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
+
+
+const appearStoreId = (elementId, valueName) => {
+    const key = motion_dom__WEBPACK_IMPORTED_MODULE_0__.transformProps.has(valueName) ? "transform" : valueName;
+    return `${elementId}: ${key}`;
+};
+
+
+//# sourceMappingURL=store-id.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/store.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   appearAnimationStore: () => (/* binding */ appearAnimationStore),
+/* harmony export */   appearComplete: () => (/* binding */ appearComplete)
+/* harmony export */ });
+const appearAnimationStore = new Map();
+const appearComplete = new Map();
+
+
+//# sourceMappingURL=store.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/create.mjs"
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/create.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createAnimationsFromSequence: () => (/* binding */ createAnimationsFromSequence),
+/* harmony export */   getValueTransition: () => (/* binding */ getValueTransition)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/utils/create-generator-easing.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/utils/is-generator.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/fill.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/progress.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/time-conversion.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/modifiers/reverse.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/get-easing-for-segment.mjs");
+/* harmony import */ var _animate_resolve_subjects_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../animate/resolve-subjects.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/resolve-subjects.mjs");
+/* harmony import */ var _utils_calc_repeat_duration_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./utils/calc-repeat-duration.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-repeat-duration.mjs");
+/* harmony import */ var _utils_calc_time_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./utils/calc-time.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-time.mjs");
+/* harmony import */ var _utils_edit_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./utils/edit.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/edit.mjs");
+/* harmony import */ var _utils_normalize_times_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./utils/normalize-times.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/normalize-times.mjs");
+/* harmony import */ var _utils_sort_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./utils/sort.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/sort.mjs");
+
+
+
+
+
+
+
+
+
+const defaultSegmentEasing = "easeInOut";
+const MAX_REPEAT = 20;
+function createAnimationsFromSequence(sequence, { defaultTransition = {}, ...sequenceTransition } = {}, scope, generators) {
+    const defaultDuration = defaultTransition.duration || 0.3;
+    const animationDefinitions = new Map();
+    const sequences = new Map();
+    const elementCache = {};
+    const timeLabels = new Map();
+    let prevTime = 0;
+    let currentTime = 0;
+    let totalDuration = 0;
+    /**
+     * Build the timeline by mapping over the sequence array and converting
+     * the definitions into keyframes and offsets with absolute time values.
+     * These will later get converted into relative offsets in a second pass.
+     */
+    for (let i = 0; i < sequence.length; i++) {
+        const segment = sequence[i];
+        /**
+         * If this is a timeline label, mark it and skip the rest of this iteration.
+         */
+        if (typeof segment === "string") {
+            timeLabels.set(segment, currentTime);
+            continue;
+        }
+        else if (!Array.isArray(segment)) {
+            timeLabels.set(segment.name, (0,_utils_calc_time_mjs__WEBPACK_IMPORTED_MODULE_12__.calcNextTime)(currentTime, segment.at, prevTime, timeLabels));
+            continue;
+        }
+        let [subject, keyframes, transition = {}] = segment;
+        /**
+         * If a relative or absolute time value has been specified we need to resolve
+         * it in relation to the currentTime.
+         */
+        if (transition.at !== undefined) {
+            currentTime = (0,_utils_calc_time_mjs__WEBPACK_IMPORTED_MODULE_12__.calcNextTime)(currentTime, transition.at, prevTime, timeLabels);
+        }
+        /**
+         * Keep track of the maximum duration in this definition. This will be
+         * applied to currentTime once the definition has been parsed.
+         */
+        let maxDuration = 0;
+        const resolveValueSequence = (valueKeyframes, valueTransition, valueSequence, elementIndex = 0, numSubjects = 0) => {
+            const valueKeyframesAsList = keyframesAsList(valueKeyframes);
+            const { delay = 0, times = (0,motion_dom__WEBPACK_IMPORTED_MODULE_2__.defaultOffset)(valueKeyframesAsList), type = defaultTransition.type || "keyframes", repeat, repeatType, repeatDelay = 0, ...remainingTransition } = valueTransition;
+            let { ease = defaultTransition.ease || "easeOut", duration } = valueTransition;
+            /**
+             * Resolve stagger() if defined.
+             */
+            const calculatedDelay = typeof delay === "function"
+                ? delay(elementIndex, numSubjects)
+                : delay;
+            /**
+             * If this animation should and can use a spring, generate a spring easing function.
+             */
+            const numKeyframes = valueKeyframesAsList.length;
+            const createGenerator = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.isGenerator)(type)
+                ? type
+                : generators?.[type || "keyframes"];
+            if (numKeyframes <= 2 && createGenerator) {
+                /**
+                 * As we're creating an easing function from a spring,
+                 * ideally we want to generate it using the real distance
+                 * between the two keyframes. However this isn't always
+                 * possible - in these situations we use 0-100.
+                 */
+                let absoluteDelta = 100;
+                if (numKeyframes === 2 &&
+                    isNumberKeyframesArray(valueKeyframesAsList)) {
+                    const delta = valueKeyframesAsList[1] - valueKeyframesAsList[0];
+                    absoluteDelta = Math.abs(delta);
+                }
+                const springTransition = {
+                    ...defaultTransition,
+                    ...remainingTransition,
+                };
+                if (duration !== undefined) {
+                    springTransition.duration = (0,motion_utils__WEBPACK_IMPORTED_MODULE_7__.secondsToMilliseconds)(duration);
+                }
+                const springEasing = (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.createGeneratorEasing)(springTransition, absoluteDelta, createGenerator);
+                ease = springEasing.ease;
+                duration = springEasing.duration;
+            }
+            duration ?? (duration = defaultDuration);
+            const startTime = currentTime + calculatedDelay;
+            /**
+             * If there's only one time offset of 0, fill in a second with length 1
+             */
+            if (times.length === 1 && times[0] === 0) {
+                times[1] = 1;
+            }
+            /**
+             * Fill out if offset if fewer offsets than keyframes
+             */
+            const remainder = times.length - valueKeyframesAsList.length;
+            remainder > 0 && (0,motion_dom__WEBPACK_IMPORTED_MODULE_3__.fillOffset)(times, remainder);
+            /**
+             * If only one value has been set, ie [1], push a null to the start of
+             * the keyframe array. This will let us mark a keyframe at this point
+             * that will later be hydrated with the previous value.
+             */
+            valueKeyframesAsList.length === 1 &&
+                valueKeyframesAsList.unshift(null);
+            /**
+             * Segments can't express `repeat: Infinity` or very large
+             * counts — they'd leave dead time after the segment or
+             * explode the keyframe array. Ignore with a warning.
+             */
+            if (repeat) {
+                (0,motion_utils__WEBPACK_IMPORTED_MODULE_5__.warning)(repeat < MAX_REPEAT, `Sequence segments can't repeat ${repeat} times — ignoring repeat option. Use a value below ${MAX_REPEAT} or apply repeat at the sequence level instead.`);
+            }
+            if (repeat && repeat < MAX_REPEAT) {
+                /**
+                 * Express repeatDelay in units of a single iteration's duration
+                 * so it can be added to the per-iteration time offsets below
+                 * before they're normalized to 0-1.
+                 */
+                const repeatDelayUnits = duration > 0 ? repeatDelay / duration : 0;
+                duration = (0,_utils_calc_repeat_duration_mjs__WEBPACK_IMPORTED_MODULE_11__.calculateRepeatDuration)(duration, repeat, repeatDelay);
+                const originalKeyframes = [...valueKeyframesAsList];
+                const originalTimes = [...times];
+                ease = Array.isArray(ease) ? [...ease] : [ease];
+                const originalEase = [...ease];
+                /**
+                 * For reverse/mirror, alternate iterations play the segment
+                 * backwards. mirror matches JSAnimation's mirroredGenerator:
+                 * reversed keyframes, easings unchanged. reverse matches
+                 * JSAnimation's iterationProgress = 1 - p: reversed
+                 * keyframes, easing array reversed AND each function easing
+                 * mapped through reverseEasing (string easings unchanged —
+                 * they're resolved later by the keyframes engine).
+                 */
+                const isFlipping = repeatType === "reverse" || repeatType === "mirror";
+                let flippedKeyframes = originalKeyframes;
+                let flippedEases = originalEase;
+                if (isFlipping) {
+                    flippedKeyframes = [...originalKeyframes].reverse();
+                    if (repeatType === "reverse") {
+                        flippedEases = [...originalEase]
+                            .reverse()
+                            .map((e) => typeof e === "function"
+                            ? (0,motion_utils__WEBPACK_IMPORTED_MODULE_8__.reverseEasing)(e)
+                            : e);
+                    }
+                }
+                for (let repeatIndex = 0; repeatIndex < repeat; repeatIndex++) {
+                    const isFlipped = isFlipping && repeatIndex % 2 === 0;
+                    const iterKeyframes = isFlipped
+                        ? flippedKeyframes
+                        : originalKeyframes;
+                    const iterEase = isFlipped ? flippedEases : originalEase;
+                    const iterStartOffset = (repeatIndex + 1) * (1 + repeatDelayUnits);
+                    /**
+                     * If repeatDelay is set, hold the previous iteration's
+                     * final value through the delay by inserting a keyframe
+                     * at the moment the next iteration begins.
+                     */
+                    if (repeatDelayUnits > 0) {
+                        valueKeyframesAsList.push(valueKeyframesAsList[valueKeyframesAsList.length - 1]);
+                        times.push(iterStartOffset);
+                        ease.push("linear");
+                    }
+                    valueKeyframesAsList.push(...iterKeyframes);
+                    for (let keyframeIndex = 0; keyframeIndex < iterKeyframes.length; keyframeIndex++) {
+                        times.push(originalTimes[keyframeIndex] + iterStartOffset);
+                        ease.push(keyframeIndex === 0
+                            ? "linear"
+                            : (0,motion_utils__WEBPACK_IMPORTED_MODULE_9__.getEasingForSegment)(iterEase, keyframeIndex - 1));
+                    }
+                }
+                ;(0,_utils_normalize_times_mjs__WEBPACK_IMPORTED_MODULE_14__.normalizeTimes)(times, repeat, repeatDelayUnits);
+            }
+            const targetTime = startTime + duration;
+            /**
+             * Add keyframes, mapping offsets to absolute time.
+             */
+            (0,_utils_edit_mjs__WEBPACK_IMPORTED_MODULE_13__.addKeyframes)(valueSequence, valueKeyframesAsList, ease, times, startTime, targetTime);
+            maxDuration = Math.max(calculatedDelay + duration, maxDuration);
+            totalDuration = Math.max(targetTime, totalDuration);
+        };
+        if ((0,motion_dom__WEBPACK_IMPORTED_MODULE_4__.isMotionValue)(subject)) {
+            const subjectSequence = getSubjectSequence(subject, sequences);
+            resolveValueSequence(keyframes, transition, getValueSequence("default", subjectSequence));
+        }
+        else {
+            const subjects = (0,_animate_resolve_subjects_mjs__WEBPACK_IMPORTED_MODULE_10__.resolveSubjects)(subject, keyframes, scope, elementCache);
+            const numSubjects = subjects.length;
+            /**
+             * For every element in this segment, process the defined values.
+             */
+            for (let subjectIndex = 0; subjectIndex < numSubjects; subjectIndex++) {
+                /**
+                 * Cast necessary, but we know these are of this type
+                 */
+                keyframes = keyframes;
+                transition = transition;
+                const thisSubject = subjects[subjectIndex];
+                const subjectSequence = getSubjectSequence(thisSubject, sequences);
+                for (const key in keyframes) {
+                    resolveValueSequence(keyframes[key], getValueTransition(transition, key), getValueSequence(key, subjectSequence), subjectIndex, numSubjects);
+                }
+            }
+        }
+        prevTime = currentTime;
+        currentTime += maxDuration;
+    }
+    /**
+     * For every element and value combination create a new animation.
+     */
+    sequences.forEach((valueSequences, element) => {
+        for (const key in valueSequences) {
+            const valueSequence = valueSequences[key];
+            /**
+             * Arrange all the keyframes in ascending time order.
+             */
+            valueSequence.sort(_utils_sort_mjs__WEBPACK_IMPORTED_MODULE_15__.compareByTime);
+            const keyframes = [];
+            const valueOffset = [];
+            const valueEasing = [];
+            /**
+             * For each keyframe, translate absolute times into
+             * relative offsets based on the total duration of the timeline.
+             */
+            for (let i = 0; i < valueSequence.length; i++) {
+                const { at, value, easing } = valueSequence[i];
+                keyframes.push(value);
+                valueOffset.push((0,motion_utils__WEBPACK_IMPORTED_MODULE_6__.progress)(0, totalDuration, at));
+                valueEasing.push(easing || "easeOut");
+            }
+            /**
+             * If the first keyframe doesn't land on offset: 0
+             * provide one by duplicating the initial keyframe. This ensures
+             * it snaps to the first keyframe when the animation starts.
+             */
+            if (valueOffset[0] !== 0) {
+                valueOffset.unshift(0);
+                keyframes.unshift(keyframes[0]);
+                valueEasing.unshift(defaultSegmentEasing);
+            }
+            /**
+             * If the last keyframe doesn't land on offset: 1
+             * provide one with a null wildcard value. This will ensure it
+             * stays static until the end of the animation.
+             */
+            if (valueOffset[valueOffset.length - 1] !== 1) {
+                valueOffset.push(1);
+                keyframes.push(null);
+            }
+            if (!animationDefinitions.has(element)) {
+                animationDefinitions.set(element, {
+                    keyframes: {},
+                    transition: {},
+                });
+            }
+            const definition = animationDefinitions.get(element);
+            definition.keyframes[key] = keyframes;
+            /**
+             * Exclude `type` from defaultTransition since springs have been
+             * converted to duration-based easing functions in resolveValueSequence.
+             * Including `type: "spring"` would cause JSAnimation to error when
+             * the merged keyframes array has more than 2 keyframes.
+             */
+            const { type: _type, ...remainingDefaultTransition } = defaultTransition;
+            definition.transition[key] = {
+                ...remainingDefaultTransition,
+                duration: totalDuration,
+                ease: valueEasing,
+                times: valueOffset,
+                ...sequenceTransition,
+            };
+        }
+    });
+    return animationDefinitions;
+}
+function getSubjectSequence(subject, sequences) {
+    !sequences.has(subject) && sequences.set(subject, {});
+    return sequences.get(subject);
+}
+function getValueSequence(name, sequences) {
+    if (!sequences[name])
+        sequences[name] = [];
+    return sequences[name];
+}
+function keyframesAsList(keyframes) {
+    return Array.isArray(keyframes) ? keyframes : [keyframes];
+}
+function getValueTransition(transition, key) {
+    return transition && transition[key]
+        ? {
+            ...transition,
+            ...transition[key],
+        }
+        : { ...transition };
+}
+const isNumber = (keyframe) => typeof keyframe === "number";
+const isNumberKeyframesArray = (keyframes) => keyframes.every(isNumber);
+
+
+//# sourceMappingURL=create.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-repeat-duration.mjs"
+/*!******************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-repeat-duration.mjs ***!
+  \******************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   calculateRepeatDuration: () => (/* binding */ calculateRepeatDuration)
+/* harmony export */ });
+function calculateRepeatDuration(duration, repeat, repeatDelay) {
+    return duration * (repeat + 1) + repeatDelay * repeat;
+}
+
+
+//# sourceMappingURL=calc-repeat-duration.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-time.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/calc-time.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   calcNextTime: () => (/* binding */ calcNextTime)
+/* harmony export */ });
+/**
+ * Given a absolute or relative time definition and current/prev time state of the sequence,
+ * calculate an absolute time for the next keyframes.
+ */
+function calcNextTime(current, next, prev, labels) {
+    if (typeof next === "number") {
+        return next;
+    }
+    else if (next.startsWith("-") || next.startsWith("+")) {
+        return Math.max(0, current + parseFloat(next));
+    }
+    else if (next === "<") {
+        return prev;
+    }
+    else if (next.startsWith("<")) {
+        return Math.max(0, prev + parseFloat(next.slice(1)));
+    }
+    else {
+        return labels.get(next) ?? current;
+    }
+}
+
+
+//# sourceMappingURL=calc-time.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/edit.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/edit.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   addKeyframes: () => (/* binding */ addKeyframes),
+/* harmony export */   eraseKeyframes: () => (/* binding */ eraseKeyframes)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/number.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/array.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/get-easing-for-segment.mjs");
+
+
+
+function eraseKeyframes(sequence, startTime, endTime) {
+    for (let i = 0; i < sequence.length; i++) {
+        const keyframe = sequence[i];
+        if (keyframe.at > startTime && keyframe.at < endTime) {
+            (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.removeItem)(sequence, keyframe);
+            // If we remove this item we have to push the pointer back one
+            i--;
+        }
+    }
+}
+function addKeyframes(sequence, keyframes, easing, offset, startTime, endTime) {
+    /**
+     * Erase every existing value between currentTime and targetTime,
+     * this will essentially splice this timeline into any currently
+     * defined ones.
+     */
+    eraseKeyframes(sequence, startTime, endTime);
+    for (let i = 0; i < keyframes.length; i++) {
+        sequence.push({
+            value: keyframes[i],
+            at: (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.mixNumber)(startTime, endTime, offset[i]),
+            easing: (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.getEasingForSegment)(easing, i),
+        });
+    }
+}
+
+
+//# sourceMappingURL=edit.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/normalize-times.mjs"
+/*!*************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/normalize-times.mjs ***!
+  \*************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   normalizeTimes: () => (/* binding */ normalizeTimes)
+/* harmony export */ });
+/**
+ * Take an array of times that represent repeated keyframes. For instance
+ * if we have original times of [0, 0.5, 1] then our repeated times will
+ * be [0, 0.5, 1, 1, 1.5, 2]. Loop over the times and scale them back
+ * down to a 0-1 scale.
+ *
+ * `repeatDelayUnits` is the repeatDelay expressed in units of a single
+ * iteration's duration, so the total span equals `(repeat + 1) + repeat * repeatDelayUnits`.
+ */
+function normalizeTimes(times, repeat, repeatDelayUnits = 0) {
+    const totalUnits = repeat + 1 + repeat * repeatDelayUnits;
+    for (let i = 0; i < times.length; i++) {
+        times[i] = times[i] / totalUnits;
+    }
+}
+
+
+//# sourceMappingURL=normalize-times.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/sort.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/sequence/utils/sort.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   compareByTime: () => (/* binding */ compareByTime)
+/* harmony export */ });
+function compareByTime(a, b) {
+    if (a.at === b.at) {
+        if (a.value === null)
+            return 1;
+        if (b.value === null)
+            return -1;
+        return 0;
+    }
+    else {
+        return a.at - b.at;
+    }
+}
+
+
+//# sourceMappingURL=sort.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/utils/create-visual-element.mjs"
+/*!**********************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/utils/create-visual-element.mjs ***!
+  \**********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createDOMVisualElement: () => (/* binding */ createDOMVisualElement),
+/* harmony export */   createObjectVisualElement: () => (/* binding */ createObjectVisualElement)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-element.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-svg-element.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/HTMLVisualElement.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/object/ObjectVisualElement.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/SVGVisualElement.mjs");
+
+
+function createDOMVisualElement(element) {
+    const options = {
+        presenceContext: null,
+        props: {},
+        visualState: {
+            renderState: {
+                transform: {},
+                transformOrigin: {},
+                style: {},
+                vars: {},
+                attrs: {},
+            },
+            latestValues: {},
+        },
+    };
+    const node = (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.isSVGElement)(element) && !(0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.isSVGSVGElement)(element)
+        ? new motion_dom__WEBPACK_IMPORTED_MODULE_5__.SVGVisualElement(options)
+        : new motion_dom__WEBPACK_IMPORTED_MODULE_2__.HTMLVisualElement(options);
+    node.mount(element);
+    motion_dom__WEBPACK_IMPORTED_MODULE_4__.visualElementStore.set(element, node);
+}
+function createObjectVisualElement(subject) {
+    const options = {
+        presenceContext: null,
+        props: {},
+        visualState: {
+            renderState: {
+                output: {},
+            },
+            latestValues: {},
+        },
+    };
+    const node = new motion_dom__WEBPACK_IMPORTED_MODULE_3__.ObjectVisualElement(options);
+    node.mount(subject);
+    motion_dom__WEBPACK_IMPORTED_MODULE_4__.visualElementStore.set(subject, node);
+}
+
+
+//# sourceMappingURL=create-visual-element.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/utils/is-dom-keyframes.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/animation/utils/is-dom-keyframes.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isDOMKeyframes: () => (/* binding */ isDOMKeyframes)
+/* harmony export */ });
+function isDOMKeyframes(keyframes) {
+    return typeof keyframes === "object" && !Array.isArray(keyframes);
+}
+
+
+//# sourceMappingURL=is-dom-keyframes.mjs.map
 
 
 /***/ },
@@ -6807,6 +8505,12 @@ const AnimatePresence = ({ children, custom, initial = true, onExitComplete, pre
      */
     const isInitialRender = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(true);
     /**
+     * A ref containing the currently present children. When all exit animations
+     * are complete, we use this to re-render the component with the latest children
+     * *committed* rather than the latest children *rendered*.
+     */
+    const pendingPresentChildren = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(presentChildren);
+    /**
      * Track which exiting children have finished animating out.
      */
     const exitComplete = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_3__.useConstant)(() => new Map());
@@ -6827,6 +8531,7 @@ const AnimatePresence = ({ children, custom, initial = true, onExitComplete, pre
     }, [isParentPresent, propagate, renderedChildren.length, safeToRemove]);
     (0,_utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_4__.useIsomorphicLayoutEffect)(() => {
         isInitialRender.current = false;
+        pendingPresentChildren.current = presentChildren;
         /**
          * Update complete status of exiting children.
          */
@@ -6868,14 +8573,10 @@ const AnimatePresence = ({ children, custom, initial = true, onExitComplete, pre
             }
         }
         /**
-         * Once every exiting child has finished animating out, remove them
-         * all at once. Otherwise, if we're in "wait" mode, we want to only
-         * render the exiting children until they've all exited.
+         * If we're in "wait" mode, and we have exiting children, we want to
+         * only render these until they've all exited.
          */
-        if (exitingChildren.every((child) => exitComplete.get((0,_utils_mjs__WEBPACK_IMPORTED_MODULE_7__.getChildKey)(child)))) {
-            nextChildren = presentChildren;
-        }
-        else if (mode === "wait") {
+        if (mode === "wait" && exitingChildren.length) {
             nextChildren = exitingChildren;
         }
         setRenderedChildren((0,_utils_mjs__WEBPACK_IMPORTED_MODULE_7__.onlyElements)(nextChildren));
@@ -6921,13 +8622,7 @@ const AnimatePresence = ({ children, custom, initial = true, onExitComplete, pre
                 });
                 if (isEveryExitComplete) {
                     forceRender?.();
-                    /**
-                     * Re-diff rather than setting the children to render
-                     * directly: this update can be applied after a
-                     * transition has committed new children, so any
-                     * children read now could be stale by then.
-                     */
-                    setDiffedChildren([]);
+                    setRenderedChildren(pendingPresentChildren.current);
                     propagate && safeToRemove?.();
                     onExitComplete && onExitComplete();
                 }
@@ -6940,6 +8635,33 @@ const AnimatePresence = ({ children, custom, initial = true, onExitComplete, pre
 
 
 //# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence-data.mjs"
+/*!*****************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence-data.mjs ***!
+  \*****************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   usePresenceData: () => (/* binding */ usePresenceData)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_PresenceContext_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../context/PresenceContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/PresenceContext.mjs");
+"use client";
+
+
+
+function usePresenceData() {
+    const context = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_context_PresenceContext_mjs__WEBPACK_IMPORTED_MODULE_1__.PresenceContext);
+    return context ? context.custom : undefined;
+}
+
+
+//# sourceMappingURL=use-presence-data.mjs.map
 
 
 /***/ },
@@ -7051,7 +8773,7 @@ __webpack_require__.r(__webpack_exports__);
 const getChildKey = (child) => child.key || "";
 function onlyElements(children) {
     const filtered = [];
-    // We use forEach here instead of map as map mutates the component key by prepending `.$`
+    // We use forEach here instead of map as map mutates the component key by preprending `.$`
     react__WEBPACK_IMPORTED_MODULE_0__.Children.forEach(children, (child) => {
         if ((0,react__WEBPACK_IMPORTED_MODULE_0__.isValidElement)(child))
             filtered.push(child);
@@ -7061,6 +8783,765 @@ function onlyElements(children) {
 
 
 //# sourceMappingURL=utils.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimateSharedLayout.mjs"
+/*!***************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimateSharedLayout.mjs ***!
+  \***************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AnimateSharedLayout: () => (/* binding */ AnimateSharedLayout)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _LayoutGroup_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./LayoutGroup/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/LayoutGroup/index.mjs");
+"use client";
+
+
+
+
+
+
+let id = 0;
+const AnimateSharedLayout = ({ children }) => {
+    react__WEBPACK_IMPORTED_MODULE_2__.useEffect(() => {
+        (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.invariant)(false, "AnimateSharedLayout is deprecated: https://www.framer.com/docs/guide-upgrade/##shared-layout-animations");
+    }, []);
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_LayoutGroup_index_mjs__WEBPACK_IMPORTED_MODULE_4__.LayoutGroup, { id: (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_3__.useConstant)(() => `asl-${id++}`), children: children }));
+};
+
+
+//# sourceMappingURL=AnimateSharedLayout.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/LayoutGroup/index.mjs"
+/*!*************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/LayoutGroup/index.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   LayoutGroup: () => (/* binding */ LayoutGroup)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_LayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/LayoutGroupContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs");
+/* harmony import */ var _context_DeprecatedLayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../context/DeprecatedLayoutGroupContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/DeprecatedLayoutGroupContext.mjs");
+/* harmony import */ var _utils_use_force_update_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/use-force-update.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-force-update.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/group.mjs");
+"use client";
+
+
+
+
+
+
+
+const shouldInheritGroup = (inherit) => inherit === true;
+const shouldInheritId = (inherit) => shouldInheritGroup(inherit === true) || inherit === "id";
+const LayoutGroup = ({ children, id, inherit = true }) => {
+    const layoutGroupContext = (0,react__WEBPACK_IMPORTED_MODULE_1__.useContext)(_context_LayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_2__.LayoutGroupContext);
+    const deprecatedLayoutGroupContext = (0,react__WEBPACK_IMPORTED_MODULE_1__.useContext)(_context_DeprecatedLayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_3__.DeprecatedLayoutGroupContext);
+    const [forceRender, key] = (0,_utils_use_force_update_mjs__WEBPACK_IMPORTED_MODULE_4__.useForceUpdate)();
+    const context = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+    const upstreamId = layoutGroupContext.id || deprecatedLayoutGroupContext;
+    if (context.current === null) {
+        if (shouldInheritId(inherit) && upstreamId) {
+            id = id ? upstreamId + "-" + id : upstreamId;
+        }
+        context.current = {
+            id,
+            group: shouldInheritGroup(inherit)
+                ? layoutGroupContext.group || (0,motion_dom__WEBPACK_IMPORTED_MODULE_5__.nodeGroup)()
+                : (0,motion_dom__WEBPACK_IMPORTED_MODULE_5__.nodeGroup)(),
+        };
+    }
+    const memoizedContext = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => ({ ...context.current, forceRender }), [key]);
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_context_LayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_2__.LayoutGroupContext.Provider, { value: memoizedContext, children: children }));
+};
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/LazyMotion/index.mjs"
+/*!************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/LazyMotion/index.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   LazyMotion: () => (/* binding */ LazyMotion)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_LazyContext_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/LazyContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/LazyContext.mjs");
+/* harmony import */ var _motion_features_load_features_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../motion/features/load-features.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/features/load-features.mjs");
+"use client";
+
+
+
+
+
+/**
+ * Used in conjunction with the `m` component to reduce bundle size.
+ *
+ * `m` is a version of the `motion` component that only loads functionality
+ * critical for the initial render.
+ *
+ * `LazyMotion` can then be used to either synchronously or asynchronously
+ * load animation and gesture support.
+ *
+ * ```jsx
+ * // Synchronous loading
+ * import { LazyMotion, m, domAnimation } from "framer-motion"
+ *
+ * function App() {
+ *   return (
+ *     <LazyMotion features={domAnimation}>
+ *       <m.div animate={{ scale: 2 }} />
+ *     </LazyMotion>
+ *   )
+ * }
+ *
+ * // Asynchronous loading
+ * import { LazyMotion, m } from "framer-motion"
+ *
+ * function App() {
+ *   return (
+ *     <LazyMotion features={() => import('./path/to/domAnimation')}>
+ *       <m.div animate={{ scale: 2 }} />
+ *     </LazyMotion>
+ *   )
+ * }
+ * ```
+ *
+ * @public
+ */
+function LazyMotion({ children, features, strict = false }) {
+    const [, setIsLoaded] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(!isLazyBundle(features));
+    const loadedRenderer = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(undefined);
+    /**
+     * If this is a synchronous load, load features immediately
+     */
+    if (!isLazyBundle(features)) {
+        const { renderer, ...loadedFeatures } = features;
+        loadedRenderer.current = renderer;
+        (0,_motion_features_load_features_mjs__WEBPACK_IMPORTED_MODULE_3__.loadFeatures)(loadedFeatures);
+    }
+    ;(0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+        if (isLazyBundle(features)) {
+            features().then(({ renderer, ...loadedFeatures }) => {
+                (0,_motion_features_load_features_mjs__WEBPACK_IMPORTED_MODULE_3__.loadFeatures)(loadedFeatures);
+                loadedRenderer.current = renderer;
+                setIsLoaded(true);
+            });
+        }
+    }, []);
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_context_LazyContext_mjs__WEBPACK_IMPORTED_MODULE_2__.LazyContext.Provider, { value: { renderer: loadedRenderer.current, strict }, children: children }));
+}
+function isLazyBundle(features) {
+    return typeof features === "function";
+}
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MotionConfig: () => (/* binding */ MotionConfig)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs");
+/* harmony import */ var _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../context/MotionConfigContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+"use client";
+
+
+
+
+
+
+/**
+ * `MotionConfig` is used to set configuration options for all children `motion` components.
+ *
+ * ```jsx
+ * import { motion, MotionConfig } from "framer-motion"
+ *
+ * export function App() {
+ *   return (
+ *     <MotionConfig transition={{ type: "spring" }}>
+ *       <motion.div animate={{ x: 100 }} />
+ *     </MotionConfig>
+ *   )
+ * }
+ * ```
+ *
+ * @public
+ */
+function MotionConfig({ children, ...config }) {
+    /**
+     * Inherit props from any parent MotionConfig components
+     */
+    const parentConfig = (0,react__WEBPACK_IMPORTED_MODULE_1__.useContext)(_context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_3__.MotionConfigContext);
+    config = { ...parentConfig, ...config };
+    config.transition = (0,motion_dom__WEBPACK_IMPORTED_MODULE_2__.resolveTransition)(config.transition, parentConfig.transition);
+    /**
+     * Don't allow isStatic to change between renders as it affects how many hooks
+     * motion components fire.
+     */
+    config.isStatic = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_4__.useConstant)(() => config.isStatic);
+    /**
+     * Creating a new config context object will re-render every `motion` component
+     * every time it renders. So we only want to create a new one sparingly.
+     */
+    const context = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => config, [
+        JSON.stringify(config.transition),
+        config.transformPagePoint,
+        config.reducedMotion,
+        config.skipAnimations,
+        config.isValidProp,
+    ]);
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_3__.MotionConfigContext.Provider, { value: context, children: children }));
+}
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/Group.mjs"
+/*!*********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/Group.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReorderGroup: () => (/* binding */ ReorderGroup),
+/* harmony export */   ReorderGroupComponent: () => (/* binding */ ReorderGroupComponent)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_ReorderContext_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../context/ReorderContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/ReorderContext.mjs");
+/* harmony import */ var _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../render/components/motion/proxy.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _utils_check_reorder_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/check-reorder.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/check-reorder.mjs");
+/* harmony import */ var _utils_detect_axis_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/detect-axis.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/detect-axis.mjs");
+"use client";
+
+
+
+
+
+
+
+
+
+function ReorderGroupComponent({ children, as = "ul", axis: axisOverride, onReorder, values, ...props }, externalRef) {
+    const Component = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_5__.useConstant)(() => _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_4__.motion[as]);
+    const itemLayouts = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(new Map());
+    const [detectedAxis, setDetectedAxis] = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)("y");
+    const isReordering = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(false);
+    const groupRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(null);
+    const axis = axisOverride || detectedAxis;
+    (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.invariant)(Boolean(values), "Reorder.Group must be provided a values prop", "reorder-values");
+    const valuesSet = new Set(values);
+    itemLayouts.current.forEach((_, value) => {
+        if (!valuesSet.has(value))
+            itemLayouts.current.delete(value);
+    });
+    const context = {
+        axis,
+        groupRef,
+        registerItem: (value, layout) => {
+            itemLayouts.current.set(value, layout);
+            if (!axisOverride) {
+                const nextAxis = (0,_utils_detect_axis_mjs__WEBPACK_IMPORTED_MODULE_7__.detectAxis)(values.flatMap((itemValue) => {
+                    const itemLayout = itemLayouts.current.get(itemValue);
+                    return itemLayout ? [itemLayout] : [];
+                }));
+                if (nextAxis !== detectedAxis)
+                    setDetectedAxis(nextAxis);
+            }
+        },
+        updateOrder: (item, offset, velocity) => {
+            if (isReordering.current)
+                return;
+            const order = values.flatMap((value) => {
+                const layout = itemLayouts.current.get(value);
+                return layout ? [{ value, layout }] : [];
+            });
+            const direction = groupRef.current?.ownerDocument.defaultView?.getComputedStyle(groupRef.current).direction === "rtl"
+                ? "rtl"
+                : "ltr";
+            const newOrder = (0,_utils_check_reorder_mjs__WEBPACK_IMPORTED_MODULE_6__.checkReorder)(order, item, offset, velocity, axis, direction);
+            if (order !== newOrder) {
+                isReordering.current = true;
+                const newValues = [...values];
+                const measuredIndexes = order.map(({ value }) => values.indexOf(value));
+                newOrder.forEach(({ value }, index) => {
+                    newValues[measuredIndexes[index]] = value;
+                });
+                onReorder(newValues);
+            }
+        },
+    };
+    (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+        isReordering.current = false;
+    });
+    // Combine refs if external ref is provided
+    const setRef = (element) => {
+        groupRef.current = element;
+        if (typeof externalRef === "function") {
+            externalRef(element);
+        }
+        else if (externalRef) {
+            externalRef.current =
+                element;
+        }
+    };
+    /**
+     * Disable browser scroll anchoring on the group container.
+     * When items reorder, scroll anchoring can cause the browser to adjust
+     * the scroll position, which interferes with drag position calculations.
+     */
+    const groupStyle = {
+        overflowAnchor: "none",
+        ...props.style,
+    };
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Component, { ...props, style: groupStyle, ref: setRef, ignoreStrict: true, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_context_ReorderContext_mjs__WEBPACK_IMPORTED_MODULE_3__.ReorderContext.Provider, { value: context, children: children }) }));
+}
+const ReorderGroup = /*@__PURE__*/ (0,react__WEBPACK_IMPORTED_MODULE_2__.forwardRef)(ReorderGroupComponent);
+
+
+//# sourceMappingURL=Group.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/Item.mjs"
+/*!********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/Item.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReorderItem: () => (/* binding */ ReorderItem),
+/* harmony export */   ReorderItemComponent: () => (/* binding */ ReorderItemComponent)
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_ReorderContext_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../context/ReorderContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/ReorderContext.mjs");
+/* harmony import */ var _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../render/components/motion/proxy.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _value_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../value/use-motion-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs");
+/* harmony import */ var _value_use_transform_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../value/use-transform.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-transform.mjs");
+/* harmony import */ var _utils_auto_scroll_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./utils/auto-scroll.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/auto-scroll.mjs");
+"use client";
+
+
+
+
+
+
+
+
+
+
+
+function useDefaultMotionValue(value, defaultValue = 0) {
+    return (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.isMotionValue)(value) ? value : (0,_value_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_7__.useMotionValue)(defaultValue);
+}
+function ReorderItemComponent({ children, style = {}, value, as = "li", onDrag, onDragEnd, layout = true, ...props }, externalRef) {
+    const Component = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_6__.useConstant)(() => _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_5__.motion[as]);
+    const context = (0,react__WEBPACK_IMPORTED_MODULE_3__.useContext)(_context_ReorderContext_mjs__WEBPACK_IMPORTED_MODULE_4__.ReorderContext);
+    const point = {
+        x: useDefaultMotionValue(style.x),
+        y: useDefaultMotionValue(style.y),
+    };
+    const zIndex = (0,_value_use_transform_mjs__WEBPACK_IMPORTED_MODULE_8__.useTransform)([point.x, point.y], ([latestX, latestY]) => latestX || latestY ? 1 : "unset");
+    (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.invariant)(Boolean(context), "Reorder.Item must be a child of Reorder.Group", "reorder-item-child");
+    const { axis, registerItem, updateOrder, groupRef } = context;
+    const dragAxis = axis === "xy" ? true : axis;
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(Component, { drag: dragAxis, ...props, dragSnapToOrigin: true, style: { ...style, x: point.x, y: point.y, zIndex }, layout: layout, onDrag: (event, gesturePoint) => {
+            const { velocity, point: pointerPoint } = gesturePoint;
+            const offset = { x: point.x.get(), y: point.y.get() };
+            updateOrder(value, offset, velocity);
+            const scrollAxis = axis === "xy"
+                ? Math.abs(velocity.x) > Math.abs(velocity.y)
+                    ? "x"
+                    : "y"
+                : axis;
+            (0,_utils_auto_scroll_mjs__WEBPACK_IMPORTED_MODULE_9__.autoScrollIfNeeded)(groupRef.current, pointerPoint[scrollAxis], scrollAxis, velocity[scrollAxis]);
+            onDrag && onDrag(event, gesturePoint);
+        }, onDragEnd: (event, gesturePoint) => {
+            (0,_utils_auto_scroll_mjs__WEBPACK_IMPORTED_MODULE_9__.resetAutoScrollState)();
+            onDragEnd && onDragEnd(event, gesturePoint);
+        }, onLayoutMeasure: (measured) => {
+            registerItem(value, measured);
+        }, ref: externalRef, ignoreStrict: true, children: children }));
+}
+const ReorderItem = /*@__PURE__*/ (0,react__WEBPACK_IMPORTED_MODULE_3__.forwardRef)(ReorderItemComponent);
+
+
+//# sourceMappingURL=Item.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/namespace.mjs"
+/*!*************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/namespace.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Group: () => (/* reexport safe */ _Group_mjs__WEBPACK_IMPORTED_MODULE_0__.ReorderGroup),
+/* harmony export */   Item: () => (/* reexport safe */ _Item_mjs__WEBPACK_IMPORTED_MODULE_1__.ReorderItem)
+/* harmony export */ });
+/* harmony import */ var _Group_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Group.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/Group.mjs");
+/* harmony import */ var _Item_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Item.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/Item.mjs");
+
+
+//# sourceMappingURL=namespace.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/auto-scroll.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/auto-scroll.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   autoScrollIfNeeded: () => (/* binding */ autoScrollIfNeeded),
+/* harmony export */   resetAutoScrollState: () => (/* binding */ resetAutoScrollState)
+/* harmony export */ });
+const threshold = 50;
+const maxSpeed = 25;
+const overflowStyles = new Set(["auto", "scroll"]);
+// Track initial scroll limits per scrollable element (Bug 1 fix)
+const initialScrollLimits = new WeakMap();
+const activeScrollEdge = new WeakMap();
+// Track which group element is currently dragging to clear state on end
+let currentGroupElement = null;
+function resetAutoScrollState() {
+    if (currentGroupElement) {
+        const scrollableAncestor = findScrollableAncestor(currentGroupElement, "y");
+        if (scrollableAncestor) {
+            activeScrollEdge.delete(scrollableAncestor);
+            initialScrollLimits.delete(scrollableAncestor);
+        }
+        // Also try x axis
+        const scrollableAncestorX = findScrollableAncestor(currentGroupElement, "x");
+        if (scrollableAncestorX && scrollableAncestorX !== scrollableAncestor) {
+            activeScrollEdge.delete(scrollableAncestorX);
+            initialScrollLimits.delete(scrollableAncestorX);
+        }
+        currentGroupElement = null;
+    }
+}
+function isScrollableElement(element, axis) {
+    const style = getComputedStyle(element);
+    const overflow = axis === "x" ? style.overflowX : style.overflowY;
+    const isDocumentScroll = element === document.body ||
+        element === document.documentElement;
+    return overflowStyles.has(overflow) || isDocumentScroll;
+}
+function findScrollableAncestor(element, axis) {
+    let current = element?.parentElement;
+    while (current) {
+        if (isScrollableElement(current, axis)) {
+            return current;
+        }
+        current = current.parentElement;
+    }
+    return null;
+}
+function getScrollAmount(pointerPosition, scrollElement, axis) {
+    const rect = scrollElement.getBoundingClientRect();
+    const start = axis === "x" ? Math.max(0, rect.left) : Math.max(0, rect.top);
+    const end = axis === "x" ? Math.min(window.innerWidth, rect.right) : Math.min(window.innerHeight, rect.bottom);
+    const distanceFromStart = pointerPosition - start;
+    const distanceFromEnd = end - pointerPosition;
+    if (distanceFromStart < threshold) {
+        const intensity = 1 - distanceFromStart / threshold;
+        return { amount: -maxSpeed * intensity * intensity, edge: "start" };
+    }
+    else if (distanceFromEnd < threshold) {
+        const intensity = 1 - distanceFromEnd / threshold;
+        return { amount: maxSpeed * intensity * intensity, edge: "end" };
+    }
+    return { amount: 0, edge: null };
+}
+function autoScrollIfNeeded(groupElement, pointerPosition, axis, velocity) {
+    if (!groupElement)
+        return;
+    // Track the group element for cleanup
+    currentGroupElement = groupElement;
+    const scrollableAncestor = findScrollableAncestor(groupElement, axis);
+    if (!scrollableAncestor)
+        return;
+    // Convert pointer position from page coordinates to viewport coordinates.
+    // The gesture system uses pageX/pageY but getBoundingClientRect() returns
+    // viewport-relative coordinates, so we need to account for page scroll.
+    const viewportPointerPosition = pointerPosition - (axis === "x" ? window.scrollX : window.scrollY);
+    const { amount: scrollAmount, edge } = getScrollAmount(viewportPointerPosition, scrollableAncestor, axis);
+    // If not in any threshold zone, clear all state
+    if (edge === null) {
+        activeScrollEdge.delete(scrollableAncestor);
+        initialScrollLimits.delete(scrollableAncestor);
+        return;
+    }
+    const currentActiveEdge = activeScrollEdge.get(scrollableAncestor);
+    const isDocumentScroll = scrollableAncestor === document.body ||
+        scrollableAncestor === document.documentElement;
+    // If not currently scrolling this edge, check velocity to see if we should start
+    if (currentActiveEdge !== edge) {
+        // Only start scrolling if velocity is towards the edge
+        const shouldStart = (edge === "start" && velocity < 0) ||
+            (edge === "end" && velocity > 0);
+        if (!shouldStart)
+            return;
+        // Activate this edge
+        activeScrollEdge.set(scrollableAncestor, edge);
+        // Record initial scroll limit (prevents infinite scroll)
+        const maxScroll = axis === "x"
+            ? scrollableAncestor.scrollWidth - (isDocumentScroll ? window.innerWidth : scrollableAncestor.clientWidth)
+            : scrollableAncestor.scrollHeight - (isDocumentScroll ? window.innerHeight : scrollableAncestor.clientHeight);
+        initialScrollLimits.set(scrollableAncestor, maxScroll);
+    }
+    // Cap scrolling at initial limit (prevents infinite scroll)
+    if (scrollAmount > 0) {
+        const initialLimit = initialScrollLimits.get(scrollableAncestor);
+        const currentScroll = axis === "x"
+            ? (isDocumentScroll ? window.scrollX : scrollableAncestor.scrollLeft)
+            : (isDocumentScroll ? window.scrollY : scrollableAncestor.scrollTop);
+        if (currentScroll >= initialLimit)
+            return;
+    }
+    // Apply scroll
+    if (axis === "x") {
+        if (isDocumentScroll) {
+            window.scrollBy({ left: scrollAmount });
+        }
+        else {
+            scrollableAncestor.scrollLeft += scrollAmount;
+        }
+    }
+    else {
+        if (isDocumentScroll) {
+            window.scrollBy({ top: scrollAmount });
+        }
+        else {
+            scrollableAncestor.scrollTop += scrollAmount;
+        }
+    }
+}
+
+
+//# sourceMappingURL=auto-scroll.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/check-reorder.mjs"
+/*!***********************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/check-reorder.mjs ***!
+  \***********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   checkReorder: () => (/* binding */ checkReorder)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/number.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/array.mjs");
+
+
+
+function checkReorder(order, value, offset, velocity, axis, direction = "ltr") {
+    const index = order.findIndex((item) => item.value === value);
+    if (index === -1)
+        return order;
+    if (axis === "xy") {
+        const { layout } = order[index];
+        const center = {
+            x: (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.mixNumber)(layout.x.min, layout.x.max, 0.5) + offset.x,
+            y: (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.mixNumber)(layout.y.min, layout.y.max, 0.5) + offset.y,
+        };
+        const lines = getLines(order);
+        const sourceLine = lines.find((line) => line.items.includes(order[index]));
+        const targetLine = lines.reduce((closest, line) => distanceToLine(center.y, line) < distanceToLine(center.y, closest)
+            ? line
+            : closest);
+        if (targetLine !== sourceLine) {
+            return moveToLine(order, index, center.x, targetLine, direction);
+        }
+        const currentDistance = distanceToBox(center, layout);
+        let target = -1;
+        let targetDistance = currentDistance;
+        order.forEach((item, targetIndex) => {
+            if (targetIndex === index)
+                return;
+            const distance = distanceToBox(center, item.layout);
+            if (distance < targetDistance) {
+                target = targetIndex;
+                targetDistance = distance;
+            }
+        });
+        return target === -1
+            ? order
+            : (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.moveItem)(order, index, index + Math.sign(target - index));
+    }
+    if (!velocity[axis])
+        return order;
+    const nextOffset = velocity[axis] > 0 ? 1 : -1;
+    const nextItem = order[index + nextOffset];
+    if (!nextItem)
+        return order;
+    const item = order[index];
+    const itemLayout = item.layout[axis];
+    const nextLayout = nextItem.layout[axis];
+    const nextItemCenter = (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.mixNumber)(nextLayout.min, nextLayout.max, 0.5);
+    if ((nextOffset === 1 && itemLayout.max + offset[axis] > nextItemCenter) ||
+        (nextOffset === -1 && itemLayout.min + offset[axis] < nextItemCenter)) {
+        return (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.moveItem)(order, index, index + nextOffset);
+    }
+    return order;
+}
+function getLines(order) {
+    const lines = [];
+    order.forEach((item) => {
+        const { min, max } = item.layout.y;
+        const line = lines[lines.length - 1];
+        if (!line || min >= line.max || max <= line.min) {
+            lines.push({ items: [item], min, max });
+        }
+        else {
+            line.items.push(item);
+            line.min = Math.min(line.min, min);
+            line.max = Math.max(line.max, max);
+        }
+    });
+    return lines;
+}
+function distanceToLine(y, line) {
+    return y < line.min ? line.min - y : y > line.max ? y - line.max : 0;
+}
+function moveToLine(order, index, x, line, direction) {
+    const remaining = order.filter((_, itemIndex) => itemIndex !== index);
+    const before = line.items.find((item) => {
+        const center = (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.mixNumber)(item.layout.x.min, item.layout.x.max, 0.5);
+        return direction === "ltr" ? x < center : x > center;
+    });
+    const targetIndex = before
+        ? remaining.indexOf(before)
+        : remaining.indexOf(line.items[line.items.length - 1]) + 1;
+    const nextOrder = [...remaining];
+    nextOrder.splice(targetIndex, 0, order[index]);
+    return nextOrder.every((item, itemIndex) => item === order[itemIndex])
+        ? order
+        : nextOrder;
+}
+function distanceToBox(point, box) {
+    const x = Math.max(box.x.min - point.x, 0, point.x - box.x.max);
+    const y = Math.max(box.y.min - point.y, 0, point.y - box.y.max);
+    return x * x + y * y;
+}
+
+
+//# sourceMappingURL=check-reorder.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/detect-axis.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/utils/detect-axis.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectAxis: () => (/* binding */ detectAxis)
+/* harmony export */ });
+const isSeparated = (a, b) => a.max <= b.min || b.max <= a.min;
+function detectAxis(layouts) {
+    let x = false;
+    let y = false;
+    for (let i = 0; i < layouts.length; i++) {
+        for (let j = i + 1; j < layouts.length; j++) {
+            x || (x = isSeparated(layouts[i].x, layouts[j].x));
+            y || (y = isSeparated(layouts[i].y, layouts[j].y));
+            if (x && y)
+                return "xy";
+        }
+    }
+    return x ? "x" : "y";
+}
+
+
+//# sourceMappingURL=detect-axis.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/context/DeprecatedLayoutGroupContext.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/context/DeprecatedLayoutGroupContext.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DeprecatedLayoutGroupContext: () => (/* binding */ DeprecatedLayoutGroupContext)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+"use client";
+
+
+/**
+ * Note: Still used by components generated by old versions of Framer
+ *
+ * @deprecated
+ */
+const DeprecatedLayoutGroupContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)(null);
+
+
+//# sourceMappingURL=DeprecatedLayoutGroupContext.mjs.map
 
 
 /***/ },
@@ -7251,6 +9732,28 @@ const PresenceContext =
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/context/ReorderContext.mjs"
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/context/ReorderContext.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReorderContext: () => (/* binding */ ReorderContext)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+"use client";
+
+
+const ReorderContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)(null);
+
+
+//# sourceMappingURL=ReorderContext.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs"
 /*!*****************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs ***!
@@ -7331,6 +9834,58 @@ const addPointerInfo = (handler) => (event) => (0,motion_dom__WEBPACK_IMPORTED_M
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/events/use-dom-event.mjs"
+/*!*****************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/events/use-dom-event.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useDomEvent: () => (/* binding */ useDomEvent)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/events/add-dom-event.mjs");
+"use client";
+
+
+
+/**
+ * Attaches an event listener directly to the provided DOM element.
+ *
+ * Bypassing React's event system can be desirable, for instance when attaching non-passive
+ * event handlers.
+ *
+ * ```jsx
+ * const ref = useRef(null)
+ *
+ * useDomEvent(ref, 'wheel', onWheel, { passive: false })
+ *
+ * return <div ref={ref} />
+ * ```
+ *
+ * @param ref - React.RefObject that's been provided to the element you want to bind the listener to.
+ * @param eventName - Name of the event you want listen for.
+ * @param handler - Function to fire when receiving the event.
+ * @param options - Options to pass to `Event.addEventListener`.
+ *
+ * @public
+ */
+function useDomEvent(ref, eventName, handler, options) {
+    (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+        const element = ref.current;
+        if (handler && element) {
+            return (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.addDomEvent)(element, eventName, handler, options);
+        }
+    }, [ref, eventName, handler, options]);
+}
+
+
+//# sourceMappingURL=use-dom-event.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/VisualElementDragControls.mjs"
 /*!************************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/VisualElementDragControls.mjs ***!
@@ -7358,10 +9913,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
 /* harmony import */ var _events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../events/add-pointer-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/add-pointer-event.mjs");
-/* harmony import */ var _utils_get_context_window_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../utils/get-context-window.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/get-context-window.mjs");
-/* harmony import */ var _utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../utils/is-ref-object.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/is-ref-object.mjs");
-/* harmony import */ var _pan_PanSession_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../pan/PanSession.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/pan/PanSession.mjs");
-/* harmony import */ var _utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./utils/constraints.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/utils/constraints.mjs");
+/* harmony import */ var _events_event_info_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../events/event-info.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/event-info.mjs");
+/* harmony import */ var _utils_get_context_window_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../utils/get-context-window.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/get-context-window.mjs");
+/* harmony import */ var _utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../utils/is-ref-object.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/is-ref-object.mjs");
+/* harmony import */ var _pan_PanSession_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../pan/PanSession.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/pan/PanSession.mjs");
+/* harmony import */ var _utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./utils/constraints.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/utils/constraints.mjs");
+
 
 
 
@@ -7404,8 +9961,9 @@ class VisualElementDragControls {
         if (presenceContext && presenceContext.isPresent === false)
             return;
         const onSessionStart = (event) => {
-            if (snapToCursor)
-                this.snapToCursor(event);
+            if (snapToCursor) {
+                this.snapToCursor((0,_events_event_info_mjs__WEBPACK_IMPORTED_MODULE_16__.extractEventInfo)(event).point);
+            }
             this.stopAnimation();
         };
         const onStart = (event, info) => {
@@ -7505,7 +10063,7 @@ class VisualElementDragControls {
             }
         };
         const { dragSnapToOrigin } = this.getProps();
-        this.panSession = new _pan_PanSession_mjs__WEBPACK_IMPORTED_MODULE_18__.PanSession(originEvent, {
+        this.panSession = new _pan_PanSession_mjs__WEBPACK_IMPORTED_MODULE_19__.PanSession(originEvent, {
             onSessionStart,
             onStart,
             onMove,
@@ -7515,7 +10073,7 @@ class VisualElementDragControls {
             transformPagePoint: this.visualElement.getTransformPagePoint(),
             dragSnapToOrigin,
             distanceThreshold,
-            contextWindow: (0,_utils_get_context_window_mjs__WEBPACK_IMPORTED_MODULE_16__.getContextWindow)(this.visualElement),
+            contextWindow: (0,_utils_get_context_window_mjs__WEBPACK_IMPORTED_MODULE_17__.getContextWindow)(this.visualElement),
             element: this.visualElement.current,
         });
     }
@@ -7572,7 +10130,7 @@ class VisualElementDragControls {
         let next = this.originPoint[axis] + offset[axis];
         // Apply constraints
         if (this.constraints && this.constraints[axis]) {
-            next = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__.applyConstraints)(next, this.constraints[axis], this.elastic[axis]);
+            next = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__.applyConstraints)(next, this.constraints[axis], this.elastic[axis]);
         }
         axisValue.set(next);
     }
@@ -7583,20 +10141,20 @@ class VisualElementDragControls {
             ? this.visualElement.projection.measure(false)
             : this.visualElement.projection?.layout;
         const prevConstraints = this.constraints;
-        if (dragConstraints && (0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_17__.isRefObject)(dragConstraints)) {
+        if (dragConstraints && (0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_18__.isRefObject)(dragConstraints)) {
             if (!this.constraints) {
                 this.constraints = this.resolveRefConstraints();
             }
         }
         else {
             if (dragConstraints && layout) {
-                this.constraints = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__.calcRelativeConstraints)(layout.layoutBox, dragConstraints);
+                this.constraints = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__.calcRelativeConstraints)(layout.layoutBox, dragConstraints);
             }
             else {
                 this.constraints = false;
             }
         }
-        this.elastic = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__.resolveDragElastic)(dragElastic);
+        this.elastic = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__.resolveDragElastic)(dragElastic);
         /**
          * If we're outputting to external MotionValues, we want to rebase the measured constraints
          * from viewport-relative to component-relative. This only applies to relative (non-ref)
@@ -7604,21 +10162,21 @@ class VisualElementDragControls {
          * correct coordinate space for the motion value transform offset.
          */
         if (prevConstraints !== this.constraints &&
-            !(0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_17__.isRefObject)(dragConstraints) &&
+            !(0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_18__.isRefObject)(dragConstraints) &&
             layout &&
             this.constraints &&
             !this.hasMutatedConstraints) {
             (0,motion_dom__WEBPACK_IMPORTED_MODULE_10__.eachAxis)((axis) => {
                 if (this.constraints !== false &&
                     this.getAxisMotionValue(axis)) {
-                    this.constraints[axis] = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__.rebaseAxisConstraints)(layout.layoutBox[axis], this.constraints[axis]);
+                    this.constraints[axis] = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__.rebaseAxisConstraints)(layout.layoutBox[axis], this.constraints[axis]);
                 }
             });
         }
     }
     resolveRefConstraints() {
         const { dragConstraints: constraints, onMeasureDragConstraints } = this.getProps();
-        if (!constraints || !(0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_17__.isRefObject)(constraints))
+        if (!constraints || !(0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_18__.isRefObject)(constraints))
             return false;
         const constraintsElement = constraints.current;
         (0,motion_utils__WEBPACK_IMPORTED_MODULE_14__.invariant)(constraintsElement !== null, "If `dragConstraints` is set as a React ref, that ref must be passed to another component's `ref` prop.", "drag-constraints-ref");
@@ -7641,7 +10199,7 @@ class VisualElementDragControls {
             projection.root.updateScroll();
         }
         const constraintsBox = (0,motion_dom__WEBPACK_IMPORTED_MODULE_11__.measurePageBox)(constraintsElement, projection.root, this.visualElement.getTransformPagePoint());
-        let measuredConstraints = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__.calcViewportConstraints)(projection.layout.layoutBox, constraintsBox);
+        let measuredConstraints = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__.calcViewportConstraints)(projection.layout.layoutBox, constraintsBox);
         /**
          * If there's an onMeasureDragConstraints listener we call it and
          * if different constraints are returned, set constraints to that
@@ -7715,21 +10273,25 @@ class VisualElementDragControls {
             ? externalMotionValue
             : this.visualElement.getValue(axis, this.visualElement.latestValues[axis] ?? 0);
     }
-    /**
-     * Measure the live box - projection.layout may or may not include the
-     * drag transform, depending on when it was measured.
-     */
-    snapToCursor({ clientX, clientY }) {
-        const { drag } = this.getProps();
-        const point = { x: clientX, y: clientY };
-        const cursor = this.visualElement.getTransformPagePoint()?.(point) || point;
-        const box = this.visualElement.measureViewportBox();
-        (0,motion_dom__WEBPACK_IMPORTED_MODULE_10__.eachAxis)((axis) => {
+    snapToCursor(point) {
+        ;(0,motion_dom__WEBPACK_IMPORTED_MODULE_10__.eachAxis)((axis) => {
+            const { drag } = this.getProps();
+            // If we're not dragging this axis, do an early return.
             if (!shouldDrag(axis, drag, this.currentDirection))
                 return;
+            const { projection } = this.visualElement;
             const axisValue = this.getAxisMotionValue(axis);
-            const { min, max } = box[axis];
-            axisValue.set((axisValue.get() || 0) + cursor[axis] - (0,motion_dom__WEBPACK_IMPORTED_MODULE_4__.mixNumber)(min, max, 0.5));
+            if (projection && projection.layout) {
+                const { min, max } = projection.layout.layoutBox[axis];
+                /**
+                 * The layout measurement includes the current transform value,
+                 * so we need to add it back to get the correct snap position.
+                 * This fixes an issue where elements with initial coordinates
+                 * would snap to the wrong position on the first drag.
+                 */
+                const current = axisValue.get() || 0;
+                axisValue.set(point[axis] - (0,motion_dom__WEBPACK_IMPORTED_MODULE_4__.mixNumber)(min, max, 0.5) + current);
+            }
         });
     }
     /**
@@ -7742,7 +10304,7 @@ class VisualElementDragControls {
             return;
         const { drag, dragConstraints } = this.getProps();
         const { projection } = this.visualElement;
-        if (!(0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_17__.isRefObject)(dragConstraints) || !projection || !this.constraints)
+        if (!(0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_18__.isRefObject)(dragConstraints) || !projection || !this.constraints)
             return;
         /**
          * Stop current animations as there can be visual glitching if we try to do
@@ -7753,11 +10315,13 @@ class VisualElementDragControls {
          * Record the relative position of the dragged element relative to the
          * constraints box and save as a progress value.
          */
-        const constraints = this.constraints;
         const boxProgress = { x: 0, y: 0 };
         (0,motion_dom__WEBPACK_IMPORTED_MODULE_10__.eachAxis)((axis) => {
-            const latest = this.getAxisMotionValue(axis).get();
-            boxProgress[axis] = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__.calcOrigin)({ min: latest, max: latest }, constraints[axis]);
+            const axisValue = this.getAxisMotionValue(axis);
+            if (axisValue && this.constraints !== false) {
+                const latest = axisValue.get();
+                boxProgress[axis] = (0,_utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__.calcOrigin)({ min: latest, max: latest }, this.constraints[axis]);
+            }
         });
         /**
          * Update the layout of this element and resolve the latest drag constraints
@@ -7779,16 +10343,12 @@ class VisualElementDragControls {
          * within the new constraints.
          */
         (0,motion_dom__WEBPACK_IMPORTED_MODULE_10__.eachAxis)((axis) => {
-            const axisValue = this.getAxisMotionValue(axis);
-            /**
-             * An element resting at its origin has no offset to preserve,
-             * and re-projecting 0 into the new constraints would move it.
-             */
-            if (!shouldDrag(axis, drag, null) || !axisValue.get())
+            if (!shouldDrag(axis, drag, null))
                 return;
             /**
              * Calculate a new transform based on the previous box progress
              */
+            const axisValue = this.getAxisMotionValue(axis);
             const { min, max } = this.constraints[axis];
             axisValue.set((0,motion_dom__WEBPACK_IMPORTED_MODULE_4__.mixNumber)(min, max, boxProgress[axis]));
         });
@@ -7832,7 +10392,7 @@ class VisualElementDragControls {
         let stopResizeObservers;
         const measureDragConstraints = () => {
             const { dragConstraints } = this.getProps();
-            if ((0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_17__.isRefObject)(dragConstraints) && dragConstraints.current) {
+            if ((0,_utils_is_ref_object_mjs__WEBPACK_IMPORTED_MODULE_18__.isRefObject)(dragConstraints) && dragConstraints.current) {
                 this.constraints = this.resolveRefConstraints();
                 if (!stopResizeObservers) {
                     stopResizeObservers = startResizeObservers(element, dragConstraints.current, () => this.scalePositionWithinConstraints());
@@ -7877,7 +10437,7 @@ class VisualElementDragControls {
     }
     getProps() {
         const props = this.visualElement.getProps();
-        const { drag = false, dragDirectionLock = false, dragPropagation = false, dragConstraints = false, dragElastic = _utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_19__.defaultElastic, dragMomentum = true, } = props;
+        const { drag = false, dragDirectionLock = false, dragPropagation = false, dragConstraints = false, dragElastic = _utils_constraints_mjs__WEBPACK_IMPORTED_MODULE_20__.defaultElastic, dragMomentum = true, } = props;
         return {
             ...props,
             drag,
@@ -8003,6 +10563,139 @@ class DragGesture extends motion_dom__WEBPACK_IMPORTED_MODULE_0__.Feature {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/use-drag-controls.mjs"
+/*!****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/use-drag-controls.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DragControls: () => (/* binding */ DragControls),
+/* harmony export */   useDragControls: () => (/* binding */ useDragControls)
+/* harmony export */ });
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+
+
+/**
+ * Can manually trigger a drag gesture on one or more `drag`-enabled `motion` components.
+ *
+ * ```jsx
+ * const dragControls = useDragControls()
+ *
+ * function startDrag(event) {
+ *   dragControls.start(event, { snapToCursor: true })
+ * }
+ *
+ * return (
+ *   <>
+ *     <div onPointerDown={startDrag} />
+ *     <motion.div drag="x" dragControls={dragControls} />
+ *   </>
+ * )
+ * ```
+ *
+ * @public
+ */
+class DragControls {
+    constructor() {
+        this.componentControls = new Set();
+    }
+    /**
+     * Subscribe a component's internal `VisualElementDragControls` to the user-facing API.
+     *
+     * @internal
+     */
+    subscribe(controls) {
+        this.componentControls.add(controls);
+        return () => this.componentControls.delete(controls);
+    }
+    /**
+     * Start a drag gesture on every `motion` component that has this set of drag controls
+     * passed into it via the `dragControls` prop.
+     *
+     * ```jsx
+     * dragControls.start(e, {
+     *   snapToCursor: true
+     * })
+     * ```
+     *
+     * @param event - PointerEvent
+     * @param options - Options
+     *
+     * @public
+     */
+    start(event, options) {
+        this.componentControls.forEach((controls) => {
+            controls.start(event.nativeEvent || event, options);
+        });
+    }
+    /**
+     * Cancels a drag gesture.
+     *
+     * ```jsx
+     * dragControls.cancel()
+     * ```
+     *
+     * @public
+     */
+    cancel() {
+        this.componentControls.forEach((controls) => {
+            controls.cancel();
+        });
+    }
+    /**
+     * Stops a drag gesture.
+     *
+     * ```jsx
+     * dragControls.stop()
+     * ```
+     *
+     * @public
+     */
+    stop() {
+        this.componentControls.forEach((controls) => {
+            controls.stop();
+        });
+    }
+}
+const createDragControls = () => new DragControls();
+/**
+ * Usually, dragging is initiated by pressing down on a `motion` component with a `drag` prop
+ * and moving it. For some use-cases, for instance clicking at an arbitrary point on a video scrubber, we
+ * might want to initiate that dragging from a different component than the draggable one.
+ *
+ * By creating a `dragControls` using the `useDragControls` hook, we can pass this into
+ * the draggable component's `dragControls` prop. It exposes a `start` method
+ * that can start dragging from pointer events on other components.
+ *
+ * ```jsx
+ * const dragControls = useDragControls()
+ *
+ * function startDrag(event) {
+ *   dragControls.start(event, { snapToCursor: true })
+ * }
+ *
+ * return (
+ *   <>
+ *     <div onPointerDown={startDrag} />
+ *     <motion.div drag="x" dragControls={dragControls} />
+ *   </>
+ * )
+ * ```
+ *
+ * @public
+ */
+function useDragControls() {
+    return (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__.useConstant)(createDragControls);
+}
+
+
+//# sourceMappingURL=use-drag-controls.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/utils/constraints.mjs"
 /*!****************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/utils/constraints.mjs ***!
@@ -8098,7 +10791,7 @@ function calcViewportConstraints(layoutBox, constraintsBox) {
 }
 /**
  * Calculate a transform origin relative to the source axis, between 0-1, that results
- * in an aesthetically pleasing scale/transform needed to project from source to target.
+ * in an asthetically pleasing scale/transform needed to project from source to target.
  */
 function calcOrigin(source, target) {
     let origin = 0.5;
@@ -8274,15 +10967,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   PanSession: () => (/* binding */ PanSession)
 /* harmony export */ });
-/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
-/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs");
-/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
-/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/pipe.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/time-conversion.mjs");
-/* harmony import */ var _events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../events/add-pointer-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/add-pointer-event.mjs");
-/* harmony import */ var _events_event_info_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../events/event-info.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/event-info.mjs");
-/* harmony import */ var _utils_distance_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../utils/distance.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/distance.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/pipe.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/time-conversion.mjs");
+/* harmony import */ var _events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../events/add-pointer-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/add-pointer-event.mjs");
+/* harmony import */ var _events_event_info_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../events/event-info.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/event-info.mjs");
+/* harmony import */ var _utils_distance_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/distance.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/distance.mjs");
 
 
 
@@ -8340,7 +11031,6 @@ class PanSession {
         this.updatePoint = () => {
             if (!(this.lastMoveEvent && this.lastMoveEventInfo))
                 return;
-            this.hasPendingMove = false;
             // Re-transform raw point through current transformPagePoint so
             // animated parent transforms (e.g. rotation) are picked up each frame
             if (this.lastRawMoveEventInfo) {
@@ -8351,11 +11041,12 @@ class PanSession {
             // Only start panning if the offset is larger than 3 pixels. If we make it
             // any larger than this we'll want to reset the pointer history
             // on the first update to avoid visual snapping to the cursor.
-            const isDistancePastThreshold = (0,_utils_distance_mjs__WEBPACK_IMPORTED_MODULE_8__.distance2D)(info.offset, { x: 0, y: 0 }) >= this.distanceThreshold;
+            const isDistancePastThreshold = (0,_utils_distance_mjs__WEBPACK_IMPORTED_MODULE_6__.distance2D)(info.offset, { x: 0, y: 0 }) >= this.distanceThreshold;
             if (!isPanStarted && !isDistancePastThreshold)
                 return;
             const { point } = info;
-            this.history.push({ ...point, timestamp: motion_dom__WEBPACK_IMPORTED_MODULE_0__.time.now() });
+            const { timestamp } = motion_dom__WEBPACK_IMPORTED_MODULE_1__.frameData;
+            this.history.push({ ...point, timestamp });
             const { onStart, onMove } = this.handlers;
             if (!isPanStarted) {
                 onStart && onStart(this.lastMoveEvent, info);
@@ -8367,14 +11058,10 @@ class PanSession {
             this.lastMoveEvent = event;
             this.lastRawMoveEventInfo = info;
             this.lastMoveEventInfo = transformPoint(info, this.transformPagePoint);
-            this.hasPendingMove = true;
             // Throttle mouse move event to once per frame
-            motion_dom__WEBPACK_IMPORTED_MODULE_2__.frame.update(this.updatePoint, true);
+            motion_dom__WEBPACK_IMPORTED_MODULE_1__.frame.update(this.updatePoint, true);
         };
         this.handlePointerUp = (event, info) => {
-            // Browsers flush a coalesced pointermove immediately before
-            // pointerup, so the final move can still be waiting for a frame.
-            this.hasPendingMove && this.updatePoint();
             this.end();
             const { onEnd, onSessionEnd, resumeAnimation } = this.handlers;
             // Resume animation if dragSnapToOrigin is set OR if no drag started (user just clicked)
@@ -8393,17 +11080,17 @@ class PanSession {
             onSessionEnd && onSessionEnd(event, panInfo);
         };
         // If we have more than one touch, don't start detecting this gesture
-        if (!(0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.isPrimaryPointer)(event))
+        if (!(0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.isPrimaryPointer)(event))
             return;
         this.dragSnapToOrigin = dragSnapToOrigin;
         this.handlers = handlers;
         this.transformPagePoint = transformPagePoint;
         this.distanceThreshold = distanceThreshold;
         this.contextWindow = contextWindow || window;
-        const info = (0,_events_event_info_mjs__WEBPACK_IMPORTED_MODULE_7__.extractEventInfo)(event);
+        const info = (0,_events_event_info_mjs__WEBPACK_IMPORTED_MODULE_5__.extractEventInfo)(event);
         const initialInfo = transformPoint(info, this.transformPagePoint);
         const { point } = initialInfo;
-        const { timestamp } = motion_dom__WEBPACK_IMPORTED_MODULE_3__.frameData;
+        const { timestamp } = motion_dom__WEBPACK_IMPORTED_MODULE_1__.frameData;
         this.history = [{ ...point, timestamp }];
         const { onSessionStart } = handlers;
         onSessionStart &&
@@ -8412,7 +11099,7 @@ class PanSession {
         // stopPropagation() (e.g. in its own pointerup handler) can't
         // prevent the gesture from ending. See #2794.
         const eventOptions = { passive: true, capture: true };
-        this.removeListeners = (0,motion_utils__WEBPACK_IMPORTED_MODULE_4__.pipe)((0,_events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_6__.addPointerEvent)(this.contextWindow, "pointermove", this.handlePointerMove, eventOptions), (0,_events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_6__.addPointerEvent)(this.contextWindow, "pointerup", this.handlePointerUp, eventOptions), (0,_events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_6__.addPointerEvent)(this.contextWindow, "pointercancel", this.handlePointerUp, eventOptions));
+        this.removeListeners = (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.pipe)((0,_events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_4__.addPointerEvent)(this.contextWindow, "pointermove", this.handlePointerMove, eventOptions), (0,_events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_4__.addPointerEvent)(this.contextWindow, "pointerup", this.handlePointerUp, eventOptions), (0,_events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_4__.addPointerEvent)(this.contextWindow, "pointercancel", this.handlePointerUp, eventOptions));
         // Start scroll tracking if element provided
         if (element) {
             this.startScrollTracking(element);
@@ -8488,7 +11175,7 @@ class PanSession {
             }
         }
         this.scrollPositions.set(target, current);
-        motion_dom__WEBPACK_IMPORTED_MODULE_2__.frame.update(this.updatePoint, true);
+        motion_dom__WEBPACK_IMPORTED_MODULE_1__.frame.update(this.updatePoint, true);
     }
     updateHandlers(handlers) {
         this.handlers = handlers;
@@ -8497,7 +11184,7 @@ class PanSession {
         this.removeListeners && this.removeListeners();
         this.removeScrollListeners && this.removeScrollListeners();
         this.scrollPositions.clear();
-        (0,motion_dom__WEBPACK_IMPORTED_MODULE_2__.cancelFrame)(this.updatePoint);
+        (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.cancelFrame)(this.updatePoint);
     }
 }
 function transformPoint(info, transformPagePoint) {
@@ -8530,7 +11217,7 @@ function getVelocity(history, timeDelta) {
     while (i >= 0) {
         timestampedPoint = history[i];
         if (lastPoint.timestamp - timestampedPoint.timestamp >
-            (0,motion_utils__WEBPACK_IMPORTED_MODULE_5__.secondsToMilliseconds)(timeDelta)) {
+            (0,motion_utils__WEBPACK_IMPORTED_MODULE_3__.secondsToMilliseconds)(timeDelta)) {
             break;
         }
         i--;
@@ -8548,16 +11235,16 @@ function getVelocity(history, timeDelta) {
     if (timestampedPoint === history[0] &&
         history.length > 2 &&
         lastPoint.timestamp - timestampedPoint.timestamp >
-            (0,motion_utils__WEBPACK_IMPORTED_MODULE_5__.secondsToMilliseconds)(timeDelta) * 2) {
+            (0,motion_utils__WEBPACK_IMPORTED_MODULE_3__.secondsToMilliseconds)(timeDelta) * 2) {
         timestampedPoint = history[1];
     }
-    const seconds = (0,motion_utils__WEBPACK_IMPORTED_MODULE_5__.millisecondsToSeconds)(lastPoint.timestamp - timestampedPoint.timestamp);
-    if (seconds === 0) {
+    const time = (0,motion_utils__WEBPACK_IMPORTED_MODULE_3__.millisecondsToSeconds)(lastPoint.timestamp - timestampedPoint.timestamp);
+    if (time === 0) {
         return { x: 0, y: 0 };
     }
     const currentVelocity = {
-        x: (lastPoint.x - timestampedPoint.x) / seconds,
-        y: (lastPoint.y - timestampedPoint.y) / seconds,
+        x: (lastPoint.x - timestampedPoint.x) / time,
+        y: (lastPoint.y - timestampedPoint.y) / time,
     };
     if (currentVelocity.x === Infinity) {
         currentVelocity.x = 0;
@@ -8707,16 +11394,476 @@ class PressGesture extends motion_dom__WEBPACK_IMPORTED_MODULE_1__.Feature {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AnimatePresence: () => (/* reexport safe */ _components_AnimatePresence_index_mjs__WEBPACK_IMPORTED_MODULE_0__.AnimatePresence),
-/* harmony export */   m: () => (/* reexport safe */ _render_components_m_proxy_mjs__WEBPACK_IMPORTED_MODULE_1__.m),
-/* harmony export */   motion: () => (/* reexport safe */ _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_2__.motion),
-/* harmony export */   useMotionValueEvent: () => (/* reexport safe */ _utils_use_motion_value_event_mjs__WEBPACK_IMPORTED_MODULE_3__.useMotionValueEvent),
-/* harmony export */   useScroll: () => (/* reexport safe */ _value_use_scroll_mjs__WEBPACK_IMPORTED_MODULE_4__.useScroll)
+/* harmony export */   AnimateSharedLayout: () => (/* reexport safe */ _components_AnimateSharedLayout_mjs__WEBPACK_IMPORTED_MODULE_77__.AnimateSharedLayout),
+/* harmony export */   AsyncMotionValueAnimation: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.AsyncMotionValueAnimation),
+/* harmony export */   DOMKeyframesResolver: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.DOMKeyframesResolver),
+/* harmony export */   DOMVisualElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.DOMVisualElement),
+/* harmony export */   DeprecatedLayoutGroupContext: () => (/* reexport safe */ _context_DeprecatedLayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_78__.DeprecatedLayoutGroupContext),
+/* harmony export */   DocumentProjectionNode: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.DocumentProjectionNode),
+/* harmony export */   DragControls: () => (/* reexport safe */ _gestures_drag_use_drag_controls_mjs__WEBPACK_IMPORTED_MODULE_57__.DragControls),
+/* harmony export */   Feature: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.Feature),
+/* harmony export */   FlatTree: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.FlatTree),
+/* harmony export */   GroupAnimation: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.GroupAnimation),
+/* harmony export */   GroupAnimationWithThen: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.GroupAnimationWithThen),
+/* harmony export */   HTMLProjectionNode: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.HTMLProjectionNode),
+/* harmony export */   HTMLVisualElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.HTMLVisualElement),
+/* harmony export */   JSAnimation: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.JSAnimation),
+/* harmony export */   KeyframeResolver: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.KeyframeResolver),
+/* harmony export */   LayoutAnimationBuilder: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.LayoutAnimationBuilder),
+/* harmony export */   LayoutGroup: () => (/* reexport safe */ _components_LayoutGroup_index_mjs__WEBPACK_IMPORTED_MODULE_3__.LayoutGroup),
+/* harmony export */   LayoutGroupContext: () => (/* reexport safe */ _context_LayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_71__.LayoutGroupContext),
+/* harmony export */   LazyMotion: () => (/* reexport safe */ _components_LazyMotion_index_mjs__WEBPACK_IMPORTED_MODULE_4__.LazyMotion),
+/* harmony export */   MotionConfig: () => (/* reexport safe */ _components_MotionConfig_index_mjs__WEBPACK_IMPORTED_MODULE_5__.MotionConfig),
+/* harmony export */   MotionConfigContext: () => (/* reexport safe */ _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_72__.MotionConfigContext),
+/* harmony export */   MotionContext: () => (/* reexport safe */ _context_MotionContext_index_mjs__WEBPACK_IMPORTED_MODULE_73__.MotionContext),
+/* harmony export */   MotionGlobalConfig: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_49__.MotionGlobalConfig),
+/* harmony export */   MotionValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.MotionValue),
+/* harmony export */   NativeAnimation: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.NativeAnimation),
+/* harmony export */   NativeAnimationExtended: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.NativeAnimationExtended),
+/* harmony export */   NativeAnimationWrapper: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.NativeAnimationWrapper),
+/* harmony export */   NodeStack: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.NodeStack),
+/* harmony export */   ObjectVisualElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.ObjectVisualElement),
+/* harmony export */   PopChild: () => (/* reexport safe */ _components_AnimatePresence_PopChild_mjs__WEBPACK_IMPORTED_MODULE_1__.PopChild),
+/* harmony export */   PresenceChild: () => (/* reexport safe */ _components_AnimatePresence_PresenceChild_mjs__WEBPACK_IMPORTED_MODULE_2__.PresenceChild),
+/* harmony export */   PresenceContext: () => (/* reexport safe */ _context_PresenceContext_mjs__WEBPACK_IMPORTED_MODULE_74__.PresenceContext),
+/* harmony export */   Reorder: () => (/* reexport module object */ _components_Reorder_namespace_mjs__WEBPACK_IMPORTED_MODULE_80__),
+/* harmony export */   SVGVisualElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.SVGVisualElement),
+/* harmony export */   SubscriptionManager: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.SubscriptionManager),
+/* harmony export */   SwitchLayoutGroupContext: () => (/* reexport safe */ _context_SwitchLayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_75__.SwitchLayoutGroupContext),
+/* harmony export */   ViewTransitionBuilder: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.ViewTransitionBuilder),
+/* harmony export */   VisualElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_17__.VisualElement),
+/* harmony export */   WillChangeMotionValue: () => (/* reexport safe */ _value_use_will_change_WillChangeMotionValue_mjs__WEBPACK_IMPORTED_MODULE_45__.WillChangeMotionValue),
+/* harmony export */   acceleratedValues: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.acceleratedValues),
+/* harmony export */   addAttrValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.addAttrValue),
+/* harmony export */   addDomEvent: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.addDomEvent),
+/* harmony export */   addPointerEvent: () => (/* reexport safe */ _events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_8__.addPointerEvent),
+/* harmony export */   addPointerInfo: () => (/* reexport safe */ _events_event_info_mjs__WEBPACK_IMPORTED_MODULE_9__.addPointerInfo),
+/* harmony export */   addScaleCorrector: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_23__.addScaleCorrector),
+/* harmony export */   addStyleValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.addStyleValue),
+/* harmony export */   addUniqueItem: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.addUniqueItem),
+/* harmony export */   addValueToWillChange: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.addValueToWillChange),
+/* harmony export */   alpha: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.alpha),
+/* harmony export */   analyseComplexValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.analyseComplexValue),
+/* harmony export */   animate: () => (/* reexport safe */ _animation_animate_index_mjs__WEBPACK_IMPORTED_MODULE_81__.animate),
+/* harmony export */   animateMini: () => (/* reexport safe */ _animation_animators_waapi_animate_style_mjs__WEBPACK_IMPORTED_MODULE_82__.animateMini),
+/* harmony export */   animateMotionValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.animateMotionValue),
+/* harmony export */   animateSingleValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.animateSingleValue),
+/* harmony export */   animateTarget: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.animateTarget),
+/* harmony export */   animateValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.animateValue),
+/* harmony export */   animateVariant: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.animateVariant),
+/* harmony export */   animateView: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.animateView),
+/* harmony export */   animateVisualElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_14__.animateVisualElement),
+/* harmony export */   animationControls: () => (/* reexport safe */ _animation_hooks_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_50__.animationControls),
+/* harmony export */   animationMapKey: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.animationMapKey),
+/* harmony export */   animations: () => (/* reexport safe */ _motion_features_animations_mjs__WEBPACK_IMPORTED_MODULE_10__.animations),
+/* harmony export */   anticipate: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.anticipate),
+/* harmony export */   applyAxisDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.applyAxisDelta),
+/* harmony export */   applyBoxDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.applyBoxDelta),
+/* harmony export */   applyGeneratorOptions: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.applyGeneratorOptions),
+/* harmony export */   applyPointDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.applyPointDelta),
+/* harmony export */   applyPxDefaults: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.applyPxDefaults),
+/* harmony export */   applyTreeDeltas: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.applyTreeDeltas),
+/* harmony export */   arc: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_13__.arc),
+/* harmony export */   aspectRatio: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.aspectRatio),
+/* harmony export */   attachFollow: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.attachFollow),
+/* harmony export */   attachSpring: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.attachSpring),
+/* harmony export */   attrEffect: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.attrEffect),
+/* harmony export */   axisDeltaEquals: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.axisDeltaEquals),
+/* harmony export */   axisEquals: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.axisEquals),
+/* harmony export */   axisEqualsRounded: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.axisEqualsRounded),
+/* harmony export */   backIn: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.backIn),
+/* harmony export */   backInOut: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.backInOut),
+/* harmony export */   backOut: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.backOut),
+/* harmony export */   boxEquals: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.boxEquals),
+/* harmony export */   boxEqualsRounded: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.boxEqualsRounded),
+/* harmony export */   buildHTMLStyles: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.buildHTMLStyles),
+/* harmony export */   buildProjectionTransform: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.buildProjectionTransform),
+/* harmony export */   buildSVGAttrs: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.buildSVGAttrs),
+/* harmony export */   buildSVGPath: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.buildSVGPath),
+/* harmony export */   buildTransform: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_22__.buildTransform),
+/* harmony export */   calcAxisDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcAxisDelta),
+/* harmony export */   calcBoxDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcBoxDelta),
+/* harmony export */   calcChildStagger: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcChildStagger),
+/* harmony export */   calcGeneratorDuration: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcGeneratorDuration),
+/* harmony export */   calcLength: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_18__.calcLength),
+/* harmony export */   calcRelativeAxis: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcRelativeAxis),
+/* harmony export */   calcRelativeAxisPosition: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcRelativeAxisPosition),
+/* harmony export */   calcRelativeBox: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcRelativeBox),
+/* harmony export */   calcRelativePosition: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.calcRelativePosition),
+/* harmony export */   camelCaseAttributes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.camelCaseAttributes),
+/* harmony export */   camelToDash: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.camelToDash),
+/* harmony export */   cancelFrame: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.cancelFrame),
+/* harmony export */   cancelMicrotask: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.cancelMicrotask),
+/* harmony export */   cancelSync: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.cancelSync),
+/* harmony export */   checkVariantsDidChange: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.checkVariantsDidChange),
+/* harmony export */   circIn: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.circIn),
+/* harmony export */   circInOut: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.circInOut),
+/* harmony export */   circOut: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.circOut),
+/* harmony export */   clamp: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.clamp),
+/* harmony export */   cleanDirtyNodes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.cleanDirtyNodes),
+/* harmony export */   collectMotionValues: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.collectMotionValues),
+/* harmony export */   color: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.color),
+/* harmony export */   compareByDepth: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.compareByDepth),
+/* harmony export */   complex: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.complex),
+/* harmony export */   containsCSSVariable: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.containsCSSVariable),
+/* harmony export */   convertBoundingBoxToBox: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.convertBoundingBoxToBox),
+/* harmony export */   convertBoxToBoundingBox: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.convertBoxToBoundingBox),
+/* harmony export */   convertOffsetToTimes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.convertOffsetToTimes),
+/* harmony export */   copyAxisDeltaInto: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.copyAxisDeltaInto),
+/* harmony export */   copyAxisInto: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.copyAxisInto),
+/* harmony export */   copyBoxInto: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.copyBoxInto),
+/* harmony export */   correctBorderRadius: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.correctBorderRadius),
+/* harmony export */   correctBoxShadow: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.correctBoxShadow),
+/* harmony export */   correctParentTransform: () => (/* reexport safe */ _utils_transform_rotated_parent_mjs__WEBPACK_IMPORTED_MODULE_69__.correctParentTransform),
+/* harmony export */   createAnimationState: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.createAnimationState),
+/* harmony export */   createAxis: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.createAxis),
+/* harmony export */   createAxisDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.createAxisDelta),
+/* harmony export */   createBox: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_19__.createBox),
+/* harmony export */   createDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.createDelta),
+/* harmony export */   createGeneratorEasing: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.createGeneratorEasing),
+/* harmony export */   createProjectionNode: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.createProjectionNode),
+/* harmony export */   createRenderBatcher: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.createRenderBatcher),
+/* harmony export */   createScopedAnimate: () => (/* reexport safe */ _animation_animate_index_mjs__WEBPACK_IMPORTED_MODULE_81__.createScopedAnimate),
+/* harmony export */   cubicBezier: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.cubicBezier),
+/* harmony export */   cubicBezierAsString: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.cubicBezierAsString),
+/* harmony export */   defaultEasing: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.defaultEasing),
+/* harmony export */   defaultOffset: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.defaultOffset),
+/* harmony export */   defaultTransformValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.defaultTransformValue),
+/* harmony export */   defaultValueTypes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.defaultValueTypes),
+/* harmony export */   degrees: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.degrees),
+/* harmony export */   delay: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_20__.delay),
+/* harmony export */   delayInSeconds: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.delayInSeconds),
+/* harmony export */   dimensionValueTypes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.dimensionValueTypes),
+/* harmony export */   disableInstantTransitions: () => (/* reexport safe */ _utils_use_instant_transition_mjs__WEBPACK_IMPORTED_MODULE_66__.disableInstantTransitions),
+/* harmony export */   distance: () => (/* reexport safe */ _utils_distance_mjs__WEBPACK_IMPORTED_MODULE_83__.distance),
+/* harmony export */   distance2D: () => (/* reexport safe */ _utils_distance_mjs__WEBPACK_IMPORTED_MODULE_83__.distance2D),
+/* harmony export */   domAnimation: () => (/* reexport safe */ _render_dom_features_animation_mjs__WEBPACK_IMPORTED_MODULE_30__.domAnimation),
+/* harmony export */   domMax: () => (/* reexport safe */ _render_dom_features_max_mjs__WEBPACK_IMPORTED_MODULE_31__.domMax),
+/* harmony export */   domMin: () => (/* reexport safe */ _render_dom_features_min_mjs__WEBPACK_IMPORTED_MODULE_32__.domMin),
+/* harmony export */   eachAxis: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.eachAxis),
+/* harmony export */   easeIn: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.easeIn),
+/* harmony export */   easeInOut: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.easeInOut),
+/* harmony export */   easeOut: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.easeOut),
+/* harmony export */   easingDefinitionToFunction: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.easingDefinitionToFunction),
+/* harmony export */   fillOffset: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.fillOffset),
+/* harmony export */   fillWildcards: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.fillWildcards),
+/* harmony export */   filterProps: () => (/* reexport safe */ _render_dom_utils_filter_props_mjs__WEBPACK_IMPORTED_MODULE_24__.filterProps),
+/* harmony export */   findDimensionValueType: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.findDimensionValueType),
+/* harmony export */   findValueType: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.findValueType),
+/* harmony export */   flushKeyframeResolvers: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.flushKeyframeResolvers),
+/* harmony export */   followValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.followValue),
+/* harmony export */   frame: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.frame),
+/* harmony export */   frameData: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.frameData),
+/* harmony export */   frameSteps: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.frameSteps),
+/* harmony export */   generateLinearEasing: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.generateLinearEasing),
+/* harmony export */   getAnimatableNone: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getAnimatableNone),
+/* harmony export */   getAnimationMap: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getAnimationMap),
+/* harmony export */   getComputedStyle: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getComputedStyle),
+/* harmony export */   getDefaultTransition: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getDefaultTransition),
+/* harmony export */   getDefaultValueType: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getDefaultValueType),
+/* harmony export */   getEasingForSegment: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.getEasingForSegment),
+/* harmony export */   getFeatureDefinitions: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getFeatureDefinitions),
+/* harmony export */   getFinalKeyframe: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getFinalKeyframe),
+/* harmony export */   getMixer: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getMixer),
+/* harmony export */   getOptimisedAppearId: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getOptimisedAppearId),
+/* harmony export */   getOriginIndex: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getOriginIndex),
+/* harmony export */   getValueAsType: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getValueAsType),
+/* harmony export */   getValueTransition: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getValueTransition),
+/* harmony export */   getVariableValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getVariableValue),
+/* harmony export */   getVariantContext: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getVariantContext),
+/* harmony export */   getViewAnimationLayerInfo: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getViewAnimationLayerInfo),
+/* harmony export */   getViewAnimations: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.getViewAnimations),
+/* harmony export */   globalProjectionState: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.globalProjectionState),
+/* harmony export */   has2DTranslate: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.has2DTranslate),
+/* harmony export */   hasReducedMotionListener: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.hasReducedMotionListener),
+/* harmony export */   hasScale: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.hasScale),
+/* harmony export */   hasTransform: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.hasTransform),
+/* harmony export */   hasWarned: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.hasWarned),
+/* harmony export */   hex: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.hex),
+/* harmony export */   hover: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.hover),
+/* harmony export */   hsla: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.hsla),
+/* harmony export */   hslaToRgba: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.hslaToRgba),
+/* harmony export */   inView: () => (/* reexport safe */ _render_dom_viewport_index_mjs__WEBPACK_IMPORTED_MODULE_84__.inView),
+/* harmony export */   inertia: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.inertia),
+/* harmony export */   initPrefersReducedMotion: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.initPrefersReducedMotion),
+/* harmony export */   interpolate: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.interpolate),
+/* harmony export */   invariant: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.invariant),
+/* harmony export */   invisibleValues: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.invisibleValues),
+/* harmony export */   isAnimationControls: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isAnimationControls),
+/* harmony export */   isBezierDefinition: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.isBezierDefinition),
+/* harmony export */   isBrowser: () => (/* reexport safe */ _utils_is_browser_mjs__WEBPACK_IMPORTED_MODULE_25__.isBrowser),
+/* harmony export */   isCSSVariableName: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isCSSVariableName),
+/* harmony export */   isCSSVariableToken: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isCSSVariableToken),
+/* harmony export */   isControllingVariants: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isControllingVariants),
+/* harmony export */   isDeltaZero: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isDeltaZero),
+/* harmony export */   isDragActive: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isDragActive),
+/* harmony export */   isDragging: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isDragging),
+/* harmony export */   isEasingArray: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.isEasingArray),
+/* harmony export */   isElementKeyboardAccessible: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isElementKeyboardAccessible),
+/* harmony export */   isElementTextInput: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isElementTextInput),
+/* harmony export */   isForcedMotionValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isForcedMotionValue),
+/* harmony export */   isGenerator: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isGenerator),
+/* harmony export */   isHTMLElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isHTMLElement),
+/* harmony export */   isKeyframesTarget: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isKeyframesTarget),
+/* harmony export */   isMotionComponent: () => (/* reexport safe */ _motion_utils_is_motion_component_mjs__WEBPACK_IMPORTED_MODULE_58__.isMotionComponent),
+/* harmony export */   isMotionValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isMotionValue),
+/* harmony export */   isNear: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isNear),
+/* harmony export */   isNodeOrChild: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isNodeOrChild),
+/* harmony export */   isNumericalString: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.isNumericalString),
+/* harmony export */   isObject: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.isObject),
+/* harmony export */   isPrimaryPointer: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isPrimaryPointer),
+/* harmony export */   isSVGElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isSVGElement),
+/* harmony export */   isSVGSVGElement: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isSVGSVGElement),
+/* harmony export */   isSVGTag: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isSVGTag),
+/* harmony export */   isTransitionDefined: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isTransitionDefined),
+/* harmony export */   isValidMotionProp: () => (/* reexport safe */ _motion_utils_valid_prop_mjs__WEBPACK_IMPORTED_MODULE_60__.isValidMotionProp),
+/* harmony export */   isVariantLabel: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isVariantLabel),
+/* harmony export */   isVariantNode: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isVariantNode),
+/* harmony export */   isWaapiSupportedEasing: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isWaapiSupportedEasing),
+/* harmony export */   isWillChangeMotionValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.isWillChangeMotionValue),
+/* harmony export */   isZeroValueString: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.isZeroValueString),
+/* harmony export */   keyframes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.keyframes),
+/* harmony export */   m: () => (/* reexport safe */ _render_components_m_proxy_mjs__WEBPACK_IMPORTED_MODULE_6__.m),
+/* harmony export */   makeAnimationInstant: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.makeAnimationInstant),
+/* harmony export */   makeUseVisualState: () => (/* reexport safe */ _motion_utils_use_visual_state_mjs__WEBPACK_IMPORTED_MODULE_11__.makeUseVisualState),
+/* harmony export */   mapEasingToNativeEasing: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mapEasingToNativeEasing),
+/* harmony export */   mapValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mapValue),
+/* harmony export */   maxGeneratorDuration: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.maxGeneratorDuration),
+/* harmony export */   measurePageBox: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.measurePageBox),
+/* harmony export */   measureViewportBox: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.measureViewportBox),
+/* harmony export */   memo: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.memo),
+/* harmony export */   microtask: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.microtask),
+/* harmony export */   millisecondsToSeconds: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.millisecondsToSeconds),
+/* harmony export */   mirrorEasing: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.mirrorEasing),
+/* harmony export */   mix: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mix),
+/* harmony export */   mixArray: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixArray),
+/* harmony export */   mixColor: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixColor),
+/* harmony export */   mixComplex: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixComplex),
+/* harmony export */   mixImmediate: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixImmediate),
+/* harmony export */   mixLinearColor: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixLinearColor),
+/* harmony export */   mixNumber: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixNumber),
+/* harmony export */   mixObject: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixObject),
+/* harmony export */   mixValues: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixValues),
+/* harmony export */   mixVisibility: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.mixVisibility),
+/* harmony export */   motion: () => (/* reexport safe */ _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_7__.motion),
+/* harmony export */   motionValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.motionValue),
+/* harmony export */   moveItem: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.moveItem),
+/* harmony export */   nodeGroup: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.nodeGroup),
+/* harmony export */   noop: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.noop),
+/* harmony export */   number: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.number),
+/* harmony export */   numberValueTypes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.numberValueTypes),
+/* harmony export */   observeTimeline: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.observeTimeline),
+/* harmony export */   optimizedAppearDataAttribute: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_15__.optimizedAppearDataAttribute),
+/* harmony export */   optimizedAppearDataId: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.optimizedAppearDataId),
+/* harmony export */   parseAnimateLayoutArgs: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.parseAnimateLayoutArgs),
+/* harmony export */   parseCSSVariable: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.parseCSSVariable),
+/* harmony export */   parseValueFromTransform: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.parseValueFromTransform),
+/* harmony export */   percent: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.percent),
+/* harmony export */   pipe: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.pipe),
+/* harmony export */   pixelsToPercent: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.pixelsToPercent),
+/* harmony export */   positionalKeys: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.positionalKeys),
+/* harmony export */   prefersReducedMotion: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.prefersReducedMotion),
+/* harmony export */   press: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.press),
+/* harmony export */   progress: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.progress),
+/* harmony export */   progressPercentage: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.progressPercentage),
+/* harmony export */   propEffect: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.propEffect),
+/* harmony export */   propagateDirtyNodes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.propagateDirtyNodes),
+/* harmony export */   px: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.px),
+/* harmony export */   readTransformValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.readTransformValue),
+/* harmony export */   recordStats: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.recordStats),
+/* harmony export */   removeAxisDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.removeAxisDelta),
+/* harmony export */   removeAxisTransforms: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.removeAxisTransforms),
+/* harmony export */   removeBoxTransforms: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.removeBoxTransforms),
+/* harmony export */   removeItem: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.removeItem),
+/* harmony export */   removePointDelta: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.removePointDelta),
+/* harmony export */   renderHTML: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.renderHTML),
+/* harmony export */   renderSVG: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.renderSVG),
+/* harmony export */   resize: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.resize),
+/* harmony export */   resolveElements: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.resolveElements),
+/* harmony export */   resolveMotionValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_21__.resolveMotionValue),
+/* harmony export */   resolveTransition: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.resolveTransition),
+/* harmony export */   resolveVariant: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.resolveVariant),
+/* harmony export */   resolveVariantFromProps: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.resolveVariantFromProps),
+/* harmony export */   reverseEasing: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.reverseEasing),
+/* harmony export */   rgbUnit: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.rgbUnit),
+/* harmony export */   rgba: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.rgba),
+/* harmony export */   rootProjectionNode: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.rootProjectionNode),
+/* harmony export */   scale: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.scale),
+/* harmony export */   scaleCorrectors: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.scaleCorrectors),
+/* harmony export */   scalePoint: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.scalePoint),
+/* harmony export */   scrapeHTMLMotionValuesFromProps: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.scrapeHTMLMotionValuesFromProps),
+/* harmony export */   scrapeSVGMotionValuesFromProps: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.scrapeSVGMotionValuesFromProps),
+/* harmony export */   scroll: () => (/* reexport safe */ _render_dom_scroll_index_mjs__WEBPACK_IMPORTED_MODULE_85__.scroll),
+/* harmony export */   scrollInfo: () => (/* reexport safe */ _render_dom_scroll_track_mjs__WEBPACK_IMPORTED_MODULE_86__.scrollInfo),
+/* harmony export */   secondsToMilliseconds: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.secondsToMilliseconds),
+/* harmony export */   setDragLock: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.setDragLock),
+/* harmony export */   setFeatureDefinitions: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.setFeatureDefinitions),
+/* harmony export */   setStyle: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.setStyle),
+/* harmony export */   setTarget: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.setTarget),
+/* harmony export */   spring: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.spring),
+/* harmony export */   springValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.springValue),
+/* harmony export */   stagger: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.stagger),
+/* harmony export */   startOptimizedAppearAnimation: () => (/* reexport safe */ _animation_optimized_appear_start_mjs__WEBPACK_IMPORTED_MODULE_70__.startOptimizedAppearAnimation),
+/* harmony export */   startWaapiAnimation: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.startWaapiAnimation),
+/* harmony export */   statsBuffer: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.statsBuffer),
+/* harmony export */   steps: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.steps),
+/* harmony export */   styleEffect: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.styleEffect),
+/* harmony export */   supportedWaapiEasing: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.supportedWaapiEasing),
+/* harmony export */   supportsBrowserAnimation: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.supportsBrowserAnimation),
+/* harmony export */   supportsFlags: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.supportsFlags),
+/* harmony export */   supportsLinearEasing: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.supportsLinearEasing),
+/* harmony export */   supportsPartialKeyframes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.supportsPartialKeyframes),
+/* harmony export */   supportsScrollTimeline: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.supportsScrollTimeline),
+/* harmony export */   supportsViewTimeline: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.supportsViewTimeline),
+/* harmony export */   svgEffect: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.svgEffect),
+/* harmony export */   sync: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.sync),
+/* harmony export */   testValueType: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.testValueType),
+/* harmony export */   time: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.time),
+/* harmony export */   transform: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transform),
+/* harmony export */   transformAxis: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transformAxis),
+/* harmony export */   transformBox: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transformBox),
+/* harmony export */   transformBoxPoints: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transformBoxPoints),
+/* harmony export */   transformPropOrder: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transformPropOrder),
+/* harmony export */   transformProps: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transformProps),
+/* harmony export */   transformValue: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transformValue),
+/* harmony export */   transformValueTypes: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.transformValueTypes),
+/* harmony export */   transformViewBoxPoint: () => (/* reexport safe */ _utils_transform_viewbox_point_mjs__WEBPACK_IMPORTED_MODULE_68__.transformViewBoxPoint),
+/* harmony export */   translateAxis: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.translateAxis),
+/* harmony export */   unwrapMotionComponent: () => (/* reexport safe */ _motion_utils_unwrap_motion_component_mjs__WEBPACK_IMPORTED_MODULE_59__.unwrapMotionComponent),
+/* harmony export */   updateMotionValuesFromProps: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.updateMotionValuesFromProps),
+/* harmony export */   useAnimate: () => (/* reexport safe */ _animation_hooks_use_animate_mjs__WEBPACK_IMPORTED_MODULE_51__.useAnimate),
+/* harmony export */   useAnimateMini: () => (/* reexport safe */ _animation_hooks_use_animate_style_mjs__WEBPACK_IMPORTED_MODULE_52__.useAnimateMini),
+/* harmony export */   useAnimation: () => (/* reexport safe */ _animation_hooks_use_animation_mjs__WEBPACK_IMPORTED_MODULE_53__.useAnimation),
+/* harmony export */   useAnimationControls: () => (/* reexport safe */ _animation_hooks_use_animation_mjs__WEBPACK_IMPORTED_MODULE_53__.useAnimationControls),
+/* harmony export */   useAnimationFrame: () => (/* reexport safe */ _utils_use_animation_frame_mjs__WEBPACK_IMPORTED_MODULE_63__.useAnimationFrame),
+/* harmony export */   useComposedRefs: () => (/* reexport safe */ _utils_use_composed_ref_mjs__WEBPACK_IMPORTED_MODULE_26__.useComposedRefs),
+/* harmony export */   useCycle: () => (/* reexport safe */ _utils_use_cycle_mjs__WEBPACK_IMPORTED_MODULE_64__.useCycle),
+/* harmony export */   useDeprecatedAnimatedState: () => (/* reexport safe */ _animation_hooks_use_animated_state_mjs__WEBPACK_IMPORTED_MODULE_76__.useAnimatedState),
+/* harmony export */   useDeprecatedInvertedScale: () => (/* reexport safe */ _value_use_inverted_scale_mjs__WEBPACK_IMPORTED_MODULE_79__.useInvertedScale),
+/* harmony export */   useDomEvent: () => (/* reexport safe */ _events_use_dom_event_mjs__WEBPACK_IMPORTED_MODULE_56__.useDomEvent),
+/* harmony export */   useDragControls: () => (/* reexport safe */ _gestures_drag_use_drag_controls_mjs__WEBPACK_IMPORTED_MODULE_57__.useDragControls),
+/* harmony export */   useElementScroll: () => (/* reexport safe */ _value_scroll_use_element_scroll_mjs__WEBPACK_IMPORTED_MODULE_34__.useElementScroll),
+/* harmony export */   useFollowValue: () => (/* reexport safe */ _value_use_follow_value_mjs__WEBPACK_IMPORTED_MODULE_39__.useFollowValue),
+/* harmony export */   useForceUpdate: () => (/* reexport safe */ _utils_use_force_update_mjs__WEBPACK_IMPORTED_MODULE_27__.useForceUpdate),
+/* harmony export */   useInView: () => (/* reexport safe */ _utils_use_in_view_mjs__WEBPACK_IMPORTED_MODULE_65__.useInView),
+/* harmony export */   useInstantLayoutTransition: () => (/* reexport safe */ _projection_use_instant_layout_transition_mjs__WEBPACK_IMPORTED_MODULE_61__.useInstantLayoutTransition),
+/* harmony export */   useInstantTransition: () => (/* reexport safe */ _utils_use_instant_transition_mjs__WEBPACK_IMPORTED_MODULE_66__.useInstantTransition),
+/* harmony export */   useIsPresent: () => (/* reexport safe */ _components_AnimatePresence_use_presence_mjs__WEBPACK_IMPORTED_MODULE_54__.useIsPresent),
+/* harmony export */   useIsomorphicLayoutEffect: () => (/* reexport safe */ _utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_28__.useIsomorphicLayoutEffect),
+/* harmony export */   useMotionTemplate: () => (/* reexport safe */ _value_use_motion_template_mjs__WEBPACK_IMPORTED_MODULE_36__.useMotionTemplate),
+/* harmony export */   useMotionValue: () => (/* reexport safe */ _value_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_37__.useMotionValue),
+/* harmony export */   useMotionValueEvent: () => (/* reexport safe */ _utils_use_motion_value_event_mjs__WEBPACK_IMPORTED_MODULE_33__.useMotionValueEvent),
+/* harmony export */   usePageInView: () => (/* reexport safe */ _utils_use_page_in_view_mjs__WEBPACK_IMPORTED_MODULE_67__.usePageInView),
+/* harmony export */   usePresence: () => (/* reexport safe */ _components_AnimatePresence_use_presence_mjs__WEBPACK_IMPORTED_MODULE_54__.usePresence),
+/* harmony export */   usePresenceData: () => (/* reexport safe */ _components_AnimatePresence_use_presence_data_mjs__WEBPACK_IMPORTED_MODULE_55__.usePresenceData),
+/* harmony export */   useReducedMotion: () => (/* reexport safe */ _utils_reduced_motion_use_reduced_motion_mjs__WEBPACK_IMPORTED_MODULE_46__.useReducedMotion),
+/* harmony export */   useReducedMotionConfig: () => (/* reexport safe */ _utils_reduced_motion_use_reduced_motion_config_mjs__WEBPACK_IMPORTED_MODULE_47__.useReducedMotionConfig),
+/* harmony export */   useResetProjection: () => (/* reexport safe */ _projection_use_reset_projection_mjs__WEBPACK_IMPORTED_MODULE_62__.useResetProjection),
+/* harmony export */   useScroll: () => (/* reexport safe */ _value_use_scroll_mjs__WEBPACK_IMPORTED_MODULE_38__.useScroll),
+/* harmony export */   useSpring: () => (/* reexport safe */ _value_use_spring_mjs__WEBPACK_IMPORTED_MODULE_40__.useSpring),
+/* harmony export */   useTime: () => (/* reexport safe */ _value_use_time_mjs__WEBPACK_IMPORTED_MODULE_41__.useTime),
+/* harmony export */   useTransform: () => (/* reexport safe */ _value_use_transform_mjs__WEBPACK_IMPORTED_MODULE_42__.useTransform),
+/* harmony export */   useUnmountEffect: () => (/* reexport safe */ _utils_use_unmount_effect_mjs__WEBPACK_IMPORTED_MODULE_29__.useUnmountEffect),
+/* harmony export */   useVelocity: () => (/* reexport safe */ _value_use_velocity_mjs__WEBPACK_IMPORTED_MODULE_43__.useVelocity),
+/* harmony export */   useViewportScroll: () => (/* reexport safe */ _value_scroll_use_viewport_scroll_mjs__WEBPACK_IMPORTED_MODULE_35__.useViewportScroll),
+/* harmony export */   useWillChange: () => (/* reexport safe */ _value_use_will_change_index_mjs__WEBPACK_IMPORTED_MODULE_44__.useWillChange),
+/* harmony export */   variantPriorityOrder: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.variantPriorityOrder),
+/* harmony export */   variantProps: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.variantProps),
+/* harmony export */   velocityPerSecond: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.velocityPerSecond),
+/* harmony export */   vh: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.vh),
+/* harmony export */   visualElementStore: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_16__.visualElementStore),
+/* harmony export */   vw: () => (/* reexport safe */ motion_dom__WEBPACK_IMPORTED_MODULE_12__.vw),
+/* harmony export */   warnOnce: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.warnOnce),
+/* harmony export */   warning: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.warning),
+/* harmony export */   wrap: () => (/* reexport safe */ motion_utils__WEBPACK_IMPORTED_MODULE_48__.wrap)
 /* harmony export */ });
 /* harmony import */ var _components_AnimatePresence_index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./components/AnimatePresence/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs");
-/* harmony import */ var _render_components_m_proxy_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./render/components/m/proxy.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/m/proxy.mjs");
-/* harmony import */ var _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./render/components/motion/proxy.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs");
-/* harmony import */ var _utils_use_motion_value_event_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/use-motion-value-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs");
-/* harmony import */ var _value_use_scroll_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./value/use-scroll.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-scroll.mjs");
+/* harmony import */ var _components_AnimatePresence_PopChild_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/AnimatePresence/PopChild.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs");
+/* harmony import */ var _components_AnimatePresence_PresenceChild_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/AnimatePresence/PresenceChild.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs");
+/* harmony import */ var _components_LayoutGroup_index_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/LayoutGroup/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/LayoutGroup/index.mjs");
+/* harmony import */ var _components_LazyMotion_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/LazyMotion/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/LazyMotion/index.mjs");
+/* harmony import */ var _components_MotionConfig_index_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/MotionConfig/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs");
+/* harmony import */ var _render_components_m_proxy_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./render/components/m/proxy.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/m/proxy.mjs");
+/* harmony import */ var _render_components_motion_proxy_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./render/components/motion/proxy.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs");
+/* harmony import */ var _events_add_pointer_event_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./events/add-pointer-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/add-pointer-event.mjs");
+/* harmony import */ var _events_event_info_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./events/event-info.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/event-info.mjs");
+/* harmony import */ var _motion_features_animations_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./motion/features/animations.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/features/animations.mjs");
+/* harmony import */ var _motion_utils_use_visual_state_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./motion/utils/use-visual-state.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/index.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/arc.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/optimized-appear/data-id.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/VisualElement.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-calc.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/models.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/delay.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/utils/build-transform.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs");
+/* harmony import */ var _render_dom_utils_filter_props_mjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./render/dom/utils/filter-props.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/utils/filter-props.mjs");
+/* harmony import */ var _utils_is_browser_mjs__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./utils/is-browser.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/is-browser.mjs");
+/* harmony import */ var _utils_use_composed_ref_mjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./utils/use-composed-ref.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs");
+/* harmony import */ var _utils_use_force_update_mjs__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./utils/use-force-update.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-force-update.mjs");
+/* harmony import */ var _utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./utils/use-isomorphic-effect.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs");
+/* harmony import */ var _utils_use_unmount_effect_mjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./utils/use-unmount-effect.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-unmount-effect.mjs");
+/* harmony import */ var _render_dom_features_animation_mjs__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./render/dom/features-animation.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-animation.mjs");
+/* harmony import */ var _render_dom_features_max_mjs__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./render/dom/features-max.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-max.mjs");
+/* harmony import */ var _render_dom_features_min_mjs__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./render/dom/features-min.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-min.mjs");
+/* harmony import */ var _utils_use_motion_value_event_mjs__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./utils/use-motion-value-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs");
+/* harmony import */ var _value_scroll_use_element_scroll_mjs__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./value/scroll/use-element-scroll.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/scroll/use-element-scroll.mjs");
+/* harmony import */ var _value_scroll_use_viewport_scroll_mjs__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./value/scroll/use-viewport-scroll.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/scroll/use-viewport-scroll.mjs");
+/* harmony import */ var _value_use_motion_template_mjs__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./value/use-motion-template.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-template.mjs");
+/* harmony import */ var _value_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./value/use-motion-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs");
+/* harmony import */ var _value_use_scroll_mjs__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./value/use-scroll.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-scroll.mjs");
+/* harmony import */ var _value_use_follow_value_mjs__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./value/use-follow-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-follow-value.mjs");
+/* harmony import */ var _value_use_spring_mjs__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./value/use-spring.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-spring.mjs");
+/* harmony import */ var _value_use_time_mjs__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./value/use-time.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-time.mjs");
+/* harmony import */ var _value_use_transform_mjs__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./value/use-transform.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-transform.mjs");
+/* harmony import */ var _value_use_velocity_mjs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./value/use-velocity.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-velocity.mjs");
+/* harmony import */ var _value_use_will_change_index_mjs__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./value/use-will-change/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-will-change/index.mjs");
+/* harmony import */ var _value_use_will_change_WillChangeMotionValue_mjs__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./value/use-will-change/WillChangeMotionValue.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-will-change/WillChangeMotionValue.mjs");
+/* harmony import */ var _utils_reduced_motion_use_reduced_motion_mjs__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./utils/reduced-motion/use-reduced-motion.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs");
+/* harmony import */ var _utils_reduced_motion_use_reduced_motion_config_mjs__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./utils/reduced-motion/use-reduced-motion-config.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion-config.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/index.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/global-config.mjs");
+/* harmony import */ var _animation_hooks_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! ./animation/hooks/animation-controls.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/animation-controls.mjs");
+/* harmony import */ var _animation_hooks_use_animate_mjs__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! ./animation/hooks/use-animate.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animate.mjs");
+/* harmony import */ var _animation_hooks_use_animate_style_mjs__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! ./animation/hooks/use-animate-style.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animate-style.mjs");
+/* harmony import */ var _animation_hooks_use_animation_mjs__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! ./animation/hooks/use-animation.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animation.mjs");
+/* harmony import */ var _components_AnimatePresence_use_presence_mjs__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! ./components/AnimatePresence/use-presence.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs");
+/* harmony import */ var _components_AnimatePresence_use_presence_data_mjs__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! ./components/AnimatePresence/use-presence-data.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence-data.mjs");
+/* harmony import */ var _events_use_dom_event_mjs__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! ./events/use-dom-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/events/use-dom-event.mjs");
+/* harmony import */ var _gestures_drag_use_drag_controls_mjs__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! ./gestures/drag/use-drag-controls.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/gestures/drag/use-drag-controls.mjs");
+/* harmony import */ var _motion_utils_is_motion_component_mjs__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(/*! ./motion/utils/is-motion-component.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/is-motion-component.mjs");
+/* harmony import */ var _motion_utils_unwrap_motion_component_mjs__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(/*! ./motion/utils/unwrap-motion-component.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/unwrap-motion-component.mjs");
+/* harmony import */ var _motion_utils_valid_prop_mjs__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(/*! ./motion/utils/valid-prop.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs");
+/* harmony import */ var _projection_use_instant_layout_transition_mjs__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(/*! ./projection/use-instant-layout-transition.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/projection/use-instant-layout-transition.mjs");
+/* harmony import */ var _projection_use_reset_projection_mjs__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(/*! ./projection/use-reset-projection.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/projection/use-reset-projection.mjs");
+/* harmony import */ var _utils_use_animation_frame_mjs__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(/*! ./utils/use-animation-frame.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-animation-frame.mjs");
+/* harmony import */ var _utils_use_cycle_mjs__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(/*! ./utils/use-cycle.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-cycle.mjs");
+/* harmony import */ var _utils_use_in_view_mjs__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(/*! ./utils/use-in-view.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-in-view.mjs");
+/* harmony import */ var _utils_use_instant_transition_mjs__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(/*! ./utils/use-instant-transition.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-instant-transition.mjs");
+/* harmony import */ var _utils_use_page_in_view_mjs__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(/*! ./utils/use-page-in-view.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-page-in-view.mjs");
+/* harmony import */ var _utils_transform_viewbox_point_mjs__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(/*! ./utils/transform-viewbox-point.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/transform-viewbox-point.mjs");
+/* harmony import */ var _utils_transform_rotated_parent_mjs__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(/*! ./utils/transform-rotated-parent.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/transform-rotated-parent.mjs");
+/* harmony import */ var _animation_optimized_appear_start_mjs__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(/*! ./animation/optimized-appear/start.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/optimized-appear/start.mjs");
+/* harmony import */ var _context_LayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(/*! ./context/LayoutGroupContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs");
+/* harmony import */ var _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(/*! ./context/MotionConfigContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs");
+/* harmony import */ var _context_MotionContext_index_mjs__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(/*! ./context/MotionContext/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs");
+/* harmony import */ var _context_PresenceContext_mjs__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(/*! ./context/PresenceContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/PresenceContext.mjs");
+/* harmony import */ var _context_SwitchLayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(/*! ./context/SwitchLayoutGroupContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs");
+/* harmony import */ var _animation_hooks_use_animated_state_mjs__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(/*! ./animation/hooks/use-animated-state.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/hooks/use-animated-state.mjs");
+/* harmony import */ var _components_AnimateSharedLayout_mjs__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(/*! ./components/AnimateSharedLayout.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimateSharedLayout.mjs");
+/* harmony import */ var _context_DeprecatedLayoutGroupContext_mjs__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(/*! ./context/DeprecatedLayoutGroupContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/DeprecatedLayoutGroupContext.mjs");
+/* harmony import */ var _value_use_inverted_scale_mjs__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(/*! ./value/use-inverted-scale.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-inverted-scale.mjs");
+/* harmony import */ var _components_Reorder_namespace_mjs__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(/*! ./components/Reorder/namespace.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/Reorder/namespace.mjs");
+/* harmony import */ var _animation_animate_index_mjs__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(/*! ./animation/animate/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animate/index.mjs");
+/* harmony import */ var _animation_animators_waapi_animate_style_mjs__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(/*! ./animation/animators/waapi/animate-style.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/animation/animators/waapi/animate-style.mjs");
+/* harmony import */ var _utils_distance_mjs__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(/*! ./utils/distance.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/distance.mjs");
+/* harmony import */ var _render_dom_viewport_index_mjs__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(/*! ./render/dom/viewport/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/viewport/index.mjs");
+/* harmony import */ var _render_dom_scroll_index_mjs__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(/*! ./render/dom/scroll/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/index.mjs");
+/* harmony import */ var _render_dom_scroll_track_mjs__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(/*! ./render/dom/scroll/track.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/track.mjs");
 
 
 
@@ -8819,54 +11966,51 @@ class ExitAnimationFeature extends motion_dom__WEBPACK_IMPORTED_MODULE_0__.Featu
     constructor() {
         super(...arguments);
         this.id = id++;
+        this.isExitComplete = false;
     }
     update() {
-        const { presenceContext, prevPresenceContext, animationState } = this.node;
-        if (!presenceContext || !animationState)
+        if (!this.node.presenceContext)
             return;
-        const { isPresent, onExitComplete } = presenceContext;
-        const prevIsPresent = prevPresenceContext?.isPresent;
-        if (isPresent === prevIsPresent)
-            return;
-        if (isPresent && prevIsPresent === false) {
-            /**
-             * When re-entering after the exit completed (element is at
-             * rest), replay the enter animation from initial.
-             */
-            if (this.exit === true) {
-                const { initial } = this.node.getProps();
-                if (initial && !Array.isArray(initial)) {
-                    const { transition, transitionEnd, ...target } = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.resolveVariant)(this.node, initial) || {};
-                    for (const key in target) {
-                        this.node
-                            .getValue(key)
-                            ?.jump(target[key]);
-                    }
-                }
-                /**
-                 * A re-entering element is no longer an initial child, so
-                 * AnimatePresence's initial={false} mustn't block its enter.
-                 */
-                this.node.blockInitialAnimation = false;
-                animationState.reset();
-                animationState.animateChanges();
-            }
-            else {
-                animationState.setActive("exit", false);
-            }
-            this.exit = undefined;
+        const { isPresent, onExitComplete } = this.node.presenceContext;
+        const { isPresent: prevIsPresent } = this.node.prevPresenceContext || {};
+        if (!this.node.animationState || isPresent === prevIsPresent) {
             return;
         }
-        const exit = (this.exit = animationState.setActive("exit", !isPresent));
+        if (isPresent && prevIsPresent === false) {
+            /**
+             * When re-entering, if the exit animation already completed
+             * (element is at rest), reset to initial values so the enter
+             * animation replays from the correct position.
+             */
+            if (this.isExitComplete) {
+                const { initial, custom } = this.node.getProps();
+                if (typeof initial === "string" ||
+                    (typeof initial === "object" &&
+                        initial !== null &&
+                        !Array.isArray(initial))) {
+                    const resolved = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.resolveVariant)(this.node, initial, custom);
+                    if (resolved) {
+                        const { transition, transitionEnd, ...target } = resolved;
+                        for (const key in target) {
+                            this.node
+                                .getValue(key)
+                                ?.jump(target[key]);
+                        }
+                    }
+                }
+                this.node.animationState.reset();
+                this.node.animationState.animateChanges();
+            }
+            else {
+                this.node.animationState.setActive("exit", false);
+            }
+            this.isExitComplete = false;
+            return;
+        }
+        const exitAnimation = this.node.animationState.setActive("exit", !isPresent);
         if (onExitComplete && !isPresent) {
-            exit.then(() => {
-                /**
-                 * An exit can resolve after the element has re-entered, e.g.
-                 * when its final tick lands in the stop() of the enter.
-                 */
-                if (this.exit !== exit)
-                    return;
-                this.exit = true;
+            exitAnimation.then(() => {
+                this.isExitComplete = true;
                 onExitComplete(this.id);
             });
         }
@@ -9635,6 +12779,34 @@ function getProjectionFunctionality(props) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/is-motion-component.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/is-motion-component.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isMotionComponent: () => (/* binding */ isMotionComponent)
+/* harmony export */ });
+/* harmony import */ var _symbol_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./symbol.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs");
+
+
+/**
+ * Checks if a component is a `motion` component.
+ */
+function isMotionComponent(component) {
+    return (component !== null &&
+        typeof component === "object" &&
+        _symbol_mjs__WEBPACK_IMPORTED_MODULE_0__.motionComponentSymbol in component);
+}
+
+
+//# sourceMappingURL=is-motion-component.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs"
 /*!****************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs ***!
@@ -9649,6 +12821,40 @@ const motionComponentSymbol = Symbol.for("motionComponentSymbol");
 
 
 //# sourceMappingURL=symbol.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/unwrap-motion-component.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/unwrap-motion-component.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   unwrapMotionComponent: () => (/* binding */ unwrapMotionComponent)
+/* harmony export */ });
+/* harmony import */ var _is_motion_component_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./is-motion-component.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/is-motion-component.mjs");
+/* harmony import */ var _symbol_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./symbol.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs");
+
+
+
+/**
+ * Unwraps a `motion` component and returns either a string for `motion.div` or
+ * the React component for `motion(Component)`.
+ *
+ * If the component is not a `motion` component it returns undefined.
+ */
+function unwrapMotionComponent(component) {
+    if ((0,_is_motion_component_mjs__WEBPACK_IMPORTED_MODULE_0__.isMotionComponent)(component)) {
+        return component[_symbol_mjs__WEBPACK_IMPORTED_MODULE_1__.motionComponentSymbol];
+    }
+    return undefined;
+}
+
+
+//# sourceMappingURL=unwrap-motion-component.mjs.map
 
 
 /***/ },
@@ -9823,18 +13029,6 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
         typeof window !== "undefined" &&
         !window.MotionHandoffIsComplete?.(optimisedAppearId) &&
         window.MotionHasOptimisedAnimation?.(optimisedAppearId));
-    /**
-     * Layout effects re-run when a hidden Suspense/Activity boundary is
-     * revealed, but passive effects only re-run if this component re-renders
-     * (not the case for memoized elements). Replay animations on every
-     * reconnection. Must be declared before the effect that sets hasMountedOnce.
-     */
-    (0,_utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_8__.useIsomorphicLayoutEffect)(() => {
-        if (!hasMountedOnce.current || !visualElement)
-            return;
-        visualElement.animationState?.animateChanges();
-        visualElement.enteringChildren = undefined;
-    }, []);
     (0,_utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_8__.useIsomorphicLayoutEffect)(() => {
         /**
          * Track that this component has mounted. This is used to detect when
@@ -9854,7 +13048,7 @@ function useVisualElement(Component, visualState, props, createVisualElement, Pr
          * it needs to happen synchronously to ensure there's no flash of
          * incorrect styles in the event of a hydration error.
          *
-         * So if we detect a situation where optimised appear animations
+         * So if we detect a situtation where optimised appear animations
          * are running, we use useLayoutEffect to trigger animations.
          */
         if (wantsHandoff.current && visualElement.animationState) {
@@ -10044,6 +13238,7 @@ const validMotionProps = new Set([
     "initial",
     "style",
     "values",
+    "variants",
     "transition",
     "transformTemplate",
     "custom",
@@ -10089,6 +13284,67 @@ function isValidMotionProp(key) {
 
 
 //# sourceMappingURL=valid-prop.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/projection/use-instant-layout-transition.mjs"
+/*!*************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/projection/use-instant-layout-transition.mjs ***!
+  \*************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useInstantLayoutTransition: () => (/* binding */ useInstantLayoutTransition)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/HTMLProjectionNode.mjs");
+
+
+function useInstantLayoutTransition() {
+    return startTransition;
+}
+function startTransition(callback) {
+    if (!motion_dom__WEBPACK_IMPORTED_MODULE_0__.rootProjectionNode.current)
+        return;
+    motion_dom__WEBPACK_IMPORTED_MODULE_0__.rootProjectionNode.current.isUpdating = false;
+    motion_dom__WEBPACK_IMPORTED_MODULE_0__.rootProjectionNode.current.blockUpdate();
+    callback && callback();
+}
+
+
+//# sourceMappingURL=use-instant-layout-transition.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/projection/use-reset-projection.mjs"
+/*!****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/projection/use-reset-projection.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useResetProjection: () => (/* binding */ useResetProjection)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/HTMLProjectionNode.mjs");
+
+
+
+function useResetProjection() {
+    const reset = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(() => {
+        const root = motion_dom__WEBPACK_IMPORTED_MODULE_1__.rootProjectionNode.current;
+        if (!root)
+            return;
+        root.resetTree();
+    }, []);
+    return reset;
+}
+
+
+//# sourceMappingURL=use-reset-projection.mjs.map
 
 
 /***/ },
@@ -10269,6 +13525,102 @@ const createDomVisualElement = (Component, options) => {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-animation.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-animation.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   domAnimation: () => (/* binding */ domAnimation)
+/* harmony export */ });
+/* harmony import */ var _motion_features_animations_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../motion/features/animations.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/features/animations.mjs");
+/* harmony import */ var _motion_features_gestures_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../motion/features/gestures.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/features/gestures.mjs");
+/* harmony import */ var _create_visual_element_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./create-visual-element.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs");
+"use client";
+
+
+
+
+/**
+ * @public
+ */
+const domAnimation = {
+    renderer: _create_visual_element_mjs__WEBPACK_IMPORTED_MODULE_2__.createDomVisualElement,
+    ..._motion_features_animations_mjs__WEBPACK_IMPORTED_MODULE_0__.animations,
+    ..._motion_features_gestures_mjs__WEBPACK_IMPORTED_MODULE_1__.gestureAnimations,
+};
+
+
+//# sourceMappingURL=features-animation.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-max.mjs"
+/*!********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-max.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   domMax: () => (/* binding */ domMax)
+/* harmony export */ });
+/* harmony import */ var _motion_features_drag_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../motion/features/drag.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/features/drag.mjs");
+/* harmony import */ var _motion_features_layout_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../motion/features/layout.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/features/layout.mjs");
+/* harmony import */ var _features_animation_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./features-animation.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-animation.mjs");
+"use client";
+
+
+
+
+/**
+ * @public
+ */
+const domMax = {
+    ..._features_animation_mjs__WEBPACK_IMPORTED_MODULE_2__.domAnimation,
+    ..._motion_features_drag_mjs__WEBPACK_IMPORTED_MODULE_0__.drag,
+    ..._motion_features_layout_mjs__WEBPACK_IMPORTED_MODULE_1__.layout,
+};
+
+
+//# sourceMappingURL=features-max.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-min.mjs"
+/*!********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/features-min.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   domMin: () => (/* binding */ domMin)
+/* harmony export */ });
+/* harmony import */ var _motion_features_animations_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../motion/features/animations.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/motion/features/animations.mjs");
+/* harmony import */ var _create_visual_element_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./create-visual-element.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs");
+"use client";
+
+
+
+/**
+ * @public
+ */
+const domMin = {
+    renderer: _create_visual_element_mjs__WEBPACK_IMPORTED_MODULE_1__.createDomVisualElement,
+    ..._motion_features_animations_mjs__WEBPACK_IMPORTED_MODULE_0__.animations,
+};
+
+
+//# sourceMappingURL=features-min.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/attach-animation.mjs"
 /*!*******************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/attach-animation.mjs ***!
@@ -10279,113 +13631,91 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   attachToAnimation: () => (/* binding */ attachToAnimation)
 /* harmony export */ });
-/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/resize/index.mjs");
-/* harmony import */ var _track_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./track.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/track.mjs");
-/* harmony import */ var _utils_can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./utils/can-use-native-timeline.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/can-use-native-timeline.mjs");
-/* harmony import */ var _utils_get_timeline_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/get-timeline.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/get-timeline.mjs");
-/* harmony import */ var _utils_offset_to_range_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils/offset-to-range.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/offset-to-range.mjs");
-
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/scroll/observe.mjs");
+/* harmony import */ var _utils_can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils/can-use-native-timeline.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/can-use-native-timeline.mjs");
+/* harmony import */ var _utils_get_timeline_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./utils/get-timeline.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/get-timeline.mjs");
+/* harmony import */ var _utils_offset_to_range_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/offset-to-range.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/offset-to-range.mjs");
 
 
 
 
 
 function attachToAnimation(animation, options) {
-    const { target, container, axis } = options;
-    const range = target && (0,_utils_offset_to_range_mjs__WEBPACK_IMPORTED_MODULE_4__.offsetToViewTimelineRange)(options.offset);
+    const timeline = (0,_utils_get_timeline_mjs__WEBPACK_IMPORTED_MODULE_2__.getTimeline)(options);
+    const range = options.target
+        ? (0,_utils_offset_to_range_mjs__WEBPACK_IMPORTED_MODULE_3__.offsetToViewTimelineRange)(options.offset)
+        : undefined;
     /**
      * Use native timeline when:
-     * - No target and no offset: ScrollTimeline
+     * - No target: ScrollTimeline (existing behaviour)
      * - Target with mappable offset: ViewTimeline with named range
-     * - Otherwise: fall back to JS observe. A ScrollTimeline has no offset,
-     *   so page offsets are applied by the JS timeline.
+     * - Target with unmappable offset: fall back to JS observe
      */
-    const native = (0,_utils_can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_2__.canUseNativeTimeline)(target) && (target ? !!range : !options.offset);
-    const animations = new Map();
-    const observed = new Set();
-    let stopObserving;
-    let reverse = false;
-    /**
-     * When an offset's second point comes first, its range is swapped and
-     * the animation played backwards. The range is set after the direction,
-     * as that's what realigns a running animation with its timeline. Chrome
-     * skips that realignment when the range changes in the frame the
-     * animation starts, leaving it offset for good, so it's replayed too.
-     */
-    const apply = (direction, waapi) => {
-        const [start, end] = range.points;
-        waapi.effect.updateTiming({
-            direction: reverse
-                ? direction === "normal"
-                    ? "reverse"
-                    : "alternate-reverse"
-                : direction,
-        });
-        Object.assign(waapi, {
-            rangeStart: reverse ? end : start,
-            rangeEnd: reverse ? start : end,
-        });
-        waapi.play();
-    };
-    const stops = [
-        animation.attachTimeline({
-            /**
-             * Read only by WAAPI animations, so values driven from JS don't
-             * create a native timeline they won't use.
-             */
-            get timeline() {
-                return native ? (0,_utils_get_timeline_mjs__WEBPACK_IMPORTED_MODULE_3__.getTimeline)(options) : undefined;
-            },
-            onAttach: range &&
-                ((waapi) => {
-                    const direction = waapi.effect.getTiming().direction;
-                    animations.set(waapi, direction);
-                    apply(direction, waapi);
-                }),
-            /**
-             * Values driven from JS all track the offset with scrollInfo,
-             * which measures once per frame for all of them.
-             */
-            observe: (valueAnimation) => {
-                valueAnimation.pause();
-                observed.add(valueAnimation);
-                stopObserving || (stopObserving = (0,_track_mjs__WEBPACK_IMPORTED_MODULE_1__.scrollInfo)((info) => {
-                    observed.forEach((observedAnimation) => {
-                        observedAnimation.time =
-                            observedAnimation.iterationDuration *
-                                info[axis].progress;
-                    });
-                }, options));
-                return () => observed.delete(valueAnimation);
-            },
+    const useNative = options.target
+        ? (0,_utils_can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_1__.canUseNativeTimeline)(options.target) && !!range
+        : (0,_utils_can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_1__.canUseNativeTimeline)();
+    return animation.attachTimeline({
+        timeline: useNative ? timeline : undefined,
+        ...(range &&
+            useNative && {
+            rangeStart: range.rangeStart,
+            rangeEnd: range.rangeEnd,
         }),
-    ];
-    if (native && range) {
-        const { a, b } = range;
-        const length = axis === "y" ? "clientHeight" : "clientWidth";
-        /**
-         * Offsets like All only run forwards when the target is longer than
-         * the container, so their direction is remeasured on resize.
-         */
-        const update = () => {
-            if (reverse !==
-                (reverse = a * target[length] + b * container[length] < 0)) {
-                animations.forEach(apply);
-            }
-        };
-        update();
-        if (a * b < 0) {
-            stops.push((0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.resize)(update), (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.resize)([target, container], update));
-        }
-    }
-    return () => {
-        stops.forEach((stop) => stop());
-        stopObserving?.();
-    };
+        observe: (valueAnimation) => {
+            valueAnimation.pause();
+            return (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.observeTimeline)((progress) => {
+                valueAnimation.time =
+                    valueAnimation.iterationDuration * progress;
+            }, timeline);
+        },
+    });
 }
 
 
 //# sourceMappingURL=attach-animation.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/attach-function.mjs"
+/*!******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/attach-function.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   attachToFunction: () => (/* binding */ attachToFunction)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/scroll/observe.mjs");
+/* harmony import */ var _track_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./track.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/track.mjs");
+/* harmony import */ var _utils_get_timeline_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./utils/get-timeline.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/get-timeline.mjs");
+/* harmony import */ var _utils_is_element_tracking_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/is-element-tracking.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/is-element-tracking.mjs");
+
+
+
+
+
+/**
+ * If the onScroll function has two arguments, it's expecting
+ * more specific information about the scroll from scrollInfo.
+ */
+function isOnScrollWithInfo(onScroll) {
+    return onScroll.length === 2;
+}
+function attachToFunction(onScroll, options) {
+    if (isOnScrollWithInfo(onScroll) || (0,_utils_is_element_tracking_mjs__WEBPACK_IMPORTED_MODULE_3__.isElementTracking)(options)) {
+        return (0,_track_mjs__WEBPACK_IMPORTED_MODULE_1__.scrollInfo)((info) => {
+            onScroll(info[options.axis].progress, info);
+        }, options);
+    }
+    else {
+        return (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.observeTimeline)(onScroll, (0,_utils_get_timeline_mjs__WEBPACK_IMPORTED_MODULE_2__.getTimeline)(options));
+    }
+}
+
+
+//# sourceMappingURL=attach-function.mjs.map
 
 
 /***/ },
@@ -10402,21 +13732,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
 /* harmony import */ var _attach_animation_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./attach-animation.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/attach-animation.mjs");
-/* harmony import */ var _track_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./track.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/track.mjs");
+/* harmony import */ var _attach_function_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./attach-function.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/attach-function.mjs");
 
 
 
 
-function scroll(onScroll, { axis = "y", source, container = document.scrollingElement, ...options } = {}) {
+function scroll(onScroll, { axis = "y", container = document.scrollingElement, ...options } = {}) {
     if (!container)
         return motion_utils__WEBPACK_IMPORTED_MODULE_0__.noop;
-    const optionsWithDefaults = {
-        axis,
-        container: source || container,
-        ...options,
-    };
+    const optionsWithDefaults = { axis, container, ...options };
     return typeof onScroll === "function"
-        ? (0,_track_mjs__WEBPACK_IMPORTED_MODULE_2__.scrollInfo)((info) => onScroll(info[axis].progress, info), optionsWithDefaults)
+        ? (0,_attach_function_mjs__WEBPACK_IMPORTED_MODULE_2__.attachToFunction)(onScroll, optionsWithDefaults)
         : (0,_attach_animation_mjs__WEBPACK_IMPORTED_MODULE_1__.attachToAnimation)(onScroll, optionsWithDefaults);
 }
 
@@ -10434,7 +13760,6 @@ function scroll(onScroll, { axis = "y", source, container = document.scrollingEl
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   axisKeys: () => (/* binding */ axisKeys),
 /* harmony export */   createScrollInfo: () => (/* binding */ createScrollInfo),
 /* harmony export */   updateScrollInfo: () => (/* binding */ updateScrollInfo)
 /* harmony export */ });
@@ -10461,10 +13786,7 @@ const createScrollInfo = () => ({
     x: createAxisInfo(),
     y: createAxisInfo(),
 });
-/**
- * Also iterated with for...in as the list of axes.
- */
-const axisKeys = {
+const keys = {
     x: {
         length: "Width",
         position: "Left",
@@ -10476,13 +13798,11 @@ const axisKeys = {
 };
 function updateAxisInfo(element, axisName, info, time) {
     const axis = info[axisName];
-    const { length, position } = axisKeys[axisName];
+    const { length, position } = keys[axisName];
     const prev = axis.current;
     const prevTime = info.time;
     axis.current = Math.abs(element[`scroll${position}`]);
-    axis.containerLength = element[`client${length}`];
-    axis.targetLength = element[`scroll${length}`];
-    axis.scrollLength = axis.targetLength - axis.containerLength;
+    axis.scrollLength = element[`scroll${length}`] - element[`client${length}`];
     axis.offset.length = 0;
     axis.offset[0] = 0;
     axis.offset[1] = axis.scrollLength;
@@ -10493,14 +13813,9 @@ function updateAxisInfo(element, axisName, info, time) {
             ? 0
             : (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.velocityPerSecond)(axis.current - prev, elapsed);
 }
-/**
- * Measures a scroll container. Runs once per container per frame; every
- * handler on that container derives its info from the result.
- */
 function updateScrollInfo(element, info, time) {
-    for (const axis in axisKeys) {
-        updateAxisInfo(element, axis, info, time);
-    }
+    updateAxisInfo(element, "x", info, time);
+    updateAxisInfo(element, "y", info, time);
     info.time = time;
 }
 
@@ -10581,52 +13896,68 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   resolveOffsets: () => (/* binding */ resolveOffsets)
 /* harmony export */ });
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/clamp.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/progress.mjs");
-/* harmony import */ var _offset_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./offset.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/offset.mjs");
-/* harmony import */ var _presets_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./presets.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/presets.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/interpolate.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/clamp.mjs");
+/* harmony import */ var _inset_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./inset.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/inset.mjs");
+/* harmony import */ var _offset_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./offset.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/offset.mjs");
+/* harmony import */ var _presets_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./presets.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/presets.mjs");
 
 
 
 
-/**
- * Resolved offsets map to evenly spaced progress values, so progress is
- * derived from the segment index rather than building an interpolator.
- */
-function offsetsToProgress(offsets, v) {
-    const n = offsets.length - 1;
-    if (n < 1)
-        return 0;
-    const reverse = offsets[0] > offsets[n];
-    const at = (i) => offsets[reverse ? n - i : i];
-    /**
-     * Matches interpolate(), which checks for a zero-length first range
-     * before reversing descending offsets.
-     */
-    if (offsets[0] === offsets[1] && v < at(0))
-        return reverse ? 1 : 0;
-    let i = 0;
-    while (i < n - 1 && v >= at(i + 1))
-        i++;
-    const p = (i + (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.progress)(at(i), at(i + 1), v)) / n;
-    return reverse ? 1 - p : p;
+
+
+const point = { x: 0, y: 0 };
+function getTargetSize(target) {
+    return "getBBox" in target && target.tagName !== "svg"
+        ? target.getBBox()
+        : { width: target.clientWidth, height: target.clientHeight };
 }
-function resolveOffsets(info, options) {
-    const { offset: offsetDefinition = _presets_mjs__WEBPACK_IMPORTED_MODULE_3__.ScrollOffset.All, axis = "y" } = options;
-    const axisInfo = info[axis];
+function resolveOffsets(container, info, options) {
+    const { offset: offsetDefinition = _presets_mjs__WEBPACK_IMPORTED_MODULE_5__.ScrollOffset.All } = options;
+    const { target = container, axis = "y" } = options;
+    const lengthLabel = axis === "y" ? "height" : "width";
+    const inset = target !== container ? (0,_inset_mjs__WEBPACK_IMPORTED_MODULE_3__.calcInset)(target, container) : point;
+    /**
+     * Measure the target and container. If they're the same thing then we
+     * use the container's scrollWidth/Height as the target, from there
+     * all other calculations can remain the same.
+     */
+    const targetSize = target === container
+        ? { width: container.scrollWidth, height: container.scrollHeight }
+        : getTargetSize(target);
+    const containerSize = {
+        width: container.clientWidth,
+        height: container.clientHeight,
+    };
     /**
      * Reset the length of the resolved offset array rather than creating a new one.
+     * TODO: More reusable data structures for targetSize/containerSize would also be good.
      */
-    axisInfo.offset.length = 0;
+    info[axis].offset.length = 0;
     /**
      * Populate the offset array by resolving the user's offset definition into
-     * a list of pixel scroll offsets.
+     * a list of pixel scroll offets.
      */
+    let hasChanged = !info[axis].interpolate;
     const numOffsets = offsetDefinition.length;
     for (let i = 0; i < numOffsets; i++) {
-        axisInfo.offset[i] = (0,_offset_mjs__WEBPACK_IMPORTED_MODULE_2__.resolveOffset)(offsetDefinition[i], axisInfo.containerLength, axisInfo.targetLength, axisInfo.targetOffset);
+        const offset = (0,_offset_mjs__WEBPACK_IMPORTED_MODULE_4__.resolveOffset)(offsetDefinition[i], containerSize[lengthLabel], targetSize[lengthLabel], inset[axis]);
+        if (!hasChanged && offset !== info[axis].interpolatorOffsets[i]) {
+            hasChanged = true;
+        }
+        info[axis].offset[i] = offset;
     }
-    axisInfo.progress = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(0, 1, offsetsToProgress(axisInfo.offset, axisInfo.current));
+    /**
+     * If the pixel scroll offsets have changed, create a new interpolator function
+     * to map scroll value into a progress.
+     */
+    if (hasChanged) {
+        info[axis].interpolate = (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.interpolate)(info[axis].offset, (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.defaultOffset)(offsetDefinition), { clamp: false });
+        info[axis].interpolatorOffsets = [...info[axis].offset];
+    }
+    info[axis].progress = (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.clamp)(0, 1, info[axis].interpolate(info[axis].current));
 }
 
 
@@ -10760,6 +14091,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   ScrollOffset: () => (/* binding */ ScrollOffset)
 /* harmony export */ });
 const ScrollOffset = {
+    Enter: [
+        [0, 1],
+        [1, 1],
+    ],
+    Exit: [
+        [0, 0],
+        [1, 0],
+    ],
+    Any: [
+        [1, 0],
+        [0, 1],
+    ],
     All: [
         [0, 0],
         [1, 1],
@@ -10785,26 +14128,38 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/warn-once.mjs");
 /* harmony import */ var _info_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./info.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/info.mjs");
 /* harmony import */ var _offsets_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./offsets/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/index.mjs");
-/* harmony import */ var _offsets_inset_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./offsets/inset.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/inset.mjs");
 
 
 
 
-
-function getTargetSize(target) {
-    return "getBBox" in target && target.tagName !== "svg"
-        ? target.getBBox()
-        : { width: target.clientWidth, height: target.clientHeight };
-}
-function createOnScrollHandler(container, onScroll, info, options = {}) {
-    const { target } = options;
+function measure(container, target = container, info) {
+    /**
+     * Find inset of target within scrollable container
+     */
+    info.x.targetOffset = 0;
+    info.y.targetOffset = 0;
+    if (target !== container) {
+        let node = target;
+        while (node && node !== container) {
+            info.x.targetOffset += node.offsetLeft;
+            info.y.targetOffset += node.offsetTop;
+            node = node.offsetParent;
+        }
+    }
+    info.x.targetLength =
+        target === container ? target.scrollWidth : target.clientWidth;
+    info.y.targetLength =
+        target === container ? target.scrollHeight : target.clientHeight;
+    info.x.containerLength = container.clientWidth;
+    info.y.containerLength = container.clientHeight;
     /**
      * In development mode ensure scroll containers aren't position: static as this makes
      * it difficult to measure their relative positions. The document scrolling element
      * is exempt: offsetParent measurements naturally resolve relative to the document.
      */
     if (true) {
-        if (target &&
+        if (container &&
+            target &&
             target !== container &&
             container !== document.documentElement &&
             container !== document.scrollingElement &&
@@ -10812,33 +14167,17 @@ function createOnScrollHandler(container, onScroll, info, options = {}) {
             (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warnOnce)(getComputedStyle(container).position !== "static", "Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.");
         }
     }
-    /**
-     * Handlers without a target or offset are notified with the container's
-     * shared info object, so they measure nothing themselves.
-     */
-    const needsOwnInfo = target || options.offset;
+}
+function createOnScrollHandler(element, onScroll, info, options = {}) {
     return {
-        measure: (containerInfo) => {
-            if (!needsOwnInfo)
-                return;
-            info.time = containerInfo.time;
-            for (const key in _info_mjs__WEBPACK_IMPORTED_MODULE_1__.axisKeys) {
-                const axis = key;
-                const { offset } = info[axis];
-                Object.assign(info[axis], containerInfo[axis]);
-                info[axis].offset = offset;
+        measure: (time) => {
+            measure(element, options.target, info);
+            (0,_info_mjs__WEBPACK_IMPORTED_MODULE_1__.updateScrollInfo)(element, info, time);
+            if (options.offset || options.target) {
+                (0,_offsets_index_mjs__WEBPACK_IMPORTED_MODULE_2__.resolveOffsets)(element, info, options);
             }
-            if (target && target !== container) {
-                const inset = (0,_offsets_inset_mjs__WEBPACK_IMPORTED_MODULE_3__.calcInset)(target, container);
-                const size = getTargetSize(target);
-                info.x.targetOffset = inset.x;
-                info.y.targetOffset = inset.y;
-                info.x.targetLength = size.width;
-                info.y.targetLength = size.height;
-            }
-            ;(0,_offsets_index_mjs__WEBPACK_IMPORTED_MODULE_2__.resolveOffsets)(info, options);
         },
-        notify: (containerInfo) => onScroll(needsOwnInfo ? info : containerInfo),
+        notify: () => onScroll(info),
     };
 }
 
@@ -10860,10 +14199,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/resize/index.mjs");
 /* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
-/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
-/* harmony import */ var _info_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./info.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/info.mjs");
-/* harmony import */ var _on_scroll_handler_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./on-scroll-handler.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/on-scroll-handler.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
+/* harmony import */ var _info_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./info.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/info.mjs");
+/* harmony import */ var _on_scroll_handler_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./on-scroll-handler.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/on-scroll-handler.mjs");
 
 
 
@@ -10872,11 +14210,12 @@ __webpack_require__.r(__webpack_exports__);
 const scrollListeners = new WeakMap();
 const resizeListeners = new WeakMap();
 const onScrollHandlers = new WeakMap();
+const scrollSize = new WeakMap();
 const dimensionCheckProcesses = new WeakMap();
 const getEventTarget = (element) => element === document.scrollingElement ? window : element;
 function scrollInfo(onScroll, { container = document.scrollingElement, trackContentSize = false, ...options } = {}) {
     if (!container)
-        return motion_utils__WEBPACK_IMPORTED_MODULE_3__.noop;
+        return motion_utils__WEBPACK_IMPORTED_MODULE_2__.noop;
     let containerHandlers = onScrollHandlers.get(container);
     /**
      * Get the onScroll handlers for this container.
@@ -10889,25 +14228,23 @@ function scrollInfo(onScroll, { container = document.scrollingElement, trackCont
     /**
      * Create a new onScroll handler for the provided callback.
      */
-    const info = (0,_info_mjs__WEBPACK_IMPORTED_MODULE_4__.createScrollInfo)();
-    const containerHandler = (0,_on_scroll_handler_mjs__WEBPACK_IMPORTED_MODULE_5__.createOnScrollHandler)(container, onScroll, info, options);
+    const info = (0,_info_mjs__WEBPACK_IMPORTED_MODULE_3__.createScrollInfo)();
+    const containerHandler = (0,_on_scroll_handler_mjs__WEBPACK_IMPORTED_MODULE_4__.createOnScrollHandler)(container, onScroll, info, options);
     containerHandlers.add(containerHandler);
     /**
      * Check if there's a scroll event listener for this container.
      * If not, create one.
      */
     if (!scrollListeners.has(container)) {
-        const containerInfo = (0,_info_mjs__WEBPACK_IMPORTED_MODULE_4__.createScrollInfo)();
         const measureAll = () => {
-            (0,_info_mjs__WEBPACK_IMPORTED_MODULE_4__.updateScrollInfo)(container, containerInfo, motion_dom__WEBPACK_IMPORTED_MODULE_2__.frameData.timestamp);
             for (const handler of containerHandlers) {
-                handler.measure(containerInfo);
+                handler.measure(motion_dom__WEBPACK_IMPORTED_MODULE_1__.frameData.timestamp);
             }
             motion_dom__WEBPACK_IMPORTED_MODULE_1__.frame.preUpdate(notifyAll);
         };
         const notifyAll = () => {
             for (const handler of containerHandlers) {
-                handler.notify(containerInfo);
+                handler.notify();
             }
         };
         const listener = () => motion_dom__WEBPACK_IMPORTED_MODULE_1__.frame.read(measureAll);
@@ -10930,6 +14267,7 @@ function scrollInfo(onScroll, { container = document.scrollingElement, trackCont
             width: container.scrollWidth,
             height: container.scrollHeight,
         };
+        scrollSize.set(container, size);
         // Add frame-based scroll dimension checking to detect content changes
         const checkScrollDimensions = () => {
             const newWidth = container.scrollWidth;
@@ -10958,11 +14296,8 @@ function scrollInfo(onScroll, { container = document.scrollingElement, trackCont
         if (currentHandlers.size)
             return;
         /**
-         * If no more handlers, remove the scroll listener too. The handler
-         * set goes with it, as a measure still queued from this listener
-         * would otherwise notify handlers added by a later scrollInfo call.
+         * If no more handlers, remove the scroll listener too.
          */
-        onScrollHandlers.delete(container);
         const scrollListener = scrollListeners.get(container);
         scrollListeners.delete(container);
         if (scrollListener) {
@@ -10976,6 +14311,7 @@ function scrollInfo(onScroll, { container = document.scrollingElement, trackCont
             (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.cancelFrame)(dimensionCheckProcess);
             dimensionCheckProcesses.delete(container);
         }
+        scrollSize.delete(container);
     };
 }
 
@@ -11020,31 +14356,95 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getTimeline: () => (/* binding */ getTimeline)
 /* harmony export */ });
+/* harmony import */ var _track_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../track.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/track.mjs");
+/* harmony import */ var _can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./can-use-native-timeline.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/can-use-native-timeline.mjs");
+/* harmony import */ var _offset_to_range_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./offset-to-range.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/offset-to-range.mjs");
+
+
+
+
 const timelineCache = new Map();
-/**
- * Native timelines are only attached to WAAPI animations. Offsets are
- * applied to each animation as a range, so a timeline is shared by every
- * offset.
- */
-function getTimeline({ container, target, axis, }) {
+function scrollTimelineFallback(options) {
+    const currentTime = { value: 0 };
+    const cancel = (0,_track_mjs__WEBPACK_IMPORTED_MODULE_0__.scrollInfo)((info) => {
+        currentTime.value = info[options.axis].progress * 100;
+    }, options);
+    return { currentTime, cancel };
+}
+function getTimeline({ source, container, ...options }) {
+    const { axis } = options;
+    if (source)
+        container = source;
     let containerCache = timelineCache.get(container);
     if (!containerCache) {
         containerCache = new Map();
         timelineCache.set(container, containerCache);
     }
-    const targetKey = target ?? "self";
+    const targetKey = options.target ?? "self";
     let targetCache = containerCache.get(targetKey);
     if (!targetCache) {
         targetCache = {};
         containerCache.set(targetKey, targetCache);
     }
-    return (targetCache[axis] || (targetCache[axis] = target
-        ? new ViewTimeline({ subject: target, axis })
-        : new ScrollTimeline({ source: container, axis })));
+    const axisKey = axis + (options.offset ?? []).join(",");
+    if (!targetCache[axisKey]) {
+        if (options.target && (0,_can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_1__.canUseNativeTimeline)(options.target)) {
+            const range = (0,_offset_to_range_mjs__WEBPACK_IMPORTED_MODULE_2__.offsetToViewTimelineRange)(options.offset);
+            if (range) {
+                targetCache[axisKey] = new ViewTimeline({
+                    subject: options.target,
+                    axis,
+                });
+            }
+            else {
+                targetCache[axisKey] = scrollTimelineFallback({
+                    container,
+                    ...options,
+                });
+            }
+        }
+        else if ((0,_can_use_native_timeline_mjs__WEBPACK_IMPORTED_MODULE_1__.canUseNativeTimeline)()) {
+            targetCache[axisKey] = new ScrollTimeline({
+                source: container,
+                axis,
+            });
+        }
+        else {
+            targetCache[axisKey] = scrollTimelineFallback({
+                container,
+                ...options,
+            });
+        }
+    }
+    return targetCache[axisKey];
 }
 
 
 //# sourceMappingURL=get-timeline.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/is-element-tracking.mjs"
+/*!****************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/utils/is-element-tracking.mjs ***!
+  \****************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isElementTracking: () => (/* binding */ isElementTracking)
+/* harmony export */ });
+/**
+ * Currently, we only support element tracking with `scrollInfo`, though in
+ * the future we can also offer ViewTimeline support.
+ */
+function isElementTracking(options) {
+    return options && (options.target || options.offset);
+}
+
+
+//# sourceMappingURL=is-element-tracking.mjs.map
 
 
 /***/ },
@@ -11059,45 +14459,76 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   offsetToViewTimelineRange: () => (/* binding */ offsetToViewTimelineRange)
 /* harmony export */ });
-/* harmony import */ var _offsets_offset_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../offsets/offset.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/offset.mjs");
-/* harmony import */ var _offsets_presets_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../offsets/presets.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/presets.mjs");
-
+/* harmony import */ var _offsets_presets_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../offsets/presets.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/scroll/offsets/presets.mjs");
 
 
 /**
- * Resolved offsets are linear in the target and container lengths, so
- * probing them gives [target progress, container progress, pixels].
- * vw/vh can resolve to 0px, so they're rejected up front.
+ * Maps from ProgressIntersection pairs used by Motion's preset offsets to
+ * ViewTimeline named ranges. Returns undefined for unrecognised patterns,
+ * which signals the caller to fall back to JS-based scroll tracking.
  */
-const toIntersection = (o) => {
-    if (/v/u.test(o))
-        return [];
-    const px = (0,_offsets_offset_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveOffset)(o, 0, 0, 0);
-    return [(0,_offsets_offset_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveOffset)(o, 0, 1, 0) - px, px - (0,_offsets_offset_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveOffset)(o, 1, 0, 0), px];
+const presets = [
+    [_offsets_presets_mjs__WEBPACK_IMPORTED_MODULE_0__.ScrollOffset.Enter, "entry"],
+    [_offsets_presets_mjs__WEBPACK_IMPORTED_MODULE_0__.ScrollOffset.Exit, "exit"],
+    [_offsets_presets_mjs__WEBPACK_IMPORTED_MODULE_0__.ScrollOffset.Any, "cover"],
+    [_offsets_presets_mjs__WEBPACK_IMPORTED_MODULE_0__.ScrollOffset.All, "contain"],
+];
+const stringToProgress = {
+    start: 0,
+    end: 1,
 };
-const toRange = ([t, c, px]) => !px &&
-    (c === 0 || c === 1) &&
-    `${c ? "entry" : "exit"}-crossing ${t * 100}%`;
-/**
- * Maps an offset to an equivalent ViewTimeline range. Returns undefined when
- * there isn't one, which signals the caller to fall back to JS-based scroll
- * tracking.
- */
-function offsetToViewTimelineRange(offset = _offsets_presets_mjs__WEBPACK_IMPORTED_MODULE_1__.ScrollOffset.All) {
+function parseStringOffset(s) {
+    const parts = s.trim().split(/\s+/);
+    if (parts.length !== 2)
+        return undefined;
+    const a = stringToProgress[parts[0]];
+    const b = stringToProgress[parts[1]];
+    if (a === undefined || b === undefined)
+        return undefined;
+    return [a, b];
+}
+function normaliseOffset(offset) {
     if (offset.length !== 2)
-        return;
-    const [start, end] = offset.map(toIntersection);
-    const points = [toRange(start), toRange(end)];
-    const a = end[0] - start[0];
-    const b = start[1] - end[1];
-    if (points[0] && points[1] && (a || b)) {
-        return {
-            points: points,
-            a,
-            b,
-            cover: !start[0] && a === 1 && b === 1,
-        };
+        return undefined;
+    const result = [];
+    for (const item of offset) {
+        if (Array.isArray(item)) {
+            result.push(item);
+        }
+        else if (typeof item === "string") {
+            const parsed = parseStringOffset(item);
+            if (!parsed)
+                return undefined;
+            result.push(parsed);
+        }
+        else {
+            return undefined;
+        }
     }
+    return result;
+}
+function matchesPreset(offset, preset) {
+    const normalised = normaliseOffset(offset);
+    if (!normalised)
+        return false;
+    for (let i = 0; i < 2; i++) {
+        const o = normalised[i];
+        const p = preset[i];
+        if (o[0] !== p[0] || o[1] !== p[1])
+            return false;
+    }
+    return true;
+}
+function offsetToViewTimelineRange(offset) {
+    if (!offset) {
+        return { rangeStart: "contain 0%", rangeEnd: "contain 100%" };
+    }
+    for (const [preset, name] of presets) {
+        if (matchesPreset(offset, preset)) {
+            return { rangeStart: `${name} 0%`, rangeEnd: `${name} 100%` };
+        }
+    }
+    return undefined;
 }
 
 
@@ -11249,6 +14680,65 @@ function isSVGComponent(Component) {
 
 
 //# sourceMappingURL=is-svg-component.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/viewport/index.mjs"
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/viewport/index.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   inView: () => (/* binding */ inView)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+
+
+const thresholds = {
+    some: 0,
+    all: 1,
+};
+function inView(elementOrSelector, onStart, { root, margin: rootMargin, amount = "some" } = {}) {
+    const elements = (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.resolveElements)(elementOrSelector);
+    const activeIntersections = new WeakMap();
+    const onIntersectionChange = (entries) => {
+        entries.forEach((entry) => {
+            const onEnd = activeIntersections.get(entry.target);
+            /**
+             * If there's no change to the intersection, we don't need to
+             * do anything here.
+             */
+            if (entry.isIntersecting === Boolean(onEnd))
+                return;
+            if (entry.isIntersecting) {
+                const newOnEnd = onStart(entry.target, entry);
+                if (typeof newOnEnd === "function") {
+                    activeIntersections.set(entry.target, newOnEnd);
+                }
+                else {
+                    observer.unobserve(entry.target);
+                }
+            }
+            else if (typeof onEnd === "function") {
+                onEnd(entry);
+                activeIntersections.delete(entry.target);
+            }
+        });
+    };
+    const observer = new IntersectionObserver(onIntersectionChange, {
+        root,
+        rootMargin,
+        threshold: typeof amount === "number" ? amount : thresholds[amount],
+    });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+}
+
+
+//# sourceMappingURL=index.mjs.map
 
 
 /***/ },
@@ -11613,6 +15103,313 @@ function isRefObject(ref) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion-config.mjs"
+/*!*******************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion-config.mjs ***!
+  \*******************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useReducedMotionConfig: () => (/* binding */ useReducedMotionConfig)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../context/MotionConfigContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs");
+/* harmony import */ var _use_reduced_motion_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-reduced-motion.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs");
+"use client";
+
+
+
+
+function useReducedMotionConfig() {
+    const reducedMotionPreference = (0,_use_reduced_motion_mjs__WEBPACK_IMPORTED_MODULE_2__.useReducedMotion)();
+    const { reducedMotion } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_1__.MotionConfigContext);
+    if (reducedMotion === "never") {
+        return false;
+    }
+    else if (reducedMotion === "always") {
+        return true;
+    }
+    else {
+        return reducedMotionPreference;
+    }
+}
+
+
+//# sourceMappingURL=use-reduced-motion-config.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs"
+/*!************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs ***!
+  \************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useReducedMotion: () => (/* binding */ useReducedMotion)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/warn-once.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react */ "react");
+"use client";
+
+
+
+
+/**
+ * A hook that returns `true` if we should be using reduced motion based on the current device's Reduced Motion setting.
+ *
+ * This can be used to implement changes to your UI based on Reduced Motion. For instance, replacing motion-sickness inducing
+ * `x`/`y` animations with `opacity`, disabling the autoplay of background videos, or turning off parallax motion.
+ *
+ * It will actively respond to changes and re-render your components with the latest setting.
+ *
+ * ```jsx
+ * export function Sidebar({ isOpen }) {
+ *   const shouldReduceMotion = useReducedMotion()
+ *   const closedX = shouldReduceMotion ? 0 : "-100%"
+ *
+ *   return (
+ *     <motion.div animate={{
+ *       opacity: isOpen ? 1 : 0,
+ *       x: isOpen ? 0 : closedX
+ *     }} />
+ *   )
+ * }
+ * ```
+ *
+ * @return boolean
+ *
+ * @public
+ */
+function useReducedMotion() {
+    /**
+     * Lazy initialisation of prefersReducedMotion
+     */
+    !motion_dom__WEBPACK_IMPORTED_MODULE_1__.hasReducedMotionListener.current && (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.initPrefersReducedMotion)();
+    const [shouldReduceMotion] = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(motion_dom__WEBPACK_IMPORTED_MODULE_1__.prefersReducedMotion.current);
+    if (true) {
+        (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.warnOnce)(shouldReduceMotion !== true, "You have Reduced Motion enabled on your device. Animations may not appear as expected.", "reduced-motion-disabled");
+    }
+    /**
+     * TODO See if people miss automatically updating shouldReduceMotion setting
+     */
+    return shouldReduceMotion;
+}
+
+
+//# sourceMappingURL=use-reduced-motion.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/transform-rotated-parent.mjs"
+/*!***************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/transform-rotated-parent.mjs ***!
+  \***************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   correctParentTransform: () => (/* binding */ correctParentTransform)
+/* harmony export */ });
+/**
+ * Creates a `transformPagePoint` function that corrects pointer coordinates
+ * for a parent container with CSS transforms (rotation, scale, skew).
+ *
+ * When dragging elements inside a transformed parent, pointer coordinates
+ * need to be transformed through the inverse of the parent's transform
+ * so the drag offset is in local space.
+ *
+ * Works with both static and continuously animating transforms.
+ *
+ * @example
+ * ```jsx
+ * function App() {
+ *   const ref = useRef(null)
+ *
+ *   return (
+ *     <motion.div ref={ref} style={{ rotate: 90 }}>
+ *       <MotionConfig transformPagePoint={correctParentTransform(ref)}>
+ *         <motion.div drag />
+ *       </MotionConfig>
+ *     </motion.div>
+ *   )
+ * }
+ * ```
+ *
+ * @param parentRef - A React ref to the transformed parent element
+ * @returns A transformPagePoint function for use with MotionConfig
+ *
+ * @public
+ */
+function correctParentTransform(parentRef) {
+    return (point) => {
+        const parent = parentRef.current;
+        if (!parent)
+            return point;
+        const inv = getInverseMatrix(parent);
+        if (!inv)
+            return point;
+        // Get center of rotation in page space
+        const rect = parent.getBoundingClientRect();
+        const cx = rect.left + window.scrollX + rect.width / 2;
+        const cy = rect.top + window.scrollY + rect.height / 2;
+        // Transform (point - center) through inverse, then add center back
+        const dx = point.x - cx;
+        const dy = point.y - cy;
+        return {
+            x: cx + inv.a * dx + inv.c * dy,
+            y: cy + inv.b * dx + inv.d * dy,
+        };
+    };
+}
+function getInverseMatrix(element) {
+    const { transform } = getComputedStyle(element);
+    if (!transform || transform === "none")
+        return null;
+    const match = transform.match(/^matrix3d\((.*)\)$/u) ||
+        transform.match(/^matrix\((.*)\)$/u);
+    if (!match)
+        return null;
+    const v = match[1].split(",").map(Number);
+    const is3d = transform.startsWith("matrix3d");
+    const a = v[0], b = v[1];
+    const c = is3d ? v[4] : v[2];
+    const d = is3d ? v[5] : v[3];
+    const det = a * d - b * c;
+    if (Math.abs(det) < 1e-10)
+        return null;
+    return { a: d / det, b: -b / det, c: -c / det, d: a / det };
+}
+
+
+//# sourceMappingURL=transform-rotated-parent.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/transform-viewbox-point.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/transform-viewbox-point.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   transformViewBoxPoint: () => (/* binding */ transformViewBoxPoint)
+/* harmony export */ });
+/**
+ * Creates a `transformPagePoint` function that accounts for SVG viewBox scaling.
+ *
+ * When dragging SVG elements inside an SVG with a viewBox that differs from
+ * the rendered dimensions (e.g., `viewBox="0 0 100 100"` but rendered at 500x500 pixels),
+ * pointer coordinates need to be transformed to match the SVG's coordinate system.
+ *
+ * @example
+ * ```jsx
+ * function App() {
+ *   const svgRef = useRef<SVGSVGElement>(null)
+ *
+ *   return (
+ *     <MotionConfig transformPagePoint={transformViewBoxPoint(svgRef)}>
+ *       <svg ref={svgRef} viewBox="0 0 100 100" width={500} height={500}>
+ *         <motion.rect drag width={10} height={10} />
+ *       </svg>
+ *     </MotionConfig>
+ *   )
+ * }
+ * ```
+ *
+ * @param svgRef - A React ref to the SVG element
+ * @returns A transformPagePoint function for use with MotionConfig
+ *
+ * @public
+ */
+function transformViewBoxPoint(svgRef) {
+    return (point) => {
+        const svg = svgRef.current;
+        if (!svg) {
+            return point;
+        }
+        // Get the viewBox attribute
+        const viewBox = svg.viewBox?.baseVal;
+        if (!viewBox || (viewBox.width === 0 && viewBox.height === 0)) {
+            // No viewBox or empty viewBox - no transformation needed
+            return point;
+        }
+        // Get the rendered dimensions of the SVG
+        const bbox = svg.getBoundingClientRect();
+        if (bbox.width === 0 || bbox.height === 0) {
+            return point;
+        }
+        // Calculate scale factors
+        const scaleX = viewBox.width / bbox.width;
+        const scaleY = viewBox.height / bbox.height;
+        // Get the SVG's position on the page
+        const svgX = bbox.left + window.scrollX;
+        const svgY = bbox.top + window.scrollY;
+        // Transform the point:
+        // 1. Calculate position relative to SVG
+        // 2. Scale by viewBox/viewport ratio
+        // 3. Add back the SVG position (but in SVG coordinates)
+        return {
+            x: (point.x - svgX) * scaleX + svgX,
+            y: (point.y - svgY) * scaleY + svgY,
+        };
+    };
+}
+
+
+//# sourceMappingURL=transform-viewbox-point.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-animation-frame.mjs"
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-animation-frame.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAnimationFrame: () => (/* binding */ useAnimationFrame)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../context/MotionConfigContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs");
+"use client";
+
+
+
+
+function useAnimationFrame(callback) {
+    const initialTimestamp = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(0);
+    const { isStatic } = (0,react__WEBPACK_IMPORTED_MODULE_1__.useContext)(_context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_2__.MotionConfigContext);
+    (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+        if (isStatic)
+            return;
+        const provideTimeSinceStart = ({ timestamp, delta }) => {
+            if (!initialTimestamp.current)
+                initialTimestamp.current = timestamp;
+            callback(timestamp - initialTimestamp.current, delta);
+        };
+        motion_dom__WEBPACK_IMPORTED_MODULE_0__.frame.update(provideTimeSinceStart, true);
+        return () => (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.cancelFrame)(provideTimeSinceStart);
+    }, [callback]);
+}
+
+
+//# sourceMappingURL=use-animation-frame.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs"
 /*!*******************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs ***!
@@ -11724,6 +15521,246 @@ function useConstant(init) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-cycle.mjs"
+/*!************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-cycle.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useCycle: () => (/* binding */ useCycle)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/wrap.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+"use client";
+
+
+
+/**
+ * Cycles through a series of visual properties. Can be used to toggle between or cycle through animations. It works similar to `useState` in React. It is provided an initial array of possible states, and returns an array of two arguments.
+ *
+ * An index value can be passed to the returned `cycle` function to cycle to a specific index.
+ *
+ * ```jsx
+ * import * as React from "react"
+ * import { motion, useCycle } from "framer-motion"
+ *
+ * export const MyComponent = () => {
+ *   const [x, cycleX] = useCycle(0, 50, 100)
+ *
+ *   return (
+ *     <motion.div
+ *       animate={{ x: x }}
+ *       onTap={() => cycleX()}
+ *      />
+ *    )
+ * }
+ * ```
+ *
+ * @param items - items to cycle through
+ * @returns [currentState, cycleState]
+ *
+ * @public
+ */
+function useCycle(...items) {
+    const index = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(0);
+    const [item, setItem] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(items[index.current]);
+    const runCycle = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)((next) => {
+        index.current =
+            typeof next !== "number"
+                ? (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.wrap)(0, items.length, index.current + 1)
+                : next;
+        setItem(items[index.current]);
+    }, 
+    // The array will change on each call, but by putting items.length at
+    // the front of this array, we guarantee the dependency comparison will match up
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items.length, ...items]);
+    return [item, runCycle];
+}
+
+
+//# sourceMappingURL=use-cycle.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-force-update.mjs"
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-force-update.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useForceUpdate: () => (/* binding */ useForceUpdate)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _use_is_mounted_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-is-mounted.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-is-mounted.mjs");
+"use client";
+
+
+
+
+function useForceUpdate() {
+    const isMounted = (0,_use_is_mounted_mjs__WEBPACK_IMPORTED_MODULE_2__.useIsMounted)();
+    const [forcedRenderCount, setForcedRenderCount] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0);
+    const forceRender = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(() => {
+        isMounted.current && setForcedRenderCount(forcedRenderCount + 1);
+    }, [forcedRenderCount]);
+    /**
+     * Defer this to the end of the next animation frame in case there are multiple
+     * synchronous calls.
+     */
+    const deferredForceRender = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(() => motion_dom__WEBPACK_IMPORTED_MODULE_0__.frame.postRender(forceRender), [forceRender]);
+    return [deferredForceRender, forcedRenderCount];
+}
+
+
+//# sourceMappingURL=use-force-update.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-in-view.mjs"
+/*!**************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-in-view.mjs ***!
+  \**************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useInView: () => (/* binding */ useInView)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _render_dom_viewport_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../render/dom/viewport/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/render/dom/viewport/index.mjs");
+"use client";
+
+
+
+function useInView(ref, { root, margin, amount, once = false, initial = false, } = {}) {
+    const [isInView, setInView] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(initial);
+    (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+        if (!ref.current || (once && isInView))
+            return;
+        const onEnter = () => {
+            setInView(true);
+            return once ? undefined : () => setInView(false);
+        };
+        const options = {
+            root: (root && root.current) || undefined,
+            margin,
+            amount,
+        };
+        return (0,_render_dom_viewport_index_mjs__WEBPACK_IMPORTED_MODULE_1__.inView)(ref.current, onEnter, options);
+    }, [root, ref, margin, once, amount]);
+    return isInView;
+}
+
+
+//# sourceMappingURL=use-in-view.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-instant-transition.mjs"
+/*!*************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-instant-transition.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   disableInstantTransitions: () => (/* binding */ disableInstantTransitions),
+/* harmony export */   useInstantTransition: () => (/* binding */ useInstantTransition)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/global-config.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _projection_use_instant_layout_transition_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../projection/use-instant-layout-transition.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/projection/use-instant-layout-transition.mjs");
+/* harmony import */ var _use_force_update_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./use-force-update.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-force-update.mjs");
+"use client";
+
+
+
+
+
+
+function useInstantTransition() {
+    const [forceUpdate, forcedRenderCount] = (0,_use_force_update_mjs__WEBPACK_IMPORTED_MODULE_4__.useForceUpdate)();
+    const startInstantLayoutTransition = (0,_projection_use_instant_layout_transition_mjs__WEBPACK_IMPORTED_MODULE_3__.useInstantLayoutTransition)();
+    const unlockOnFrameRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(-1);
+    (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+        /**
+         * Unblock after two animation frames, otherwise this will unblock too soon.
+         */
+        motion_dom__WEBPACK_IMPORTED_MODULE_0__.frame.postRender(() => motion_dom__WEBPACK_IMPORTED_MODULE_0__.frame.postRender(() => {
+            /**
+             * If the callback has been called again after the effect
+             * triggered this 2 frame delay, don't unblock animations. This
+             * prevents the previous effect from unblocking the current
+             * instant transition too soon. This becomes more likely when
+             * used in conjunction with React.startTransition().
+             */
+            if (forcedRenderCount !== unlockOnFrameRef.current)
+                return;
+            motion_utils__WEBPACK_IMPORTED_MODULE_1__.MotionGlobalConfig.instantAnimations = false;
+        }));
+    }, [forcedRenderCount]);
+    return (callback) => {
+        startInstantLayoutTransition(() => {
+            motion_utils__WEBPACK_IMPORTED_MODULE_1__.MotionGlobalConfig.instantAnimations = true;
+            forceUpdate();
+            callback();
+            unlockOnFrameRef.current = forcedRenderCount + 1;
+        });
+    };
+}
+function disableInstantTransitions() {
+    motion_utils__WEBPACK_IMPORTED_MODULE_1__.MotionGlobalConfig.instantAnimations = false;
+}
+
+
+//# sourceMappingURL=use-instant-transition.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-is-mounted.mjs"
+/*!*****************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-is-mounted.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useIsMounted: () => (/* binding */ useIsMounted)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./use-isomorphic-effect.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs");
+"use client";
+
+
+
+function useIsMounted() {
+    const isMounted = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
+    (0,_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_1__.useIsomorphicLayoutEffect)(() => {
+        isMounted.current = true;
+        return () => {
+            isMounted.current = false;
+        };
+    }, []);
+    return isMounted;
+}
+
+
+//# sourceMappingURL=use-is-mounted.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs"
 /*!************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs ***!
@@ -11774,6 +15811,458 @@ function useMotionValueEvent(value, event, callback) {
 
 
 //# sourceMappingURL=use-motion-value-event.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-page-in-view.mjs"
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-page-in-view.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   usePageInView: () => (/* binding */ usePageInView)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+"use client";
+
+
+function usePageInView() {
+    const [isInView, setIsInView] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
+    (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+        const handleVisibilityChange = () => setIsInView(!document.hidden);
+        if (document.hidden) {
+            handleVisibilityChange();
+        }
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+        return () => {
+            document.removeEventListener("visibilitychange", handleVisibilityChange);
+        };
+    }, []);
+    return isInView;
+}
+
+
+//# sourceMappingURL=use-page-in-view.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-unmount-effect.mjs"
+/*!*********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-unmount-effect.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useUnmountEffect: () => (/* binding */ useUnmountEffect)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+"use client";
+
+
+function useUnmountEffect(callback) {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => () => callback(), []);
+}
+
+
+//# sourceMappingURL=use-unmount-effect.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/scroll/use-element-scroll.mjs"
+/*!****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/scroll/use-element-scroll.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useElementScroll: () => (/* binding */ useElementScroll)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/warn-once.mjs");
+/* harmony import */ var _use_scroll_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../use-scroll.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-scroll.mjs");
+
+
+
+/**
+ * @deprecated useElementScroll is deprecated. Convert to useScroll({ container: ref })
+ */
+function useElementScroll(ref) {
+    if (true) {
+        (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warnOnce)(false, "useElementScroll is deprecated. Convert to useScroll({ container: ref }).");
+    }
+    return (0,_use_scroll_mjs__WEBPACK_IMPORTED_MODULE_1__.useScroll)({ container: ref });
+}
+
+
+//# sourceMappingURL=use-element-scroll.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/scroll/use-viewport-scroll.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/scroll/use-viewport-scroll.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useViewportScroll: () => (/* binding */ useViewportScroll)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/warn-once.mjs");
+/* harmony import */ var _use_scroll_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../use-scroll.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-scroll.mjs");
+
+
+
+/**
+ * @deprecated useViewportScroll is deprecated. Convert to useScroll()
+ */
+function useViewportScroll() {
+    if (true) {
+        (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warnOnce)(false, "useViewportScroll is deprecated. Convert to useScroll().");
+    }
+    return (0,_use_scroll_mjs__WEBPACK_IMPORTED_MODULE_1__.useScroll)();
+}
+
+
+//# sourceMappingURL=use-viewport-scroll.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-combine-values.mjs"
+/*!*********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-combine-values.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useCombineMotionValues: () => (/* binding */ useCombineMotionValues)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var _utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/use-isomorphic-effect.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs");
+/* harmony import */ var _use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-motion-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs");
+"use client";
+
+
+
+
+function useCombineMotionValues(values, combineValues) {
+    /**
+     * Initialise the returned motion value. This remains the same between renders.
+     */
+    const value = (0,_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__.useMotionValue)(combineValues());
+    /**
+     * Create a function that will update the template motion value with the latest values.
+     * This is pre-bound so whenever a motion value updates it can schedule its
+     * execution in Framesync. If it's already been scheduled it won't be fired twice
+     * in a single frame.
+     */
+    const updateValue = () => value.set(combineValues());
+    /**
+     * Synchronously update the motion value with the latest values during the render.
+     * This ensures that within a React render, the styles applied to the DOM are up-to-date.
+     */
+    updateValue();
+    /**
+     * Subscribe to all motion values found within the template. Whenever any of them change,
+     * schedule an update.
+     */
+    (0,_utils_use_isomorphic_effect_mjs__WEBPACK_IMPORTED_MODULE_1__.useIsomorphicLayoutEffect)(() => {
+        const scheduleUpdate = () => motion_dom__WEBPACK_IMPORTED_MODULE_0__.frame.preRender(updateValue, false, true);
+        const subscriptions = values.map((v) => v.on("change", scheduleUpdate));
+        return () => {
+            subscriptions.forEach((unsubscribe) => unsubscribe());
+            (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.cancelFrame)(updateValue);
+        };
+    });
+    return value;
+}
+
+
+//# sourceMappingURL=use-combine-values.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-computed.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-computed.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useComputed: () => (/* binding */ useComputed)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _use_combine_values_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./use-combine-values.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-combine-values.mjs");
+"use client";
+
+
+
+function useComputed(compute) {
+    /**
+     * Open session of collectMotionValues. Any MotionValue that calls get()
+     * will be saved into this array.
+     */
+    motion_dom__WEBPACK_IMPORTED_MODULE_0__.collectMotionValues.current = [];
+    compute();
+    const value = (0,_use_combine_values_mjs__WEBPACK_IMPORTED_MODULE_1__.useCombineMotionValues)(motion_dom__WEBPACK_IMPORTED_MODULE_0__.collectMotionValues.current, compute);
+    /**
+     * Synchronously close session of collectMotionValues.
+     */
+    motion_dom__WEBPACK_IMPORTED_MODULE_0__.collectMotionValues.current = undefined;
+    return value;
+}
+
+
+//# sourceMappingURL=use-computed.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-follow-value.mjs"
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-follow-value.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useFollowValue: () => (/* binding */ useFollowValue)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/follow-value.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../context/MotionConfigContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs");
+/* harmony import */ var _use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./use-motion-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs");
+/* harmony import */ var _use_transform_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./use-transform.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-transform.mjs");
+"use client";
+
+
+
+
+
+
+function useFollowValue(source, options = {}) {
+    const { isStatic } = (0,react__WEBPACK_IMPORTED_MODULE_2__.useContext)(_context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_3__.MotionConfigContext);
+    const getFromSource = () => ((0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.isMotionValue)(source) ? source.get() : source);
+    // isStatic will never change, allowing early hooks return
+    if (isStatic) {
+        return (0,_use_transform_mjs__WEBPACK_IMPORTED_MODULE_5__.useTransform)(getFromSource);
+    }
+    const value = (0,_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_4__.useMotionValue)(getFromSource());
+    (0,react__WEBPACK_IMPORTED_MODULE_2__.useInsertionEffect)(() => {
+        return (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.attachFollow)(value, source, options);
+    }, [value, JSON.stringify(options)]);
+    return value;
+}
+
+
+//# sourceMappingURL=use-follow-value.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-inverted-scale.mjs"
+/*!*********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-inverted-scale.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   invertScale: () => (/* binding */ invertScale),
+/* harmony export */   useInvertedScale: () => (/* binding */ useInvertedScale)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_MotionContext_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../context/MotionContext/index.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs");
+/* harmony import */ var _use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./use-motion-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs");
+/* harmony import */ var _use_transform_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./use-transform.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-transform.mjs");
+"use client";
+
+
+
+
+
+
+// Keep things reasonable and avoid scale: Infinity. In practise we might need
+// to add another value, opacity, that could interpolate scaleX/Y [0,0.01] => [0,1]
+// to simply hide content at unreasonable scales.
+const maxScale = 100000;
+const invertScale = (scale) => scale > 0.001 ? 1 / scale : maxScale;
+let hasWarned = false;
+/**
+ * Returns a `MotionValue` each for `scaleX` and `scaleY` that update with the inverse
+ * of their respective parent scales.
+ *
+ * This is useful for undoing the distortion of content when scaling a parent component.
+ *
+ * By default, `useInvertedScale` will automatically fetch `scaleX` and `scaleY` from the nearest parent.
+ * By passing other `MotionValue`s in as `useInvertedScale({ scaleX, scaleY })`, it will invert the output
+ * of those instead.
+ *
+ * ```jsx
+ * const MyComponent = () => {
+ *   const { scaleX, scaleY } = useInvertedScale()
+ *   return <motion.div style={{ scaleX, scaleY }} />
+ * }
+ * ```
+ *
+ * @deprecated
+ */
+function useInvertedScale(scale) {
+    let parentScaleX = (0,_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_3__.useMotionValue)(1);
+    let parentScaleY = (0,_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_3__.useMotionValue)(1);
+    const { visualElement } = (0,react__WEBPACK_IMPORTED_MODULE_1__.useContext)(_context_MotionContext_index_mjs__WEBPACK_IMPORTED_MODULE_2__.MotionContext);
+    (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.invariant)(!!(scale || visualElement), "If no scale values are provided, useInvertedScale must be used within a child of another motion component.");
+    (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warning)(hasWarned, "useInvertedScale is deprecated and will be removed in 3.0. Use the layout prop instead.");
+    hasWarned = true;
+    if (scale) {
+        parentScaleX = scale.scaleX || parentScaleX;
+        parentScaleY = scale.scaleY || parentScaleY;
+    }
+    else if (visualElement) {
+        parentScaleX = visualElement.getValue("scaleX", 1);
+        parentScaleY = visualElement.getValue("scaleY", 1);
+    }
+    const scaleX = (0,_use_transform_mjs__WEBPACK_IMPORTED_MODULE_4__.useTransform)(parentScaleX, invertScale);
+    const scaleY = (0,_use_transform_mjs__WEBPACK_IMPORTED_MODULE_4__.useTransform)(parentScaleY, invertScale);
+    return { scaleX, scaleY };
+}
+
+
+//# sourceMappingURL=use-inverted-scale.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-template.mjs"
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-template.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useMotionTemplate: () => (/* binding */ useMotionTemplate)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var _use_combine_values_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./use-combine-values.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-combine-values.mjs");
+"use client";
+
+
+
+/**
+ * Combine multiple motion values into a new one using a string template literal.
+ *
+ * ```jsx
+ * import {
+ *   motion,
+ *   useSpring,
+ *   useMotionValue,
+ *   useMotionTemplate
+ * } from "framer-motion"
+ *
+ * function Component() {
+ *   const shadowX = useSpring(0)
+ *   const shadowY = useMotionValue(0)
+ *   const shadow = useMotionTemplate`drop-shadow(${shadowX}px ${shadowY}px 20px rgba(0,0,0,0.3))`
+ *
+ *   return <motion.div style={{ filter: shadow }} />
+ * }
+ * ```
+ *
+ * @public
+ */
+function useMotionTemplate(fragments, ...values) {
+    /**
+     * Create a function that will build a string from the latest motion values.
+     */
+    const numFragments = fragments.length;
+    function buildValue() {
+        let output = ``;
+        for (let i = 0; i < numFragments; i++) {
+            output += fragments[i];
+            const value = values[i];
+            if (value) {
+                output += (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.isMotionValue)(value) ? value.get() : value;
+            }
+        }
+        return output;
+    }
+    return (0,_use_combine_values_mjs__WEBPACK_IMPORTED_MODULE_1__.useCombineMotionValues)(values.filter(motion_dom__WEBPACK_IMPORTED_MODULE_0__.isMotionValue), buildValue);
+}
+
+
+//# sourceMappingURL=use-motion-template.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs"
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useMotionValue: () => (/* binding */ useMotionValue)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../context/MotionConfigContext.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+"use client";
+
+
+
+
+
+/**
+ * Creates a `MotionValue` to track the state and velocity of a value.
+ *
+ * Usually, these are created automatically. For advanced use-cases, like use with `useTransform`, you can create `MotionValue`s externally and pass them into the animated component via the `style` prop.
+ *
+ * ```jsx
+ * export const MyComponent = () => {
+ *   const scale = useMotionValue(1)
+ *
+ *   return <motion.div style={{ scale }} />
+ * }
+ * ```
+ *
+ * @param initial - The initial state.
+ *
+ * @public
+ */
+function useMotionValue(initial) {
+    const value = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_3__.useConstant)(() => (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.motionValue)(initial));
+    /**
+     * If this motion value is being used in static mode, like on
+     * the Framer canvas, force components to rerender when the motion
+     * value is updated.
+     */
+    const { isStatic } = (0,react__WEBPACK_IMPORTED_MODULE_1__.useContext)(_context_MotionConfigContext_mjs__WEBPACK_IMPORTED_MODULE_2__.MotionConfigContext);
+    if (isStatic) {
+        const [, setLatest] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(initial);
+        (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => value.on("change", setLatest), []);
+    }
+    return value;
+}
+
+
+//# sourceMappingURL=use-motion-value.mjs.map
 
 
 /***/ },
@@ -11856,7 +16345,7 @@ function canAccelerateScroll(target, offset) {
         return false;
     return target
         ? (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.supportsViewTimeline)() && !!(0,_render_dom_scroll_utils_offset_to_range_mjs__WEBPACK_IMPORTED_MODULE_6__.offsetToViewTimelineRange)(offset)
-        : (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.supportsScrollTimeline)() && !offset;
+        : (0,motion_dom__WEBPACK_IMPORTED_MODULE_1__.supportsScrollTimeline)();
 }
 function useScroll({ container, target, ...options } = {}) {
     const values = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_7__.useConstant)(createScrollMotionValues);
@@ -11920,6 +16409,263 @@ function useScroll({ container, target, ...options } = {}) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-spring.mjs"
+/*!*************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-spring.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useSpring: () => (/* binding */ useSpring)
+/* harmony export */ });
+/* harmony import */ var _use_follow_value_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./use-follow-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-follow-value.mjs");
+"use client";
+
+
+function useSpring(source, options = {}) {
+    return (0,_use_follow_value_mjs__WEBPACK_IMPORTED_MODULE_0__.useFollowValue)(source, { type: "spring", ...options });
+}
+
+
+//# sourceMappingURL=use-spring.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-time.mjs"
+/*!***********************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-time.mjs ***!
+  \***********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTime: () => (/* binding */ useTime)
+/* harmony export */ });
+/* harmony import */ var _utils_use_animation_frame_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/use-animation-frame.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-animation-frame.mjs");
+/* harmony import */ var _use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./use-motion-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs");
+"use client";
+
+
+
+function useTime() {
+    const time = (0,_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_1__.useMotionValue)(0);
+    (0,_utils_use_animation_frame_mjs__WEBPACK_IMPORTED_MODULE_0__.useAnimationFrame)((t) => time.set(t));
+    return time;
+}
+
+
+//# sourceMappingURL=use-time.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-transform.mjs"
+/*!****************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-transform.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTransform: () => (/* binding */ useTransform)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/transform.mjs");
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _use_combine_values_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-combine-values.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-combine-values.mjs");
+/* harmony import */ var _use_computed_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./use-computed.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-computed.mjs");
+"use client";
+
+
+
+
+
+function useTransform(input, inputRangeOrTransformer, outputRangeOrMap, options) {
+    if (typeof input === "function") {
+        return (0,_use_computed_mjs__WEBPACK_IMPORTED_MODULE_3__.useComputed)(input);
+    }
+    /**
+     * Detect if outputRangeOrMap is an output map (object with keys)
+     * rather than an output range (array).
+     */
+    const isOutputMap = outputRangeOrMap !== undefined &&
+        !Array.isArray(outputRangeOrMap) &&
+        typeof inputRangeOrTransformer !== "function";
+    if (isOutputMap) {
+        return useMapTransform(input, inputRangeOrTransformer, outputRangeOrMap, options);
+    }
+    const outputRange = outputRangeOrMap;
+    const transformer = typeof inputRangeOrTransformer === "function"
+        ? inputRangeOrTransformer
+        : (0,motion_dom__WEBPACK_IMPORTED_MODULE_0__.transform)(inputRangeOrTransformer, outputRange, options);
+    const result = Array.isArray(input)
+        ? useListTransform(input, transformer)
+        : useListTransform([input], ([latest]) => transformer(latest));
+    const inputAccelerate = !Array.isArray(input)
+        ? input.accelerate
+        : undefined;
+    if (inputAccelerate &&
+        !inputAccelerate.isTransformed &&
+        typeof inputRangeOrTransformer !== "function" &&
+        Array.isArray(outputRangeOrMap) &&
+        options?.clamp !== false) {
+        result.accelerate = {
+            ...inputAccelerate,
+            times: inputRangeOrTransformer,
+            keyframes: outputRangeOrMap,
+            isTransformed: true,
+            ...(options?.ease ? { ease: options.ease } : {}),
+        };
+    }
+    return result;
+}
+function useListTransform(values, transformer) {
+    const latest = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_1__.useConstant)(() => []);
+    return (0,_use_combine_values_mjs__WEBPACK_IMPORTED_MODULE_2__.useCombineMotionValues)(values, () => {
+        latest.length = 0;
+        const numValues = values.length;
+        for (let i = 0; i < numValues; i++) {
+            latest[i] = values[i].get();
+        }
+        return transformer(latest);
+    });
+}
+function useMapTransform(inputValue, inputRange, outputMap, options) {
+    /**
+     * Capture keys once to ensure hooks are called in consistent order.
+     */
+    const keys = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_1__.useConstant)(() => Object.keys(outputMap));
+    const output = (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_1__.useConstant)(() => ({}));
+    for (const key of keys) {
+        output[key] = useTransform(inputValue, inputRange, outputMap[key], options);
+    }
+    return output;
+}
+
+
+//# sourceMappingURL=use-transform.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-velocity.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-velocity.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useVelocity: () => (/* binding */ useVelocity)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var _utils_use_motion_value_event_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/use-motion-value-event.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs");
+/* harmony import */ var _use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./use-motion-value.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-motion-value.mjs");
+"use client";
+
+
+
+
+/**
+ * Creates a `MotionValue` that updates when the velocity of the provided `MotionValue` changes.
+ *
+ * ```javascript
+ * const x = useMotionValue(0)
+ * const xVelocity = useVelocity(x)
+ * const xAcceleration = useVelocity(xVelocity)
+ * ```
+ *
+ * @public
+ */
+function useVelocity(value) {
+    const velocity = (0,_use_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__.useMotionValue)(value.getVelocity());
+    const updateVelocity = () => {
+        const latest = value.getVelocity();
+        velocity.set(latest);
+        /**
+         * If we still have velocity, schedule an update for the next frame
+         * to keep checking until it is zero.
+         */
+        if (latest)
+            motion_dom__WEBPACK_IMPORTED_MODULE_0__.frame.update(updateVelocity);
+    };
+    (0,_utils_use_motion_value_event_mjs__WEBPACK_IMPORTED_MODULE_1__.useMotionValueEvent)(value, "change", () => {
+        // Schedule an update to this value at the end of the current frame.
+        motion_dom__WEBPACK_IMPORTED_MODULE_0__.frame.update(updateVelocity, false, true);
+    });
+    return velocity;
+}
+
+
+//# sourceMappingURL=use-velocity.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-will-change/WillChangeMotionValue.mjs"
+/*!****************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-will-change/WillChangeMotionValue.mjs ***!
+  \****************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   WillChangeMotionValue: () => (/* binding */ WillChangeMotionValue)
+/* harmony export */ });
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/accelerated-values.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
+/* harmony import */ var motion_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-dom */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+
+
+class WillChangeMotionValue extends motion_dom__WEBPACK_IMPORTED_MODULE_2__.MotionValue {
+    constructor() {
+        super(...arguments);
+        this.isEnabled = false;
+    }
+    add(name) {
+        if (motion_dom__WEBPACK_IMPORTED_MODULE_1__.transformProps.has(name) || motion_dom__WEBPACK_IMPORTED_MODULE_0__.acceleratedValues.has(name)) {
+            this.isEnabled = true;
+            this.update();
+        }
+    }
+    update() {
+        this.set(this.isEnabled ? "transform" : "auto");
+    }
+}
+
+
+//# sourceMappingURL=WillChangeMotionValue.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-will-change/index.mjs"
+/*!************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/framer-motion/dist/es/value/use-will-change/index.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useWillChange: () => (/* binding */ useWillChange)
+/* harmony export */ });
+/* harmony import */ var _utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/use-constant.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/utils/use-constant.mjs");
+/* harmony import */ var _WillChangeMotionValue_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./WillChangeMotionValue.mjs */ "./node_modules/motion/node_modules/framer-motion/dist/es/value/use-will-change/WillChangeMotionValue.mjs");
+"use client";
+
+
+
+function useWillChange() {
+    return (0,_utils_use_constant_mjs__WEBPACK_IMPORTED_MODULE_0__.useConstant)(() => new _WillChangeMotionValue_mjs__WEBPACK_IMPORTED_MODULE_1__.WillChangeMotionValue("auto"));
+}
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/AsyncMotionValueAnimation.mjs"
 /*!*****************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/AsyncMotionValueAnimation.mjs ***!
@@ -11931,15 +16677,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   AsyncMotionValueAnimation: () => (/* binding */ AsyncMotionValueAnimation)
 /* harmony export */ });
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/global-config.mjs");
-/* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
-/* harmony import */ var _JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./JSAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs");
-/* harmony import */ var _keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./keyframes/get-final.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs");
-/* harmony import */ var _keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./keyframes/KeyframesResolver.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs");
-/* harmony import */ var _NativeAnimationExtended_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./NativeAnimationExtended.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimationExtended.mjs");
-/* harmony import */ var _utils_can_animate_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/can-animate.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/can-animate.mjs");
-/* harmony import */ var _utils_make_animation_instant_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/make-animation-instant.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/make-animation-instant.mjs");
-/* harmony import */ var _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./utils/WithPromise.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs");
-/* harmony import */ var _waapi_supports_waapi_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./waapi/supports/waapi.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
+/* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
+/* harmony import */ var _JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./JSAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs");
+/* harmony import */ var _keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./keyframes/get-final.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs");
+/* harmony import */ var _keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./keyframes/KeyframesResolver.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs");
+/* harmony import */ var _NativeAnimationExtended_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./NativeAnimationExtended.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimationExtended.mjs");
+/* harmony import */ var _utils_can_animate_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/can-animate.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/can-animate.mjs");
+/* harmony import */ var _utils_make_animation_instant_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./utils/make-animation-instant.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/make-animation-instant.mjs");
+/* harmony import */ var _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./utils/WithPromise.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs");
+/* harmony import */ var _waapi_supports_waapi_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./waapi/supports/waapi.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs");
 
 
 
@@ -11960,8 +16707,8 @@ __webpack_require__.r(__webpack_exports__);
  * between these two moments.
  */
 const MAX_RESOLVE_DELAY = 40;
-class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_8__.WithPromise {
-    constructor(options) {
+class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_9__.WithPromise {
+    constructor({ autoplay = true, delay = 0, type = "keyframes", repeat = 0, repeatDelay = 0, repeatType = "loop", keyframes, name, motionValue, element, ...options }) {
         super();
         /**
          * Bound to support return animation.stop pattern
@@ -11973,39 +16720,39 @@ class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED
             }
             this.keyframeResolver?.cancel();
         };
-        this.createdAt = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_1__.time.now();
-        const { keyframes, name, motionValue, element } = options;
-        /**
-         * animateMotionValue builds a fresh options object per value, so
-         * it's completed in place as keyframes resolve rather than copied.
-         */
-        const optionsWithDefaults = options;
-        optionsWithDefaults.autoplay ?? (optionsWithDefaults.autoplay = true);
-        optionsWithDefaults.delay ?? (optionsWithDefaults.delay = 0);
-        optionsWithDefaults.type ?? (optionsWithDefaults.type = "keyframes");
-        optionsWithDefaults.repeat ?? (optionsWithDefaults.repeat = 0);
-        optionsWithDefaults.repeatDelay ?? (optionsWithDefaults.repeatDelay = 0);
-        optionsWithDefaults.repeatType ?? (optionsWithDefaults.repeatType = "loop");
-        const KeyframeResolver$1 = element?.KeyframeResolver || _keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_4__.KeyframeResolver;
+        this.createdAt = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_2__.time.now();
+        const optionsWithDefaults = {
+            autoplay,
+            delay,
+            type,
+            repeat,
+            repeatDelay,
+            repeatType,
+            name,
+            motionValue,
+            element,
+            ...options,
+        };
+        const KeyframeResolver$1 = element?.KeyframeResolver || _keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_5__.KeyframeResolver;
         this.keyframeResolver = new KeyframeResolver$1(keyframes, (resolvedKeyframes, finalKeyframe, forced) => this.onKeyframesResolved(resolvedKeyframes, finalKeyframe, optionsWithDefaults, !forced), name, motionValue, element);
         this.keyframeResolver?.scheduleResolve();
     }
     onKeyframesResolved(keyframes, finalKeyframe, options, sync) {
         this.keyframeResolver = undefined;
         const { name, type, velocity, delay, isHandoff, onUpdate } = options;
-        this.resolvedAt = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_1__.time.now();
+        this.resolvedAt = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_2__.time.now();
         /**
          * If we can't animate this value with the resolved keyframes
          * then we should complete it immediately.
          */
         let canAnimateValue = true;
-        if (!(0,_utils_can_animate_mjs__WEBPACK_IMPORTED_MODULE_6__.canAnimate)(keyframes, name, type, velocity)) {
+        if (!(0,_utils_can_animate_mjs__WEBPACK_IMPORTED_MODULE_7__.canAnimate)(keyframes, name, type, velocity)) {
             canAnimateValue = false;
             if (motion_utils__WEBPACK_IMPORTED_MODULE_0__.MotionGlobalConfig.instantAnimations || !delay) {
-                onUpdate?.((0,_keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_3__.getFinalKeyframe)(keyframes, options, finalKeyframe));
+                onUpdate?.((0,_keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_4__.getFinalKeyframe)(keyframes, options, finalKeyframe));
             }
             keyframes[0] = keyframes[keyframes.length - 1];
-            (0,_utils_make_animation_instant_mjs__WEBPACK_IMPORTED_MODULE_7__.makeAnimationInstant)(options);
+            (0,_utils_make_animation_instant_mjs__WEBPACK_IMPORTED_MODULE_8__.makeAnimationInstant)(options);
             options.repeat = 0;
         }
         /**
@@ -12027,22 +16774,11 @@ class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED
                     ? this.resolvedAt
                     : this.createdAt
             : undefined;
-        const { onComplete } = options;
-        /**
-         * A startTime passed in options (an optimised appear handoff syncing
-         * to its WAAPI animation) takes precedence over the derived one.
-         */
-        options.startTime ?? (options.startTime = startTime);
-        options.finalKeyframe = finalKeyframe;
-        options.keyframes = keyframes;
-        /**
-         * JSAnimation and NativeAnimation call onComplete exactly when
-         * their own `finished` resolves, so this replaces a promise chain
-         * per value with a callback.
-         */
-        options.onComplete = () => {
-            onComplete?.();
-            this.notifyFinished();
+        const resolvedOptions = {
+            startTime,
+            finalKeyframe,
+            ...options,
+            keyframes,
         };
         /**
          * Animate via WAAPI if possible. If this is a handoff animation, the optimised animation will be running via
@@ -12052,25 +16788,28 @@ class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED
          * Also skip WAAPI when keyframes aren't animatable, as the resolved
          * values may not be valid CSS and would trigger browser warnings.
          */
-        const useWaapi = canAnimateValue && !isHandoff && (0,_waapi_supports_waapi_mjs__WEBPACK_IMPORTED_MODULE_9__.supportsBrowserAnimation)(options);
+        const useWaapi = canAnimateValue &&
+            !isHandoff &&
+            (0,_waapi_supports_waapi_mjs__WEBPACK_IMPORTED_MODULE_10__.supportsBrowserAnimation)(resolvedOptions);
+        const element = resolvedOptions.motionValue?.owner?.current;
         let animation;
         if (useWaapi) {
-            /**
-             * The resolver needed the VisualElement, WAAPI needs the DOM
-             * element. JSAnimation reads neither, so this is safe to
-             * leave in place if we fall back to it.
-             */
-            options.element = options.motionValue?.owner?.current;
             try {
-                animation = new _NativeAnimationExtended_mjs__WEBPACK_IMPORTED_MODULE_5__.NativeAnimationExtended(options);
+                animation = new _NativeAnimationExtended_mjs__WEBPACK_IMPORTED_MODULE_6__.NativeAnimationExtended({
+                    ...resolvedOptions,
+                    element,
+                });
             }
             catch {
-                animation = new _JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_2__.JSAnimation(options);
+                animation = new _JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__.JSAnimation(resolvedOptions);
             }
         }
         else {
-            animation = new _JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_2__.JSAnimation(options);
+            animation = new _JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__.JSAnimation(resolvedOptions);
         }
+        animation.finished.then(() => {
+            this.notifyFinished();
+        }).catch(motion_utils__WEBPACK_IMPORTED_MODULE_1__.noop);
         if (this.pendingTimeline) {
             this.stopTimeline = animation.attachTimeline(this.pendingTimeline);
             this.pendingTimeline = undefined;
@@ -12078,7 +16817,12 @@ class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED
         this._animation = animation;
     }
     get finished() {
-        return this._animation ? this._animation.finished : super.finished;
+        if (!this._animation) {
+            return this._finished;
+        }
+        else {
+            return this.animation.finished;
+        }
     }
     then(onResolve, _onReject) {
         return this.finished.finally(onResolve).then(() => { });
@@ -12086,7 +16830,7 @@ class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED
     get animation() {
         if (!this._animation) {
             this.keyframeResolver?.resume();
-            (0,_keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_4__.flushKeyframeResolvers)();
+            (0,_keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_5__.flushKeyframeResolvers)();
         }
         return this._animation;
     }
@@ -12146,6 +16890,127 @@ class AsyncMotionValueAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimation.mjs"
+/*!******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimation.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GroupAnimation: () => (/* binding */ GroupAnimation)
+/* harmony export */ });
+class GroupAnimation {
+    constructor(animations) {
+        // Bound to accomadate common `return animation.stop` pattern
+        this.stop = () => this.runAll("stop");
+        this.animations = animations.filter(Boolean);
+    }
+    get finished() {
+        return Promise.all(this.animations.map((animation) => animation.finished));
+    }
+    /**
+     * TODO: Filter out cancelled or stopped animations before returning
+     */
+    getAll(propName) {
+        return this.animations[0][propName];
+    }
+    setAll(propName, newValue) {
+        for (let i = 0; i < this.animations.length; i++) {
+            this.animations[i][propName] = newValue;
+        }
+    }
+    attachTimeline(timeline) {
+        const subscriptions = this.animations.map((animation) => animation.attachTimeline(timeline));
+        return () => {
+            subscriptions.forEach((cancel, i) => {
+                cancel && cancel();
+                this.animations[i].stop();
+            });
+        };
+    }
+    get time() {
+        return this.getAll("time");
+    }
+    set time(time) {
+        this.setAll("time", time);
+    }
+    get speed() {
+        return this.getAll("speed");
+    }
+    set speed(speed) {
+        this.setAll("speed", speed);
+    }
+    get state() {
+        return this.getAll("state");
+    }
+    get startTime() {
+        return this.getAll("startTime");
+    }
+    get duration() {
+        return getMax(this.animations, "duration");
+    }
+    get iterationDuration() {
+        return getMax(this.animations, "iterationDuration");
+    }
+    runAll(methodName) {
+        this.animations.forEach((controls) => controls[methodName]());
+    }
+    play() {
+        this.runAll("play");
+    }
+    pause() {
+        this.runAll("pause");
+    }
+    cancel() {
+        this.runAll("cancel");
+    }
+    complete() {
+        this.runAll("complete");
+    }
+}
+function getMax(animations, propName) {
+    let max = 0;
+    for (let i = 0; i < animations.length; i++) {
+        const value = animations[i][propName];
+        if (value !== null && value > max) {
+            max = value;
+        }
+    }
+    return max;
+}
+
+
+//# sourceMappingURL=GroupAnimation.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimationWithThen.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimationWithThen.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GroupAnimationWithThen: () => (/* binding */ GroupAnimationWithThen)
+/* harmony export */ });
+/* harmony import */ var _GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./GroupAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimation.mjs");
+
+
+class GroupAnimationWithThen extends _GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_0__.GroupAnimation {
+    then(onResolve, _onReject) {
+        return this.finished.finally(onResolve).then(() => { });
+    }
+}
+
+
+//# sourceMappingURL=GroupAnimationWithThen.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs"
 /*!***************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs ***!
@@ -12170,9 +17035,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _generators_utils_velocity_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./generators/utils/velocity.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/utils/velocity.mjs");
 /* harmony import */ var _keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./keyframes/get-final.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs");
 /* harmony import */ var _utils_replace_transition_type_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./utils/replace-transition-type.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs");
-/* harmony import */ var _utils_notify_inspector_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./utils/notify-inspector.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/notify-inspector.mjs");
-/* harmony import */ var _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./utils/WithPromise.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs");
-
+/* harmony import */ var _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./utils/WithPromise.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs");
 
 
 
@@ -12186,7 +17049,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const percentToProgress = (percent) => percent / 100;
-class JSAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_14__.WithPromise {
+class JSAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_13__.WithPromise {
     constructor(options) {
         super();
         this.state = "idle";
@@ -12232,7 +17095,6 @@ class JSAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_14__.W
         this.play();
         if (options.autoplay === false)
             this.pause();
-        (0,_utils_notify_inspector_mjs__WEBPACK_IMPORTED_MODULE_13__.notifyAnimationStart)(this, this.options);
     }
     initAnimation() {
         const { options } = this;
@@ -12249,9 +17111,7 @@ class JSAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_14__.W
             this.mixKeyframes = (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.pipe)(percentToProgress, (0,_utils_mix_index_mjs__WEBPACK_IMPORTED_MODULE_5__.mix)(keyframes$1[0], keyframes$1[1]));
             keyframes$1 = [0, 100];
         }
-        const generator = generatorFactory(keyframes$1 === options.keyframes
-            ? options
-            : { ...options, keyframes: keyframes$1 });
+        const generator = generatorFactory({ ...options, keyframes: keyframes$1 });
         /**
          * If we have a mirror repeat type we need to create a second generator that outputs the
          * mirrored (not reversed) animation and later ping pong between the two generators.
@@ -12453,7 +17313,15 @@ class JSAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_14__.W
      * the MotionValue's frame-dependent velocity estimation.
      */
     getGeneratorVelocity() {
-        return (0,_generators_utils_velocity_mjs__WEBPACK_IMPORTED_MODULE_10__.calcGeneratorVelocity)(this.generator, this.currentTime, this.options.velocity);
+        const t = this.currentTime;
+        if (t <= 0)
+            return this.options.velocity || 0;
+        if (this.generator.velocity) {
+            return this.generator.velocity(t);
+        }
+        // Fallback: finite difference
+        const current = this.generator.next(t).value;
+        return (0,_generators_utils_velocity_mjs__WEBPACK_IMPORTED_MODULE_10__.getGeneratorVelocity)((s) => this.generator.next(s).value, t, current);
     }
     get speed() {
         return this.playbackSpeed;
@@ -12576,10 +17444,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_supports_scroll_timeline_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/supports/scroll-timeline.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs");
 /* harmony import */ var _keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./keyframes/get-final.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs");
 /* harmony import */ var _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/WithPromise.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs");
-/* harmony import */ var _utils_notify_inspector_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/notify-inspector.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/notify-inspector.mjs");
-/* harmony import */ var _waapi_start_waapi_animation_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./waapi/start-waapi-animation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs");
-/* harmony import */ var _waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./waapi/utils/apply-generator.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs");
-
+/* harmony import */ var _waapi_start_waapi_animation_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./waapi/start-waapi-animation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs");
+/* harmony import */ var _waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./waapi/utils/apply-generator.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs");
 
 
 
@@ -12609,8 +17475,8 @@ class NativeAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_6_
         this.allowFlatten = allowFlatten;
         this.options = options;
         (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.invariant)(typeof options.type !== "string", `Mini animate() doesn't support "type" as a string.`, "mini-spring");
-        const transition = (0,_waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_9__.applyGeneratorOptions)(options);
-        this.animation = (0,_waapi_start_waapi_animation_mjs__WEBPACK_IMPORTED_MODULE_8__.startWaapiAnimation)(element, name, keyframes, transition, pseudoElement);
+        const transition = (0,_waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_8__.applyGeneratorOptions)(options);
+        this.animation = (0,_waapi_start_waapi_animation_mjs__WEBPACK_IMPORTED_MODULE_7__.startWaapiAnimation)(element, name, keyframes, transition, pseudoElement);
         if (transition.autoplay === false) {
             this.animation.pause();
         }
@@ -12634,7 +17500,6 @@ class NativeAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_6_
             onComplete?.();
             this.notifyFinished();
         };
-        (0,_utils_notify_inspector_mjs__WEBPACK_IMPORTED_MODULE_7__.notifyAnimationStart)(this, options, transition);
     }
     play() {
         if (this.isStopped)
@@ -12739,17 +17604,17 @@ class NativeAnimation extends _utils_WithPromise_mjs__WEBPACK_IMPORTED_MODULE_6_
     /**
      * Attaches a timeline to the animation, for instance the `ScrollTimeline`.
      */
-    attachTimeline({ timeline, onAttach, observe, 
-    // Deprecated rangeStart/rangeEnd from framer-motion 13.0–13.4. Removed in v14.
-    ...range }) {
+    attachTimeline({ timeline, rangeStart, rangeEnd, observe, }) {
         if (this.allowFlatten) {
             this.animation.effect?.updateTiming({ easing: "linear" });
         }
         this.animation.onfinish = null;
         if (timeline && (0,_utils_supports_scroll_timeline_mjs__WEBPACK_IMPORTED_MODULE_4__.supportsScrollTimeline)()) {
             this.animation.timeline = timeline;
-            Object.assign(this.animation, range);
-            onAttach?.(this.animation);
+            if (rangeStart)
+                this.animation.rangeStart = rangeStart;
+            if (rangeEnd)
+                this.animation.rangeEnd = rangeEnd;
             return motion_utils__WEBPACK_IMPORTED_MODULE_1__.noop;
         }
         else {
@@ -12873,6 +17738,36 @@ class NativeAnimationExtended extends _NativeAnimation_mjs__WEBPACK_IMPORTED_MOD
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimationWrapper.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimationWrapper.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   NativeAnimationWrapper: () => (/* binding */ NativeAnimationWrapper)
+/* harmony export */ });
+/* harmony import */ var _NativeAnimation_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NativeAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs");
+
+
+class NativeAnimationWrapper extends _NativeAnimation_mjs__WEBPACK_IMPORTED_MODULE_0__.NativeAnimation {
+    constructor(animation) {
+        super();
+        this.animation = animation;
+        animation.onfinish = () => {
+            this.finishedTime = this.time;
+            this.notifyFinished();
+        };
+    }
+}
+
+
+//# sourceMappingURL=NativeAnimationWrapper.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/animate/single-value.mjs"
 /*!************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/animate/single-value.mjs ***!
@@ -12913,22 +17808,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   frameloopDriver: () => (/* binding */ frameloopDriver)
 /* harmony export */ });
 /* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
-/* harmony import */ var _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../frameloop/frame-data.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs");
-/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
-
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
 
 
 
 const frameloopDriver = (update) => {
     const passTimestamp = ({ timestamp }) => update(timestamp);
     return {
-        start: (keepAlive = true) => _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_2__.frame.update(passTimestamp, keepAlive),
-        stop: () => (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_2__.cancelFrame)(passTimestamp),
+        start: (keepAlive = true) => _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_1__.frame.update(passTimestamp, keepAlive),
+        stop: () => (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_1__.cancelFrame)(passTimestamp),
         /**
          * If we're processing this frame we can use the
          * framelocked timestamp to keep things in sync.
          */
-        now: () => (_frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.isProcessing ? _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.timestamp : _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_0__.time.now()),
+        now: () => (_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.isProcessing ? _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.timestamp : _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_0__.time.now()),
     };
 };
 
@@ -12949,6 +17842,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   inertia: () => (/* binding */ inertia)
 /* harmony export */ });
 /* harmony import */ var _spring_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./spring.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/spring.mjs");
+/* harmony import */ var _utils_velocity_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils/velocity.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/utils/velocity.mjs");
+
 
 
 function inertia({ keyframes, velocity = 0.0, power = 0.8, timeConstant = 325, bounceDamping = 10, bounceStiffness = 500, modifyTarget, min, max, restDelta = 0.5, restSpeed, }) {
@@ -12957,7 +17852,7 @@ function inertia({ keyframes, velocity = 0.0, power = 0.8, timeConstant = 325, b
         done: false,
         value: origin,
     };
-    const isOutOfBounds = (v) => v < min || v > max;
+    const isOutOfBounds = (v) => (min !== undefined && v < min) || (max !== undefined && v > max);
     const nearestBoundary = (v) => {
         if (min === undefined)
             return max;
@@ -12975,10 +17870,12 @@ function inertia({ keyframes, velocity = 0.0, power = 0.8, timeConstant = 325, b
     if (target !== ideal)
         amplitude = target - origin;
     const calcDelta = (t) => -amplitude * Math.exp(-t / timeConstant);
+    const calcLatest = (t) => target + calcDelta(t);
     const applyFriction = (t) => {
         const delta = calcDelta(t);
+        const latest = calcLatest(t);
         state.done = Math.abs(delta) <= restDelta;
-        state.value = state.done ? target : target + delta;
+        state.value = state.done ? target : latest;
     };
     /**
      * Ideally this would resolve for t in a stateless way, we could
@@ -12994,12 +17891,7 @@ function inertia({ keyframes, velocity = 0.0, power = 0.8, timeConstant = 325, b
         timeReachedBoundary = t;
         spring$1 = (0,_spring_mjs__WEBPACK_IMPORTED_MODULE_0__.spring)({
             keyframes: [state.value, nearestBoundary(state.value)],
-            /**
-             * The friction curve is target + calcDelta(t), so its exact
-             * derivative is -calcDelta(t) / timeConstant in units/ms,
-             * converted here to the units/second expected by spring.
-             */
-            velocity: (-calcDelta(t) / timeConstant) * 1000,
+            velocity: (0,_utils_velocity_mjs__WEBPACK_IMPORTED_MODULE_1__.getGeneratorVelocity)(calcLatest, t, state.value), // TODO: This should be passing * 1000
             damping: bounceDamping,
             stiffness: bounceStiffness,
             restDelta,
@@ -13054,32 +17946,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   defaultEasing: () => (/* binding */ defaultEasing),
 /* harmony export */   keyframes: () => (/* binding */ keyframes)
 /* harmony export */ });
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/clamp.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/global-config.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/ease.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/map.mjs");
-/* harmony import */ var _utils_interpolate_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/interpolate.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/interpolate.mjs");
-/* harmony import */ var _utils_mix_index_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/mix/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/index.mjs");
-/* harmony import */ var _keyframes_offsets_default_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../keyframes/offsets/default.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs");
-/* harmony import */ var _keyframes_offsets_time_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../keyframes/offsets/time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs");
-
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/ease.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/map.mjs");
+/* harmony import */ var _utils_interpolate_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/interpolate.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/interpolate.mjs");
+/* harmony import */ var _keyframes_offsets_default_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../keyframes/offsets/default.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs");
+/* harmony import */ var _keyframes_offsets_time_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../keyframes/offsets/time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs");
 
 
 
 
 
 function defaultEasing(values, easing) {
-    return values.map(() => easing || motion_utils__WEBPACK_IMPORTED_MODULE_2__.easeInOut).splice(0, values.length - 1);
+    return values.map(() => easing || motion_utils__WEBPACK_IMPORTED_MODULE_0__.easeInOut).splice(0, values.length - 1);
 }
 function keyframes({ duration = 300, keyframes: keyframeValues, times, ease = "easeInOut", }) {
     /**
      * Easing functions can be externally defined as strings. Here we convert them
      * into actual functions.
      */
-    const easingFunctions = (0,motion_utils__WEBPACK_IMPORTED_MODULE_3__.isEasingArray)(ease)
-        ? ease.map(motion_utils__WEBPACK_IMPORTED_MODULE_4__.easingDefinitionToFunction)
-        : (0,motion_utils__WEBPACK_IMPORTED_MODULE_4__.easingDefinitionToFunction)(ease) || motion_utils__WEBPACK_IMPORTED_MODULE_2__.easeInOut;
+    const easingFunctions = (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.isEasingArray)(ease)
+        ? ease.map(motion_utils__WEBPACK_IMPORTED_MODULE_2__.easingDefinitionToFunction)
+        : (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.easingDefinitionToFunction)(ease);
     /**
      * This is the Iterator-spec return value. We ensure it's mutable rather than using a generator
      * to reduce GC during animation.
@@ -13089,38 +17977,15 @@ function keyframes({ duration = 300, keyframes: keyframeValues, times, ease = "e
         value: keyframeValues[0],
     };
     /**
-     * Fast setup path for two keyframes one easing.
-     */
-    if (keyframeValues.length === 2 &&
-        !Array.isArray(easingFunctions) &&
-        (!times ||
-            times.length !== 2 ||
-            (times[0] === 0 && times[1] === 1))) {
-        const [origin, target] = keyframeValues;
-        const mixer = origin === target
-            ? undefined
-            : (motion_utils__WEBPACK_IMPORTED_MODULE_1__.MotionGlobalConfig.mix || _utils_mix_index_mjs__WEBPACK_IMPORTED_MODULE_6__.mix)(origin, target);
-        return {
-            calculatedDuration: duration,
-            next: (t) => {
-                state.value = mixer
-                    ? mixer(easingFunctions(duration > 0 ? (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(0, 1, t / duration) : 1))
-                    : target;
-                state.done = t >= duration;
-                return state;
-            },
-        };
-    }
-    /**
      * Create a times array based on the provided 0-1 offsets
      */
-    const absoluteTimes = (0,_keyframes_offsets_time_mjs__WEBPACK_IMPORTED_MODULE_8__.convertOffsetToTimes)(
+    const absoluteTimes = (0,_keyframes_offsets_time_mjs__WEBPACK_IMPORTED_MODULE_5__.convertOffsetToTimes)(
     // Only use the provided offsets if they're the correct length
     // TODO Maybe we should warn here if there's a length mismatch
     times && times.length === keyframeValues.length
         ? times
-        : (0,_keyframes_offsets_default_mjs__WEBPACK_IMPORTED_MODULE_7__.defaultOffset)(keyframeValues), duration);
-    const mapTimeToKeyframe = (0,_utils_interpolate_mjs__WEBPACK_IMPORTED_MODULE_5__.interpolate)(absoluteTimes, keyframeValues, {
+        : (0,_keyframes_offsets_default_mjs__WEBPACK_IMPORTED_MODULE_4__.defaultOffset)(keyframeValues), duration);
+    const mapTimeToKeyframe = (0,_utils_interpolate_mjs__WEBPACK_IMPORTED_MODULE_3__.interpolate)(absoluteTimes, keyframeValues, {
         ease: Array.isArray(easingFunctions)
             ? easingFunctions
             : defaultEasing(keyframeValues, easingFunctions),
@@ -13167,6 +18032,7 @@ const springDefaults = {
     stiffness: 100,
     damping: 10,
     mass: 1.0,
+    velocity: 0.0,
     // Default duration/bounce-based options
     duration: 800, // in ms
     bounce: 0.3,
@@ -13184,37 +18050,8 @@ const springDefaults = {
     minDuration: 0.01, // in seconds
     maxDuration: 10.0, // in seconds
     minDamping: 0.05,
+    maxDamping: 1,
 };
-/**
- * Maps bounce to a damping ratio as SwiftUI does: 0 is critically damped, and
- * it approaches undamped towards 1 and infinitely overdamped towards -1. Both
- * ends are limited so the spring still moves and settles.
- */
-const bounceToDampingRatio = (bounce) => bounce < 0
-    ? 1 / Math.max(1 + bounce, springDefaults.minDamping)
-    : Math.max(1 - bounce, springDefaults.minDamping);
-/**
- * Scales an overdamped spring's undamped frequency so that, at its defining
- * time, it has as far left to go as the critically damped spring that's
- * criticalFreqTime radians in by then. A negative bounce then changes the
- * shape of the curve, not when it arrives. 1 at a damping ratio of 1, so
- * there's no jump at a bounce of 0.
- *
- * Solved by Newton on the remaining distance (times fast - slow), which is
- * convex from criticalFreqTime onwards. criticalFreqTime is always below the
- * answer, so it converges from below without overshooting.
- */
-function overdampedFreqScale(dampingRatio, criticalFreqTime) {
-    if (!(dampingRatio > 1))
-        return 1;
-    const root = Math.sqrt(dampingRatio * dampingRatio - 1);
-    const slow = dampingRatio - root;
-    const fast = dampingRatio + root;
-    const target = 2 * root * Math.exp(-criticalFreqTime) * (1 + criticalFreqTime);
-    return (approximateRoot((freqTime) => fast * Math.exp(-slow * freqTime) -
-        slow * Math.exp(-fast * freqTime) -
-        target, (freqTime) => Math.exp(-fast * freqTime) - Math.exp(-slow * freqTime), criticalFreqTime) / criticalFreqTime);
-}
 function calcAngularFreq(undampedFreq, dampingRatio) {
     return undampedFreq * Math.sqrt(1 - dampingRatio * dampingRatio);
 }
@@ -13230,16 +18067,15 @@ function approximateRoot(envelope, derivative, initialGuess) {
  * This is ported from the Framer implementation of duration-based spring resolution.
  */
 const safeMin = 0.001;
-/**
- * Assumes zero initial velocity and the default mass: time-defined springs
- * ignore inherited velocity and only resolve without valid physics. Returns
- * NaN physics when the root search doesn't converge.
- */
-function findSpring({ duration = springDefaults.duration, bounce = springDefaults.bounce, }) {
+function findSpring({ duration = springDefaults.duration, bounce = springDefaults.bounce, velocity = springDefaults.velocity, mass = springDefaults.mass, }) {
     let envelope;
     let derivative;
     (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.warning)(duration <= (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.secondsToMilliseconds)(springDefaults.maxDuration), "Spring duration must be 10 seconds or less", "spring-duration-limit");
-    const dampingRatio = bounceToDampingRatio(bounce);
+    let dampingRatio = 1 - bounce;
+    /**
+     * Restrict dampingRatio and duration to within acceptable ranges.
+     */
+    dampingRatio = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(springDefaults.minDamping, springDefaults.maxDamping, dampingRatio);
     duration = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(springDefaults.minDuration, springDefaults.maxDuration, (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.millisecondsToSeconds)(duration));
     if (dampingRatio < 1) {
         /**
@@ -13248,115 +18084,100 @@ function findSpring({ duration = springDefaults.duration, bounce = springDefault
         envelope = (undampedFreq) => {
             const exponentialDecay = undampedFreq * dampingRatio;
             const delta = exponentialDecay * duration;
+            const a = exponentialDecay - velocity;
             const b = calcAngularFreq(undampedFreq, dampingRatio);
             const c = Math.exp(-delta);
-            return safeMin - (exponentialDecay / b) * c;
+            return safeMin - (a / b) * c;
         };
         derivative = (undampedFreq) => {
             const exponentialDecay = undampedFreq * dampingRatio;
             const delta = exponentialDecay * duration;
-            const e = dampingRatio *
-                dampingRatio *
-                undampedFreq *
-                undampedFreq *
-                duration;
+            const d = delta * velocity + velocity;
+            const e = Math.pow(dampingRatio, 2) * Math.pow(undampedFreq, 2) * duration;
             const f = Math.exp(-delta);
-            const g = calcAngularFreq(undampedFreq * undampedFreq, dampingRatio);
+            const g = calcAngularFreq(Math.pow(undampedFreq, 2), dampingRatio);
             const factor = -envelope(undampedFreq) + safeMin > 0 ? -1 : 1;
-            return (factor * -e * f) / g;
+            return (factor * ((d - e) * f)) / g;
         };
     }
     else {
         /**
-         * Critically-damped spring. Overdamped springs reuse this root,
-         * scaled below.
+         * Critically-damped spring
          */
         envelope = (undampedFreq) => {
             const a = Math.exp(-undampedFreq * duration);
-            const b = undampedFreq * duration + 1;
+            const b = (undampedFreq - velocity) * duration + 1;
             return -safeMin + a * b;
         };
         derivative = (undampedFreq) => {
             const a = Math.exp(-undampedFreq * duration);
-            const b = -undampedFreq * (duration * duration);
+            const b = (velocity - undampedFreq) * (duration * duration);
             return a * b;
         };
     }
     const initialGuess = 5 / duration;
-    const criticalFreq = approximateRoot(envelope, derivative, initialGuess);
-    const undampedFreq = criticalFreq *
-        overdampedFreqScale(dampingRatio, criticalFreq * duration);
-    const stiffness = undampedFreq * undampedFreq;
-    return {
-        stiffness,
-        damping: dampingRatio * 2 * Math.sqrt(stiffness),
-        duration: (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.secondsToMilliseconds)(duration),
-    };
-}
-/**
- * Spring physics must be finite. stiffness and mass are also divisors so must
- * be positive, whereas a damping of 0 is a valid, perpetually oscillating
- * spring. Relational rather than Number.isFinite so numeric strings still
- * coerce.
- */
-const isValidPhysics = (value, canBeZero) => (canBeZero ? value >= 0 : value > 0) && value < Infinity;
-/**
- * Returns value if it's usable spring physics, otherwise undefined so callers
- * fall back to the default. An explicit `undefined`, e.g. from a forwarded
- * optional prop, must fall back too. Invalid physics would otherwise resolve
- * to NaN spring values that never report done.
- */
-function resolvePhysics(value, canBeZero) {
-    if (isValidPhysics(value, canBeZero))
-        return value;
-    if (true) {
-        (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.warning)(value === undefined, "Spring stiffness and mass must be positive, damping 0 or greater", "spring-invalid-physics");
+    const undampedFreq = approximateRoot(envelope, derivative, initialGuess);
+    duration = (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.secondsToMilliseconds)(duration);
+    if (isNaN(undampedFreq)) {
+        return {
+            stiffness: springDefaults.stiffness,
+            damping: springDefaults.damping,
+            duration,
+        };
     }
-    return undefined;
+    else {
+        const stiffness = Math.pow(undampedFreq, 2) * mass;
+        return {
+            stiffness,
+            damping: dampingRatio * 2 * Math.sqrt(mass * stiffness),
+            duration,
+        };
+    }
+}
+const durationKeys = ["duration", "bounce"];
+const physicsKeys = ["stiffness", "damping", "mass"];
+function isSpringType(options, keys) {
+    return keys.some((key) => options[key] !== undefined);
 }
 function getSpringOptions(options) {
-    /**
-     * Resolve physics before choosing between physics- and duration-based
-     * resolution, so an invalid stiffness doesn't also silently discard a
-     * valid duration/bounce.
-     */
-    const validStiffness = resolvePhysics(options.stiffness);
-    const validDamping = resolvePhysics(options.damping, true);
-    const validMass = resolvePhysics(options.mass);
-    const springOptions = {
-        ...options,
-        stiffness: validStiffness ?? springDefaults.stiffness,
-        damping: validDamping ?? springDefaults.damping,
-        mass: validMass ?? springDefaults.mass,
+    let springOptions = {
+        velocity: springDefaults.velocity,
+        stiffness: springDefaults.stiffness,
+        damping: springDefaults.damping,
+        mass: springDefaults.mass,
         isResolvedFromDuration: false,
-        // stiffness/damping/mass overrides duration/bounce
-        isTimeDefined: (validStiffness ?? validDamping ?? validMass) === undefined &&
-            (options.duration !== undefined || options.bounce !== undefined),
+        ...options,
     };
-    if (springOptions.isTimeDefined) {
+    // stiffness/damping/mass overrides duration/bounce
+    if (!isSpringType(options, physicsKeys) &&
+        isSpringType(options, durationKeys)) {
+        // Time-defined springs should ignore inherited velocity.
+        // Velocity from interrupted animations can cause findSpring()
+        // to compute wildly different spring parameters, leading to
+        // massive oscillation on small-range animations.
+        springOptions.velocity = 0;
         if (options.visualDuration) {
-            const dampingRatio = bounceToDampingRatio(options.bounce || 0);
-            const root = ((2 * Math.PI) / (options.visualDuration * 1.2)) *
-                overdampedFreqScale(dampingRatio, (2 * Math.PI) / 1.2);
-            springOptions.stiffness = root * root;
-            springOptions.damping =
-                2 * dampingRatio * Math.sqrt(springOptions.stiffness);
+            const visualDuration = options.visualDuration;
+            const root = (2 * Math.PI) / (visualDuration * 1.2);
+            const stiffness = root * root;
+            const damping = 2 *
+                (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(0.05, 1, 1 - (options.bounce || 0)) *
+                Math.sqrt(stiffness);
+            springOptions = {
+                ...springOptions,
+                mass: springDefaults.mass,
+                stiffness,
+                damping,
+            };
         }
         else {
-            Object.assign(springOptions, findSpring(springOptions));
+            const derived = findSpring({ ...options, velocity: 0 });
+            springOptions = {
+                ...springOptions,
+                ...derived,
+                mass: springDefaults.mass,
+            };
             springOptions.isResolvedFromDuration = true;
-        }
-        /**
-         * Time options can degenerate: a NaN bounce gives a NaN damping, an
-         * infinite visualDuration a 0 stiffness, and findSpring NaN for both
-         * when it doesn't converge. Replace the two together, so the
-         * relationship duration resolution establishes between them is never
-         * left half-overwritten.
-         */
-        if (!isValidPhysics(springOptions.stiffness) ||
-            !isValidPhysics(springOptions.damping, true)) {
-            springOptions.stiffness = springDefaults.stiffness;
-            springOptions.damping = springDefaults.damping;
         }
     }
     return springOptions;
@@ -13369,6 +18190,7 @@ function spring(optionsOrVisualDuration = springDefaults.visualDuration, bounce 
             bounce,
         }
         : optionsOrVisualDuration;
+    let { restSpeed, restDelta } = options;
     const origin = options.keyframes[0];
     const target = options.keyframes[options.keyframes.length - 1];
     /**
@@ -13376,171 +18198,144 @@ function spring(optionsOrVisualDuration = springDefaults.visualDuration, bounce 
      * to reduce GC during animation.
      */
     const state = { done: false, value: origin };
-    const { stiffness, damping, mass, duration, isResolvedFromDuration, isTimeDefined, } = getSpringOptions({ ...options });
-    /**
-     * Time-defined springs ignore inherited velocity. Velocity from
-     * interrupted animations causes massive oscillation on small-range
-     * animations.
-     */
-    const inheritVelocity = (velocity) => isTimeDefined ? 0 : -(0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.millisecondsToSeconds)(velocity);
+    const { stiffness, damping, mass, duration, velocity, isResolvedFromDuration, } = getSpringOptions({
+        ...options,
+        velocity: -(0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.millisecondsToSeconds)(options.velocity || 0),
+    });
+    const initialVelocity = velocity || 0.0;
     const dampingRatio = damping / (2 * Math.sqrt(stiffness * mass));
+    const initialDelta = target - origin;
     const undampedAngularFreq = (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.millisecondsToSeconds)(Math.sqrt(stiffness / mass));
-    const decay = dampingRatio * undampedAngularFreq;
-    /**
-     * Everything that changes when the spring is retargeted: written by
-     * retarget() and update(), read by the resolvers. Grouped on one object,
-     * like the coefficients (c) below. Writing doubles to object fields
-     * measured marginally faster than to captured let variables in optimised
-     * code; neither allocates, so this is a grouping choice, not a GC one.
-     */
-    const s = {
-        target,
-        delta: target - origin,
-        velocity: inheritVelocity(options.velocity || 0) || 0,
-        restSpeed: 0,
-        restDelta: 0,
-    };
     /**
      * If we're working on a granular scale, use smaller defaults for determining
      * when the spring is finished.
      *
-     * These defaults have been selected empirically based on what strikes a good
+     * These defaults have been selected emprically based on what strikes a good
      * ratio between feeling good and finishing as soon as changes are imperceptible.
      */
-    const setRestThresholds = () => {
-        const isGranularScale = Math.abs(s.delta) < 5;
-        s.restSpeed =
-            options.restSpeed ||
-                (isGranularScale
-                    ? springDefaults.restSpeed.granular
-                    : springDefaults.restSpeed.default);
-        s.restDelta =
-            options.restDelta ||
-                (isGranularScale
-                    ? springDefaults.restDelta.granular
-                    : springDefaults.restDelta.default);
-    };
-    setRestThresholds();
+    const isGranularScale = Math.abs(initialDelta) < 5;
+    restSpeed || (restSpeed = isGranularScale
+        ? springDefaults.restSpeed.granular
+        : springDefaults.restSpeed.default);
+    restDelta || (restDelta = isGranularScale
+        ? springDefaults.restDelta.granular
+        : springDefaults.restDelta.default);
     let resolveSpring;
     let resolveVelocity;
-    /**
-     * Derives the coefficients that depend on origin, target and initial
-     * velocity. Called once now and again whenever the spring is retargeted.
-     */
-    let update;
+    // Underdamped coefficients, hoisted for use in the inlined next() hot path
+    let angularFreq;
+    let A;
+    let sinCoeff;
+    let cosCoeff;
     if (dampingRatio < 1) {
-        const angularFreq = calcAngularFreq(undampedAngularFreq, dampingRatio);
-        /**
-         * A is the position coefficient, sinC/cosC the coefficients of the
-         * analytical derivative (px/ms). The exp/sin/cos terms depend only
-         * on t, so they're memoized by t independently of the target: a
-         * spring retargeted every frame samples the same t each frame and
-         * skips the transcendentals entirely.
-         */
-        const c = { A: 0, sinC: 0, cosC: 0, t: -1, env: 0, sin: 0, cos: 0 };
-        update = () => {
-            c.A = (s.velocity + decay * s.delta) / angularFreq;
-            c.sinC = decay * c.A + s.delta * angularFreq;
-            c.cosC = decay * s.delta - c.A * angularFreq;
-        };
-        const sample = (t) => {
-            if (t !== c.t) {
-                c.t = t;
-                c.env = Math.exp(-decay * t);
-                c.sin = Math.sin(angularFreq * t);
-                c.cos = Math.cos(angularFreq * t);
-            }
-        };
+        angularFreq = calcAngularFreq(undampedAngularFreq, dampingRatio);
+        A =
+            (initialVelocity +
+                dampingRatio * undampedAngularFreq * initialDelta) /
+                angularFreq;
         // Underdamped spring
         resolveSpring = (t) => {
-            sample(t);
-            return s.target - c.env * (c.A * c.sin + s.delta * c.cos);
+            const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+            return (target -
+                envelope *
+                    (A * Math.sin(angularFreq * t) +
+                        initialDelta * Math.cos(angularFreq * t)));
         };
+        // Analytical derivative of underdamped spring (px/ms)
+        sinCoeff =
+            dampingRatio * undampedAngularFreq * A + initialDelta * angularFreq;
+        cosCoeff =
+            dampingRatio * undampedAngularFreq * initialDelta - A * angularFreq;
         resolveVelocity = (t) => {
-            sample(t);
-            return c.env * (c.sinC * c.sin + c.cosC * c.cos);
+            const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+            return envelope *
+                (sinCoeff * Math.sin(angularFreq * t) +
+                    cosCoeff * Math.cos(angularFreq * t));
         };
     }
     else if (dampingRatio === 1) {
         // Critically damped spring
-        resolveSpring = (t) => s.target -
+        resolveSpring = (t) => target -
             Math.exp(-undampedAngularFreq * t) *
-                (s.delta + (s.velocity + undampedAngularFreq * s.delta) * t);
+                (initialDelta +
+                    (initialVelocity + undampedAngularFreq * initialDelta) * t);
         // Analytical derivative of critically damped spring (px/ms)
-        const c = { C: 0 };
-        update = () => {
-            c.C = s.velocity + undampedAngularFreq * s.delta;
-        };
+        const C = initialVelocity + undampedAngularFreq * initialDelta;
         resolveVelocity = (t) => Math.exp(-undampedAngularFreq * t) *
-            (undampedAngularFreq * c.C * t - s.velocity);
+            (undampedAngularFreq * C * t - initialVelocity);
     }
     else {
-        /**
-         * Overdamped spring: the sum of a slow and a fast decaying
-         * exponential, so no term can overflow however heavily it's damped.
-         */
+        // Overdamped spring
         const dampedAngularFreq = undampedAngularFreq * Math.sqrt(dampingRatio * dampingRatio - 1);
-        const slow = decay - dampedAngularFreq;
-        const fast = decay + dampedAngularFreq;
-        /**
-         * Physics-defined springs keep a non-physical limit: once
-         * dampedAngularFreq * t passes 300, both terms decay at the damping
-         * rate. Heavily overdamped drag springs (dragElastic: 0,
-         * dragTransition) rely on this to settle almost at once rather than
-         * creep at stiffness / damping. Negative bounce needs the exact
-         * curve, so time-defined springs are exempt.
-         */
-        const limit = isTimeDefined ? Infinity : 300 / dampedAngularFreq;
-        const decayAt = (rate, t) => Math.exp(t > limit ? -rate * limit - decay * (t - limit) : -rate * t);
-        const c = { S: 0, F: 0 };
-        update = () => {
-            const P = (s.velocity + decay * s.delta) / dampedAngularFreq;
-            c.S = (s.delta + P) / 2;
-            c.F = (s.delta - P) / 2;
+        resolveSpring = (t) => {
+            const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+            // When performing sinh or cosh values can hit Infinity so we cap them here
+            const freqForT = Math.min(dampedAngularFreq * t, 300);
+            return (target -
+                (envelope *
+                    ((initialVelocity +
+                        dampingRatio * undampedAngularFreq * initialDelta) *
+                        Math.sinh(freqForT) +
+                        dampedAngularFreq *
+                            initialDelta *
+                            Math.cosh(freqForT))) /
+                    dampedAngularFreq);
         };
-        resolveSpring = (t) => s.target - c.S * decayAt(slow, t) - c.F * decayAt(fast, t);
         // Analytical derivative of overdamped spring (px/ms)
-        resolveVelocity = (t) => slow * c.S * decayAt(slow, t) + fast * c.F * decayAt(fast, t);
+        const P = (initialVelocity +
+            dampingRatio * undampedAngularFreq * initialDelta) /
+            dampedAngularFreq;
+        const sinhCoeff = dampingRatio * undampedAngularFreq * P - initialDelta * dampedAngularFreq;
+        const coshCoeff = dampingRatio * undampedAngularFreq * initialDelta - P * dampedAngularFreq;
+        resolveVelocity = (t) => {
+            const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+            const freqForT = Math.min(dampedAngularFreq * t, 300);
+            return envelope *
+                (sinhCoeff * Math.sinh(freqForT) +
+                    coshCoeff * Math.cosh(freqForT));
+        };
     }
-    update();
-    const calculatedDuration = isResolvedFromDuration ? duration || null : null;
     const generator = {
-        calculatedDuration,
-        /**
-         * Aim the spring at a new target from its current position and
-         * velocity, reusing the resolved physics and closures.
-         */
-        retarget: (keyframes, newVelocity) => {
-            s.target = keyframes[keyframes.length - 1];
-            s.delta = s.target - keyframes[0];
-            s.velocity = inheritVelocity(newVelocity);
-            // Default thresholds depend on the scale of the new delta
-            if (!(options.restSpeed && options.restDelta))
-                setRestThresholds();
-            // Invalidate any duration lazily cached by JSAnimation
-            generator.calculatedDuration = calculatedDuration;
-            state.done = false;
-            update();
-        },
+        calculatedDuration: isResolvedFromDuration ? duration || null : null,
         velocity: (t) => (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.secondsToMilliseconds)(resolveVelocity(t)),
         next: (t) => {
+            /**
+             * For underdamped physics springs we need both position and
+             * velocity each tick. Compute shared trig values once to avoid
+             * duplicate Math.exp/sin/cos calls on the hot path.
+             */
+            if (!isResolvedFromDuration && dampingRatio < 1) {
+                const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
+                const sin = Math.sin(angularFreq * t);
+                const cos = Math.cos(angularFreq * t);
+                const current = target -
+                    envelope *
+                        (A * sin + initialDelta * cos);
+                const currentVelocity = (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.secondsToMilliseconds)(envelope *
+                    (sinCoeff * sin + cosCoeff * cos));
+                state.done =
+                    Math.abs(currentVelocity) <= restSpeed &&
+                        Math.abs(target - current) <= restDelta;
+                state.value = state.done ? target : current;
+                return state;
+            }
             const current = resolveSpring(t);
             if (!isResolvedFromDuration) {
                 const currentVelocity = (0,motion_utils__WEBPACK_IMPORTED_MODULE_2__.secondsToMilliseconds)(resolveVelocity(t));
                 state.done =
-                    Math.abs(currentVelocity) <= s.restSpeed &&
-                        Math.abs(s.target - current) <= s.restDelta;
+                    Math.abs(currentVelocity) <= restSpeed &&
+                        Math.abs(target - current) <= restDelta;
             }
             else {
                 state.done = t >= duration;
             }
-            state.value = state.done ? s.target : current;
+            state.value = state.done ? target : current;
             return state;
         },
         toString: () => {
-            const easingDuration = Math.min((0,_utils_calc_duration_mjs__WEBPACK_IMPORTED_MODULE_4__.calcGeneratorDuration)(generator), _utils_calc_duration_mjs__WEBPACK_IMPORTED_MODULE_4__.maxGeneratorDuration);
-            const easing = (0,_waapi_utils_linear_mjs__WEBPACK_IMPORTED_MODULE_3__.generateLinearEasing)((progress) => generator.next(easingDuration * progress).value, easingDuration, 30);
-            return easingDuration + "ms " + easing;
+            const calculatedDuration = Math.min((0,_utils_calc_duration_mjs__WEBPACK_IMPORTED_MODULE_4__.calcGeneratorDuration)(generator), _utils_calc_duration_mjs__WEBPACK_IMPORTED_MODULE_4__.maxGeneratorDuration);
+            const easing = (0,_waapi_utils_linear_mjs__WEBPACK_IMPORTED_MODULE_3__.generateLinearEasing)((progress) => generator.next(calculatedDuration * progress).value, calculatedDuration, 30);
+            return calculatedDuration + "ms " + easing;
         },
         toTransition: () => { },
     };
@@ -13576,16 +18371,15 @@ __webpack_require__.r(__webpack_exports__);
  * to prevent infinite loops
  */
 const maxGeneratorDuration = 20000;
-function calcGeneratorDuration(generator, timeStep = 50, maxDuration = maxGeneratorDuration, keyframes) {
+function calcGeneratorDuration(generator) {
     let duration = 0;
+    const timeStep = 50;
     let state = generator.next(duration);
-    keyframes?.push(state.value);
-    while (!state.done && duration < maxDuration) {
+    while (!state.done && duration < maxGeneratorDuration) {
         duration += timeStep;
         state = generator.next(duration);
-        keyframes?.push(state.value);
     }
-    return duration >= maxDuration ? Infinity : duration;
+    return duration >= maxGeneratorDuration ? Infinity : duration;
 }
 
 
@@ -13658,7 +18452,6 @@ function isGenerator(type) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   calcGeneratorVelocity: () => (/* binding */ calcGeneratorVelocity),
 /* harmony export */   getGeneratorVelocity: () => (/* binding */ getGeneratorVelocity)
 /* harmony export */ });
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/velocity-per-second.mjs");
@@ -13668,18 +18461,6 @@ const velocitySampleDuration = 5; // ms
 function getGeneratorVelocity(resolveValue, t, current) {
     const prevT = Math.max(t - velocitySampleDuration, 0);
     return (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.velocityPerSecond)(current - resolveValue(prevT), t - prevT);
-}
-/**
- * A generator's velocity at time t in units/second: analytical where the
- * generator provides it (springs), otherwise by finite difference. Before
- * the animation has started this is its initial velocity.
- */
-function calcGeneratorVelocity(generator, t, initialVelocity = 0) {
-    if (t <= 0)
-        return initialVelocity;
-    return generator.velocity
-        ? generator.velocity(t)
-        : getGeneratorVelocity((s) => generator.next(s).value, t, generator.next(t).value);
 }
 
 
@@ -13852,7 +18633,7 @@ const isBrowser = typeof window !== "undefined";
  * had been set to true in the meantime.
  */
 function shouldBlockAnimation({ protectedKeys, needsAnimating }, key) {
-    const shouldBlock = key in protectedKeys && !needsAnimating[key];
+    const shouldBlock = protectedKeys.hasOwnProperty(key) && needsAnimating[key] !== true;
     needsAnimating[key] = false;
     return shouldBlock;
 }
@@ -13867,7 +18648,9 @@ function animateTarget(visualElement, targetAndTransition, { delay = 0, transiti
     if (transitionOverride)
         transition = transitionOverride;
     const animations = [];
-    const animationTypeState = type && visualElement.animationState?.getState()[type];
+    const animationTypeState = type &&
+        visualElement.animationState &&
+        visualElement.animationState.getState()[type];
     const path = transition?.path;
     if (path) {
         // path mutates `target` to claim x/y; loop below skips them.
@@ -13964,37 +18747,57 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function animateVariant(visualElement, variant, options = {}) {
-    const resolved = (0,_render_utils_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveVariant)(visualElement, variant, (0,_render_utils_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_0__.getTypeCustom)(visualElement, options.type));
-    const transition = options.transitionOverride ||
-        (resolved?.transition ?? (visualElement.getDefaultTransition() || {}));
-    const getAnimation = () => Promise.all(resolved ? (0,_visual_element_target_mjs__WEBPACK_IMPORTED_MODULE_2__.animateTarget)(visualElement, resolved, options) : []);
-    const getChildAnimations = (delay = 0) => {
-        const { variantChildren } = visualElement;
-        const { delayChildren = 0, staggerChildren, staggerDirection, } = transition;
-        const animations = [];
-        variantChildren?.forEach((child) => {
-            child.notify("AnimationStart", variant);
-            animations.push(animateVariant(child, variant, {
-                ...options,
-                delay: delay +
-                    (typeof delayChildren === "function"
-                        ? 0
-                        : delayChildren) +
-                    (0,_utils_calc_child_stagger_mjs__WEBPACK_IMPORTED_MODULE_1__.calcChildStagger)(variantChildren, child, delayChildren, staggerChildren, staggerDirection),
-            }).then(() => child.notify("AnimationComplete", variant)));
-        });
-        return Promise.all(animations);
-    };
+    const resolved = (0,_render_utils_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveVariant)(visualElement, variant, options.type === "exit"
+        ? visualElement.presenceContext?.custom
+        : undefined);
+    let { transition = visualElement.getDefaultTransition() || {} } = resolved || {};
+    if (options.transitionOverride) {
+        transition = options.transitionOverride;
+    }
     /**
-     * when: "beforeChildren" | "afterChildren" runs this element's animation
-     * and its children's in sequence.
+     * If we have a variant, create a callback that runs it as an animation.
+     * Otherwise, we resolve a Promise immediately for a composable no-op.
+     */
+    const getAnimation = resolved
+        ? () => Promise.all((0,_visual_element_target_mjs__WEBPACK_IMPORTED_MODULE_2__.animateTarget)(visualElement, resolved, options))
+        : () => Promise.resolve();
+    /**
+     * If we have children, create a callback that runs all their animations.
+     * Otherwise, we resolve a Promise immediately for a composable no-op.
+     */
+    const getChildAnimations = visualElement.variantChildren && visualElement.variantChildren.size
+        ? (forwardDelay = 0) => {
+            const { delayChildren = 0, staggerChildren, staggerDirection, } = transition;
+            return animateChildren(visualElement, variant, forwardDelay, delayChildren, staggerChildren, staggerDirection, options);
+        }
+        : () => Promise.resolve();
+    /**
+     * If the transition explicitly defines a "when" option, we need to resolve either
+     * this animation or all children animations before playing the other.
      */
     const { when } = transition;
-    return when
-        ? when === "beforeChildren"
-            ? getAnimation().then(() => getChildAnimations())
-            : getChildAnimations().then(getAnimation)
-        : Promise.all([getAnimation(), getChildAnimations(options.delay)]);
+    if (when) {
+        const [first, last] = when === "beforeChildren"
+            ? [getAnimation, getChildAnimations]
+            : [getChildAnimations, getAnimation];
+        return first().then(() => last());
+    }
+    else {
+        return Promise.all([getAnimation(), getChildAnimations(options.delay)]);
+    }
+}
+function animateChildren(visualElement, variant, delay = 0, delayChildren = 0, staggerChildren = 0, staggerDirection = 1, options) {
+    const animations = [];
+    for (const child of visualElement.variantChildren) {
+        child.notify("AnimationStart", variant);
+        animations.push(animateVariant(child, variant, {
+            ...options,
+            delay: delay +
+                (typeof delayChildren === "function" ? 0 : delayChildren) +
+                (0,_utils_calc_child_stagger_mjs__WEBPACK_IMPORTED_MODULE_1__.calcChildStagger)(visualElement.variantChildren, child, delayChildren, staggerChildren, staggerDirection),
+        }).then(() => child.notify("AnimationComplete", variant)));
+    }
+    return Promise.all(animations);
 }
 
 
@@ -14022,11 +18825,20 @@ __webpack_require__.r(__webpack_exports__);
 
 function animateVisualElement(visualElement, definition, options = {}) {
     visualElement.notify("AnimationStart", definition);
-    const animation = Array.isArray(definition)
-        ? Promise.all(definition.map((variant) => (0,_visual_element_variant_mjs__WEBPACK_IMPORTED_MODULE_2__.animateVariant)(visualElement, variant, options)))
-        : typeof definition === "string"
-            ? (0,_visual_element_variant_mjs__WEBPACK_IMPORTED_MODULE_2__.animateVariant)(visualElement, definition, options)
-            : Promise.all((0,_visual_element_target_mjs__WEBPACK_IMPORTED_MODULE_1__.animateTarget)(visualElement, (0,_render_utils_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveVariant)(visualElement, definition, options.custom), options));
+    let animation;
+    if (Array.isArray(definition)) {
+        const animations = definition.map((variant) => (0,_visual_element_variant_mjs__WEBPACK_IMPORTED_MODULE_2__.animateVariant)(visualElement, variant, options));
+        animation = Promise.all(animations);
+    }
+    else if (typeof definition === "string") {
+        animation = (0,_visual_element_variant_mjs__WEBPACK_IMPORTED_MODULE_2__.animateVariant)(visualElement, definition, options);
+    }
+    else {
+        const resolvedDefinition = typeof definition === "function"
+            ? (0,_render_utils_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveVariant)(visualElement, definition, options.custom)
+            : definition;
+        animation = Promise.all((0,_visual_element_target_mjs__WEBPACK_IMPORTED_MODULE_1__.animateTarget)(visualElement, resolvedDefinition, options));
+    }
     return animation.then(() => {
         visualElement.notify("AnimationComplete", definition);
     });
@@ -14108,9 +18920,6 @@ class DOMKeyframesResolver extends _KeyframesResolver_mjs__WEBPACK_IMPORTED_MODU
             return;
         }
         const [origin, target] = unresolvedKeyframes;
-        // Two numbers share a unit, so skip the value type search.
-        if (typeof origin === "number" && typeof target === "number")
-            return;
         const originType = (0,_value_types_dimensions_mjs__WEBPACK_IMPORTED_MODULE_1__.findDimensionValueType)(origin);
         const targetType = (0,_value_types_dimensions_mjs__WEBPACK_IMPORTED_MODULE_1__.findDimensionValueType)(target);
         /**
@@ -14160,10 +18969,6 @@ class DOMKeyframesResolver extends _KeyframesResolver_mjs__WEBPACK_IMPORTED_MODU
             (0,_utils_make_none_animatable_mjs__WEBPACK_IMPORTED_MODULE_6__.makeNoneKeyframesAnimatable)(unresolvedKeyframes, noneKeyframeIndexes, name);
         }
     }
-    measure() {
-        const { element, name } = this;
-        return _utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_7__.positionalValues[name](window.getComputedStyle(element.current), () => element.measureViewportBox());
-    }
     measureInitialState() {
         const { element, unresolvedKeyframes, name } = this;
         if (!element || !element.current)
@@ -14171,22 +18976,23 @@ class DOMKeyframesResolver extends _KeyframesResolver_mjs__WEBPACK_IMPORTED_MODU
         if (name === "height") {
             this.suspendedScrollY = window.pageYOffset;
         }
-        this.measuredOrigin = this.measure();
+        this.measuredOrigin = _utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_7__.positionalValues[name](element.measureViewportBox(), window.getComputedStyle(element.current));
         unresolvedKeyframes[0] = this.measuredOrigin;
         // Set final key frame to measure after next render
         const measureKeyframe = unresolvedKeyframes[unresolvedKeyframes.length - 1];
         if (measureKeyframe !== undefined) {
-            this.motionValue?.jump(measureKeyframe, false);
+            element.getValue(name, measureKeyframe).jump(measureKeyframe, false);
         }
     }
     measureEndState() {
-        const { element, unresolvedKeyframes } = this;
+        const { element, name, unresolvedKeyframes } = this;
         if (!element || !element.current)
             return;
-        this.motionValue?.jump(this.measuredOrigin, false);
+        const value = element.getValue(name);
+        value && value.jump(this.measuredOrigin, false);
         const finalKeyframeIndex = unresolvedKeyframes.length - 1;
         const finalKeyframe = unresolvedKeyframes[finalKeyframeIndex];
-        unresolvedKeyframes[finalKeyframeIndex] = this.measure();
+        unresolvedKeyframes[finalKeyframeIndex] = _utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_7__.positionalValues[name](element.measureViewportBox(), window.getComputedStyle(element.current));
         if (finalKeyframe !== null && this.finalKeyframe === undefined) {
             this.finalKeyframe = finalKeyframe;
         }
@@ -14219,16 +19025,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   KeyframeResolver: () => (/* binding */ KeyframeResolver),
 /* harmony export */   flushKeyframeResolvers: () => (/* binding */ flushKeyframeResolvers)
 /* harmony export */ });
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/is-numerical-string.mjs");
-/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/is-zero-value-string.mjs");
-/* harmony import */ var _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../value/types/complex/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/complex/index.mjs");
-/* harmony import */ var _value_types_utils_animatable_none_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../value/types/utils/animatable-none.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/animatable-none.mjs");
-/* harmony import */ var _utils_fill_wildcards_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils/fill-wildcards.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs");
-/* harmony import */ var _utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./utils/unit-conversion.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/unit-conversion.mjs");
-/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
-
-
-
+/* harmony import */ var _utils_fill_wildcards_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./utils/fill-wildcards.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs");
+/* harmony import */ var _utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils/unit-conversion.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/unit-conversion.mjs");
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
 
 
 
@@ -14239,26 +19038,15 @@ let anyNeedsMeasurement = false;
 let isForced = false;
 function measureAllKeyframes() {
     if (anyNeedsMeasurement) {
-        const resolversToMeasure = [];
-        const elementsToMeasure = new Set();
-        const elementsToUntransform = new Set();
-        toResolve.forEach((resolver) => {
-            if (!resolver.needsMeasurement)
-                return;
-            resolversToMeasure.push(resolver);
-            elementsToMeasure.add(resolver.element);
-            if (_utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_5__.boxDependentValues.has(resolver.name)) {
-                elementsToUntransform.add(resolver.element);
-            }
-        });
+        const resolversToMeasure = Array.from(toResolve).filter((resolver) => resolver.needsMeasurement);
+        const elementsToMeasure = new Set(resolversToMeasure.map((resolver) => resolver.element));
         const transformsToRestore = new Map();
         /**
          * Write pass
-         * Values measured from the bounding box need bounding box-changing
-         * transforms removed first. Values read from computed style don't.
+         * If we're measuring elements we want to remove bounding box-changing transforms.
          */
-        elementsToUntransform.forEach((element) => {
-            const removedTransforms = (0,_utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_5__.removeNonTranslationalTransform)(element);
+        elementsToMeasure.forEach((element) => {
+            const removedTransforms = (0,_utils_unit_conversion_mjs__WEBPACK_IMPORTED_MODULE_1__.removeNonTranslationalTransform)(element);
             if (!removedTransforms.length)
                 return;
             transformsToRestore.set(element, removedTransforms);
@@ -14304,23 +19092,6 @@ function flushKeyframeResolvers() {
     measureAllKeyframes();
     isForced = false;
 }
-/**
- * Normalise a value read from the subject into an animation origin: a
- * number read as a string ("0", "200") becomes a number, and a value
- * that isn't animatable (e.g. "none") but whose target is becomes an
- * animatable zero in the shape of the target.
- */
-function readOrigin(value, name, target) {
-    if (typeof value === "string") {
-        if ((0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.isNumericalString)(value) || (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.isZeroValueString)(value)) {
-            return parseFloat(value);
-        }
-        else if (!_value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_2__.complex.test(value) && _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_2__.complex.test(target)) {
-            return (0,_value_types_utils_animatable_none_mjs__WEBPACK_IMPORTED_MODULE_3__.getAnimatableNone)(name, target);
-        }
-    }
-    return value ?? undefined;
-}
 class KeyframeResolver {
     constructor(unresolvedKeyframes, onComplete, name, motionValue, element, isAsync = false) {
         this.state = "pending";
@@ -14348,8 +19119,8 @@ class KeyframeResolver {
             toResolve.add(this);
             if (!isScheduled) {
                 isScheduled = true;
-                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_6__.frame.read(readAllKeyframes);
-                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_6__.frame.resolveKeyframes(measureAllKeyframes);
+                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_2__.frame.read(readAllKeyframes);
+                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_2__.frame.resolveKeyframes(measureAllKeyframes);
             }
         }
         else {
@@ -14368,8 +19139,8 @@ class KeyframeResolver {
                 unresolvedKeyframes[0] = currentValue;
             }
             else if (element && name) {
-                const valueAsRead = readOrigin(element.readValue(name, finalKeyframe), name, finalKeyframe);
-                if (valueAsRead !== undefined) {
+                const valueAsRead = element.readValue(name, finalKeyframe);
+                if (valueAsRead !== undefined && valueAsRead !== null) {
                     unresolvedKeyframes[0] = valueAsRead;
                 }
             }
@@ -14380,7 +19151,7 @@ class KeyframeResolver {
                 motionValue.set(unresolvedKeyframes[0]);
             }
         }
-        ;(0,_utils_fill_wildcards_mjs__WEBPACK_IMPORTED_MODULE_4__.fillWildcards)(unresolvedKeyframes);
+        ;(0,_utils_fill_wildcards_mjs__WEBPACK_IMPORTED_MODULE_0__.fillWildcards)(unresolvedKeyframes);
     }
     setFinalKeyframe() { }
     measureInitialState() { }
@@ -14509,6 +19280,33 @@ function convertOffsetToTimes(offset, duration) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/apply-px-defaults.mjs"
+/*!*************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/apply-px-defaults.mjs ***!
+  \*************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   applyPxDefaults: () => (/* binding */ applyPxDefaults)
+/* harmony export */ });
+/* harmony import */ var _waapi_utils_px_values_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../waapi/utils/px-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/px-values.mjs");
+
+
+function applyPxDefaults(keyframes, name) {
+    for (let i = 0; i < keyframes.length; i++) {
+        if (typeof keyframes[i] === "number" && _waapi_utils_px_values_mjs__WEBPACK_IMPORTED_MODULE_0__.pxValues.has(name)) {
+            keyframes[i] = keyframes[i] + "px";
+        }
+    }
+}
+
+
+//# sourceMappingURL=apply-px-defaults.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs"
 /*!**********************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs ***!
@@ -14591,19 +19389,13 @@ function makeNoneKeyframesAnimatable(unresolvedKeyframes, noneKeyframeIndexes, n
         const keyframe = unresolvedKeyframes[i];
         if (typeof keyframe === "string" &&
             !invalidTemplates.has(keyframe) &&
-            (0,_value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_0__.hasComplexValues)(keyframe)) {
+            (0,_value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_0__.analyseComplexValue)(keyframe).values.length) {
             animatableTemplate = unresolvedKeyframes[i];
         }
         i++;
     }
     if (animatableTemplate && name) {
         for (const noneIndex of noneKeyframeIndexes) {
-            /**
-             * A zero-valued template like "0%" is already its own
-             * animatable none, so there's nothing to derive.
-             */
-            if (unresolvedKeyframes[noneIndex] === animatableTemplate)
-                continue;
             unresolvedKeyframes[noneIndex] = (0,_value_types_utils_animatable_none_mjs__WEBPACK_IMPORTED_MODULE_1__.getAnimatableNone)(name, animatableTemplate);
         }
     }
@@ -14623,7 +19415,6 @@ function makeNoneKeyframesAnimatable(unresolvedKeyframes, noneKeyframeIndexes, n
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   boxDependentValues: () => (/* binding */ boxDependentValues),
 /* harmony export */   isNumOrPxType: () => (/* binding */ isNumOrPxType),
 /* harmony export */   positionalValues: () => (/* binding */ positionalValues),
 /* harmony export */   removeNonTranslationalTransform: () => (/* binding */ removeNonTranslationalTransform)
@@ -14640,64 +19431,38 @@ __webpack_require__.r(__webpack_exports__);
 const isNumOrPxType = (v) => v === _value_types_numbers_index_mjs__WEBPACK_IMPORTED_MODULE_2__.number || v === _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_3__.px;
 const transformKeys = new Set(["x", "y", "z"]);
 const nonTranslationalTransformKeys = _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_1__.transformPropOrder.filter((key) => !transformKeys.has(key));
-/**
- * Reset any bounding box-changing transforms so the element can be
- * measured. Returns the values to restore. Values already at their
- * default don't change the box, so they're left alone: an element with
- * only `rotate: 0` doesn't need to be re-rendered before measuring.
- */
 function removeNonTranslationalTransform(visualElement) {
     const removedTransforms = [];
     nonTranslationalTransformKeys.forEach((key) => {
         const value = visualElement.getValue(key);
         if (value !== undefined) {
-            const current = value.get();
-            const reset = key.startsWith("scale") ? 1 : 0;
-            if (current === reset)
-                return;
-            removedTransforms.push([key, current]);
-            value.set(reset);
+            removedTransforms.push([key, value.get()]);
+            value.set(key.startsWith("scale") ? 1 : 0);
         }
     });
     return removedTransforms;
 }
-/**
- * Values that can only be measured from the bounding box. Elements with
- * these values need bounding box-changing transforms removed first.
- */
-const boxDependentValues = new Set(["bottom", "right"]);
-/**
- * Computed width/height is already in pixels and unaffected by
- * transforms. It's "auto" for elements without a layout box (e.g. inline),
- * in which case we fall back to measuring the bounding box.
- */
-function measureDimension(computed, measureBox, axis, paddingStart, paddingEnd, boxSizing) {
-    const px = parseFloat(computed);
-    if (!isNaN(px))
-        return px;
-    const { min, max } = measureBox()[axis];
-    const size = max - min;
-    return boxSizing === "border-box"
-        ? size
-        : size - parseFloat(paddingStart) - parseFloat(paddingEnd);
-}
 const positionalValues = {
     // Dimensions
-    width: ({ width, paddingLeft = "0", paddingRight = "0", boxSizing }, measureBox) => measureDimension(width, measureBox, "x", paddingLeft, paddingRight, boxSizing),
-    height: ({ height, paddingTop = "0", paddingBottom = "0", boxSizing }, measureBox) => measureDimension(height, measureBox, "y", paddingTop, paddingBottom, boxSizing),
-    top: ({ top }) => parseFloat(top),
-    left: ({ left }) => parseFloat(left),
-    bottom: ({ top }, measureBox) => {
-        const { y } = measureBox();
-        return parseFloat(top) + (y.max - y.min);
+    width: ({ x }, { paddingLeft = "0", paddingRight = "0", boxSizing }) => {
+        const width = x.max - x.min;
+        return boxSizing === "border-box"
+            ? width
+            : width - parseFloat(paddingLeft) - parseFloat(paddingRight);
     },
-    right: ({ left }, measureBox) => {
-        const { x } = measureBox();
-        return parseFloat(left) + (x.max - x.min);
+    height: ({ y }, { paddingTop = "0", paddingBottom = "0", boxSizing }) => {
+        const height = y.max - y.min;
+        return boxSizing === "border-box"
+            ? height
+            : height - parseFloat(paddingTop) - parseFloat(paddingBottom);
     },
+    top: (_bbox, { top }) => parseFloat(top),
+    left: (_bbox, { left }) => parseFloat(left),
+    bottom: ({ y }, { top }) => parseFloat(top) + (y.max - y.min),
+    right: ({ x }, { left }) => parseFloat(left) + (x.max - x.min),
     // Transform
-    x: ({ transform }) => (0,_render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.parseValueFromTransform)(transform, "x"),
-    y: ({ transform }) => (0,_render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.parseValueFromTransform)(transform, "y"),
+    x: (_bbox, { transform }) => (0,_render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.parseValueFromTransform)(transform, "x"),
+    y: (_bbox, { transform }) => (0,_render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.parseValueFromTransform)(transform, "y"),
 };
 // Alias translate longform names
 positionalValues.translateX = positionalValues.x;
@@ -14767,25 +19532,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 class WithPromise {
     constructor() {
-        this.isResolved = false;
+        this.updateFinished();
     }
     get finished() {
-        if (!this._finished) {
-            this._finished = this.isResolved
-                ? Promise.resolve()
-                : new Promise((resolve) => {
-                    this._resolve = resolve;
-                });
-        }
         return this._finished;
     }
     updateFinished() {
-        this._finished = this._resolve = undefined;
-        this.isResolved = false;
+        this._finished = new Promise((resolve) => {
+            this.resolve = resolve;
+        });
     }
     notifyFinished() {
-        this.isResolved = true;
-        this._resolve?.();
+        this.resolve();
     }
     /**
      * Allows the animation to be awaited.
@@ -14799,6 +19557,241 @@ class WithPromise {
 
 
 //# sourceMappingURL=WithPromise.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/active-animations.mjs"
+/*!***************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/active-animations.mjs ***!
+  \***************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animationMapKey: () => (/* binding */ animationMapKey),
+/* harmony export */   getAnimationMap: () => (/* binding */ getAnimationMap)
+/* harmony export */ });
+const animationMaps = new WeakMap();
+const animationMapKey = (name, pseudoElement = "") => `${name}:${pseudoElement}`;
+function getAnimationMap(element) {
+    let map = animationMaps.get(element);
+    if (!map) {
+        map = new Map();
+        animationMaps.set(element, map);
+    }
+    return map;
+}
+
+
+//# sourceMappingURL=active-animations.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/arc.mjs"
+/*!*************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/arc.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   arc: () => (/* binding */ arc),
+/* harmony export */   createArcPath: () => (/* binding */ createArcPath)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/wrap.mjs");
+/* harmony import */ var _value_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../value/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _interfaces_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../interfaces/motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/motion-value.mjs");
+/* harmony import */ var _get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./get-value-transition.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs");
+
+
+
+
+
+const MIN_LAYOUT_DISTANCE = 20;
+function bezierPoint(t, origin, control, target) {
+    const inv = 1 - t;
+    return inv * inv * origin + 2 * inv * t * control + t * t * target;
+}
+function bezierTangentAngle(t, originX, controlX, targetX, originY, controlY, targetY) {
+    const dx = 2 * (1 - t) * (controlX - originX) + 2 * t * (targetX - controlX);
+    const dy = 2 * (1 - t) * (controlY - originY) + 2 * t * (targetY - controlY);
+    return Math.atan2(dy, dx) * (180 / Math.PI);
+}
+function computeArcControlPoint(fromX, fromY, toX, toY, strength, peak) {
+    const deltaX = toX - fromX;
+    const deltaY = toY - fromY;
+    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    if (distance > 0) {
+        const normalPerpX = -deltaY / distance;
+        const normalPerpY = deltaX / distance;
+        const desiredHeight = strength * distance;
+        return {
+            x: fromX + deltaX * peak + normalPerpX * desiredHeight,
+            y: fromY + deltaY * peak + normalPerpY * desiredHeight,
+        };
+    }
+    return { x: fromX, y: fromY };
+}
+/**
+ * The pure sampling factory: `(from, to) => (t) => point`. Internal —
+ * used by {@link arc} and the unit tests. Not part of the public surface.
+ */
+function createArcPath({ strength = 0.5, peak = 0.5, direction, rotate = false, } = {}) {
+    const rotationScale = rotate === true ? 1 : typeof rotate === "number" ? rotate : 0;
+    // Auto-direction only: persists across calls to flip the bulge back
+    // onto the same screen side when the dominant axis changes between
+    // calls. Reuse the factory (module scope / useMemo) to keep this alive.
+    let prevBulgeSign;
+    const createInterpolator = (from, to) => {
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        let signed;
+        if (direction === "cw") {
+            signed = -strength;
+        }
+        else if (direction === "ccw") {
+            signed = strength;
+        }
+        else {
+            const dom = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+            signed = dom < 0 ? -strength : strength;
+        }
+        let control = computeArcControlPoint(from.x, from.y, to.x, to.y, signed, peak);
+        if (direction === undefined) {
+            const isVertical = Math.abs(dx) < Math.abs(dy);
+            const midX = from.x + dx * peak;
+            const midY = from.y + dy * peak;
+            const bulgeSign = isVertical
+                ? Math.sign(control.x - midX)
+                : Math.sign(control.y - midY);
+            if (prevBulgeSign !== undefined &&
+                bulgeSign !== 0 &&
+                bulgeSign !== prevBulgeSign) {
+                signed = -signed;
+                control = computeArcControlPoint(from.x, from.y, to.x, to.y, signed, peak);
+            }
+            else if (bulgeSign !== 0) {
+                prevBulgeSign = bulgeSign;
+            }
+        }
+        const tangent0 = rotationScale
+            ? bezierTangentAngle(0, from.x, control.x, to.x, from.y, control.y, to.y)
+            : 0;
+        const tangent1 = rotationScale
+            ? bezierTangentAngle(1, from.x, control.x, to.x, from.y, control.y, to.y)
+            : 0;
+        const tangentDelta = rotationScale
+            ? (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.wrap)(-180, 180, tangent1 - tangent0)
+            : 0;
+        return (t) => {
+            const out = {
+                x: bezierPoint(t, from.x, control.x, to.x),
+                y: bezierPoint(t, from.y, control.y, to.y),
+            };
+            if (rotationScale) {
+                const raw = bezierTangentAngle(t, from.x, control.x, to.x, from.y, control.y, to.y);
+                const baseline = tangent0 + tangentDelta * t;
+                out.rotate = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.wrap)(-180, 180, raw - baseline) * rotationScale;
+            }
+            return out;
+        };
+    };
+    return createInterpolator;
+}
+/**
+ * Creates a curved path for `transition.path`:
+ *
+ * ```ts
+ * <motion.div animate={{ x: 200, y: 100 }} transition={{ path: arc() }} />
+ * ```
+ *
+ * Reuse the returned value (module scope / useMemo / useRef) so its
+ * continuity closure survives re-renders — a fresh `arc()` has no memory.
+ */
+function arc(options = {}) {
+    const sample = createArcPath(options);
+    const path = {
+        interpolateProjection(delta) {
+            // `from` is the current translate offset (carries any in-flight
+            // displacement when interrupted); `to` is the new layout origin.
+            // The distance floor avoids visible wobble on tiny shifts.
+            const tx = delta.x.translate;
+            const ty = delta.y.translate;
+            if (Math.sqrt(tx * tx + ty * ty) < MIN_LAYOUT_DISTANCE) {
+                return undefined;
+            }
+            return sample({ x: tx, y: ty }, { x: 0, y: 0 });
+        },
+        animateVisualElement(visualElement, target, transition, delay, animations) {
+            if (!("x" in target || "y" in target))
+                return;
+            const xValue = visualElement.getValue("x", visualElement.latestValues["x"] ?? 0);
+            const yValue = visualElement.getValue("y", visualElement.latestValues["y"] ?? 0);
+            const xRaw = target.x;
+            const yRaw = target.y;
+            const xFrom = (Array.isArray(xRaw) && xRaw[0] != null
+                ? xRaw[0]
+                : xValue?.get()) ?? 0;
+            const yFrom = (Array.isArray(yRaw) && yRaw[0] != null
+                ? yRaw[0]
+                : yValue?.get()) ?? 0;
+            const xTo = (Array.isArray(xRaw)
+                ? xRaw[xRaw.length - 1]
+                : xRaw ?? xFrom);
+            const yTo = (Array.isArray(yRaw)
+                ? yRaw[yRaw.length - 1]
+                : yRaw ?? yFrom);
+            // Interruption needs no flag: x/y already hold the displaced
+            // mid-arc position, so xFrom/yFrom carry the continuity geometry.
+            const interpolate = sample({ x: xFrom, y: yFrom }, { x: xTo, y: yTo });
+            // Drive a dedicated `pathRotation` value (composed onto `rotate`
+            // at the build sites) rather than `rotate` itself, so a
+            // concurrent rotate animation composes and nothing accumulates
+            // on interrupt.
+            const pathRotationValue = interpolate(0).rotate !== undefined
+                ? visualElement.getValue("pathRotation", 0)
+                : undefined;
+            const pathTransition = {
+                delay,
+                ...(0,_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_3__.getValueTransition)(transition || {}, "x"),
+            };
+            delete pathTransition.path;
+            const progress = (0,_value_index_mjs__WEBPACK_IMPORTED_MODULE_1__.motionValue)(0);
+            progress.start((0,_interfaces_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__.animateMotionValue)("", progress, [0, 1000], {
+                ...pathTransition,
+                isSync: true,
+                velocity: 0,
+                onUpdate: (latest) => {
+                    const point = interpolate(latest / 1000);
+                    xValue?.set(point.x);
+                    yValue?.set(point.y);
+                    if (pathRotationValue && point.rotate !== undefined) {
+                        pathRotationValue.set(point.rotate);
+                    }
+                },
+                onComplete: () => {
+                    xValue?.set(xTo);
+                    yValue?.set(yTo);
+                    pathRotationValue?.set(0);
+                },
+                // Interrupt/cancel must clear our additive contribution
+                // so it can't linger on top of the user's `rotate`.
+                onStop: () => pathRotationValue?.set(0),
+                onCancel: () => pathRotationValue?.set(0),
+            }));
+            if (progress.animation)
+                animations.push(progress.animation);
+            delete target.x;
+            delete target.y;
+        },
+    };
+    return path;
+}
+
+
+//# sourceMappingURL=arc.mjs.map
 
 
 /***/ },
@@ -14879,11 +19872,9 @@ function canAnimate(keyframes, name, type, velocity) {
     const targetKeyframe = keyframes[keyframes.length - 1];
     const isOriginAnimatable = (0,_is_animatable_mjs__WEBPACK_IMPORTED_MODULE_2__.isAnimatable)(originKeyframe, name);
     const isTargetAnimatable = (0,_is_animatable_mjs__WEBPACK_IMPORTED_MODULE_2__.isAnimatable)(targetKeyframe, name);
+    (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warning)(isOriginAnimatable === isTargetAnimatable, `You are trying to animate ${name} from "${originKeyframe}" to "${targetKeyframe}". "${isOriginAnimatable ? targetKeyframe : originKeyframe}" is not an animatable value.`, "value-not-animatable");
     // Always skip if any of these are true
     if (!isOriginAnimatable || !isTargetAnimatable) {
-        // Only build the message when we're going to warn
-        isOriginAnimatable !== isTargetAnimatable &&
-            (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warning)(false, `You are trying to animate ${name} from "${originKeyframe}" to "${targetKeyframe}". "${isOriginAnimatable ? targetKeyframe : originKeyframe}" is not an animatable value.`, "value-not-animatable");
         return false;
     }
     return (hasKeyframesChanged(keyframes) ||
@@ -15192,79 +20183,6 @@ function makeAnimationInstant(options) {
 
 /***/ },
 
-/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/notify-inspector.mjs"
-/*!**************************************************************************************************!*\
-  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/notify-inspector.mjs ***!
-  \**************************************************************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   notifyAnimationStart: () => (/* binding */ notifyAnimationStart),
-/* harmony export */   notifyLayoutAnimationStart: () => (/* binding */ notifyLayoutAnimationStart)
-/* harmony export */ });
-/* harmony import */ var _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../frameloop/frame-data.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs");
-/* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
-
-
-
-function baseRecord(kind, animation) {
-    return {
-        kind,
-        animation,
-        timestamp: _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_1__.time.now(),
-        frameTimestamp: _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_0__.frameData.timestamp,
-        frameIsProcessing: _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_0__.frameData.isProcessing,
-    };
-}
-/**
- * Notify an optional inspector without adding a public Motion API.
- *
- * The record is a raw firehose: the live animation handle, the concrete
- * animation's internal options object untouched (timing fields in
- * internal milliseconds, name/keyframes/element/motionValue still
- * attached), a timestamp and the raw frameloop state at notify time.
- * All interpretation belongs to the consumer behind
- * globalThis.__MOTION_INSPECT__.
- */
-function notifyAnimationStart(animation, options, transition) {
-    const notify = globalThis.__MOTION_INSPECT__;
-    if (!notify)
-        return;
-    try {
-        notify({
-            ...baseRecord("animation-start", animation),
-            options: transition ? { ...options, ...transition } : options,
-        });
-    }
-    catch { }
-}
-/**
- * Layout animations drive a projection node's progress rather than a
- * property, so the record forwards the live node itself: it carries the
- * DOM instance, the layout options (layoutId) and the progress handle.
- * Fired inside the frame.update that starts the animation, so nodes
- * animating in the same layout commit share frameTimestamp.
- */
-function notifyLayoutAnimationStart(animation, node) {
-    const notify = globalThis.__MOTION_INSPECT__;
-    if (!notify)
-        return;
-    try {
-        notify({
-            ...baseRecord("layout-animation-start", animation),
-            node,
-        });
-    }
-    catch { }
-}
-
-
-//# sourceMappingURL=notify-inspector.mjs.map
-
-
-/***/ },
-
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs"
 /*!*********************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs ***!
@@ -15344,6 +20262,38 @@ const cubicBezierAsString = ([a, b, c, d]) => `cubic-bezier(${a}, ${b}, ${c}, ${
 
 
 //# sourceMappingURL=cubic-bezier.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/is-supported.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/is-supported.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isWaapiSupportedEasing: () => (/* binding */ isWaapiSupportedEasing)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs");
+/* harmony import */ var _utils_supports_linear_easing_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/supports/linear-easing.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs");
+/* harmony import */ var _supported_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./supported.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs");
+
+
+
+
+function isWaapiSupportedEasing(easing) {
+    return Boolean((typeof easing === "function" && (0,_utils_supports_linear_easing_mjs__WEBPACK_IMPORTED_MODULE_1__.supportsLinearEasing)()) ||
+        !easing ||
+        (typeof easing === "string" &&
+            (easing in _supported_mjs__WEBPACK_IMPORTED_MODULE_2__.supportedWaapiEasing || (0,_utils_supports_linear_easing_mjs__WEBPACK_IMPORTED_MODULE_1__.supportsLinearEasing)())) ||
+        (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.isBezierDefinition)(easing) ||
+        (Array.isArray(easing) && easing.every(isWaapiSupportedEasing)));
+}
+
+
+//# sourceMappingURL=is-supported.mjs.map
 
 
 /***/ },
@@ -15471,6 +20421,35 @@ function startWaapiAnimation(element, valueName, keyframes, { delay = 0, duratio
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/partial-keyframes.mjs"
+/*!************************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/partial-keyframes.mjs ***!
+  \************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   supportsPartialKeyframes: () => (/* binding */ supportsPartialKeyframes)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/memo.mjs");
+
+
+const supportsPartialKeyframes = /*@__PURE__*/ (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.memo)(() => {
+    try {
+        document.createElement("div").animate({ opacity: [1] });
+    }
+    catch (e) {
+        return false;
+    }
+    return true;
+});
+
+
+//# sourceMappingURL=partial-keyframes.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs"
 /*!************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs ***!
@@ -15503,14 +20482,6 @@ const colorProperties = new Set([
 const supportsWaapi = /*@__PURE__*/ (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.memo)(() => Object.hasOwnProperty.call(Element.prototype, "animate"));
 function supportsBrowserAnimation(options) {
     const { motionValue, name, repeatDelay, repeatType, damping, type, keyframes, } = options;
-    /**
-     * Most values can't be accelerated at all, so check the name before
-     * looking at the element or its props.
-     */
-    if (!name ||
-        !(_utils_accelerated_values_mjs__WEBPACK_IMPORTED_MODULE_1__.acceleratedValues.has(name) || colorProperties.has(name))) {
-        return false;
-    }
     const subject = motionValue?.owner?.current;
     /**
      * We use instanceof checks instead of isHTMLElement()/isSVGElement()
@@ -15525,6 +20496,7 @@ function supportsBrowserAnimation(options) {
     }
     const { onUpdate, transformTemplate } = motionValue.owner.getProps();
     return (supportsWaapi() &&
+        name &&
         /**
          * Force WAAPI for color properties with browser-only color formats
          * (oklch, oklab, lab, lch, etc.) that the JS animation path can't parse.
@@ -15663,6 +20635,80 @@ resolution = 10 // as milliseconds
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/px-values.mjs"
+/*!*************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/px-values.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   pxValues: () => (/* binding */ pxValues)
+/* harmony export */ });
+/* harmony import */ var _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../utils/border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/border-radius.mjs");
+
+
+const pxValues = new Set([
+    // Border props
+    "borderWidth",
+    "borderTopWidth",
+    "borderRightWidth",
+    "borderBottomWidth",
+    "borderLeftWidth",
+    "borderRadius",
+    ..._utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_0__.cornerRadiusProps,
+    // Positioning props
+    "width",
+    "maxWidth",
+    "height",
+    "maxHeight",
+    "top",
+    "right",
+    "bottom",
+    "left",
+    "inset",
+    "insetBlock",
+    "insetBlockStart",
+    "insetBlockEnd",
+    "insetInline",
+    "insetInlineStart",
+    "insetInlineEnd",
+    // Spacing props
+    "padding",
+    "paddingTop",
+    "paddingRight",
+    "paddingBottom",
+    "paddingLeft",
+    "paddingBlock",
+    "paddingBlockStart",
+    "paddingBlockEnd",
+    "paddingInline",
+    "paddingInlineStart",
+    "paddingInlineEnd",
+    "margin",
+    "marginTop",
+    "marginRight",
+    "marginBottom",
+    "marginLeft",
+    "marginBlock",
+    "marginBlockStart",
+    "marginBlockEnd",
+    "marginInline",
+    "marginInlineStart",
+    "marginInlineEnd",
+    // Typography
+    "fontSize",
+    // Misc
+    "backgroundPositionX",
+    "backgroundPositionY",
+]);
+
+
+//# sourceMappingURL=px-values.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/unsupported-easing.mjs"
 /*!**********************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/unsupported-easing.mjs ***!
@@ -15695,6 +20741,425 @@ function replaceStringEasing(transition) {
 
 
 //# sourceMappingURL=unsupported-easing.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/MotionValueState.mjs"
+/*!******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/MotionValueState.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MotionValueState: () => (/* binding */ MotionValueState)
+/* harmony export */ });
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var _value_types_maps_number_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../value/types/maps/number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/maps/number.mjs");
+/* harmony import */ var _value_types_utils_get_as_type_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../value/types/utils/get-as-type.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/get-as-type.mjs");
+
+
+
+
+class MotionValueState {
+    constructor() {
+        this.latest = {};
+        this.values = new Map();
+    }
+    set(name, value, render, computed, useDefaultValueType = true) {
+        const existingValue = this.values.get(name);
+        if (existingValue) {
+            existingValue.onRemove();
+        }
+        const onChange = () => {
+            const v = value.get();
+            if (useDefaultValueType) {
+                this.latest[name] = (0,_value_types_utils_get_as_type_mjs__WEBPACK_IMPORTED_MODULE_2__.getValueAsType)(v, _value_types_maps_number_mjs__WEBPACK_IMPORTED_MODULE_1__.numberValueTypes[name]);
+            }
+            else {
+                this.latest[name] = v;
+            }
+            render && _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__.frame.render(render);
+        };
+        onChange();
+        const cancelOnChange = value.on("change", onChange);
+        computed && value.addDependent(computed);
+        const remove = () => {
+            cancelOnChange();
+            render && (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__.cancelFrame)(render);
+            this.values.delete(name);
+            computed && value.removeDependent(computed);
+        };
+        this.values.set(name, { value, onRemove: remove });
+        return remove;
+    }
+    get(name) {
+        return this.values.get(name)?.value;
+    }
+}
+
+
+//# sourceMappingURL=MotionValueState.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/attr/index.mjs"
+/*!************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/attr/index.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   addAttrValue: () => (/* binding */ addAttrValue),
+/* harmony export */   attrEffect: () => (/* binding */ attrEffect)
+/* harmony export */ });
+/* harmony import */ var _render_dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../render/dom/utils/camel-to-dash.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs");
+/* harmony import */ var _utils_create_dom_effect_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/create-dom-effect.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-dom-effect.mjs");
+/* harmony import */ var _utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/create-effect.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-effect.mjs");
+
+
+
+
+function canSetAsProperty(element, name) {
+    if (!(name in element))
+        return false;
+    const descriptor = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), name) ||
+        Object.getOwnPropertyDescriptor(element, name);
+    // Check if it has a setter
+    return descriptor && typeof descriptor.set === "function";
+}
+const addAttrValue = (element, state, key, value) => {
+    const isProp = canSetAsProperty(element, key);
+    const name = isProp
+        ? key
+        : key.startsWith("data") || key.startsWith("aria")
+            ? (0,_render_dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_0__.camelToDash)(key)
+            : key;
+    /**
+     * Set attribute directly via property if available
+     */
+    const render = isProp
+        ? () => {
+            element[name] = state.latest[key];
+        }
+        : () => {
+            const v = state.latest[key];
+            if (v === null || v === undefined) {
+                element.removeAttribute(name);
+            }
+            else {
+                element.setAttribute(name, String(v));
+            }
+        };
+    return state.set(key, value, render);
+};
+const attrEffect = /*@__PURE__*/ (0,_utils_create_dom_effect_mjs__WEBPACK_IMPORTED_MODULE_1__.createSelectorEffect)(
+/*@__PURE__*/ (0,_utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_2__.createEffect)(addAttrValue));
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/prop/index.mjs"
+/*!************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/prop/index.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   propEffect: () => (/* binding */ propEffect)
+/* harmony export */ });
+/* harmony import */ var _utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/create-effect.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-effect.mjs");
+
+
+const propEffect = /*@__PURE__*/ (0,_utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_0__.createEffect)((subject, state, key, value) => {
+    return state.set(key, value, () => {
+        subject[key] = state.latest[key];
+    }, undefined, false);
+});
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/style/index.mjs"
+/*!*************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/style/index.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   addStyleValue: () => (/* binding */ addStyleValue),
+/* harmony export */   styleEffect: () => (/* binding */ styleEffect)
+/* harmony export */ });
+/* harmony import */ var _render_dom_is_css_var_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../render/dom/is-css-var.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs");
+/* harmony import */ var _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../render/utils/keys-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
+/* harmony import */ var _utils_is_html_element_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/is-html-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-html-element.mjs");
+/* harmony import */ var _value_index_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../value/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _utils_create_dom_effect_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/create-dom-effect.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-dom-effect.mjs");
+/* harmony import */ var _utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/create-effect.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-effect.mjs");
+/* harmony import */ var _transform_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/style/transform.mjs");
+
+
+
+
+
+
+
+
+const originProps = new Set(["originX", "originY", "originZ"]);
+const addStyleValue = (element, state, key, value) => {
+    let render = undefined;
+    let computed = undefined;
+    if (_render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_1__.transformProps.has(key)) {
+        if (!state.get("transform")) {
+            // If this is an HTML element, we need to set the transform-box to fill-box
+            // to normalise the transform relative to the element's bounding box
+            if (!(0,_utils_is_html_element_mjs__WEBPACK_IMPORTED_MODULE_2__.isHTMLElement)(element) && !state.get("transformBox")) {
+                addStyleValue(element, state, "transformBox", new _value_index_mjs__WEBPACK_IMPORTED_MODULE_3__.MotionValue("fill-box"));
+            }
+            state.set("transform", new _value_index_mjs__WEBPACK_IMPORTED_MODULE_3__.MotionValue("none"), () => {
+                element.style.transform = (0,_transform_mjs__WEBPACK_IMPORTED_MODULE_6__.buildTransform)(state);
+            });
+        }
+        computed = state.get("transform");
+    }
+    else if (originProps.has(key)) {
+        if (!state.get("transformOrigin")) {
+            state.set("transformOrigin", new _value_index_mjs__WEBPACK_IMPORTED_MODULE_3__.MotionValue(""), () => {
+                const originX = state.latest.originX ?? "50%";
+                const originY = state.latest.originY ?? "50%";
+                const originZ = state.latest.originZ ?? 0;
+                element.style.transformOrigin = `${originX} ${originY} ${originZ}`;
+            });
+        }
+        computed = state.get("transformOrigin");
+    }
+    else if ((0,_render_dom_is_css_var_mjs__WEBPACK_IMPORTED_MODULE_0__.isCSSVar)(key)) {
+        render = () => {
+            element.style.setProperty(key, state.latest[key]);
+        };
+    }
+    else {
+        render = () => {
+            element.style[key] = state.latest[key];
+        };
+    }
+    return state.set(key, value, render, computed);
+};
+const styleEffect = /*@__PURE__*/ (0,_utils_create_dom_effect_mjs__WEBPACK_IMPORTED_MODULE_4__.createSelectorEffect)(
+/*@__PURE__*/ (0,_utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_5__.createEffect)(addStyleValue));
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/style/transform.mjs"
+/*!*****************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/style/transform.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   buildTransform: () => (/* binding */ buildTransform)
+/* harmony export */ });
+/* harmony import */ var _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../render/utils/keys-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
+
+
+const translateAlias = {
+    x: "translateX",
+    y: "translateY",
+    z: "translateZ",
+    transformPerspective: "perspective",
+};
+function buildTransform(state) {
+    let transform = "";
+    let transformIsDefault = true;
+    /**
+     * Loop over all possible transforms in order, adding the ones that
+     * are present to the transform string.
+     */
+    for (let i = 0; i < _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.transformPropOrder.length; i++) {
+        const key = _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.transformPropOrder[i];
+        const value = state.latest[key];
+        if (value === undefined)
+            continue;
+        let valueIsDefault = true;
+        if (typeof value === "number") {
+            valueIsDefault = value === (key.startsWith("scale") ? 1 : 0);
+        }
+        else {
+            const parsed = parseFloat(value);
+            valueIsDefault = key.startsWith("scale") ? parsed === 1 : parsed === 0;
+        }
+        if (!valueIsDefault) {
+            transformIsDefault = false;
+            const transformName = translateAlias[key] || key;
+            transform += `${transformName}(${value}) `;
+        }
+    }
+    // See build-transform.ts: additive `rotate()` so user `rotate` isn't
+    // clobbered. Not a `transformPropOrder` slot.
+    const pathRotation = state.latest.pathRotation;
+    if (pathRotation) {
+        transformIsDefault = false;
+        transform += `rotate(${typeof pathRotation === "number"
+            ? `${pathRotation}deg`
+            : pathRotation}) `;
+    }
+    return transformIsDefault ? "none" : transform.trim();
+}
+
+
+//# sourceMappingURL=transform.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/svg/index.mjs"
+/*!***********************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/svg/index.mjs ***!
+  \***********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   svgEffect: () => (/* binding */ svgEffect)
+/* harmony export */ });
+/* harmony import */ var _value_index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../value/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _attr_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../attr/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/attr/index.mjs");
+/* harmony import */ var _style_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../style/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/style/index.mjs");
+/* harmony import */ var _utils_create_dom_effect_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/create-dom-effect.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-dom-effect.mjs");
+/* harmony import */ var _utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/create-effect.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-effect.mjs");
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+
+
+
+
+
+
+
+function addSVGPathValue(element, state, key, value) {
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_5__.frame.render(() => element.setAttribute("pathLength", "1"));
+    if (key === "pathOffset") {
+        return state.set(key, value, () => {
+            // Use unitless value to avoid Safari zoom bug
+            const offset = state.latest[key];
+            element.setAttribute("stroke-dashoffset", `${-offset}`);
+        });
+    }
+    else {
+        if (!state.get("stroke-dasharray")) {
+            state.set("stroke-dasharray", new _value_index_mjs__WEBPACK_IMPORTED_MODULE_0__.MotionValue("1 1"), () => {
+                const { pathLength = 1, pathSpacing } = state.latest;
+                // Use unitless values to avoid Safari zoom bug
+                element.setAttribute("stroke-dasharray", `${pathLength} ${pathSpacing ?? 1 - Number(pathLength)}`);
+            });
+        }
+        return state.set(key, value, undefined, state.get("stroke-dasharray"));
+    }
+}
+const addSVGValue = (element, state, key, value) => {
+    if (key.startsWith("path")) {
+        return addSVGPathValue(element, state, key, value);
+    }
+    else if (key.startsWith("attr")) {
+        return (0,_attr_index_mjs__WEBPACK_IMPORTED_MODULE_1__.addAttrValue)(element, state, convertAttrKey(key), value);
+    }
+    const handler = key in element.style ? _style_index_mjs__WEBPACK_IMPORTED_MODULE_2__.addStyleValue : _attr_index_mjs__WEBPACK_IMPORTED_MODULE_1__.addAttrValue;
+    return handler(element, state, key, value);
+};
+const svgEffect = /*@__PURE__*/ (0,_utils_create_dom_effect_mjs__WEBPACK_IMPORTED_MODULE_3__.createSelectorEffect)(
+/*@__PURE__*/ (0,_utils_create_effect_mjs__WEBPACK_IMPORTED_MODULE_4__.createEffect)(addSVGValue));
+function convertAttrKey(key) {
+    return key.replace(/^attr([A-Z])/, (_, firstChar) => firstChar.toLowerCase());
+}
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-dom-effect.mjs"
+/*!*************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-dom-effect.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createSelectorEffect: () => (/* binding */ createSelectorEffect)
+/* harmony export */ });
+/* harmony import */ var _utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/resolve-elements.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+
+
+function createSelectorEffect(subjectEffect) {
+    return (subject, values) => {
+        const elements = (0,_utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveElements)(subject);
+        const subscriptions = [];
+        for (const element of elements) {
+            const remove = subjectEffect(element, values);
+            subscriptions.push(remove);
+        }
+        return () => {
+            for (const remove of subscriptions)
+                remove();
+        };
+    };
+}
+
+
+//# sourceMappingURL=create-dom-effect.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-effect.mjs"
+/*!*********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/effects/utils/create-effect.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createEffect: () => (/* binding */ createEffect)
+/* harmony export */ });
+/* harmony import */ var _MotionValueState_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../MotionValueState.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/MotionValueState.mjs");
+
+
+function createEffect(addValue) {
+    const stateCache = new WeakMap();
+    return (subject, values) => {
+        const state = stateCache.get(subject) ?? new _MotionValueState_mjs__WEBPACK_IMPORTED_MODULE_0__.MotionValueState();
+        stateCache.set(subject, state);
+        const subscriptions = [];
+        for (const key in values) {
+            const value = values[key];
+            const remove = addValue(subject, state, key, value);
+            subscriptions.push(remove);
+        }
+        return () => {
+            for (const cancel of subscriptions)
+                cancel();
+        };
+    };
+}
+
+
+//# sourceMappingURL=create-effect.mjs.map
 
 
 /***/ },
@@ -15738,13 +21203,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const maxElapsed = 40;
-function createRenderBatcher(scheduleNextBatch, allowKeepAlive, state = {
-    delta: 0.0,
-    timestamp: 0.0,
-    isProcessing: false,
-}) {
+function createRenderBatcher(scheduleNextBatch, allowKeepAlive) {
     let runNextFrame = false;
     let useDefaultElapsed = true;
+    const state = {
+        delta: 0.0,
+        timestamp: 0.0,
+        isProcessing: false,
+    };
     const flagRunNextFrame = () => (runNextFrame = true);
     const steps = _order_mjs__WEBPACK_IMPORTED_MODULE_1__.stepsOrder.reduce((acc, key) => {
         acc[key] = (0,_render_step_mjs__WEBPACK_IMPORTED_MODULE_2__.createRenderStep)(flagRunNextFrame);
@@ -15809,32 +21275,6 @@ function createRenderBatcher(scheduleNextBatch, allowKeepAlive, state = {
 
 /***/ },
 
-/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs"
-/*!**************************************************************************************!*\
-  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs ***!
-  \**************************************************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   frameData: () => (/* binding */ frameData)
-/* harmony export */ });
-/**
- * The frameloop's state, kept apart from the frameloop itself so that
- * reading it doesn't bundle the scheduler.
- */
-const frameData = {
-    delta: 0.0,
-    timestamp: 0.0,
-    isProcessing: false,
-};
-
-
-//# sourceMappingURL=frame-data.mjs.map
-
-
-/***/ },
-
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs"
 /*!*********************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs ***!
@@ -15845,19 +21285,56 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   cancelFrame: () => (/* binding */ cancelFrame),
 /* harmony export */   frame: () => (/* binding */ frame),
+/* harmony export */   frameData: () => (/* binding */ frameData),
 /* harmony export */   frameSteps: () => (/* binding */ frameSteps)
 /* harmony export */ });
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
 /* harmony import */ var _batcher_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./batcher.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/batcher.mjs");
-/* harmony import */ var _frame_data_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./frame-data.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs");
 
 
 
-
-const { schedule: frame, cancel: cancelFrame, steps: frameSteps, } = /* @__PURE__ */ (0,_batcher_mjs__WEBPACK_IMPORTED_MODULE_1__.createRenderBatcher)(typeof requestAnimationFrame !== "undefined" ? requestAnimationFrame : motion_utils__WEBPACK_IMPORTED_MODULE_0__.noop, true, _frame_data_mjs__WEBPACK_IMPORTED_MODULE_2__.frameData);
+const { schedule: frame, cancel: cancelFrame, state: frameData, steps: frameSteps, } = /* @__PURE__ */ (0,_batcher_mjs__WEBPACK_IMPORTED_MODULE_1__.createRenderBatcher)(typeof requestAnimationFrame !== "undefined" ? requestAnimationFrame : motion_utils__WEBPACK_IMPORTED_MODULE_0__.noop, true);
 
 
 //# sourceMappingURL=frame.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/index-legacy.mjs"
+/*!****************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/index-legacy.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   cancelSync: () => (/* binding */ cancelSync),
+/* harmony export */   sync: () => (/* binding */ sync)
+/* harmony export */ });
+/* harmony import */ var _order_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./order.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/order.mjs");
+/* harmony import */ var _frame_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+
+
+
+/**
+ * @deprecated
+ *
+ * Import as `frame` instead.
+ */
+const sync = _frame_mjs__WEBPACK_IMPORTED_MODULE_1__.frame;
+/**
+ * @deprecated
+ *
+ * Use cancelFrame(callback) instead.
+ */
+const cancelSync = _order_mjs__WEBPACK_IMPORTED_MODULE_0__.stepsOrder.reduce((acc, key) => {
+    acc[key] = (process) => (0,_frame_mjs__WEBPACK_IMPORTED_MODULE_1__.cancelFrame)(process);
+    return acc;
+}, {});
+
+
+//# sourceMappingURL=index-legacy.mjs.map
 
 
 /***/ },
@@ -15937,11 +21414,8 @@ function createRenderStep(runNextFrame) {
     let flushNextFrame = false;
     /**
      * A set of processes which were marked keepAlive when scheduled.
-     * A keepAlive process is always also held by a frame queue until
-     * it's cancelled, so a Set has the same lifetime semantics as a
-     * WeakSet here while being considerably faster to query every frame.
      */
-    const toKeepAlive = new Set();
+    const toKeepAlive = new WeakSet();
     let latestFrameData = {
         delta: 0.0,
         timestamp: 0.0,
@@ -15949,7 +21423,7 @@ function createRenderStep(runNextFrame) {
     };
     function triggerCallback(callback) {
         if (toKeepAlive.has(callback)) {
-            nextFrame.add(callback);
+            step.schedule(callback);
             runNextFrame();
         }
         callback(latestFrameData);
@@ -16024,7 +21498,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   time: () => (/* binding */ time)
 /* harmony export */ });
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/global-config.mjs");
-/* harmony import */ var _frame_data_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./frame-data.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs");
+/* harmony import */ var _frame_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
 
 
 
@@ -16043,8 +21517,8 @@ function clearTime() {
 const time = {
     now: () => {
         if (now === undefined) {
-            time.set(_frame_data_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.isProcessing || motion_utils__WEBPACK_IMPORTED_MODULE_0__.MotionGlobalConfig.useManualTiming
-                ? _frame_data_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.timestamp
+            time.set(_frame_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.isProcessing || motion_utils__WEBPACK_IMPORTED_MODULE_0__.MotionGlobalConfig.useManualTiming
+                ? _frame_mjs__WEBPACK_IMPORTED_MODULE_1__.frameData.timestamp
                 : performance.now());
         }
         return now;
@@ -16151,7 +21625,7 @@ function isValidHover(event) {
 /**
  * Create a hover gesture. hover() is different to .addEventListener("pointerenter")
  * in that it has an easier syntax, filters out polyfilled touch events, interoperates
- * with drag gestures, and automatically removes the "pointerleave" event listener when the hover ends.
+ * with drag gestures, and automatically removes the "pointerennd" event listener when the hover ends.
  *
  * @public
  */
@@ -16555,6 +22029,1014 @@ function setupGesture(elementOrSelector, options) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/index.mjs"
+/*!***********************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/index.mjs ***!
+  \***********************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AsyncMotionValueAnimation: () => (/* reexport safe */ _animation_AsyncMotionValueAnimation_mjs__WEBPACK_IMPORTED_MODULE_0__.AsyncMotionValueAnimation),
+/* harmony export */   DOMKeyframesResolver: () => (/* reexport safe */ _animation_keyframes_DOMKeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_30__.DOMKeyframesResolver),
+/* harmony export */   DOMVisualElement: () => (/* reexport safe */ _render_dom_DOMVisualElement_mjs__WEBPACK_IMPORTED_MODULE_114__.DOMVisualElement),
+/* harmony export */   DocumentProjectionNode: () => (/* reexport safe */ _projection_node_DocumentProjectionNode_mjs__WEBPACK_IMPORTED_MODULE_154__.DocumentProjectionNode),
+/* harmony export */   Feature: () => (/* reexport safe */ _render_Feature_mjs__WEBPACK_IMPORTED_MODULE_115__.Feature),
+/* harmony export */   FlatTree: () => (/* reexport safe */ _projection_utils_flat_tree_mjs__WEBPACK_IMPORTED_MODULE_150__.FlatTree),
+/* harmony export */   GroupAnimation: () => (/* reexport safe */ _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_1__.GroupAnimation),
+/* harmony export */   GroupAnimationWithThen: () => (/* reexport safe */ _animation_GroupAnimationWithThen_mjs__WEBPACK_IMPORTED_MODULE_2__.GroupAnimationWithThen),
+/* harmony export */   HTMLProjectionNode: () => (/* reexport safe */ _projection_node_HTMLProjectionNode_mjs__WEBPACK_IMPORTED_MODULE_156__.HTMLProjectionNode),
+/* harmony export */   HTMLVisualElement: () => (/* reexport safe */ _render_html_HTMLVisualElement_mjs__WEBPACK_IMPORTED_MODULE_116__.HTMLVisualElement),
+/* harmony export */   JSAnimation: () => (/* reexport safe */ _animation_JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__.JSAnimation),
+/* harmony export */   KeyframeResolver: () => (/* reexport safe */ _animation_keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_31__.KeyframeResolver),
+/* harmony export */   LayoutAnimationBuilder: () => (/* reexport safe */ _layout_LayoutAnimationBuilder_mjs__WEBPACK_IMPORTED_MODULE_170__.LayoutAnimationBuilder),
+/* harmony export */   MotionValue: () => (/* reexport safe */ _value_index_mjs__WEBPACK_IMPORTED_MODULE_87__.MotionValue),
+/* harmony export */   NativeAnimation: () => (/* reexport safe */ _animation_NativeAnimation_mjs__WEBPACK_IMPORTED_MODULE_4__.NativeAnimation),
+/* harmony export */   NativeAnimationExtended: () => (/* reexport safe */ _animation_NativeAnimationExtended_mjs__WEBPACK_IMPORTED_MODULE_5__.NativeAnimationExtended),
+/* harmony export */   NativeAnimationWrapper: () => (/* reexport safe */ _animation_NativeAnimationWrapper_mjs__WEBPACK_IMPORTED_MODULE_6__.NativeAnimationWrapper),
+/* harmony export */   NodeStack: () => (/* reexport safe */ _projection_shared_stack_mjs__WEBPACK_IMPORTED_MODULE_158__.NodeStack),
+/* harmony export */   ObjectVisualElement: () => (/* reexport safe */ _render_object_ObjectVisualElement_mjs__WEBPACK_IMPORTED_MODULE_117__.ObjectVisualElement),
+/* harmony export */   SVGVisualElement: () => (/* reexport safe */ _render_svg_SVGVisualElement_mjs__WEBPACK_IMPORTED_MODULE_119__.SVGVisualElement),
+/* harmony export */   ViewTransitionBuilder: () => (/* reexport safe */ _view_index_mjs__WEBPACK_IMPORTED_MODULE_111__.ViewTransitionBuilder),
+/* harmony export */   VisualElement: () => (/* reexport safe */ _render_VisualElement_mjs__WEBPACK_IMPORTED_MODULE_120__.VisualElement),
+/* harmony export */   acceleratedValues: () => (/* reexport safe */ _animation_waapi_utils_accelerated_values_mjs__WEBPACK_IMPORTED_MODULE_44__.acceleratedValues),
+/* harmony export */   addAttrValue: () => (/* reexport safe */ _effects_attr_index_mjs__WEBPACK_IMPORTED_MODULE_47__.addAttrValue),
+/* harmony export */   addDomEvent: () => (/* reexport safe */ _events_add_dom_event_mjs__WEBPACK_IMPORTED_MODULE_148__.addDomEvent),
+/* harmony export */   addScaleCorrector: () => (/* reexport safe */ _projection_styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_172__.addScaleCorrector),
+/* harmony export */   addStyleValue: () => (/* reexport safe */ _effects_style_index_mjs__WEBPACK_IMPORTED_MODULE_49__.addStyleValue),
+/* harmony export */   addValueToWillChange: () => (/* reexport safe */ _value_will_change_add_will_change_mjs__WEBPACK_IMPORTED_MODULE_109__.addValueToWillChange),
+/* harmony export */   alpha: () => (/* reexport safe */ _value_types_numbers_index_mjs__WEBPACK_IMPORTED_MODULE_102__.alpha),
+/* harmony export */   analyseComplexValue: () => (/* reexport safe */ _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_97__.analyseComplexValue),
+/* harmony export */   animateMotionValue: () => (/* reexport safe */ _animation_interfaces_motion_value_mjs__WEBPACK_IMPORTED_MODULE_18__.animateMotionValue),
+/* harmony export */   animateSingleValue: () => (/* reexport safe */ _animation_animate_single_value_mjs__WEBPACK_IMPORTED_MODULE_147__.animateSingleValue),
+/* harmony export */   animateTarget: () => (/* reexport safe */ _animation_interfaces_visual_element_target_mjs__WEBPACK_IMPORTED_MODULE_20__.animateTarget),
+/* harmony export */   animateValue: () => (/* reexport safe */ _animation_JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__.animateValue),
+/* harmony export */   animateVariant: () => (/* reexport safe */ _animation_interfaces_visual_element_variant_mjs__WEBPACK_IMPORTED_MODULE_21__.animateVariant),
+/* harmony export */   animateView: () => (/* reexport safe */ _view_index_mjs__WEBPACK_IMPORTED_MODULE_111__.animateView),
+/* harmony export */   animateVisualElement: () => (/* reexport safe */ _animation_interfaces_visual_element_mjs__WEBPACK_IMPORTED_MODULE_19__.animateVisualElement),
+/* harmony export */   animationMapKey: () => (/* reexport safe */ _animation_utils_active_animations_mjs__WEBPACK_IMPORTED_MODULE_7__.animationMapKey),
+/* harmony export */   applyAxisDelta: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.applyAxisDelta),
+/* harmony export */   applyBoxDelta: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.applyBoxDelta),
+/* harmony export */   applyGeneratorOptions: () => (/* reexport safe */ _animation_waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_45__.applyGeneratorOptions),
+/* harmony export */   applyPointDelta: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.applyPointDelta),
+/* harmony export */   applyPxDefaults: () => (/* reexport safe */ _animation_keyframes_utils_apply_px_defaults_mjs__WEBPACK_IMPORTED_MODULE_35__.applyPxDefaults),
+/* harmony export */   applyTreeDeltas: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.applyTreeDeltas),
+/* harmony export */   arc: () => (/* reexport safe */ _animation_utils_arc_mjs__WEBPACK_IMPORTED_MODULE_9__.arc),
+/* harmony export */   aspectRatio: () => (/* reexport safe */ _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__.aspectRatio),
+/* harmony export */   attachFollow: () => (/* reexport safe */ _value_follow_value_mjs__WEBPACK_IMPORTED_MODULE_88__.attachFollow),
+/* harmony export */   attachSpring: () => (/* reexport safe */ _value_spring_value_mjs__WEBPACK_IMPORTED_MODULE_90__.attachSpring),
+/* harmony export */   attrEffect: () => (/* reexport safe */ _effects_attr_index_mjs__WEBPACK_IMPORTED_MODULE_47__.attrEffect),
+/* harmony export */   axisDeltaEquals: () => (/* reexport safe */ _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__.axisDeltaEquals),
+/* harmony export */   axisEquals: () => (/* reexport safe */ _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__.axisEquals),
+/* harmony export */   axisEqualsRounded: () => (/* reexport safe */ _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__.axisEqualsRounded),
+/* harmony export */   boxEquals: () => (/* reexport safe */ _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__.boxEquals),
+/* harmony export */   boxEqualsRounded: () => (/* reexport safe */ _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__.boxEqualsRounded),
+/* harmony export */   buildHTMLStyles: () => (/* reexport safe */ _render_html_utils_build_styles_mjs__WEBPACK_IMPORTED_MODULE_160__.buildHTMLStyles),
+/* harmony export */   buildProjectionTransform: () => (/* reexport safe */ _projection_styles_transform_mjs__WEBPACK_IMPORTED_MODULE_145__.buildProjectionTransform),
+/* harmony export */   buildSVGAttrs: () => (/* reexport safe */ _render_svg_utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_164__.buildSVGAttrs),
+/* harmony export */   buildSVGPath: () => (/* reexport safe */ _render_svg_utils_path_mjs__WEBPACK_IMPORTED_MODULE_167__.buildSVGPath),
+/* harmony export */   buildTransform: () => (/* reexport safe */ _render_html_utils_build_transform_mjs__WEBPACK_IMPORTED_MODULE_161__.buildTransform),
+/* harmony export */   calcAxisDelta: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.calcAxisDelta),
+/* harmony export */   calcBoxDelta: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.calcBoxDelta),
+/* harmony export */   calcChildStagger: () => (/* reexport safe */ _animation_utils_calc_child_stagger_mjs__WEBPACK_IMPORTED_MODULE_8__.calcChildStagger),
+/* harmony export */   calcGeneratorDuration: () => (/* reexport safe */ _animation_generators_utils_calc_duration_mjs__WEBPACK_IMPORTED_MODULE_27__.calcGeneratorDuration),
+/* harmony export */   calcLength: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.calcLength),
+/* harmony export */   calcRelativeAxis: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.calcRelativeAxis),
+/* harmony export */   calcRelativeAxisPosition: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.calcRelativeAxisPosition),
+/* harmony export */   calcRelativeBox: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.calcRelativeBox),
+/* harmony export */   calcRelativePosition: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.calcRelativePosition),
+/* harmony export */   camelCaseAttributes: () => (/* reexport safe */ _render_svg_utils_camel_case_attrs_mjs__WEBPACK_IMPORTED_MODULE_165__.camelCaseAttributes),
+/* harmony export */   camelToDash: () => (/* reexport safe */ _render_dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_159__.camelToDash),
+/* harmony export */   cancelFrame: () => (/* reexport safe */ _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_173__.cancelFrame),
+/* harmony export */   cancelMicrotask: () => (/* reexport safe */ _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_52__.cancelMicrotask),
+/* harmony export */   cancelSync: () => (/* reexport safe */ _frameloop_index_legacy_mjs__WEBPACK_IMPORTED_MODULE_171__.cancelSync),
+/* harmony export */   checkVariantsDidChange: () => (/* reexport safe */ _render_utils_animation_state_mjs__WEBPACK_IMPORTED_MODULE_121__.checkVariantsDidChange),
+/* harmony export */   cleanDirtyNodes: () => (/* reexport safe */ _projection_node_create_projection_node_mjs__WEBPACK_IMPORTED_MODULE_153__.cleanDirtyNodes),
+/* harmony export */   collectMotionValues: () => (/* reexport safe */ _value_index_mjs__WEBPACK_IMPORTED_MODULE_87__.collectMotionValues),
+/* harmony export */   color: () => (/* reexport safe */ _value_types_color_index_mjs__WEBPACK_IMPORTED_MODULE_92__.color),
+/* harmony export */   compareByDepth: () => (/* reexport safe */ _projection_utils_compare_by_depth_mjs__WEBPACK_IMPORTED_MODULE_149__.compareByDepth),
+/* harmony export */   complex: () => (/* reexport safe */ _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_97__.complex),
+/* harmony export */   containsCSSVariable: () => (/* reexport safe */ _animation_utils_is_css_variable_mjs__WEBPACK_IMPORTED_MODULE_15__.containsCSSVariable),
+/* harmony export */   convertBoundingBoxToBox: () => (/* reexport safe */ _projection_geometry_conversion_mjs__WEBPACK_IMPORTED_MODULE_133__.convertBoundingBoxToBox),
+/* harmony export */   convertBoxToBoundingBox: () => (/* reexport safe */ _projection_geometry_conversion_mjs__WEBPACK_IMPORTED_MODULE_133__.convertBoxToBoundingBox),
+/* harmony export */   convertOffsetToTimes: () => (/* reexport safe */ _animation_keyframes_offsets_time_mjs__WEBPACK_IMPORTED_MODULE_34__.convertOffsetToTimes),
+/* harmony export */   copyAxisDeltaInto: () => (/* reexport safe */ _projection_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_134__.copyAxisDeltaInto),
+/* harmony export */   copyAxisInto: () => (/* reexport safe */ _projection_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_134__.copyAxisInto),
+/* harmony export */   copyBoxInto: () => (/* reexport safe */ _projection_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_134__.copyBoxInto),
+/* harmony export */   correctBorderRadius: () => (/* reexport safe */ _projection_styles_scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_143__.correctBorderRadius),
+/* harmony export */   correctBoxShadow: () => (/* reexport safe */ _projection_styles_scale_box_shadow_mjs__WEBPACK_IMPORTED_MODULE_144__.correctBoxShadow),
+/* harmony export */   createAnimationState: () => (/* reexport safe */ _render_utils_animation_state_mjs__WEBPACK_IMPORTED_MODULE_121__.createAnimationState),
+/* harmony export */   createAxis: () => (/* reexport safe */ _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_138__.createAxis),
+/* harmony export */   createAxisDelta: () => (/* reexport safe */ _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_138__.createAxisDelta),
+/* harmony export */   createBox: () => (/* reexport safe */ _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_138__.createBox),
+/* harmony export */   createDelta: () => (/* reexport safe */ _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_138__.createDelta),
+/* harmony export */   createGeneratorEasing: () => (/* reexport safe */ _animation_generators_utils_create_generator_easing_mjs__WEBPACK_IMPORTED_MODULE_28__.createGeneratorEasing),
+/* harmony export */   createProjectionNode: () => (/* reexport safe */ _projection_node_create_projection_node_mjs__WEBPACK_IMPORTED_MODULE_153__.createProjectionNode),
+/* harmony export */   createRenderBatcher: () => (/* reexport safe */ _frameloop_batcher_mjs__WEBPACK_IMPORTED_MODULE_51__.createRenderBatcher),
+/* harmony export */   cubicBezierAsString: () => (/* reexport safe */ _animation_waapi_easing_cubic_bezier_mjs__WEBPACK_IMPORTED_MODULE_37__.cubicBezierAsString),
+/* harmony export */   defaultEasing: () => (/* reexport safe */ _animation_generators_keyframes_mjs__WEBPACK_IMPORTED_MODULE_25__.defaultEasing),
+/* harmony export */   defaultOffset: () => (/* reexport safe */ _animation_keyframes_offsets_default_mjs__WEBPACK_IMPORTED_MODULE_32__.defaultOffset),
+/* harmony export */   defaultTransformValue: () => (/* reexport safe */ _render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_61__.defaultTransformValue),
+/* harmony export */   defaultValueTypes: () => (/* reexport safe */ _value_types_maps_defaults_mjs__WEBPACK_IMPORTED_MODULE_99__.defaultValueTypes),
+/* harmony export */   degrees: () => (/* reexport safe */ _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_103__.degrees),
+/* harmony export */   delay: () => (/* reexport safe */ _utils_delay_mjs__WEBPACK_IMPORTED_MODULE_151__.delay),
+/* harmony export */   delayInSeconds: () => (/* reexport safe */ _utils_delay_mjs__WEBPACK_IMPORTED_MODULE_151__.delayInSeconds),
+/* harmony export */   dimensionValueTypes: () => (/* reexport safe */ _value_types_dimensions_mjs__WEBPACK_IMPORTED_MODULE_98__.dimensionValueTypes),
+/* harmony export */   eachAxis: () => (/* reexport safe */ _projection_utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_140__.eachAxis),
+/* harmony export */   fillOffset: () => (/* reexport safe */ _animation_keyframes_offsets_fill_mjs__WEBPACK_IMPORTED_MODULE_33__.fillOffset),
+/* harmony export */   fillWildcards: () => (/* reexport safe */ _animation_keyframes_utils_fill_wildcards_mjs__WEBPACK_IMPORTED_MODULE_36__.fillWildcards),
+/* harmony export */   findDimensionValueType: () => (/* reexport safe */ _value_types_dimensions_mjs__WEBPACK_IMPORTED_MODULE_98__.findDimensionValueType),
+/* harmony export */   findValueType: () => (/* reexport safe */ _value_types_utils_find_mjs__WEBPACK_IMPORTED_MODULE_106__.findValueType),
+/* harmony export */   flushKeyframeResolvers: () => (/* reexport safe */ _animation_keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_31__.flushKeyframeResolvers),
+/* harmony export */   followValue: () => (/* reexport safe */ _value_follow_value_mjs__WEBPACK_IMPORTED_MODULE_88__.followValue),
+/* harmony export */   frame: () => (/* reexport safe */ _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_173__.frame),
+/* harmony export */   frameData: () => (/* reexport safe */ _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_173__.frameData),
+/* harmony export */   frameSteps: () => (/* reexport safe */ _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_173__.frameSteps),
+/* harmony export */   generateLinearEasing: () => (/* reexport safe */ _animation_waapi_utils_linear_mjs__WEBPACK_IMPORTED_MODULE_46__.generateLinearEasing),
+/* harmony export */   getAnimatableNone: () => (/* reexport safe */ _value_types_utils_animatable_none_mjs__WEBPACK_IMPORTED_MODULE_105__.getAnimatableNone),
+/* harmony export */   getAnimationMap: () => (/* reexport safe */ _animation_utils_active_animations_mjs__WEBPACK_IMPORTED_MODULE_7__.getAnimationMap),
+/* harmony export */   getComputedStyle: () => (/* reexport safe */ _render_dom_style_computed_mjs__WEBPACK_IMPORTED_MODULE_62__.getComputedStyle),
+/* harmony export */   getDefaultTransition: () => (/* reexport safe */ _animation_utils_default_transitions_mjs__WEBPACK_IMPORTED_MODULE_11__.getDefaultTransition),
+/* harmony export */   getDefaultValueType: () => (/* reexport safe */ _value_types_maps_defaults_mjs__WEBPACK_IMPORTED_MODULE_99__.getDefaultValueType),
+/* harmony export */   getFeatureDefinitions: () => (/* reexport safe */ _render_VisualElement_mjs__WEBPACK_IMPORTED_MODULE_120__.getFeatureDefinitions),
+/* harmony export */   getFinalKeyframe: () => (/* reexport safe */ _animation_keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_12__.getFinalKeyframe),
+/* harmony export */   getMixer: () => (/* reexport safe */ _utils_mix_complex_mjs__WEBPACK_IMPORTED_MODULE_77__.getMixer),
+/* harmony export */   getOptimisedAppearId: () => (/* reexport safe */ _animation_optimized_appear_get_appear_id_mjs__WEBPACK_IMPORTED_MODULE_23__.getOptimisedAppearId),
+/* harmony export */   getOriginIndex: () => (/* reexport safe */ _utils_stagger_mjs__WEBPACK_IMPORTED_MODULE_82__.getOriginIndex),
+/* harmony export */   getValueAsType: () => (/* reexport safe */ _value_types_utils_get_as_type_mjs__WEBPACK_IMPORTED_MODULE_107__.getValueAsType),
+/* harmony export */   getValueTransition: () => (/* reexport safe */ _animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_13__.getValueTransition),
+/* harmony export */   getVariableValue: () => (/* reexport safe */ _animation_utils_css_variables_conversion_mjs__WEBPACK_IMPORTED_MODULE_10__.getVariableValue),
+/* harmony export */   getVariantContext: () => (/* reexport safe */ _render_utils_get_variant_context_mjs__WEBPACK_IMPORTED_MODULE_122__.getVariantContext),
+/* harmony export */   getViewAnimationLayerInfo: () => (/* reexport safe */ _view_utils_get_layer_info_mjs__WEBPACK_IMPORTED_MODULE_112__.getViewAnimationLayerInfo),
+/* harmony export */   getViewAnimations: () => (/* reexport safe */ _view_utils_get_view_animations_mjs__WEBPACK_IMPORTED_MODULE_113__.getViewAnimations),
+/* harmony export */   globalProjectionState: () => (/* reexport safe */ _projection_node_state_mjs__WEBPACK_IMPORTED_MODULE_157__.globalProjectionState),
+/* harmony export */   has2DTranslate: () => (/* reexport safe */ _projection_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_141__.has2DTranslate),
+/* harmony export */   hasReducedMotionListener: () => (/* reexport safe */ _render_utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_174__.hasReducedMotionListener),
+/* harmony export */   hasScale: () => (/* reexport safe */ _projection_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_141__.hasScale),
+/* harmony export */   hasTransform: () => (/* reexport safe */ _projection_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_141__.hasTransform),
+/* harmony export */   hex: () => (/* reexport safe */ _value_types_color_hex_mjs__WEBPACK_IMPORTED_MODULE_93__.hex),
+/* harmony export */   hover: () => (/* reexport safe */ _gestures_hover_mjs__WEBPACK_IMPORTED_MODULE_56__.hover),
+/* harmony export */   hsla: () => (/* reexport safe */ _value_types_color_hsla_mjs__WEBPACK_IMPORTED_MODULE_94__.hsla),
+/* harmony export */   hslaToRgba: () => (/* reexport safe */ _value_types_color_hsla_to_rgba_mjs__WEBPACK_IMPORTED_MODULE_95__.hslaToRgba),
+/* harmony export */   inertia: () => (/* reexport safe */ _animation_generators_inertia_mjs__WEBPACK_IMPORTED_MODULE_24__.inertia),
+/* harmony export */   initPrefersReducedMotion: () => (/* reexport safe */ _render_utils_reduced_motion_index_mjs__WEBPACK_IMPORTED_MODULE_132__.initPrefersReducedMotion),
+/* harmony export */   interpolate: () => (/* reexport safe */ _utils_interpolate_mjs__WEBPACK_IMPORTED_MODULE_71__.interpolate),
+/* harmony export */   invisibleValues: () => (/* reexport safe */ _utils_mix_visibility_mjs__WEBPACK_IMPORTED_MODULE_80__.invisibleValues),
+/* harmony export */   isAnimationControls: () => (/* reexport safe */ _render_utils_is_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_123__.isAnimationControls),
+/* harmony export */   isCSSVariableName: () => (/* reexport safe */ _animation_utils_is_css_variable_mjs__WEBPACK_IMPORTED_MODULE_15__.isCSSVariableName),
+/* harmony export */   isCSSVariableToken: () => (/* reexport safe */ _animation_utils_is_css_variable_mjs__WEBPACK_IMPORTED_MODULE_15__.isCSSVariableToken),
+/* harmony export */   isControllingVariants: () => (/* reexport safe */ _render_utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_124__.isControllingVariants),
+/* harmony export */   isDeltaZero: () => (/* reexport safe */ _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__.isDeltaZero),
+/* harmony export */   isDragActive: () => (/* reexport safe */ _gestures_drag_state_is_active_mjs__WEBPACK_IMPORTED_MODULE_54__.isDragActive),
+/* harmony export */   isDragging: () => (/* reexport safe */ _gestures_drag_state_is_active_mjs__WEBPACK_IMPORTED_MODULE_54__.isDragging),
+/* harmony export */   isElementKeyboardAccessible: () => (/* reexport safe */ _gestures_press_utils_is_keyboard_accessible_mjs__WEBPACK_IMPORTED_MODULE_58__.isElementKeyboardAccessible),
+/* harmony export */   isElementTextInput: () => (/* reexport safe */ _gestures_press_utils_is_keyboard_accessible_mjs__WEBPACK_IMPORTED_MODULE_58__.isElementTextInput),
+/* harmony export */   isForcedMotionValue: () => (/* reexport safe */ _render_utils_is_forced_motion_value_mjs__WEBPACK_IMPORTED_MODULE_125__.isForcedMotionValue),
+/* harmony export */   isGenerator: () => (/* reexport safe */ _animation_generators_utils_is_generator_mjs__WEBPACK_IMPORTED_MODULE_29__.isGenerator),
+/* harmony export */   isHTMLElement: () => (/* reexport safe */ _utils_is_html_element_mjs__WEBPACK_IMPORTED_MODULE_72__.isHTMLElement),
+/* harmony export */   isKeyframesTarget: () => (/* reexport safe */ _render_utils_is_keyframes_target_mjs__WEBPACK_IMPORTED_MODULE_64__.isKeyframesTarget),
+/* harmony export */   isMotionValue: () => (/* reexport safe */ _value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_108__.isMotionValue),
+/* harmony export */   isNear: () => (/* reexport safe */ _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__.isNear),
+/* harmony export */   isNodeOrChild: () => (/* reexport safe */ _gestures_utils_is_node_or_child_mjs__WEBPACK_IMPORTED_MODULE_59__.isNodeOrChild),
+/* harmony export */   isPrimaryPointer: () => (/* reexport safe */ _gestures_utils_is_primary_pointer_mjs__WEBPACK_IMPORTED_MODULE_60__.isPrimaryPointer),
+/* harmony export */   isSVGElement: () => (/* reexport safe */ _utils_is_svg_element_mjs__WEBPACK_IMPORTED_MODULE_73__.isSVGElement),
+/* harmony export */   isSVGSVGElement: () => (/* reexport safe */ _utils_is_svg_svg_element_mjs__WEBPACK_IMPORTED_MODULE_74__.isSVGSVGElement),
+/* harmony export */   isSVGTag: () => (/* reexport safe */ _render_svg_utils_is_svg_tag_mjs__WEBPACK_IMPORTED_MODULE_166__.isSVGTag),
+/* harmony export */   isTransitionDefined: () => (/* reexport safe */ _animation_utils_is_transition_defined_mjs__WEBPACK_IMPORTED_MODULE_16__.isTransitionDefined),
+/* harmony export */   isVariantLabel: () => (/* reexport safe */ _render_utils_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_126__.isVariantLabel),
+/* harmony export */   isVariantNode: () => (/* reexport safe */ _render_utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_124__.isVariantNode),
+/* harmony export */   isWaapiSupportedEasing: () => (/* reexport safe */ _animation_waapi_easing_is_supported_mjs__WEBPACK_IMPORTED_MODULE_38__.isWaapiSupportedEasing),
+/* harmony export */   isWillChangeMotionValue: () => (/* reexport safe */ _value_will_change_is_mjs__WEBPACK_IMPORTED_MODULE_110__.isWillChangeMotionValue),
+/* harmony export */   keyframes: () => (/* reexport safe */ _animation_generators_keyframes_mjs__WEBPACK_IMPORTED_MODULE_25__.keyframes),
+/* harmony export */   makeAnimationInstant: () => (/* reexport safe */ _animation_utils_make_animation_instant_mjs__WEBPACK_IMPORTED_MODULE_17__.makeAnimationInstant),
+/* harmony export */   mapEasingToNativeEasing: () => (/* reexport safe */ _animation_waapi_easing_map_easing_mjs__WEBPACK_IMPORTED_MODULE_39__.mapEasingToNativeEasing),
+/* harmony export */   mapValue: () => (/* reexport safe */ _value_map_value_mjs__WEBPACK_IMPORTED_MODULE_89__.mapValue),
+/* harmony export */   maxGeneratorDuration: () => (/* reexport safe */ _animation_generators_utils_calc_duration_mjs__WEBPACK_IMPORTED_MODULE_27__.maxGeneratorDuration),
+/* harmony export */   measurePageBox: () => (/* reexport safe */ _projection_utils_measure_mjs__WEBPACK_IMPORTED_MODULE_142__.measurePageBox),
+/* harmony export */   measureViewportBox: () => (/* reexport safe */ _projection_utils_measure_mjs__WEBPACK_IMPORTED_MODULE_142__.measureViewportBox),
+/* harmony export */   microtask: () => (/* reexport safe */ _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_52__.microtask),
+/* harmony export */   mix: () => (/* reexport safe */ _utils_mix_index_mjs__WEBPACK_IMPORTED_MODULE_75__.mix),
+/* harmony export */   mixArray: () => (/* reexport safe */ _utils_mix_complex_mjs__WEBPACK_IMPORTED_MODULE_77__.mixArray),
+/* harmony export */   mixColor: () => (/* reexport safe */ _utils_mix_color_mjs__WEBPACK_IMPORTED_MODULE_76__.mixColor),
+/* harmony export */   mixComplex: () => (/* reexport safe */ _utils_mix_complex_mjs__WEBPACK_IMPORTED_MODULE_77__.mixComplex),
+/* harmony export */   mixImmediate: () => (/* reexport safe */ _utils_mix_immediate_mjs__WEBPACK_IMPORTED_MODULE_78__.mixImmediate),
+/* harmony export */   mixLinearColor: () => (/* reexport safe */ _utils_mix_color_mjs__WEBPACK_IMPORTED_MODULE_76__.mixLinearColor),
+/* harmony export */   mixNumber: () => (/* reexport safe */ _utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_79__.mixNumber),
+/* harmony export */   mixObject: () => (/* reexport safe */ _utils_mix_complex_mjs__WEBPACK_IMPORTED_MODULE_77__.mixObject),
+/* harmony export */   mixValues: () => (/* reexport safe */ _projection_animation_mix_values_mjs__WEBPACK_IMPORTED_MODULE_146__.mixValues),
+/* harmony export */   mixVisibility: () => (/* reexport safe */ _utils_mix_visibility_mjs__WEBPACK_IMPORTED_MODULE_80__.mixVisibility),
+/* harmony export */   motionValue: () => (/* reexport safe */ _value_index_mjs__WEBPACK_IMPORTED_MODULE_87__.motionValue),
+/* harmony export */   nodeGroup: () => (/* reexport safe */ _projection_node_group_mjs__WEBPACK_IMPORTED_MODULE_155__.nodeGroup),
+/* harmony export */   number: () => (/* reexport safe */ _value_types_numbers_index_mjs__WEBPACK_IMPORTED_MODULE_102__.number),
+/* harmony export */   numberValueTypes: () => (/* reexport safe */ _value_types_maps_number_mjs__WEBPACK_IMPORTED_MODULE_100__.numberValueTypes),
+/* harmony export */   observeTimeline: () => (/* reexport safe */ _scroll_observe_mjs__WEBPACK_IMPORTED_MODULE_68__.observeTimeline),
+/* harmony export */   optimizedAppearDataAttribute: () => (/* reexport safe */ _animation_optimized_appear_data_id_mjs__WEBPACK_IMPORTED_MODULE_22__.optimizedAppearDataAttribute),
+/* harmony export */   optimizedAppearDataId: () => (/* reexport safe */ _animation_optimized_appear_data_id_mjs__WEBPACK_IMPORTED_MODULE_22__.optimizedAppearDataId),
+/* harmony export */   parseAnimateLayoutArgs: () => (/* reexport safe */ _layout_LayoutAnimationBuilder_mjs__WEBPACK_IMPORTED_MODULE_170__.parseAnimateLayoutArgs),
+/* harmony export */   parseCSSVariable: () => (/* reexport safe */ _animation_utils_css_variables_conversion_mjs__WEBPACK_IMPORTED_MODULE_10__.parseCSSVariable),
+/* harmony export */   parseValueFromTransform: () => (/* reexport safe */ _render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_61__.parseValueFromTransform),
+/* harmony export */   percent: () => (/* reexport safe */ _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_103__.percent),
+/* harmony export */   pixelsToPercent: () => (/* reexport safe */ _projection_styles_scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_143__.pixelsToPercent),
+/* harmony export */   positionalKeys: () => (/* reexport safe */ _render_utils_keys_position_mjs__WEBPACK_IMPORTED_MODULE_65__.positionalKeys),
+/* harmony export */   prefersReducedMotion: () => (/* reexport safe */ _render_utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_174__.prefersReducedMotion),
+/* harmony export */   press: () => (/* reexport safe */ _gestures_press_index_mjs__WEBPACK_IMPORTED_MODULE_57__.press),
+/* harmony export */   progressPercentage: () => (/* reexport safe */ _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_103__.progressPercentage),
+/* harmony export */   propEffect: () => (/* reexport safe */ _effects_prop_index_mjs__WEBPACK_IMPORTED_MODULE_48__.propEffect),
+/* harmony export */   propagateDirtyNodes: () => (/* reexport safe */ _projection_node_create_projection_node_mjs__WEBPACK_IMPORTED_MODULE_153__.propagateDirtyNodes),
+/* harmony export */   px: () => (/* reexport safe */ _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_103__.px),
+/* harmony export */   readTransformValue: () => (/* reexport safe */ _render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_61__.readTransformValue),
+/* harmony export */   recordStats: () => (/* reexport safe */ _stats_index_mjs__WEBPACK_IMPORTED_MODULE_69__.recordStats),
+/* harmony export */   removeAxisDelta: () => (/* reexport safe */ _projection_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_137__.removeAxisDelta),
+/* harmony export */   removeAxisTransforms: () => (/* reexport safe */ _projection_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_137__.removeAxisTransforms),
+/* harmony export */   removeBoxTransforms: () => (/* reexport safe */ _projection_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_137__.removeBoxTransforms),
+/* harmony export */   removePointDelta: () => (/* reexport safe */ _projection_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_137__.removePointDelta),
+/* harmony export */   renderHTML: () => (/* reexport safe */ _render_html_utils_render_mjs__WEBPACK_IMPORTED_MODULE_162__.renderHTML),
+/* harmony export */   renderSVG: () => (/* reexport safe */ _render_svg_utils_render_mjs__WEBPACK_IMPORTED_MODULE_168__.renderSVG),
+/* harmony export */   resize: () => (/* reexport safe */ _resize_index_mjs__WEBPACK_IMPORTED_MODULE_67__.resize),
+/* harmony export */   resolveElements: () => (/* reexport safe */ _utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_81__.resolveElements),
+/* harmony export */   resolveMotionValue: () => (/* reexport safe */ _value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_152__.resolveMotionValue),
+/* harmony export */   resolveTransition: () => (/* reexport safe */ _animation_utils_resolve_transition_mjs__WEBPACK_IMPORTED_MODULE_14__.resolveTransition),
+/* harmony export */   resolveVariant: () => (/* reexport safe */ _render_utils_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_128__.resolveVariant),
+/* harmony export */   resolveVariantFromProps: () => (/* reexport safe */ _render_utils_resolve_variants_mjs__WEBPACK_IMPORTED_MODULE_129__.resolveVariantFromProps),
+/* harmony export */   rgbUnit: () => (/* reexport safe */ _value_types_color_rgba_mjs__WEBPACK_IMPORTED_MODULE_96__.rgbUnit),
+/* harmony export */   rgba: () => (/* reexport safe */ _value_types_color_rgba_mjs__WEBPACK_IMPORTED_MODULE_96__.rgba),
+/* harmony export */   rootProjectionNode: () => (/* reexport safe */ _projection_node_HTMLProjectionNode_mjs__WEBPACK_IMPORTED_MODULE_156__.rootProjectionNode),
+/* harmony export */   scale: () => (/* reexport safe */ _value_types_numbers_index_mjs__WEBPACK_IMPORTED_MODULE_102__.scale),
+/* harmony export */   scaleCorrectors: () => (/* reexport safe */ _projection_styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_172__.scaleCorrectors),
+/* harmony export */   scalePoint: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.scalePoint),
+/* harmony export */   scrapeHTMLMotionValuesFromProps: () => (/* reexport safe */ _render_html_utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_163__.scrapeMotionValuesFromProps),
+/* harmony export */   scrapeSVGMotionValuesFromProps: () => (/* reexport safe */ _render_svg_utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_169__.scrapeMotionValuesFromProps),
+/* harmony export */   setDragLock: () => (/* reexport safe */ _gestures_drag_state_set_active_mjs__WEBPACK_IMPORTED_MODULE_55__.setDragLock),
+/* harmony export */   setFeatureDefinitions: () => (/* reexport safe */ _render_VisualElement_mjs__WEBPACK_IMPORTED_MODULE_120__.setFeatureDefinitions),
+/* harmony export */   setStyle: () => (/* reexport safe */ _render_dom_style_set_mjs__WEBPACK_IMPORTED_MODULE_63__.setStyle),
+/* harmony export */   setTarget: () => (/* reexport safe */ _render_utils_setters_mjs__WEBPACK_IMPORTED_MODULE_130__.setTarget),
+/* harmony export */   spring: () => (/* reexport safe */ _animation_generators_spring_mjs__WEBPACK_IMPORTED_MODULE_26__.spring),
+/* harmony export */   springValue: () => (/* reexport safe */ _value_spring_value_mjs__WEBPACK_IMPORTED_MODULE_90__.springValue),
+/* harmony export */   stagger: () => (/* reexport safe */ _utils_stagger_mjs__WEBPACK_IMPORTED_MODULE_82__.stagger),
+/* harmony export */   startWaapiAnimation: () => (/* reexport safe */ _animation_waapi_start_waapi_animation_mjs__WEBPACK_IMPORTED_MODULE_41__.startWaapiAnimation),
+/* harmony export */   statsBuffer: () => (/* reexport safe */ _stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_70__.statsBuffer),
+/* harmony export */   styleEffect: () => (/* reexport safe */ _effects_style_index_mjs__WEBPACK_IMPORTED_MODULE_49__.styleEffect),
+/* harmony export */   supportedWaapiEasing: () => (/* reexport safe */ _animation_waapi_easing_supported_mjs__WEBPACK_IMPORTED_MODULE_40__.supportedWaapiEasing),
+/* harmony export */   supportsBrowserAnimation: () => (/* reexport safe */ _animation_waapi_supports_waapi_mjs__WEBPACK_IMPORTED_MODULE_43__.supportsBrowserAnimation),
+/* harmony export */   supportsFlags: () => (/* reexport safe */ _utils_supports_flags_mjs__WEBPACK_IMPORTED_MODULE_83__.supportsFlags),
+/* harmony export */   supportsLinearEasing: () => (/* reexport safe */ _utils_supports_linear_easing_mjs__WEBPACK_IMPORTED_MODULE_84__.supportsLinearEasing),
+/* harmony export */   supportsPartialKeyframes: () => (/* reexport safe */ _animation_waapi_supports_partial_keyframes_mjs__WEBPACK_IMPORTED_MODULE_42__.supportsPartialKeyframes),
+/* harmony export */   supportsScrollTimeline: () => (/* reexport safe */ _utils_supports_scroll_timeline_mjs__WEBPACK_IMPORTED_MODULE_85__.supportsScrollTimeline),
+/* harmony export */   supportsViewTimeline: () => (/* reexport safe */ _utils_supports_scroll_timeline_mjs__WEBPACK_IMPORTED_MODULE_85__.supportsViewTimeline),
+/* harmony export */   svgEffect: () => (/* reexport safe */ _effects_svg_index_mjs__WEBPACK_IMPORTED_MODULE_50__.svgEffect),
+/* harmony export */   sync: () => (/* reexport safe */ _frameloop_index_legacy_mjs__WEBPACK_IMPORTED_MODULE_171__.sync),
+/* harmony export */   testValueType: () => (/* reexport safe */ _value_types_test_mjs__WEBPACK_IMPORTED_MODULE_104__.testValueType),
+/* harmony export */   time: () => (/* reexport safe */ _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_53__.time),
+/* harmony export */   transform: () => (/* reexport safe */ _utils_transform_mjs__WEBPACK_IMPORTED_MODULE_86__.transform),
+/* harmony export */   transformAxis: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.transformAxis),
+/* harmony export */   transformBox: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.transformBox),
+/* harmony export */   transformBoxPoints: () => (/* reexport safe */ _projection_geometry_conversion_mjs__WEBPACK_IMPORTED_MODULE_133__.transformBoxPoints),
+/* harmony export */   transformPropOrder: () => (/* reexport safe */ _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_66__.transformPropOrder),
+/* harmony export */   transformProps: () => (/* reexport safe */ _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_66__.transformProps),
+/* harmony export */   transformValue: () => (/* reexport safe */ _value_transform_value_mjs__WEBPACK_IMPORTED_MODULE_91__.transformValue),
+/* harmony export */   transformValueTypes: () => (/* reexport safe */ _value_types_maps_transform_mjs__WEBPACK_IMPORTED_MODULE_101__.transformValueTypes),
+/* harmony export */   translateAxis: () => (/* reexport safe */ _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__.translateAxis),
+/* harmony export */   updateMotionValuesFromProps: () => (/* reexport safe */ _render_utils_motion_values_mjs__WEBPACK_IMPORTED_MODULE_127__.updateMotionValuesFromProps),
+/* harmony export */   variantPriorityOrder: () => (/* reexport safe */ _render_utils_variant_props_mjs__WEBPACK_IMPORTED_MODULE_131__.variantPriorityOrder),
+/* harmony export */   variantProps: () => (/* reexport safe */ _render_utils_variant_props_mjs__WEBPACK_IMPORTED_MODULE_131__.variantProps),
+/* harmony export */   vh: () => (/* reexport safe */ _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_103__.vh),
+/* harmony export */   visualElementStore: () => (/* reexport safe */ _render_store_mjs__WEBPACK_IMPORTED_MODULE_118__.visualElementStore),
+/* harmony export */   vw: () => (/* reexport safe */ _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_103__.vw)
+/* harmony export */ });
+/* harmony import */ var _animation_AsyncMotionValueAnimation_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./animation/AsyncMotionValueAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/AsyncMotionValueAnimation.mjs");
+/* harmony import */ var _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./animation/GroupAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimation.mjs");
+/* harmony import */ var _animation_GroupAnimationWithThen_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./animation/GroupAnimationWithThen.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimationWithThen.mjs");
+/* harmony import */ var _animation_JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./animation/JSAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs");
+/* harmony import */ var _animation_NativeAnimation_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./animation/NativeAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs");
+/* harmony import */ var _animation_NativeAnimationExtended_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./animation/NativeAnimationExtended.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimationExtended.mjs");
+/* harmony import */ var _animation_NativeAnimationWrapper_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./animation/NativeAnimationWrapper.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimationWrapper.mjs");
+/* harmony import */ var _animation_utils_active_animations_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./animation/utils/active-animations.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/active-animations.mjs");
+/* harmony import */ var _animation_utils_calc_child_stagger_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./animation/utils/calc-child-stagger.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/calc-child-stagger.mjs");
+/* harmony import */ var _animation_utils_arc_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./animation/utils/arc.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/arc.mjs");
+/* harmony import */ var _animation_utils_css_variables_conversion_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./animation/utils/css-variables-conversion.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/css-variables-conversion.mjs");
+/* harmony import */ var _animation_utils_default_transitions_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./animation/utils/default-transitions.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/default-transitions.mjs");
+/* harmony import */ var _animation_keyframes_get_final_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./animation/keyframes/get-final.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs");
+/* harmony import */ var _animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./animation/utils/get-value-transition.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs");
+/* harmony import */ var _animation_utils_resolve_transition_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./animation/utils/resolve-transition.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs");
+/* harmony import */ var _animation_utils_is_css_variable_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./animation/utils/is-css-variable.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/is-css-variable.mjs");
+/* harmony import */ var _animation_utils_is_transition_defined_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./animation/utils/is-transition-defined.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/is-transition-defined.mjs");
+/* harmony import */ var _animation_utils_make_animation_instant_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./animation/utils/make-animation-instant.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/make-animation-instant.mjs");
+/* harmony import */ var _animation_interfaces_motion_value_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./animation/interfaces/motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/motion-value.mjs");
+/* harmony import */ var _animation_interfaces_visual_element_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./animation/interfaces/visual-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs");
+/* harmony import */ var _animation_interfaces_visual_element_target_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./animation/interfaces/visual-element-target.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element-target.mjs");
+/* harmony import */ var _animation_interfaces_visual_element_variant_mjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./animation/interfaces/visual-element-variant.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element-variant.mjs");
+/* harmony import */ var _animation_optimized_appear_data_id_mjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./animation/optimized-appear/data-id.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/optimized-appear/data-id.mjs");
+/* harmony import */ var _animation_optimized_appear_get_appear_id_mjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./animation/optimized-appear/get-appear-id.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs");
+/* harmony import */ var _animation_generators_inertia_mjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./animation/generators/inertia.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/inertia.mjs");
+/* harmony import */ var _animation_generators_keyframes_mjs__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./animation/generators/keyframes.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/keyframes.mjs");
+/* harmony import */ var _animation_generators_spring_mjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./animation/generators/spring.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/spring.mjs");
+/* harmony import */ var _animation_generators_utils_calc_duration_mjs__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./animation/generators/utils/calc-duration.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/utils/calc-duration.mjs");
+/* harmony import */ var _animation_generators_utils_create_generator_easing_mjs__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./animation/generators/utils/create-generator-easing.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/utils/create-generator-easing.mjs");
+/* harmony import */ var _animation_generators_utils_is_generator_mjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./animation/generators/utils/is-generator.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/generators/utils/is-generator.mjs");
+/* harmony import */ var _animation_keyframes_DOMKeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./animation/keyframes/DOMKeyframesResolver.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/DOMKeyframesResolver.mjs");
+/* harmony import */ var _animation_keyframes_KeyframesResolver_mjs__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./animation/keyframes/KeyframesResolver.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs");
+/* harmony import */ var _animation_keyframes_offsets_default_mjs__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./animation/keyframes/offsets/default.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs");
+/* harmony import */ var _animation_keyframes_offsets_fill_mjs__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./animation/keyframes/offsets/fill.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/fill.mjs");
+/* harmony import */ var _animation_keyframes_offsets_time_mjs__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./animation/keyframes/offsets/time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs");
+/* harmony import */ var _animation_keyframes_utils_apply_px_defaults_mjs__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./animation/keyframes/utils/apply-px-defaults.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/apply-px-defaults.mjs");
+/* harmony import */ var _animation_keyframes_utils_fill_wildcards_mjs__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./animation/keyframes/utils/fill-wildcards.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs");
+/* harmony import */ var _animation_waapi_easing_cubic_bezier_mjs__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./animation/waapi/easing/cubic-bezier.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/cubic-bezier.mjs");
+/* harmony import */ var _animation_waapi_easing_is_supported_mjs__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./animation/waapi/easing/is-supported.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/is-supported.mjs");
+/* harmony import */ var _animation_waapi_easing_map_easing_mjs__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./animation/waapi/easing/map-easing.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs");
+/* harmony import */ var _animation_waapi_easing_supported_mjs__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./animation/waapi/easing/supported.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs");
+/* harmony import */ var _animation_waapi_start_waapi_animation_mjs__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./animation/waapi/start-waapi-animation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs");
+/* harmony import */ var _animation_waapi_supports_partial_keyframes_mjs__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./animation/waapi/supports/partial-keyframes.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/partial-keyframes.mjs");
+/* harmony import */ var _animation_waapi_supports_waapi_mjs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./animation/waapi/supports/waapi.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs");
+/* harmony import */ var _animation_waapi_utils_accelerated_values_mjs__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./animation/waapi/utils/accelerated-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/accelerated-values.mjs");
+/* harmony import */ var _animation_waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./animation/waapi/utils/apply-generator.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs");
+/* harmony import */ var _animation_waapi_utils_linear_mjs__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./animation/waapi/utils/linear.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/linear.mjs");
+/* harmony import */ var _effects_attr_index_mjs__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./effects/attr/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/attr/index.mjs");
+/* harmony import */ var _effects_prop_index_mjs__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./effects/prop/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/prop/index.mjs");
+/* harmony import */ var _effects_style_index_mjs__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./effects/style/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/style/index.mjs");
+/* harmony import */ var _effects_svg_index_mjs__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! ./effects/svg/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/effects/svg/index.mjs");
+/* harmony import */ var _frameloop_batcher_mjs__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! ./frameloop/batcher.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/batcher.mjs");
+/* harmony import */ var _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! ./frameloop/microtask.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/microtask.mjs");
+/* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! ./frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
+/* harmony import */ var _gestures_drag_state_is_active_mjs__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! ./gestures/drag/state/is-active.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/drag/state/is-active.mjs");
+/* harmony import */ var _gestures_drag_state_set_active_mjs__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! ./gestures/drag/state/set-active.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/drag/state/set-active.mjs");
+/* harmony import */ var _gestures_hover_mjs__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! ./gestures/hover.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/hover.mjs");
+/* harmony import */ var _gestures_press_index_mjs__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! ./gestures/press/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/press/index.mjs");
+/* harmony import */ var _gestures_press_utils_is_keyboard_accessible_mjs__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(/*! ./gestures/press/utils/is-keyboard-accessible.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/press/utils/is-keyboard-accessible.mjs");
+/* harmony import */ var _gestures_utils_is_node_or_child_mjs__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(/*! ./gestures/utils/is-node-or-child.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/utils/is-node-or-child.mjs");
+/* harmony import */ var _gestures_utils_is_primary_pointer_mjs__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(/*! ./gestures/utils/is-primary-pointer.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs");
+/* harmony import */ var _render_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(/*! ./render/dom/parse-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs");
+/* harmony import */ var _render_dom_style_computed_mjs__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(/*! ./render/dom/style-computed.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/style-computed.mjs");
+/* harmony import */ var _render_dom_style_set_mjs__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(/*! ./render/dom/style-set.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/style-set.mjs");
+/* harmony import */ var _render_utils_is_keyframes_target_mjs__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(/*! ./render/utils/is-keyframes-target.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-keyframes-target.mjs");
+/* harmony import */ var _render_utils_keys_position_mjs__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(/*! ./render/utils/keys-position.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-position.mjs");
+/* harmony import */ var _render_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(/*! ./render/utils/keys-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
+/* harmony import */ var _resize_index_mjs__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(/*! ./resize/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/resize/index.mjs");
+/* harmony import */ var _scroll_observe_mjs__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(/*! ./scroll/observe.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/scroll/observe.mjs");
+/* harmony import */ var _stats_index_mjs__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(/*! ./stats/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/stats/index.mjs");
+/* harmony import */ var _stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(/*! ./stats/buffer.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/stats/buffer.mjs");
+/* harmony import */ var _utils_interpolate_mjs__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(/*! ./utils/interpolate.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/interpolate.mjs");
+/* harmony import */ var _utils_is_html_element_mjs__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(/*! ./utils/is-html-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-html-element.mjs");
+/* harmony import */ var _utils_is_svg_element_mjs__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(/*! ./utils/is-svg-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-element.mjs");
+/* harmony import */ var _utils_is_svg_svg_element_mjs__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(/*! ./utils/is-svg-svg-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-svg-element.mjs");
+/* harmony import */ var _utils_mix_index_mjs__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(/*! ./utils/mix/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/index.mjs");
+/* harmony import */ var _utils_mix_color_mjs__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(/*! ./utils/mix/color.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/color.mjs");
+/* harmony import */ var _utils_mix_complex_mjs__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(/*! ./utils/mix/complex.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/complex.mjs");
+/* harmony import */ var _utils_mix_immediate_mjs__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(/*! ./utils/mix/immediate.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/immediate.mjs");
+/* harmony import */ var _utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(/*! ./utils/mix/number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/number.mjs");
+/* harmony import */ var _utils_mix_visibility_mjs__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(/*! ./utils/mix/visibility.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/visibility.mjs");
+/* harmony import */ var _utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(/*! ./utils/resolve-elements.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+/* harmony import */ var _utils_stagger_mjs__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(/*! ./utils/stagger.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/stagger.mjs");
+/* harmony import */ var _utils_supports_flags_mjs__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(/*! ./utils/supports/flags.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/supports/flags.mjs");
+/* harmony import */ var _utils_supports_linear_easing_mjs__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(/*! ./utils/supports/linear-easing.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs");
+/* harmony import */ var _utils_supports_scroll_timeline_mjs__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(/*! ./utils/supports/scroll-timeline.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs");
+/* harmony import */ var _utils_transform_mjs__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(/*! ./utils/transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/transform.mjs");
+/* harmony import */ var _value_index_mjs__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(/*! ./value/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _value_follow_value_mjs__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(/*! ./value/follow-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/follow-value.mjs");
+/* harmony import */ var _value_map_value_mjs__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(/*! ./value/map-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/map-value.mjs");
+/* harmony import */ var _value_spring_value_mjs__WEBPACK_IMPORTED_MODULE_90__ = __webpack_require__(/*! ./value/spring-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/spring-value.mjs");
+/* harmony import */ var _value_transform_value_mjs__WEBPACK_IMPORTED_MODULE_91__ = __webpack_require__(/*! ./value/transform-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/transform-value.mjs");
+/* harmony import */ var _value_types_color_index_mjs__WEBPACK_IMPORTED_MODULE_92__ = __webpack_require__(/*! ./value/types/color/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/color/index.mjs");
+/* harmony import */ var _value_types_color_hex_mjs__WEBPACK_IMPORTED_MODULE_93__ = __webpack_require__(/*! ./value/types/color/hex.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/color/hex.mjs");
+/* harmony import */ var _value_types_color_hsla_mjs__WEBPACK_IMPORTED_MODULE_94__ = __webpack_require__(/*! ./value/types/color/hsla.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/color/hsla.mjs");
+/* harmony import */ var _value_types_color_hsla_to_rgba_mjs__WEBPACK_IMPORTED_MODULE_95__ = __webpack_require__(/*! ./value/types/color/hsla-to-rgba.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/color/hsla-to-rgba.mjs");
+/* harmony import */ var _value_types_color_rgba_mjs__WEBPACK_IMPORTED_MODULE_96__ = __webpack_require__(/*! ./value/types/color/rgba.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/color/rgba.mjs");
+/* harmony import */ var _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_97__ = __webpack_require__(/*! ./value/types/complex/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/complex/index.mjs");
+/* harmony import */ var _value_types_dimensions_mjs__WEBPACK_IMPORTED_MODULE_98__ = __webpack_require__(/*! ./value/types/dimensions.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/dimensions.mjs");
+/* harmony import */ var _value_types_maps_defaults_mjs__WEBPACK_IMPORTED_MODULE_99__ = __webpack_require__(/*! ./value/types/maps/defaults.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/maps/defaults.mjs");
+/* harmony import */ var _value_types_maps_number_mjs__WEBPACK_IMPORTED_MODULE_100__ = __webpack_require__(/*! ./value/types/maps/number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/maps/number.mjs");
+/* harmony import */ var _value_types_maps_transform_mjs__WEBPACK_IMPORTED_MODULE_101__ = __webpack_require__(/*! ./value/types/maps/transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/maps/transform.mjs");
+/* harmony import */ var _value_types_numbers_index_mjs__WEBPACK_IMPORTED_MODULE_102__ = __webpack_require__(/*! ./value/types/numbers/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/numbers/index.mjs");
+/* harmony import */ var _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_103__ = __webpack_require__(/*! ./value/types/numbers/units.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/numbers/units.mjs");
+/* harmony import */ var _value_types_test_mjs__WEBPACK_IMPORTED_MODULE_104__ = __webpack_require__(/*! ./value/types/test.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/test.mjs");
+/* harmony import */ var _value_types_utils_animatable_none_mjs__WEBPACK_IMPORTED_MODULE_105__ = __webpack_require__(/*! ./value/types/utils/animatable-none.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/animatable-none.mjs");
+/* harmony import */ var _value_types_utils_find_mjs__WEBPACK_IMPORTED_MODULE_106__ = __webpack_require__(/*! ./value/types/utils/find.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/find.mjs");
+/* harmony import */ var _value_types_utils_get_as_type_mjs__WEBPACK_IMPORTED_MODULE_107__ = __webpack_require__(/*! ./value/types/utils/get-as-type.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/get-as-type.mjs");
+/* harmony import */ var _value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_108__ = __webpack_require__(/*! ./value/utils/is-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var _value_will_change_add_will_change_mjs__WEBPACK_IMPORTED_MODULE_109__ = __webpack_require__(/*! ./value/will-change/add-will-change.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/will-change/add-will-change.mjs");
+/* harmony import */ var _value_will_change_is_mjs__WEBPACK_IMPORTED_MODULE_110__ = __webpack_require__(/*! ./value/will-change/is.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/will-change/is.mjs");
+/* harmony import */ var _view_index_mjs__WEBPACK_IMPORTED_MODULE_111__ = __webpack_require__(/*! ./view/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/index.mjs");
+/* harmony import */ var _view_utils_get_layer_info_mjs__WEBPACK_IMPORTED_MODULE_112__ = __webpack_require__(/*! ./view/utils/get-layer-info.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-layer-info.mjs");
+/* harmony import */ var _view_utils_get_view_animations_mjs__WEBPACK_IMPORTED_MODULE_113__ = __webpack_require__(/*! ./view/utils/get-view-animations.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-view-animations.mjs");
+/* harmony import */ var _render_dom_DOMVisualElement_mjs__WEBPACK_IMPORTED_MODULE_114__ = __webpack_require__(/*! ./render/dom/DOMVisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/DOMVisualElement.mjs");
+/* harmony import */ var _render_Feature_mjs__WEBPACK_IMPORTED_MODULE_115__ = __webpack_require__(/*! ./render/Feature.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/Feature.mjs");
+/* harmony import */ var _render_html_HTMLVisualElement_mjs__WEBPACK_IMPORTED_MODULE_116__ = __webpack_require__(/*! ./render/html/HTMLVisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/HTMLVisualElement.mjs");
+/* harmony import */ var _render_object_ObjectVisualElement_mjs__WEBPACK_IMPORTED_MODULE_117__ = __webpack_require__(/*! ./render/object/ObjectVisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/object/ObjectVisualElement.mjs");
+/* harmony import */ var _render_store_mjs__WEBPACK_IMPORTED_MODULE_118__ = __webpack_require__(/*! ./render/store.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs");
+/* harmony import */ var _render_svg_SVGVisualElement_mjs__WEBPACK_IMPORTED_MODULE_119__ = __webpack_require__(/*! ./render/svg/SVGVisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/SVGVisualElement.mjs");
+/* harmony import */ var _render_VisualElement_mjs__WEBPACK_IMPORTED_MODULE_120__ = __webpack_require__(/*! ./render/VisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/VisualElement.mjs");
+/* harmony import */ var _render_utils_animation_state_mjs__WEBPACK_IMPORTED_MODULE_121__ = __webpack_require__(/*! ./render/utils/animation-state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/animation-state.mjs");
+/* harmony import */ var _render_utils_get_variant_context_mjs__WEBPACK_IMPORTED_MODULE_122__ = __webpack_require__(/*! ./render/utils/get-variant-context.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/get-variant-context.mjs");
+/* harmony import */ var _render_utils_is_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_123__ = __webpack_require__(/*! ./render/utils/is-animation-controls.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-animation-controls.mjs");
+/* harmony import */ var _render_utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_124__ = __webpack_require__(/*! ./render/utils/is-controlling-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-controlling-variants.mjs");
+/* harmony import */ var _render_utils_is_forced_motion_value_mjs__WEBPACK_IMPORTED_MODULE_125__ = __webpack_require__(/*! ./render/utils/is-forced-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-forced-motion-value.mjs");
+/* harmony import */ var _render_utils_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_126__ = __webpack_require__(/*! ./render/utils/is-variant-label.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs");
+/* harmony import */ var _render_utils_motion_values_mjs__WEBPACK_IMPORTED_MODULE_127__ = __webpack_require__(/*! ./render/utils/motion-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/motion-values.mjs");
+/* harmony import */ var _render_utils_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_128__ = __webpack_require__(/*! ./render/utils/resolve-dynamic-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/resolve-dynamic-variants.mjs");
+/* harmony import */ var _render_utils_resolve_variants_mjs__WEBPACK_IMPORTED_MODULE_129__ = __webpack_require__(/*! ./render/utils/resolve-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs");
+/* harmony import */ var _render_utils_setters_mjs__WEBPACK_IMPORTED_MODULE_130__ = __webpack_require__(/*! ./render/utils/setters.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/setters.mjs");
+/* harmony import */ var _render_utils_variant_props_mjs__WEBPACK_IMPORTED_MODULE_131__ = __webpack_require__(/*! ./render/utils/variant-props.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/variant-props.mjs");
+/* harmony import */ var _render_utils_reduced_motion_index_mjs__WEBPACK_IMPORTED_MODULE_132__ = __webpack_require__(/*! ./render/utils/reduced-motion/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs");
+/* harmony import */ var _projection_geometry_conversion_mjs__WEBPACK_IMPORTED_MODULE_133__ = __webpack_require__(/*! ./projection/geometry/conversion.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/conversion.mjs");
+/* harmony import */ var _projection_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_134__ = __webpack_require__(/*! ./projection/geometry/copy.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/copy.mjs");
+/* harmony import */ var _projection_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_135__ = __webpack_require__(/*! ./projection/geometry/delta-apply.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-apply.mjs");
+/* harmony import */ var _projection_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_136__ = __webpack_require__(/*! ./projection/geometry/delta-calc.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-calc.mjs");
+/* harmony import */ var _projection_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_137__ = __webpack_require__(/*! ./projection/geometry/delta-remove.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-remove.mjs");
+/* harmony import */ var _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_138__ = __webpack_require__(/*! ./projection/geometry/models.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/models.mjs");
+/* harmony import */ var _projection_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_139__ = __webpack_require__(/*! ./projection/geometry/utils.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/utils.mjs");
+/* harmony import */ var _projection_utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_140__ = __webpack_require__(/*! ./projection/utils/each-axis.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/each-axis.mjs");
+/* harmony import */ var _projection_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_141__ = __webpack_require__(/*! ./projection/utils/has-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs");
+/* harmony import */ var _projection_utils_measure_mjs__WEBPACK_IMPORTED_MODULE_142__ = __webpack_require__(/*! ./projection/utils/measure.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/measure.mjs");
+/* harmony import */ var _projection_styles_scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_143__ = __webpack_require__(/*! ./projection/styles/scale-border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs");
+/* harmony import */ var _projection_styles_scale_box_shadow_mjs__WEBPACK_IMPORTED_MODULE_144__ = __webpack_require__(/*! ./projection/styles/scale-box-shadow.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-box-shadow.mjs");
+/* harmony import */ var _projection_styles_transform_mjs__WEBPACK_IMPORTED_MODULE_145__ = __webpack_require__(/*! ./projection/styles/transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/transform.mjs");
+/* harmony import */ var _projection_animation_mix_values_mjs__WEBPACK_IMPORTED_MODULE_146__ = __webpack_require__(/*! ./projection/animation/mix-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs");
+/* harmony import */ var _animation_animate_single_value_mjs__WEBPACK_IMPORTED_MODULE_147__ = __webpack_require__(/*! ./animation/animate/single-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/animate/single-value.mjs");
+/* harmony import */ var _events_add_dom_event_mjs__WEBPACK_IMPORTED_MODULE_148__ = __webpack_require__(/*! ./events/add-dom-event.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/events/add-dom-event.mjs");
+/* harmony import */ var _projection_utils_compare_by_depth_mjs__WEBPACK_IMPORTED_MODULE_149__ = __webpack_require__(/*! ./projection/utils/compare-by-depth.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/compare-by-depth.mjs");
+/* harmony import */ var _projection_utils_flat_tree_mjs__WEBPACK_IMPORTED_MODULE_150__ = __webpack_require__(/*! ./projection/utils/flat-tree.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/flat-tree.mjs");
+/* harmony import */ var _utils_delay_mjs__WEBPACK_IMPORTED_MODULE_151__ = __webpack_require__(/*! ./utils/delay.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/delay.mjs");
+/* harmony import */ var _value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_152__ = __webpack_require__(/*! ./value/utils/resolve-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs");
+/* harmony import */ var _projection_node_create_projection_node_mjs__WEBPACK_IMPORTED_MODULE_153__ = __webpack_require__(/*! ./projection/node/create-projection-node.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs");
+/* harmony import */ var _projection_node_DocumentProjectionNode_mjs__WEBPACK_IMPORTED_MODULE_154__ = __webpack_require__(/*! ./projection/node/DocumentProjectionNode.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/DocumentProjectionNode.mjs");
+/* harmony import */ var _projection_node_group_mjs__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(/*! ./projection/node/group.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/group.mjs");
+/* harmony import */ var _projection_node_HTMLProjectionNode_mjs__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(/*! ./projection/node/HTMLProjectionNode.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/HTMLProjectionNode.mjs");
+/* harmony import */ var _projection_node_state_mjs__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(/*! ./projection/node/state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/state.mjs");
+/* harmony import */ var _projection_shared_stack_mjs__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(/*! ./projection/shared/stack.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/shared/stack.mjs");
+/* harmony import */ var _render_dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(/*! ./render/dom/utils/camel-to-dash.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs");
+/* harmony import */ var _render_html_utils_build_styles_mjs__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(/*! ./render/html/utils/build-styles.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/utils/build-styles.mjs");
+/* harmony import */ var _render_html_utils_build_transform_mjs__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(/*! ./render/html/utils/build-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/utils/build-transform.mjs");
+/* harmony import */ var _render_html_utils_render_mjs__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(/*! ./render/html/utils/render.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/utils/render.mjs");
+/* harmony import */ var _render_html_utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(/*! ./render/html/utils/scrape-motion-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/utils/scrape-motion-values.mjs");
+/* harmony import */ var _render_svg_utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(/*! ./render/svg/utils/build-attrs.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/build-attrs.mjs");
+/* harmony import */ var _render_svg_utils_camel_case_attrs_mjs__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(/*! ./render/svg/utils/camel-case-attrs.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/camel-case-attrs.mjs");
+/* harmony import */ var _render_svg_utils_is_svg_tag_mjs__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(/*! ./render/svg/utils/is-svg-tag.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/is-svg-tag.mjs");
+/* harmony import */ var _render_svg_utils_path_mjs__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(/*! ./render/svg/utils/path.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/path.mjs");
+/* harmony import */ var _render_svg_utils_render_mjs__WEBPACK_IMPORTED_MODULE_168__ = __webpack_require__(/*! ./render/svg/utils/render.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/render.mjs");
+/* harmony import */ var _render_svg_utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_169__ = __webpack_require__(/*! ./render/svg/utils/scrape-motion-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/scrape-motion-values.mjs");
+/* harmony import */ var _layout_LayoutAnimationBuilder_mjs__WEBPACK_IMPORTED_MODULE_170__ = __webpack_require__(/*! ./layout/LayoutAnimationBuilder.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/layout/LayoutAnimationBuilder.mjs");
+/* harmony import */ var _frameloop_index_legacy_mjs__WEBPACK_IMPORTED_MODULE_171__ = __webpack_require__(/*! ./frameloop/index-legacy.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/index-legacy.mjs");
+/* harmony import */ var _projection_styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_172__ = __webpack_require__(/*! ./projection/styles/scale-correction.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs");
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_173__ = __webpack_require__(/*! ./frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var _render_utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_174__ = __webpack_require__(/*! ./render/utils/reduced-motion/state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/layout/LayoutAnimationBuilder.mjs"
+/*!***********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/layout/LayoutAnimationBuilder.mjs ***!
+  \***********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   LayoutAnimationBuilder: () => (/* binding */ LayoutAnimationBuilder),
+/* harmony export */   parseAnimateLayoutArgs: () => (/* binding */ parseAnimateLayoutArgs)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/clamp.mjs");
+/* harmony import */ var _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../animation/GroupAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimation.mjs");
+/* harmony import */ var _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../frameloop/microtask.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/microtask.mjs");
+/* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
+/* harmony import */ var _projection_node_HTMLProjectionNode_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../projection/node/HTMLProjectionNode.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/HTMLProjectionNode.mjs");
+/* harmony import */ var _render_html_HTMLVisualElement_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../render/html/HTMLVisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/html/HTMLVisualElement.mjs");
+/* harmony import */ var _render_store_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../render/store.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs");
+/* harmony import */ var _projection_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../projection/utils/has-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs");
+/* harmony import */ var _utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../utils/resolve-elements.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+
+
+
+
+
+
+
+
+
+
+
+const layoutSelector = "[data-layout],[data-layout-id]";
+/**
+ * All imperatively-created projection nodes live in one persistent tree,
+ * shared across animateLayout() calls (and with any React-created nodes,
+ * via the singleton document root). Keyed by element for reuse.
+ */
+const layoutNodes = new WeakMap();
+/**
+ * Builders created within the same synchronous tick are flushed together
+ * as a single "commit": every node is snapshotted before any updateDom
+ * runs, mirroring React batching renders from different parts of the tree.
+ */
+let pendingBuilders;
+function collectLayoutElements(scope) {
+    const elements = [];
+    if (scope instanceof HTMLElement && scope.matches(layoutSelector)) {
+        elements.push(scope);
+    }
+    scope.querySelectorAll(layoutSelector).forEach((element) => {
+        if (element instanceof HTMLElement)
+            elements.push(element);
+    });
+    return elements;
+}
+/**
+ * Process any work scheduled on the frameloop now. A previous animation
+ * may have been seeked while paused (controls.time = x) without a frame
+ * having rendered it - we must materialise that state into the DOM
+ * before taking snapshots.
+ */
+function flushPendingFrame() {
+    if (_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData.isProcessing)
+        return;
+    const now = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_3__.time.now();
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData.delta = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(0, 1000 / 60, now - _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData.timestamp);
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData.timestamp = now;
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData.isProcessing = true;
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameSteps.update.process(_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData);
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameSteps.preRender.process(_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData);
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameSteps.render.process(_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData);
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_9__.frameData.isProcessing = false;
+}
+function getProjectionParent(element) {
+    let ancestor = element.parentElement;
+    while (ancestor) {
+        const node = layoutNodes.get(ancestor);
+        if (node && node.instance)
+            return node;
+        ancestor = ancestor.parentElement;
+    }
+    return undefined;
+}
+function createVisualElement() {
+    return new _render_html_HTMLVisualElement_mjs__WEBPACK_IMPORTED_MODULE_5__.HTMLVisualElement({
+        props: {},
+        presenceContext: null,
+        visualState: {
+            latestValues: {},
+            renderState: {
+                transform: {},
+                transformOrigin: {},
+                style: {},
+                vars: {},
+            },
+        },
+    }, { allowProjection: true });
+}
+function readNodeOptions(element, transition) {
+    const layoutAttr = element.getAttribute("data-layout");
+    const layoutId = element.getAttribute("data-layout-id") ?? undefined;
+    return {
+        layoutId,
+        layout: layoutAttr !== null ? true : undefined,
+        animationType: (!layoutAttr || layoutAttr === "true"
+            ? "both"
+            : layoutAttr),
+        transition,
+    };
+}
+function prepareNode(element, transition) {
+    let node = layoutNodes.get(element);
+    if (!node) {
+        let visualElement = _render_store_mjs__WEBPACK_IMPORTED_MODULE_6__.visualElementStore.get(element);
+        if (!visualElement)
+            visualElement = createVisualElement();
+        /**
+         * A first-time element may carry a projection transform in its
+         * inline style (e.g. it was cloned from an element mid-animation).
+         * That transform isn't tracked in latestValues so the engine can't
+         * reset it before measuring - clear it now so the first layout
+         * measurement isn't inflated.
+         */
+        if (element.style.transform &&
+            !(0,_projection_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_7__.hasTransform)(visualElement.latestValues)) {
+            element.style.transform = "";
+        }
+        node = new _projection_node_HTMLProjectionNode_mjs__WEBPACK_IMPORTED_MODULE_4__.HTMLProjectionNode(visualElement.latestValues, getProjectionParent(element));
+        visualElement.projection = node;
+        node.setOptions({
+            ...readNodeOptions(element, transition),
+            visualElement,
+        });
+        node.mount(element);
+        layoutNodes.set(element, node);
+    }
+    else {
+        node.setOptions(readNodeOptions(element, transition));
+    }
+    node.isPresent = true;
+    if (node.options.onExitComplete) {
+        node.setOptions({ onExitComplete: undefined });
+    }
+    return node;
+}
+function sortDocumentOrder(elements) {
+    return [...elements].sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+}
+function dropNode(element, node) {
+    node.setOptions({ onExitComplete: undefined });
+    /**
+     * Stop any lingering animation so it can't leak into future updates.
+     * A follow node can share its currentAnimation with a surviving lead
+     * (via resumingFrom), in which case it isn't ours to stop.
+     */
+    const stack = node.getStack();
+    if (!stack || node.isLead())
+        node.currentAnimation?.stop();
+    node.unmount();
+    layoutNodes.delete(element);
+}
+function flushPendingBuilders() {
+    const builders = pendingBuilders;
+    pendingBuilders = undefined;
+    flushPendingFrame();
+    /**
+     * Discover and mount every node across all builders before snapshotting
+     * any of them. Mounting during an active update flags isLayoutDirty,
+     * which would make that node's own willUpdate skip its snapshot.
+     * Document order guarantees ancestors mount before descendants, even
+     * when they're discovered by different builders.
+     */
+    const targets = new Map();
+    for (const builder of builders) {
+        for (const element of builder.collectTargets()) {
+            const owners = targets.get(element);
+            owners ? owners.push(builder) : targets.set(element, [builder]);
+        }
+    }
+    const union = new Map();
+    for (const element of sortDocumentOrder(targets.keys())) {
+        const owners = targets.get(element);
+        const node = prepareNode(element, owners[owners.length - 1].transitionFor(element));
+        for (const owner of owners)
+            owner.adopt(element, node);
+        union.set(element, node);
+    }
+    union.forEach((node) => {
+        node.isLayoutDirty = false;
+        node.willUpdate();
+    });
+    const updatePromises = [];
+    for (const builder of builders) {
+        const result = builder.runUpdate();
+        if (result)
+            updatePromises.push(result);
+    }
+    const commit = () => {
+        /**
+         * Process all additions before any removals so that, even across
+         * builders, a removed member knows whether a replacement with the
+         * same layoutId was added in this commit.
+         */
+        const newMemberIds = new Set();
+        for (const builder of builders) {
+            builder.reconcileAdditions(newMemberIds);
+        }
+        for (const builder of builders) {
+            builder.reconcileRemovals(newMemberIds);
+        }
+        let root;
+        union.forEach((node) => (root || (root = node.root)));
+        for (const builder of builders)
+            root || (root = builder.getRoot());
+        root?.didUpdate();
+        /**
+         * The root flushes the update on a microtask, synchronously
+         * processing the frame that creates the layout animations. Collect
+         * them in a later microtask step of the same pass.
+         */
+        _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_2__.microtask.render(() => {
+            for (const builder of builders)
+                builder.finalize();
+        });
+    };
+    updatePromises.length ? Promise.all(updatePromises).then(commit) : commit();
+}
+class LayoutAnimationBuilder {
+    constructor(scope, updateDom, defaultOptions) {
+        this.scope = scope;
+        this.updateDom = updateDom;
+        this.defaultOptions = defaultOptions;
+        this.sharedTransitions = new Map();
+        this.notifyReady = () => { };
+        this.rejectReady = () => { };
+        this.tracked = new Map();
+        this.restorePoints = new Map();
+        this.readyPromise = new Promise((resolve, reject) => {
+            this.notifyReady = resolve;
+            this.rejectReady = reject;
+        });
+        if (!pendingBuilders) {
+            pendingBuilders = [];
+            queueMicrotask(flushPendingBuilders);
+        }
+        pendingBuilders.push(this);
+    }
+    shared(id, transition) {
+        this.sharedTransitions.set(id, transition);
+        return this;
+    }
+    then(resolve, reject) {
+        return this.readyPromise.then(resolve, reject);
+    }
+    transitionFor(element) {
+        const layoutId = element.getAttribute("data-layout-id");
+        return ((layoutId && this.sharedTransitions.get(layoutId)) ||
+            this.defaultOptions);
+    }
+    adopt(element, node) {
+        this.tracked.set(element, node);
+        this.restorePoints.set(element, {
+            parent: element.parentElement,
+            next: element.nextSibling,
+        });
+    }
+    collectTargets() {
+        return collectLayoutElements(this.scope);
+    }
+    runUpdate() {
+        try {
+            const result = this.updateDom();
+            if (result && typeof result.then === "function") {
+                return result.then(undefined, (error) => {
+                    this.updateError = error;
+                });
+            }
+        }
+        catch (error) {
+            this.updateError = error;
+        }
+        return undefined;
+    }
+    reconcileAdditions(newMemberIds) {
+        for (const element of collectLayoutElements(this.scope)) {
+            if (this.tracked.has(element))
+                continue;
+            const node = prepareNode(element, this.transitionFor(element));
+            this.adopt(element, node);
+            node.options.layoutId && newMemberIds.add(node.options.layoutId);
+        }
+    }
+    reconcileRemovals(newMemberIds) {
+        this.tracked.forEach((node, element) => {
+            if (element.isConnected)
+                return;
+            const restore = this.restorePoints.get(element);
+            this.restorePoints.delete(element);
+            const { layoutId } = node.options;
+            const stack = node.getStack();
+            const hasSurvivor = stack &&
+                stack.members.some((member) => member !== node &&
+                    member.instance
+                        ?.isConnected);
+            /**
+             * A removed lead with a surviving stack member - and no
+             * replacement member added this commit - runs an exit
+             * crossfade: restore the element to its old position in the
+             * DOM, relegate it and let the survivor take over. It's
+             * removed again once the animation completes.
+             */
+            if (layoutId &&
+                node.isLead() &&
+                hasSurvivor &&
+                !newMemberIds.has(layoutId)) {
+                if (restore && restore.parent.isConnected) {
+                    restore.parent.insertBefore(element, restore.next && restore.next.parentNode === restore.parent
+                        ? restore.next
+                        : null);
+                    node.isPresent = false;
+                    node.setOptions({
+                        onExitComplete: () => {
+                            element.remove();
+                            dropNode(element, node);
+                        },
+                    });
+                    if (node.relegate())
+                        return;
+                    element.remove();
+                }
+            }
+            dropNode(element, node);
+            this.tracked.delete(element);
+        });
+    }
+    getRoot() {
+        let root;
+        this.tracked.forEach((node) => (root || (root = node.root)));
+        return root;
+    }
+    finalize() {
+        if (this.updateError) {
+            this.rejectReady(this.updateError);
+            return;
+        }
+        const animations = new Set();
+        this.tracked.forEach((node) => {
+            if (node.instance && node.currentAnimation) {
+                animations.add(node.currentAnimation);
+            }
+        });
+        this.notifyReady(new _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_1__.GroupAnimation([...animations]));
+    }
+}
+function parseAnimateLayoutArgs(scopeOrUpdateDom, updateDomOrOptions, options) {
+    if (typeof scopeOrUpdateDom === "function") {
+        return {
+            scope: document,
+            updateDom: scopeOrUpdateDom,
+            defaultOptions: updateDomOrOptions,
+        };
+    }
+    const scope = scopeOrUpdateDom instanceof Document
+        ? scopeOrUpdateDom
+        : (0,_utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_8__.resolveElements)(scopeOrUpdateDom)[0] ?? document;
+    return {
+        scope,
+        updateDom: updateDomOrOptions,
+        defaultOptions: options,
+    };
+}
+
+
+//# sourceMappingURL=LayoutAnimationBuilder.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs"
 /*!*************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs ***!
@@ -16571,14 +23053,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/progress.mjs");
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/circ.mjs");
 /* harmony import */ var _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/border-radius.mjs");
-/* harmony import */ var _value_utils_as_number_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../value/utils/as-number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/as-number.mjs");
-
 
 
 
 
 
 const numBorders = _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_5__.cornerRadiusProps.length;
+const asNumber = (value) => typeof value === "string" ? parseFloat(value) : value;
 const isPx = (value) => typeof value === "number" || _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_1__.px.test(value);
 function mixValues(target, follow, lead, progress, shouldCrossfadeOpacity, isOnlyMember) {
     if (shouldCrossfadeOpacity) {
@@ -16603,7 +23084,7 @@ function mixValues(target, follow, lead, progress, shouldCrossfadeOpacity, isOnl
             leadRadius === 0 ||
             isPx(followRadius) === isPx(leadRadius);
         if (canMix) {
-            target[borderLabel] = Math.max((0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_0__.mixNumber)((0,_value_utils_as_number_mjs__WEBPACK_IMPORTED_MODULE_6__.asNumber)(followRadius), (0,_value_utils_as_number_mjs__WEBPACK_IMPORTED_MODULE_6__.asNumber)(leadRadius), progress), 0);
+            target[borderLabel] = Math.max((0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_0__.mixNumber)(asNumber(followRadius), asNumber(leadRadius), progress), 0);
             if (_value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_1__.percent.test(leadRadius) || _value_types_numbers_units_mjs__WEBPACK_IMPORTED_MODULE_1__.percent.test(followRadius)) {
                 target[borderLabel] += "%";
             }
@@ -16831,7 +23312,7 @@ function applyTreeDeltas(box, treeScale, treePath, isSharedTransition = false) {
             translateAxis(box.y, -node.scroll.offset.y);
         }
         if (delta) {
-            // Incorporate each ancestor's scale into a cumulative treeScale for this component
+            // Incoporate each ancestor's scale into a cumulative treeScale for this component
             treeScale.x *= delta.x.scale;
             treeScale.y *= delta.y.scale;
             // Apply each ancestor's calculated delta into this component's recorded layout box
@@ -17226,35 +23707,32 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
 /* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/subscription-manager.mjs");
 /* harmony import */ var _animation_animate_single_value_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../animation/animate/single-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/animate/single-value.mjs");
-/* harmony import */ var _animation_utils_notify_inspector_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../animation/utils/notify-inspector.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/notify-inspector.mjs");
-/* harmony import */ var _animation_optimized_appear_get_appear_id_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../animation/optimized-appear/get-appear-id.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs");
-/* harmony import */ var _animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../animation/utils/get-value-transition.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs");
-/* harmony import */ var _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../frameloop/microtask.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/microtask.mjs");
-/* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
-/* harmony import */ var _styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../styles/scale-correction.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs");
-/* harmony import */ var _stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../stats/buffer.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/stats/buffer.mjs");
-/* harmony import */ var _utils_delay_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../utils/delay.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/delay.mjs");
-/* harmony import */ var _utils_is_svg_element_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../utils/is-svg-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-element.mjs");
-/* harmony import */ var _utils_is_svg_svg_element_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../utils/is-svg-svg-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-svg-element.mjs");
-/* harmony import */ var _utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../utils/mix/number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/number.mjs");
-/* harmony import */ var _value_index_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../value/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
-/* harmony import */ var _value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../value/utils/resolve-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs");
-/* harmony import */ var _animation_mix_values_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../animation/mix-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs");
-/* harmony import */ var _geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../geometry/copy.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/copy.mjs");
-/* harmony import */ var _geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../geometry/delta-apply.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-apply.mjs");
-/* harmony import */ var _geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../geometry/delta-calc.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-calc.mjs");
-/* harmony import */ var _geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../geometry/delta-remove.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-remove.mjs");
-/* harmony import */ var _geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../geometry/models.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/models.mjs");
-/* harmony import */ var _geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../geometry/utils.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/utils.mjs");
-/* harmony import */ var _shared_stack_mjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../shared/stack.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/shared/stack.mjs");
-/* harmony import */ var _styles_default_scale_correctors_mjs__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../styles/default-scale-correctors.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/default-scale-correctors.mjs");
-/* harmony import */ var _styles_transform_mjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../styles/transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/transform.mjs");
-/* harmony import */ var _utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../utils/each-axis.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/each-axis.mjs");
-/* harmony import */ var _utils_flat_tree_mjs__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../utils/flat-tree.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/flat-tree.mjs");
-/* harmony import */ var _utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../utils/has-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs");
-/* harmony import */ var _state_mjs__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/state.mjs");
-/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ../../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
-/* harmony import */ var _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ../../frameloop/frame-data.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame-data.mjs");
+/* harmony import */ var _animation_optimized_appear_get_appear_id_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../animation/optimized-appear/get-appear-id.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs");
+/* harmony import */ var _animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../animation/utils/get-value-transition.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs");
+/* harmony import */ var _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../frameloop/microtask.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/microtask.mjs");
+/* harmony import */ var _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../frameloop/sync-time.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs");
+/* harmony import */ var _styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../styles/scale-correction.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs");
+/* harmony import */ var _stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../stats/buffer.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/stats/buffer.mjs");
+/* harmony import */ var _utils_delay_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../utils/delay.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/delay.mjs");
+/* harmony import */ var _utils_is_svg_element_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../utils/is-svg-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-element.mjs");
+/* harmony import */ var _utils_is_svg_svg_element_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../utils/is-svg-svg-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/is-svg-svg-element.mjs");
+/* harmony import */ var _utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../utils/mix/number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/number.mjs");
+/* harmony import */ var _value_index_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../value/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../value/utils/resolve-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs");
+/* harmony import */ var _animation_mix_values_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../animation/mix-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs");
+/* harmony import */ var _geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../geometry/copy.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/copy.mjs");
+/* harmony import */ var _geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../geometry/delta-apply.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-apply.mjs");
+/* harmony import */ var _geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../geometry/delta-calc.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-calc.mjs");
+/* harmony import */ var _geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../geometry/delta-remove.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/delta-remove.mjs");
+/* harmony import */ var _geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../geometry/models.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/models.mjs");
+/* harmony import */ var _geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../geometry/utils.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/utils.mjs");
+/* harmony import */ var _shared_stack_mjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../shared/stack.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/shared/stack.mjs");
+/* harmony import */ var _styles_transform_mjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../styles/transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/transform.mjs");
+/* harmony import */ var _utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../utils/each-axis.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/each-axis.mjs");
+/* harmony import */ var _utils_flat_tree_mjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../utils/flat-tree.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/flat-tree.mjs");
+/* harmony import */ var _utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../utils/has-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs");
+/* harmony import */ var _state_mjs__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/state.mjs");
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
 
 
 
@@ -17284,17 +23762,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
-
-
-/**
- * Correctors registered via addScaleCorrector before projection loaded
- * (e.g. with an async LazyMotion bundle) take precedence over the defaults.
- */
-Object.assign(_styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_9__.scaleCorrectors, {
-    ..._styles_default_scale_correctors_mjs__WEBPACK_IMPORTED_MODULE_25__.defaultScaleCorrectors,
-    ..._styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_9__.scaleCorrectors,
-});
 const metrics = {
     nodes: 0,
     calculatedTargetDeltas: 0,
@@ -17325,10 +23792,10 @@ function cancelTreeOptimisedTransformAnimations(projectionNode) {
     const { visualElement } = projectionNode.options;
     if (!visualElement)
         return;
-    const appearId = (0,_animation_optimized_appear_get_appear_id_mjs__WEBPACK_IMPORTED_MODULE_5__.getOptimisedAppearId)(visualElement);
+    const appearId = (0,_animation_optimized_appear_get_appear_id_mjs__WEBPACK_IMPORTED_MODULE_4__.getOptimisedAppearId)(visualElement);
     if (window.MotionHasOptimisedAnimation(appearId, "transform")) {
         const { layout, layoutId } = projectionNode.options;
-        window.MotionCancelOptimisedAnimation(appearId, "transform", _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frame, !(layout || layoutId));
+        window.MotionCancelOptimisedAnimation(appearId, "transform", _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frame, !(layout || layoutId));
     }
     const { parent } = projectionNode;
     if (parent && !parent.hasCheckedOptimisedAppear) {
@@ -17420,8 +23887,8 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             this.hasCheckedOptimisedAppear = false;
             /**
              * An object representing the calculated contextual/accumulated/tree scale.
-             * This will be used to scale calculated projection transforms, as these are
-             * calculated in screen-space but need to be scaled for elements to visually
+             * This will be used to scale calculcated projection transforms, as these are
+             * calculated in screen-space but need to be scaled for elements to layoutly
              * make it to their calculated destinations.
              *
              * TODO: Lazy-init
@@ -17432,6 +23899,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              */
             this.eventHandlers = new Map();
             this.hasTreeAnimated = false;
+            this.layoutVersion = 0;
             // Note: Currently only running on root node
             this.updateScheduled = false;
             this.scheduleUpdate = () => this.update();
@@ -17453,7 +23921,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                  * Reset debug counts. Manually resetting rather than creating a new
                  * object each frame.
                  */
-                if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_10__.statsBuffer.value) {
+                if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_9__.statsBuffer.value) {
                     metrics.nodes =
                         metrics.calculatedTargetDeltas =
                             metrics.calculatedProjections =
@@ -17463,14 +23931,15 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 this.nodes.forEach(resolveTargetDelta);
                 this.nodes.forEach(calcProjection);
                 this.nodes.forEach(cleanDirtyNodes);
-                if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_10__.statsBuffer.addProjectionMetrics) {
-                    _stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_10__.statsBuffer.addProjectionMetrics(metrics);
+                if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_9__.statsBuffer.addProjectionMetrics) {
+                    _stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_9__.statsBuffer.addProjectionMetrics(metrics);
                 }
             };
             /**
              * Frame calculations
              */
             this.resolvedRelativeTargetAt = 0.0;
+            this.linkedParentVersion = 0;
             this.hasProjected = false;
             this.isVisible = true;
             this.animationProgress = 0;
@@ -17488,7 +23957,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 this.path[i].shouldResetTransform = true;
             }
             if (this.root === this)
-                this.nodes = new _utils_flat_tree_mjs__WEBPACK_IMPORTED_MODULE_28__.FlatTree();
+                this.nodes = new _utils_flat_tree_mjs__WEBPACK_IMPORTED_MODULE_26__.FlatTree();
         }
         addEventListener(name, handler) {
             if (!this.eventHandlers.has(name)) {
@@ -17509,7 +23978,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
         mount(instance) {
             if (this.instance)
                 return;
-            this.isSVG = (0,_utils_is_svg_element_mjs__WEBPACK_IMPORTED_MODULE_12__.isSVGElement)(instance) && !(0,_utils_is_svg_svg_element_mjs__WEBPACK_IMPORTED_MODULE_13__.isSVGSVGElement)(instance);
+            this.isSVG = (0,_utils_is_svg_element_mjs__WEBPACK_IMPORTED_MODULE_11__.isSVGElement)(instance) && !(0,_utils_is_svg_svg_element_mjs__WEBPACK_IMPORTED_MODULE_12__.isSVGSVGElement)(instance);
             this.instance = instance;
             const { layoutId, layout, visualElement } = this.options;
             if (visualElement && !visualElement.current) {
@@ -17525,7 +23994,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 let innerWidth = 0;
                 const resizeUnblockUpdate = () => (this.root.updateBlockedByResize = false);
                 // Set initial innerWidth in a frame.read callback to batch the read
-                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frame.read(() => {
+                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frame.read(() => {
                     innerWidth = window.innerWidth;
                 });
                 attachResizeListener(instance, () => {
@@ -17535,9 +24004,9 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                     innerWidth = newInnerWidth;
                     this.root.updateBlockedByResize = true;
                     cancelDelay && cancelDelay();
-                    cancelDelay = (0,_utils_delay_mjs__WEBPACK_IMPORTED_MODULE_11__.delay)(resizeUnblockUpdate, 250);
-                    if (_state_mjs__WEBPACK_IMPORTED_MODULE_30__.globalProjectionState.hasAnimatedSinceResize) {
-                        _state_mjs__WEBPACK_IMPORTED_MODULE_30__.globalProjectionState.hasAnimatedSinceResize = false;
+                    cancelDelay = (0,_utils_delay_mjs__WEBPACK_IMPORTED_MODULE_10__.delay)(resizeUnblockUpdate, 250);
+                    if (_state_mjs__WEBPACK_IMPORTED_MODULE_28__.globalProjectionState.hasAnimatedSinceResize) {
+                        _state_mjs__WEBPACK_IMPORTED_MODULE_28__.globalProjectionState.hasAnimatedSinceResize = false;
                         this.nodes.forEach(finishAnimation);
                     }
                 });
@@ -17565,7 +24034,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                      * but its position relative to its parent has changed.
                      */
                     const hasTargetChanged = !this.targetLayout ||
-                        !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.boxEqualsRounded)(this.targetLayout, newLayout);
+                        !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.boxEqualsRounded)(this.targetLayout, newLayout);
                     /*
                      * Note: Disabled to fix relative animations always triggering new
                      * layout animations. If this causes further issues, we can try
@@ -17588,7 +24057,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                             this.resumingFrom.resumingFrom = undefined;
                         }
                         const animationOptions = {
-                            ...(0,_animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_6__.getValueTransition)(layoutTransition, "layout"),
+                            ...(0,_animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_5__.getValueTransition)(layoutTransition, "layout"),
                             onPlay: onLayoutAnimationStart,
                             onComplete: onLayoutAnimationComplete,
                         };
@@ -17630,7 +24099,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             this.parent && this.parent.children.delete(this);
             this.instance = undefined;
             this.eventHandlers.clear();
-            (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.cancelFrame)(this.updateProjection);
+            (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.cancelFrame)(this.updateProjection);
         }
         // only on the root
         blockUpdate() {
@@ -17751,7 +24220,6 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                  * get measured even when memoized (willUpdate skipped).
                  */
                 this.nodes.forEach(ensureDraggedNodesSnapshotted);
-                this.nodes.forEach(syncRelativeLayout);
                 /**
                  * Write
                  */
@@ -17773,19 +24241,19 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * we could leave this to the following requestAnimationFrame but this seems
              * to leave a flash of incorrectly styled content.
              */
-            const now = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_8__.time.now();
-            _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.delta = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(0, 1000 / 60, now - _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.timestamp);
-            _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.timestamp = now;
-            _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.isProcessing = true;
-            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frameSteps.update.process(_frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData);
-            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frameSteps.preRender.process(_frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData);
-            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frameSteps.render.process(_frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData);
-            _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.isProcessing = false;
+            const now = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_7__.time.now();
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.delta = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.clamp)(0, 1000 / 60, now - _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.timestamp);
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.timestamp = now;
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.isProcessing = true;
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameSteps.update.process(_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData);
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameSteps.preRender.process(_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData);
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameSteps.render.process(_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData);
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.isProcessing = false;
         }
         didUpdate() {
             if (!this.updateScheduled) {
                 this.updateScheduled = true;
-                _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_7__.microtask.read(this.scheduleUpdate);
+                _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_6__.microtask.read(this.scheduleUpdate);
             }
         }
         clearAllSnapshots() {
@@ -17795,7 +24263,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
         scheduleUpdateProjection() {
             if (!this.projectionUpdateScheduled) {
                 this.projectionUpdateScheduled = true;
-                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frame.preRender(this.updateProjection, false, true);
+                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frame.preRender(this.updateProjection, false, true);
             }
         }
         scheduleCheckAfterUnmount() {
@@ -17804,7 +24272,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * we manually call didUpdate to give a chance to the siblings to animate.
              * Otherwise, cleanup all snapshots to prevents future nodes from reusing them.
              */
-            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frame.postRender(() => {
+            _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frame.postRender(() => {
                 if (this.isLayoutDirty) {
                     this.root.didUpdate();
                 }
@@ -17821,8 +24289,8 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 return;
             this.snapshot = this.measure();
             if (this.snapshot &&
-                !(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcLength)(this.snapshot.measuredBox.x) &&
-                !(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcLength)(this.snapshot.measuredBox.y)) {
+                !(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcLength)(this.snapshot.measuredBox.x) &&
+                !(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcLength)(this.snapshot.measuredBox.y)) {
                 this.snapshot = undefined;
             }
         }
@@ -17849,8 +24317,9 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             }
             const prevLayout = this.layout;
             this.layout = this.measure(false);
+            this.layoutVersion++;
             if (!this.layoutCorrected)
-                this.layoutCorrected = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
+                this.layoutCorrected = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
             this.isLayoutDirty = false;
             this.projectionDelta = undefined;
             this.notifyListeners("measure", this.layout.layoutBox);
@@ -17882,7 +24351,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             const isResetRequested = this.isLayoutDirty ||
                 this.shouldResetTransform ||
                 this.options.alwaysMeasureLayout;
-            const hasProjection = this.projectionDelta && !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.isDeltaZero)(this.projectionDelta);
+            const hasProjection = this.projectionDelta && !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.isDeltaZero)(this.projectionDelta);
             const transformTemplate = this.getTransformTemplate();
             const transformTemplateValue = transformTemplate
                 ? transformTemplate(this.latestValues, "")
@@ -17891,7 +24360,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             if (isResetRequested &&
                 this.instance &&
                 (hasProjection ||
-                    (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasTransform)(this.latestValues) ||
+                    (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasTransform)(this.latestValues) ||
                     transformTemplateHasChanged)) {
                 resetTransform(this.instance, transformTemplateValue);
                 this.shouldResetTransform = false;
@@ -17921,22 +24390,22 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
         measurePageBox() {
             const { visualElement } = this.options;
             if (!visualElement)
-                return (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
+                return (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
             const box = visualElement.measureViewportBox();
             const wasInScrollRoot = this.scroll?.wasRoot || this.path.some(checkNodeWasScrollRoot);
             if (!wasInScrollRoot) {
                 // Remove viewport scroll to give page-relative coordinates
                 const { scroll } = this.root;
                 if (scroll) {
-                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.translateAxis)(box.x, scroll.offset.x);
-                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.translateAxis)(box.y, scroll.offset.y);
+                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.translateAxis)(box.x, scroll.offset.x);
+                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.translateAxis)(box.y, scroll.offset.y);
                 }
             }
             return box;
         }
         removeElementScroll(box) {
-            const boxWithoutScroll = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(boxWithoutScroll, box);
+            const boxWithoutScroll = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(boxWithoutScroll, box);
             if (this.scroll?.wasRoot) {
                 return boxWithoutScroll;
             }
@@ -17953,52 +24422,52 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                      * from the viewport box.
                      */
                     if (scroll.wasRoot) {
-                        (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(boxWithoutScroll, box);
+                        (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(boxWithoutScroll, box);
                     }
-                    ;(0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.translateAxis)(boxWithoutScroll.x, scroll.offset.x);
-                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.translateAxis)(boxWithoutScroll.y, scroll.offset.y);
+                    ;(0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.translateAxis)(boxWithoutScroll.x, scroll.offset.x);
+                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.translateAxis)(boxWithoutScroll.y, scroll.offset.y);
                 }
             }
             return boxWithoutScroll;
         }
         applyTransform(box, transformOnly = false, output) {
-            const withTransforms = output || (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(withTransforms, box);
+            const withTransforms = output || (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(withTransforms, box);
             for (let i = 0; i < this.path.length; i++) {
                 const node = this.path[i];
                 if (!transformOnly &&
                     node.options.layoutScroll &&
                     node.scroll &&
                     node !== node.root) {
-                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.translateAxis)(withTransforms.x, -node.scroll.offset.x);
-                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.translateAxis)(withTransforms.y, -node.scroll.offset.y);
+                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.translateAxis)(withTransforms.x, -node.scroll.offset.x);
+                    (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.translateAxis)(withTransforms.y, -node.scroll.offset.y);
                 }
-                if (!(0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasTransform)(node.latestValues))
+                if (!(0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasTransform)(node.latestValues))
                     continue;
-                (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.transformBox)(withTransforms, node.latestValues, node.layout?.layoutBox);
+                (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.transformBox)(withTransforms, node.latestValues, node.layout?.layoutBox);
             }
-            if ((0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasTransform)(this.latestValues)) {
-                (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.transformBox)(withTransforms, this.latestValues, this.layout?.layoutBox);
+            if ((0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasTransform)(this.latestValues)) {
+                (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.transformBox)(withTransforms, this.latestValues, this.layout?.layoutBox);
             }
             return withTransforms;
         }
         removeTransform(box) {
-            const boxWithoutTransform = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(boxWithoutTransform, box);
+            const boxWithoutTransform = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(boxWithoutTransform, box);
             for (let i = 0; i < this.path.length; i++) {
                 const node = this.path[i];
-                if (!(0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasTransform)(node.latestValues))
+                if (!(0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasTransform)(node.latestValues))
                     continue;
                 let sourceBox;
                 if (node.instance) {
-                    (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasScale)(node.latestValues) && node.updateSnapshot();
-                    sourceBox = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-                    (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(sourceBox, node.measurePageBox());
+                    (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasScale)(node.latestValues) && node.updateSnapshot();
+                    sourceBox = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+                    (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(sourceBox, node.measurePageBox());
                 }
-                ;(0,_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_21__.removeBoxTransforms)(boxWithoutTransform, node.latestValues, node.snapshot?.layoutBox, sourceBox);
+                ;(0,_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_20__.removeBoxTransforms)(boxWithoutTransform, node.latestValues, node.snapshot?.layoutBox, sourceBox);
             }
-            if ((0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasTransform)(this.latestValues)) {
-                (0,_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_21__.removeBoxTransforms)(boxWithoutTransform, this.latestValues);
+            if ((0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasTransform)(this.latestValues)) {
+                (0,_geometry_delta_remove_mjs__WEBPACK_IMPORTED_MODULE_20__.removeBoxTransforms)(boxWithoutTransform, this.latestValues);
             }
             return boxWithoutTransform;
         }
@@ -18033,7 +24502,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * up the tree.
              */
             if (this.relativeParent.resolvedRelativeTargetAt !==
-                _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.timestamp) {
+                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.timestamp) {
                 this.relativeParent.resolveTargetDelta(true);
             }
         }
@@ -18066,8 +24535,13 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              */
             if (!this.layout || !(layout || layoutId))
                 return;
-            this.resolvedRelativeTargetAt = _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.timestamp;
+            this.resolvedRelativeTargetAt = _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.timestamp;
             const relativeParent = this.getClosestProjectingParent();
+            if (relativeParent &&
+                this.linkedParentVersion !== relativeParent.layoutVersion &&
+                !relativeParent.options.layoutRoot) {
+                this.removeRelativeTarget();
+            }
             /**
              * If we don't have a targetDelta but do have a layout, we can attempt to resolve
              * a relativeParent. This will allow a component to perform scale correction
@@ -18093,8 +24567,8 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * Lazy-init target data structure
              */
             if (!this.target) {
-                this.target = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-                this.targetWithTransforms = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
+                this.target = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+                this.targetWithTransforms = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
             }
             /**
              * If we've got a relative box for this component, resolve it into a target relative to the parent.
@@ -18104,7 +24578,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 this.relativeParent &&
                 this.relativeParent.target) {
                 this.forceRelativeParentToResolveTarget();
-                (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcRelativeBox)(this.target, this.relativeTarget, this.relativeParent.target, this.options.layoutAnchor || undefined);
+                (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcRelativeBox)(this.target, this.relativeTarget, this.relativeParent.target, this.options.layoutAnchor || undefined);
                 /**
                  * If we've only got a targetDelta, resolve it into a target
                  */
@@ -18114,15 +24588,15 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                     this.applyTransform(this.layout.layoutBox, false, this.target);
                 }
                 else {
-                    (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(this.target, this.layout.layoutBox);
+                    (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(this.target, this.layout.layoutBox);
                 }
-                ;(0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.applyBoxDelta)(this.target, this.targetDelta);
+                ;(0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.applyBoxDelta)(this.target, this.targetDelta);
             }
             else {
                 /**
                  * If no target, use own layout as target
                  */
-                (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(this.target, this.layout.layoutBox);
+                (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(this.target, this.layout.layoutBox);
             }
             /**
              * If we've been told to attempt to resolve a relative target, do so.
@@ -18145,14 +24619,14 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             /**
              * Increase debug counter for resolved target deltas
              */
-            if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_10__.statsBuffer.value) {
+            if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_9__.statsBuffer.value) {
                 metrics.calculatedTargetDeltas++;
             }
         }
         getClosestProjectingParent() {
             if (!this.parent ||
-                (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasScale)(this.parent.latestValues) ||
-                (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.has2DTranslate)(this.parent.latestValues)) {
+                (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasScale)(this.parent.latestValues) ||
+                (0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.has2DTranslate)(this.parent.latestValues)) {
                 return undefined;
             }
             if (this.parent.isProjecting()) {
@@ -18170,11 +24644,12 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
         }
         createRelativeTarget(relativeParent, layout, parentLayout) {
             this.relativeParent = relativeParent;
+            this.linkedParentVersion = relativeParent.layoutVersion;
             this.forceRelativeParentToResolveTarget();
-            this.relativeTarget = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-            this.relativeTargetOrigin = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcRelativePosition)(this.relativeTargetOrigin, layout, parentLayout, this.options.layoutAnchor || undefined);
-            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(this.relativeTarget, this.relativeTargetOrigin);
+            this.relativeTarget = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+            this.relativeTargetOrigin = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcRelativePosition)(this.relativeTargetOrigin, layout, parentLayout, this.options.layoutAnchor || undefined);
+            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(this.relativeTarget, this.relativeTargetOrigin);
         }
         removeRelativeTarget() {
             this.relativeParent = this.relativeTarget = undefined;
@@ -18202,7 +24677,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * If we have resolved the target this frame we must recalculate the
              * projection to ensure it visually represents the internal calculations.
              */
-            if (this.resolvedRelativeTargetAt === _frameloop_frame_data_mjs__WEBPACK_IMPORTED_MODULE_32__.frameData.timestamp) {
+            if (this.resolvedRelativeTargetAt === _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frameData.timestamp) {
                 canSkip = false;
             }
             if (canSkip)
@@ -18224,7 +24699,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * Reset the corrected box with the latest values from box, as we're then going
              * to perform mutative operations on it.
              */
-            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(this.layoutCorrected, this.layout.layoutBox);
+            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(this.layoutCorrected, this.layout.layoutBox);
             /**
              * Record previous tree scales before updating.
              */
@@ -18234,7 +24709,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * Apply all the parent deltas to this box to produce the corrected box. This
              * is the layout box, as it will appear on screen as a result of the transforms of its parents.
              */
-            (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.applyTreeDeltas)(this.layoutCorrected, this.treeScale, this.path, isShared);
+            (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.applyTreeDeltas)(this.layoutCorrected, this.treeScale, this.path, isShared);
             /**
              * If this layer needs to perform scale correction but doesn't have a target,
              * use the layout as the target.
@@ -18243,7 +24718,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 !lead.target &&
                 (this.treeScale.x !== 1 || this.treeScale.y !== 1)) {
                 lead.target = lead.layout.layoutBox;
-                lead.targetWithTransforms = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
+                lead.targetWithTransforms = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
             }
             const { target } = lead;
             if (!target) {
@@ -18262,8 +24737,8 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 this.createProjectionDeltas();
             }
             else {
-                (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyAxisDeltaInto)(this.prevProjectionDelta.x, this.projectionDelta.x);
-                (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyAxisDeltaInto)(this.prevProjectionDelta.y, this.projectionDelta.y);
+                (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyAxisDeltaInto)(this.prevProjectionDelta.x, this.projectionDelta.x);
+                (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyAxisDeltaInto)(this.prevProjectionDelta.y, this.projectionDelta.y);
             }
             /**
              * Update the delta between the corrected box and the target box before user-set transforms were applied.
@@ -18274,11 +24749,11 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * to allow people to choose whether these styles are corrected based on just the
              * layout reprojection or the final bounding box.
              */
-            ;(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcBoxDelta)(this.projectionDelta, this.layoutCorrected, target, this.latestValues);
+            ;(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcBoxDelta)(this.projectionDelta, this.layoutCorrected, target, this.latestValues);
             if (this.treeScale.x !== prevTreeScaleX ||
                 this.treeScale.y !== prevTreeScaleY ||
-                !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.axisDeltaEquals)(this.projectionDelta.x, this.prevProjectionDelta.x) ||
-                !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.axisDeltaEquals)(this.projectionDelta.y, this.prevProjectionDelta.y)) {
+                !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.axisDeltaEquals)(this.projectionDelta.x, this.prevProjectionDelta.x) ||
+                !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.axisDeltaEquals)(this.projectionDelta.y, this.prevProjectionDelta.y)) {
                 this.hasProjected = true;
                 this.scheduleRender();
                 this.notifyListeners("projectionUpdate", target);
@@ -18286,7 +24761,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             /**
              * Increase debug counter for recalculated projections
              */
-            if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_10__.statsBuffer.value) {
+            if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_9__.statsBuffer.value) {
                 metrics.calculatedProjections++;
             }
         }
@@ -18309,21 +24784,21 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             }
         }
         createProjectionDeltas() {
-            this.prevProjectionDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createDelta)();
-            this.projectionDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createDelta)();
-            this.projectionDeltaWithTransform = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createDelta)();
+            this.prevProjectionDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createDelta)();
+            this.projectionDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createDelta)();
+            this.projectionDeltaWithTransform = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createDelta)();
         }
         setAnimationOrigin(delta, hasOnlyRelativeTargetChanged = false, pathFn) {
             const snapshot = this.snapshot;
             const snapshotLatestValues = snapshot ? snapshot.latestValues : {};
             const mixedValues = { ...this.latestValues };
-            const targetDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createDelta)();
+            const targetDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createDelta)();
             if (!this.relativeParent ||
                 !this.relativeParent.options.layoutRoot) {
                 this.relativeTarget = this.relativeTargetOrigin = undefined;
             }
             this.attemptToResolveRelativeTarget = !hasOnlyRelativeTargetChanged;
-            const relativeLayout = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
+            const relativeLayout = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
             const snapshotSource = snapshot ? snapshot.source : undefined;
             const layoutSource = this.layout ? this.layout.source : undefined;
             const isSharedLayoutAnimation = snapshotSource !== layoutSource;
@@ -18343,11 +24818,11 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 const point = interpolate?.(progress);
                 if (point) {
                     targetDelta.x.translate = point.x;
-                    targetDelta.x.scale = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_14__.mixNumber)(delta.x.scale, 1, progress);
+                    targetDelta.x.scale = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_13__.mixNumber)(delta.x.scale, 1, progress);
                     targetDelta.x.origin = delta.x.origin;
                     targetDelta.x.originPoint = delta.x.originPoint;
                     targetDelta.y.translate = point.y;
-                    targetDelta.y.scale = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_14__.mixNumber)(delta.y.scale, 1, progress);
+                    targetDelta.y.scale = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_13__.mixNumber)(delta.y.scale, 1, progress);
                     targetDelta.y.origin = delta.y.origin;
                     targetDelta.y.originPoint = delta.y.originPoint;
                 }
@@ -18361,23 +24836,23 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                     this.layout &&
                     this.relativeParent &&
                     this.relativeParent.layout) {
-                    (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcRelativePosition)(relativeLayout, this.layout.layoutBox, this.relativeParent.layout.layoutBox, this.options.layoutAnchor || undefined);
+                    (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcRelativePosition)(relativeLayout, this.layout.layoutBox, this.relativeParent.layout.layoutBox, this.options.layoutAnchor || undefined);
                     mixBox(this.relativeTarget, this.relativeTargetOrigin, relativeLayout, progress);
                     /**
                      * If this is an unchanged relative target we can consider the
                      * projection not dirty.
                      */
                     if (prevRelativeTarget &&
-                        (0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.boxEquals)(this.relativeTarget, prevRelativeTarget)) {
+                        (0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.boxEquals)(this.relativeTarget, prevRelativeTarget)) {
                         this.isProjectionDirty = false;
                     }
                     if (!prevRelativeTarget)
-                        prevRelativeTarget = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-                    (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(prevRelativeTarget, this.relativeTarget);
+                        prevRelativeTarget = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+                    (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(prevRelativeTarget, this.relativeTarget);
                 }
                 if (isSharedLayoutAnimation) {
                     this.animationValues = mixedValues;
-                    (0,_animation_mix_values_mjs__WEBPACK_IMPORTED_MODULE_17__.mixValues)(mixedValues, snapshotLatestValues, this.latestValues, progress, shouldCrossfadeOpacity, isOnlyMember);
+                    (0,_animation_mix_values_mjs__WEBPACK_IMPORTED_MODULE_16__.mixValues)(mixedValues, snapshotLatestValues, this.latestValues, progress, shouldCrossfadeOpacity, isOnlyMember);
                 }
                 if (point && point.rotate !== undefined) {
                     // Dedicated `pathRotation` channel, not `rotate`, so an
@@ -18397,7 +24872,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             this.currentAnimation?.stop();
             this.resumingFrom?.currentAnimation?.stop();
             if (this.pendingAnimation) {
-                (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.cancelFrame)(this.pendingAnimation);
+                (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.cancelFrame)(this.pendingAnimation);
                 this.pendingAnimation = undefined;
             }
             /**
@@ -18405,9 +24880,9 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
              * where the target is the same as when the animation started, so we can
              * calculate the relative positions correctly for instant transitions.
              */
-            this.pendingAnimation = _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_31__.frame.update(() => {
-                _state_mjs__WEBPACK_IMPORTED_MODULE_30__.globalProjectionState.hasAnimatedSinceResize = true;
-                this.motionValue || (this.motionValue = (0,_value_index_mjs__WEBPACK_IMPORTED_MODULE_15__.motionValue)(0));
+            this.pendingAnimation = _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_29__.frame.update(() => {
+                _state_mjs__WEBPACK_IMPORTED_MODULE_28__.globalProjectionState.hasAnimatedSinceResize = true;
+                this.motionValue || (this.motionValue = (0,_value_index_mjs__WEBPACK_IMPORTED_MODULE_14__.motionValue)(0));
                 this.motionValue.jump(0, false);
                 this.currentAnimation = (0,_animation_animate_single_value_mjs__WEBPACK_IMPORTED_MODULE_3__.animateSingleValue)(this.motionValue, [0, 1000], {
                     ...options,
@@ -18422,7 +24897,6 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                         this.completeAnimation();
                     },
                 });
-                (0,_animation_utils_notify_inspector_mjs__WEBPACK_IMPORTED_MODULE_4__.notifyLayoutAnimationStart)(this.currentAnimation, this);
                 if (this.resumingFrom) {
                     this.resumingFrom.currentAnimation = this.currentAnimation;
                 }
@@ -18451,8 +24925,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
         }
         applyTransformsToTarget() {
             const lead = this.getLead();
-            const { targetWithTransforms, layout, latestValues } = lead;
-            let { target } = lead;
+            let { targetWithTransforms, target, layout, latestValues } = lead;
             if (!targetWithTransforms || !target || !layout)
                 return;
             /**
@@ -18464,32 +24937,32 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 this.layout &&
                 layout &&
                 shouldAnimatePositionOnly(this.options.animationType, this.layout.layoutBox, layout.layoutBox)) {
-                target = this.target || (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-                const xLength = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcLength)(this.layout.layoutBox.x);
+                target = this.target || (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+                const xLength = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcLength)(this.layout.layoutBox.x);
                 target.x.min = lead.target.x.min;
                 target.x.max = target.x.min + xLength;
-                const yLength = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcLength)(this.layout.layoutBox.y);
+                const yLength = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcLength)(this.layout.layoutBox.y);
                 target.y.min = lead.target.y.min;
                 target.y.max = target.y.min + yLength;
             }
-            ;(0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyBoxInto)(targetWithTransforms, target);
+            ;(0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyBoxInto)(targetWithTransforms, target);
             /**
              * Apply the latest user-set transforms to the targetBox to produce the targetBoxFinal.
              * This is the final box that we will then project into by calculating a transform delta and
              * applying it to the corrected box.
              */
-            (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_19__.transformBox)(targetWithTransforms, latestValues);
+            (0,_geometry_delta_apply_mjs__WEBPACK_IMPORTED_MODULE_18__.transformBox)(targetWithTransforms, latestValues);
             /**
              * Update the delta between the corrected box and the final target box, after
              * user-set transforms are applied to it. This will be used by the renderer to
              * create a transform style that will reproject the element from its layout layout
              * into the desired bounding box.
              */
-            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcBoxDelta)(this.projectionDeltaWithTransform, this.layoutCorrected, targetWithTransforms, latestValues);
+            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcBoxDelta)(this.projectionDeltaWithTransform, this.layoutCorrected, targetWithTransforms, latestValues);
         }
         registerSharedNode(layoutId, node) {
             if (!this.sharedNodes.has(layoutId)) {
-                this.sharedNodes.set(layoutId, new _shared_stack_mjs__WEBPACK_IMPORTED_MODULE_24__.NodeStack());
+                this.sharedNodes.set(layoutId, new _shared_stack_mjs__WEBPACK_IMPORTED_MODULE_23__.NodeStack());
             }
             const stack = this.sharedNodes.get(layoutId);
             stack.add(node);
@@ -18598,7 +25071,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                 targetStyle.visibility = "";
                 targetStyle.opacity = "";
                 targetStyle.pointerEvents =
-                    (0,_value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_16__.resolveMotionValue)(styleProp?.pointerEvents) || "";
+                    (0,_value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__.resolveMotionValue)(styleProp?.pointerEvents) || "";
                 targetStyle.transform = transformTemplate
                     ? transformTemplate(this.latestValues, "")
                     : "none";
@@ -18612,9 +25085,9 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
                             ? this.latestValues.opacity
                             : 1;
                     targetStyle.pointerEvents =
-                        (0,_value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_16__.resolveMotionValue)(styleProp?.pointerEvents) || "";
+                        (0,_value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__.resolveMotionValue)(styleProp?.pointerEvents) || "";
                 }
-                if (this.hasProjected && !(0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_29__.hasTransform)(this.latestValues)) {
+                if (this.hasProjected && !(0,_utils_has_transform_mjs__WEBPACK_IMPORTED_MODULE_27__.hasTransform)(this.latestValues)) {
                     targetStyle.transform = transformTemplate
                         ? transformTemplate({}, "")
                         : "none";
@@ -18625,7 +25098,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             targetStyle.visibility = "";
             const valuesToRender = lead.animationValues || lead.latestValues;
             this.applyTransformsToTarget();
-            let transform = (0,_styles_transform_mjs__WEBPACK_IMPORTED_MODULE_26__.buildProjectionTransform)(this.projectionDeltaWithTransform, this.treeScale, valuesToRender);
+            let transform = (0,_styles_transform_mjs__WEBPACK_IMPORTED_MODULE_24__.buildProjectionTransform)(this.projectionDeltaWithTransform, this.treeScale, valuesToRender);
             if (transformTemplate) {
                 transform = transformTemplate(valuesToRender, transform);
             }
@@ -18663,10 +25136,10 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             /**
              * Apply scale correction
              */
-            for (const key in _styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_9__.scaleCorrectors) {
+            for (const key in _styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_8__.scaleCorrectors) {
                 if (valuesToRender[key] === undefined)
                     continue;
-                const { correct, applyTo, isCSSVariable } = _styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_9__.scaleCorrectors[key];
+                const { correct, applyTo, isCSSVariable } = _styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_8__.scaleCorrectors[key];
                 /**
                  * Only apply scale correction to the value if we have an
                  * active projection transform. Otherwise these values become
@@ -18702,7 +25175,7 @@ function createProjectionNode({ attachResizeListener, defaultParent, measureScro
             if (this.options.layoutId) {
                 targetStyle.pointerEvents =
                     lead === this
-                        ? (0,_value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_16__.resolveMotionValue)(styleProp?.pointerEvents) || ""
+                        ? (0,_value_utils_resolve_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__.resolveMotionValue)(styleProp?.pointerEvents) || ""
                         : "none";
             }
         }
@@ -18732,27 +25205,27 @@ function notifyLayoutUpdate(node) {
         // TODO Maybe we want to also resize the layout snapshot so we don't trigger
         // animations for instance if layout="size" and an element has only changed position
         if (animationType === "size") {
-            (0,_utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_27__.eachAxis)((axis) => {
+            (0,_utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_25__.eachAxis)((axis) => {
                 const axisSnapshot = isShared
                     ? snapshot.measuredBox[axis]
                     : snapshot.layoutBox[axis];
-                const length = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcLength)(axisSnapshot);
+                const length = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcLength)(axisSnapshot);
                 axisSnapshot.min = layout[axis].min;
                 axisSnapshot.max = axisSnapshot.min + length;
             });
         }
         else if (animationType === "x" || animationType === "y") {
             const snapAxis = animationType === "x" ? "y" : "x";
-            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_18__.copyAxisInto)(isShared
+            (0,_geometry_copy_mjs__WEBPACK_IMPORTED_MODULE_17__.copyAxisInto)(isShared
                 ? snapshot.measuredBox[snapAxis]
                 : snapshot.layoutBox[snapAxis], layout[snapAxis]);
         }
         else if (shouldAnimatePositionOnly(animationType, snapshot.layoutBox, layout)) {
-            (0,_utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_27__.eachAxis)((axis) => {
+            (0,_utils_each_axis_mjs__WEBPACK_IMPORTED_MODULE_25__.eachAxis)((axis) => {
                 const axisSnapshot = isShared
                     ? snapshot.measuredBox[axis]
                     : snapshot.layoutBox[axis];
-                const length = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcLength)(layout[axis]);
+                const length = (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcLength)(layout[axis]);
                 axisSnapshot.max = axisSnapshot.min + length;
                 /**
                  * Ensure relative target gets resized and rerendererd
@@ -18764,16 +25237,16 @@ function notifyLayoutUpdate(node) {
                 }
             });
         }
-        const layoutDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createDelta)();
-        (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcBoxDelta)(layoutDelta, layout, snapshot.layoutBox);
-        const visualDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createDelta)();
+        const layoutDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createDelta)();
+        (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcBoxDelta)(layoutDelta, layout, snapshot.layoutBox);
+        const visualDelta = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createDelta)();
         if (isShared) {
-            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcBoxDelta)(visualDelta, node.applyTransform(measuredLayout, true), snapshot.measuredBox);
+            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcBoxDelta)(visualDelta, node.applyTransform(measuredLayout, true), snapshot.measuredBox);
         }
         else {
-            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcBoxDelta)(visualDelta, layout, snapshot.layoutBox);
+            (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcBoxDelta)(visualDelta, layout, snapshot.layoutBox);
         }
-        const hasLayoutChanged = !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.isDeltaZero)(layoutDelta);
+        const hasLayoutChanged = !(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.isDeltaZero)(layoutDelta);
         let hasRelativeLayoutChanged = false;
         if (!node.resumeFrom) {
             const relativeParent = node.getClosestProjectingParent();
@@ -18785,11 +25258,11 @@ function notifyLayoutUpdate(node) {
                 const { snapshot: parentSnapshot, layout: parentLayout } = relativeParent;
                 if (parentSnapshot && parentLayout) {
                     const anchor = node.options.layoutAnchor || undefined;
-                    const relativeSnapshot = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-                    (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcRelativePosition)(relativeSnapshot, snapshot.layoutBox, parentSnapshot.layoutBox, anchor);
-                    const relativeLayout = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_22__.createBox)();
-                    (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.calcRelativePosition)(relativeLayout, layout, parentLayout.layoutBox, anchor);
-                    if (!(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.boxEqualsRounded)(relativeSnapshot, relativeLayout)) {
+                    const relativeSnapshot = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+                    (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcRelativePosition)(relativeSnapshot, snapshot.layoutBox, parentSnapshot.layoutBox, anchor);
+                    const relativeLayout = (0,_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_21__.createBox)();
+                    (0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.calcRelativePosition)(relativeLayout, layout, parentLayout.layoutBox, anchor);
+                    if (!(0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.boxEqualsRounded)(relativeSnapshot, relativeLayout)) {
                         hasRelativeLayoutChanged = true;
                     }
                     if (relativeParent.options.layoutRoot) {
@@ -18824,7 +25297,7 @@ function propagateDirtyNodes(node) {
     /**
      * Increase debug counter for nodes encountered this frame
      */
-    if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_10__.statsBuffer.value) {
+    if (_stats_buffer_mjs__WEBPACK_IMPORTED_MODULE_9__.statsBuffer.value) {
         metrics.nodes++;
     }
     if (!node.parent)
@@ -18879,26 +25352,6 @@ function ensureDraggedNodesSnapshotted(node) {
         node.isLayoutDirty = true;
     }
 }
-/**
- * If a node's relative parent is about to be re-measured but the node isn't
- * (e.g. it's in another LayoutGroup), its relative target is out of date.
- * If it's layout animating, re-measure it too, so its relative target keeps
- * resolving against current layouts. Otherwise its layout is still valid
- * relative to its parent, so drop the relative target, and any targetDelta
- * left over from a finished animation while an ancestor still animates, to be
- * rebuilt from its layout.
- */
-function syncRelativeLayout(node) {
-    if (node.relativeTarget && node.relativeParent?.isLayoutDirty) {
-        if (node.currentAnimation) {
-            node.isLayoutDirty = true;
-        }
-        else {
-            node.targetDelta = undefined;
-            node.removeRelativeTarget();
-        }
-    }
-}
 function resetTransformStyle(node) {
     const { visualElement } = node.options;
     if (visualElement && visualElement.getProps().onBeforeLayoutMeasure) {
@@ -18924,14 +25377,14 @@ function removeLeadSnapshots(stack) {
     stack.removeLeadSnapshot();
 }
 function mixAxisDeltaLinear(output, delta, p) {
-    output.translate = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_14__.mixNumber)(delta.translate, 0, p);
-    output.scale = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_14__.mixNumber)(delta.scale, 1, p);
+    output.translate = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_13__.mixNumber)(delta.translate, 0, p);
+    output.scale = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_13__.mixNumber)(delta.scale, 1, p);
     output.origin = delta.origin;
     output.originPoint = delta.originPoint;
 }
 function mixAxis(output, from, to, p) {
-    output.min = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_14__.mixNumber)(from.min, to.min, p);
-    output.max = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_14__.mixNumber)(from.max, to.max, p);
+    output.min = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_13__.mixNumber)(from.min, to.min, p);
+    output.max = (0,_utils_mix_number_mjs__WEBPACK_IMPORTED_MODULE_13__.mixNumber)(from.max, to.max, p);
 }
 function mixBox(output, from, to, p) {
     mixAxis(output.x, from.x, to.x, p);
@@ -18967,7 +25420,7 @@ function roundBox(box) {
 function shouldAnimatePositionOnly(animationType, snapshot, layout) {
     return (animationType === "position" ||
         (animationType === "preserve-aspect" &&
-            !(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_20__.isNear)((0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.aspectRatio)(snapshot), (0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_23__.aspectRatio)(layout), 0.2)));
+            !(0,_geometry_delta_calc_mjs__WEBPACK_IMPORTED_MODULE_19__.isNear)((0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.aspectRatio)(snapshot), (0,_geometry_utils_mjs__WEBPACK_IMPORTED_MODULE_22__.aspectRatio)(layout), 0.2)));
 }
 function checkNodeWasScrollRoot(node) {
     return node !== node.root && node.scroll?.wasRoot;
@@ -18975,6 +25428,45 @@ function checkNodeWasScrollRoot(node) {
 
 
 //# sourceMappingURL=create-projection-node.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/group.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/projection/node/group.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   nodeGroup: () => (/* binding */ nodeGroup)
+/* harmony export */ });
+const notify = (node) => !node.isLayoutDirty && node.willUpdate(false);
+function nodeGroup() {
+    const nodes = new Set();
+    const subscriptions = new WeakMap();
+    const dirtyAll = () => nodes.forEach(notify);
+    return {
+        add: (node) => {
+            nodes.add(node);
+            subscriptions.set(node, node.addEventListener("willUpdate", dirtyAll));
+        },
+        remove: (node) => {
+            nodes.delete(node);
+            const unsubscribe = subscriptions.get(node);
+            if (unsubscribe) {
+                unsubscribe();
+                subscriptions.delete(node);
+            }
+            dirtyAll();
+        },
+        dirty: dirtyAll,
+    };
+}
+
+
+//# sourceMappingURL=group.mjs.map
 
 
 /***/ },
@@ -19113,41 +25605,6 @@ class NodeStack {
 
 /***/ },
 
-/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/default-scale-correctors.mjs"
-/*!************************************************************************************************************!*\
-  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/default-scale-correctors.mjs ***!
-  \************************************************************************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   defaultScaleCorrectors: () => (/* binding */ defaultScaleCorrectors)
-/* harmony export */ });
-/* harmony import */ var _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/border-radius.mjs");
-/* harmony import */ var _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./scale-border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs");
-/* harmony import */ var _scale_box_shadow_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./scale-box-shadow.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-box-shadow.mjs");
-
-
-
-
-const defaultScaleCorrectors = {
-    borderRadius: {
-        ..._scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__.correctBorderRadius,
-        applyTo: [..._utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_0__.cornerRadiusProps],
-    },
-    borderTopLeftRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__.correctBorderRadius,
-    borderTopRightRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__.correctBorderRadius,
-    borderBottomLeftRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__.correctBorderRadius,
-    borderBottomRightRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__.correctBorderRadius,
-    boxShadow: _scale_box_shadow_mjs__WEBPACK_IMPORTED_MODULE_2__.correctBoxShadow,
-};
-
-
-//# sourceMappingURL=default-scale-correctors.mjs.map
-
-
-/***/ },
-
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs"
 /*!*******************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs ***!
@@ -19270,9 +25727,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   scaleCorrectors: () => (/* binding */ scaleCorrectors)
 /* harmony export */ });
 /* harmony import */ var _animation_utils_is_css_variable_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../animation/utils/is-css-variable.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/is-css-variable.mjs");
+/* harmony import */ var _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/border-radius.mjs");
+/* harmony import */ var _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./scale-border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs");
+/* harmony import */ var _scale_box_shadow_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./scale-box-shadow.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-box-shadow.mjs");
 
 
-const scaleCorrectors = {};
+
+
+
+const scaleCorrectors = {
+    borderRadius: {
+        ..._scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_2__.correctBorderRadius,
+        applyTo: [..._utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_1__.cornerRadiusProps],
+    },
+    borderTopLeftRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_2__.correctBorderRadius,
+    borderTopRightRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_2__.correctBorderRadius,
+    borderBottomLeftRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_2__.correctBorderRadius,
+    borderBottomRightRadius: _scale_border_radius_mjs__WEBPACK_IMPORTED_MODULE_2__.correctBorderRadius,
+    boxShadow: _scale_box_shadow_mjs__WEBPACK_IMPORTED_MODULE_3__.correctBoxShadow,
+};
 function addScaleCorrector(correctors) {
     for (const key in correctors) {
         scaleCorrectors[key] = correctors[key];
@@ -19567,14 +26040,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _value_index_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../value/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
 /* harmony import */ var _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../value/types/complex/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/complex/index.mjs");
 /* harmony import */ var _value_types_utils_animatable_none_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../value/types/utils/animatable-none.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/animatable-none.mjs");
-/* harmony import */ var _value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../value/utils/is-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
-/* harmony import */ var _store_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./store.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs");
-/* harmony import */ var _utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./utils/is-controlling-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-controlling-variants.mjs");
-/* harmony import */ var _utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./utils/keys-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
-/* harmony import */ var _utils_motion_values_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./utils/motion-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/motion-values.mjs");
-/* harmony import */ var _utils_reduced_motion_index_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./utils/reduced-motion/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs");
-/* harmony import */ var _utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./utils/reduced-motion/state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs");
-/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+/* harmony import */ var _value_types_utils_find_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../value/types/utils/find.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/find.mjs");
+/* harmony import */ var _value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../value/utils/is-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var _store_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./store.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs");
+/* harmony import */ var _utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./utils/is-controlling-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-controlling-variants.mjs");
+/* harmony import */ var _utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./utils/keys-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
+/* harmony import */ var _utils_motion_values_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./utils/motion-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/motion-values.mjs");
+/* harmony import */ var _utils_reduced_motion_index_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./utils/reduced-motion/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs");
+/* harmony import */ var _utils_resolve_variants_mjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./utils/resolve-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs");
+/* harmony import */ var _utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./utils/reduced-motion/state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs");
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+
+
 
 
 
@@ -19712,7 +26189,7 @@ class VisualElement {
             const now = _frameloop_sync_time_mjs__WEBPACK_IMPORTED_MODULE_9__.time.now();
             if (this.renderScheduledAt < now) {
                 this.renderScheduledAt = now;
-                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_21__.frame.render(this.render, false, true);
+                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_23__.frame.render(this.render, false, true);
             }
         };
         const { latestValues, renderState } = visualState;
@@ -19728,8 +26205,8 @@ class VisualElement {
         this.skipAnimationsConfig = skipAnimations;
         this.options = options;
         this.blockInitialAnimation = Boolean(blockInitialAnimation);
-        this.isControllingVariants = (0,_utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_16__.isControllingVariants)(props);
-        this.isVariantNode = (0,_utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_16__.isVariantNode)(props);
+        this.isControllingVariants = (0,_utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_17__.isControllingVariants)(props);
+        this.isVariantNode = (0,_utils_is_controlling_variants_mjs__WEBPACK_IMPORTED_MODULE_17__.isVariantNode)(props);
         if (this.isVariantNode) {
             this.variantChildren = new Set();
         }
@@ -19747,7 +26224,7 @@ class VisualElement {
         const { willChange, ...initialMotionValues } = this.scrapeMotionValuesFromProps(props, {}, this);
         for (const key in initialMotionValues) {
             const value = initialMotionValues[key];
-            if (latestValues[key] !== undefined && (0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_14__.isMotionValue)(value)) {
+            if (latestValues[key] !== undefined && (0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__.isMotionValue)(value)) {
                 value.set(latestValues[key]);
             }
         }
@@ -19765,24 +26242,12 @@ class VisualElement {
             }
         }
         this.current = instance;
-        _store_mjs__WEBPACK_IMPORTED_MODULE_15__.visualElementStore.set(instance, this);
+        _store_mjs__WEBPACK_IMPORTED_MODULE_16__.visualElementStore.set(instance, this);
         if (this.projection && !this.projection.instance) {
             this.projection.mount(instance);
         }
-        /**
-         * Join the closest variant node above, so its variant changes
-         * propagate here, unless inherit={false} cuts the chain.
-         */
-        if (this.isVariantNode && !this.isControllingVariants) {
-            let node = this;
-            do
-                node = node.props.inherit !== false && node.parent;
-            while (node && !node.isVariantNode);
-            if (node) {
-                const { variantChildren } = node;
-                variantChildren.add(this);
-                this.removeFromVariantTree = () => variantChildren.delete(this);
-            }
+        if (this.parent && this.isVariantNode && !this.isControllingVariants) {
+            this.removeFromVariantTree = this.parent.addVariantChild(this);
         }
         this.values.forEach((value, key) => this.bindToMotionValue(key, value));
         /**
@@ -19797,10 +26262,10 @@ class VisualElement {
             this.shouldReduceMotion = true;
         }
         else {
-            if (!_utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_20__.hasReducedMotionListener.current) {
-                (0,_utils_reduced_motion_index_mjs__WEBPACK_IMPORTED_MODULE_19__.initPrefersReducedMotion)();
+            if (!_utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_22__.hasReducedMotionListener.current) {
+                (0,_utils_reduced_motion_index_mjs__WEBPACK_IMPORTED_MODULE_20__.initPrefersReducedMotion)();
             }
-            this.shouldReduceMotion = _utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_20__.prefersReducedMotion.current;
+            this.shouldReduceMotion = _utils_reduced_motion_state_mjs__WEBPACK_IMPORTED_MODULE_22__.prefersReducedMotion.current;
         }
         if (true) {
             (0,motion_utils__WEBPACK_IMPORTED_MODULE_4__.warnOnce)(this.shouldReduceMotion !== true, "You have Reduced Motion enabled on your device. Animations may not appear as expected.", "reduced-motion-disabled");
@@ -19815,8 +26280,8 @@ class VisualElement {
     }
     unmount() {
         this.projection && this.projection.unmount();
-        (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_21__.cancelFrame)(this.notifyUpdate);
-        (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_21__.cancelFrame)(this.render);
+        (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_23__.cancelFrame)(this.notifyUpdate);
+        (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_23__.cancelFrame)(this.render);
         this.valueSubscriptions.forEach((remove) => remove());
         this.valueSubscriptions.clear();
         this.removeFromVariantTree && this.removeFromVariantTree();
@@ -19865,13 +26330,13 @@ class VisualElement {
             });
             return;
         }
-        const valueIsTransform = _utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_17__.transformProps.has(key);
+        const valueIsTransform = _utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_18__.transformProps.has(key);
         if (valueIsTransform && this.onBindTransform) {
             this.onBindTransform();
         }
         const removeOnChange = value.on("change", (latestValue) => {
             this.latestValues[key] = latestValue;
-            this.props.onUpdate && _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_21__.frame.preRender(this.notifyUpdate);
+            this.props.onUpdate && _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_23__.frame.preRender(this.notifyUpdate);
             if (valueIsTransform && this.projection) {
                 this.projection.isTransformDirty = true;
             }
@@ -19892,11 +26357,9 @@ class VisualElement {
     }
     sortNodePosition(other) {
         /**
-         * If either node isn't mounted, or they aren't even of the same type,
-         * we can't compare their document order.
+         * If these nodes aren't even of the same type we can't compare their depth.
          */
         if (!this.current ||
-            !other.current ||
             !this.sortInstanceNodePosition ||
             this.type !== other.type) {
             return 0;
@@ -19979,7 +26442,7 @@ class VisualElement {
                 this.propEventSubscriptions[key] = this.on(key, listener);
             }
         }
-        this.prevMotionValues = (0,_utils_motion_values_mjs__WEBPACK_IMPORTED_MODULE_18__.updateMotionValuesFromProps)(this, this.scrapeMotionValuesFromProps(props, this.prevProps || {}, this), this.prevMotionValues);
+        this.prevMotionValues = (0,_utils_motion_values_mjs__WEBPACK_IMPORTED_MODULE_19__.updateMotionValuesFromProps)(this, this.scrapeMotionValuesFromProps(props, this.prevProps || {}, this), this.prevMotionValues);
         if (this.handleChildMotionValue) {
             this.handleChildMotionValue();
         }
@@ -20002,6 +26465,24 @@ class VisualElement {
     getTransformPagePoint() {
         return this.props.transformPagePoint;
     }
+    getClosestVariantNode() {
+        return this.isVariantNode
+            ? this
+            : this.parent
+                ? this.parent.getClosestVariantNode()
+                : undefined;
+    }
+    /**
+     * Add a child visual element to our set of children.
+     */
+    addVariantChild(child) {
+        const closestVariantNode = this.getClosestVariantNode();
+        if (closestVariantNode) {
+            closestVariantNode.variantChildren &&
+                closestVariantNode.variantChildren.add(child);
+            return () => closestVariantNode.variantChildren.delete(child);
+        }
+    }
     /**
      * Add a motion value and bind it to this visual element.
      */
@@ -20013,15 +26494,7 @@ class VisualElement {
                 this.removeValue(key);
             this.bindToMotionValue(key, value);
             this.values.set(key, value);
-            /**
-             * An animated value with no base value is undefined until the
-             * keyframe resolver reads its origin. Rendering it before then
-             * writes an invalid placeholder (e.g. points="undefined") that
-             * the resolver can read back from the DOM as the origin.
-             */
-            const latest = value.get();
-            if (latest !== undefined)
-                this.latestValues[key] = latest;
+            this.latestValues[key] = value.get();
         }
     }
     /**
@@ -20049,9 +26522,7 @@ class VisualElement {
         }
         let value = this.values.get(key);
         if (value === undefined && defaultValue !== undefined) {
-            value = (0,_value_index_mjs__WEBPACK_IMPORTED_MODULE_11__.motionValue)(defaultValue ?? this.getDefaultValue?.(key), {
-                owner: this,
-            });
+            value = (0,_value_index_mjs__WEBPACK_IMPORTED_MODULE_11__.motionValue)(defaultValue === null ? undefined : defaultValue, { owner: this });
             this.addValue(key, value);
         }
         return value;
@@ -20072,22 +26543,12 @@ class VisualElement {
                 // If this is a number read as a string, ie "0" or "200", convert it to a number
                 value = parseFloat(value);
             }
-            else if (
-            /**
-             * If the value as read isn't animatable (e.g. "none") but
-             * the target is, derive an animatable none from the target.
-             * A value is animatable if it's a number or contains a
-             * number or color, which is cheaper to check than trying
-             * every value type in turn.
-             */
-            typeof value !== "number" &&
-                !_value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_12__.complex.test(value) &&
-                _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_12__.complex.test(target)) {
+            else if (!(0,_value_types_utils_find_mjs__WEBPACK_IMPORTED_MODULE_14__.findValueType)(value) && _value_types_complex_index_mjs__WEBPACK_IMPORTED_MODULE_12__.complex.test(target)) {
                 value = (0,_value_types_utils_animatable_none_mjs__WEBPACK_IMPORTED_MODULE_13__.getAnimatableNone)(key, target);
             }
-            this.setBaseTarget(key, (0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_14__.isMotionValue)(value) ? value.get() : value);
+            this.setBaseTarget(key, (0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__.isMotionValue)(value) ? value.get() : value);
         }
-        return (0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_14__.isMotionValue)(value) ? value.get() : value;
+        return (0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__.isMotionValue)(value) ? value.get() : value;
     }
     /**
      * Set the base target to later animate back to. This is currently
@@ -20095,6 +26556,41 @@ class VisualElement {
      */
     setBaseTarget(key, value) {
         this.baseTarget[key] = value;
+    }
+    /**
+     * Find the base target for a value thats been removed from all animation
+     * props.
+     */
+    getBaseTarget(key) {
+        const { initial } = this.props;
+        let valueFromInitial;
+        if (typeof initial === "string" || typeof initial === "object") {
+            const variant = (0,_utils_resolve_variants_mjs__WEBPACK_IMPORTED_MODULE_21__.resolveVariantFromProps)(this.props, initial, this.presenceContext?.custom);
+            if (variant) {
+                valueFromInitial = variant[key];
+            }
+        }
+        /**
+         * If this value still exists in the current initial variant, read that.
+         */
+        if (initial && valueFromInitial !== undefined) {
+            return valueFromInitial;
+        }
+        /**
+         * Alternatively, if this VisualElement config has defined a getBaseTarget
+         * so we can read the value from an alternative source, try that.
+         */
+        const target = this.getBaseTargetFromProps(this.props, key);
+        if (target !== undefined && !(0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_15__.isMotionValue)(target))
+            return target;
+        /**
+         * If the value was initially defined on initial, but it doesn't any more,
+         * return undefined. Otherwise return the value as initially read from the DOM.
+         */
+        return this.initialValues[key] !== undefined &&
+            valueFromInitial === undefined
+            ? undefined
+            : this.baseTarget[key];
     }
     on(eventName, callback) {
         if (!this.events[eventName]) {
@@ -20144,7 +26640,7 @@ class DOMVisualElement extends _VisualElement_mjs__WEBPACK_IMPORTED_MODULE_2__.V
         /**
          * compareDocumentPosition returns a bitmask, by using the bitwise &
          * we're returning true if 2 in that bitmask is set to true. 2 is set
-         * to true if b precedes a.
+         * to true if b preceeds a.
          */
         return a.compareDocumentPosition(b) & 2 ? 1 : -1;
     }
@@ -20292,6 +26788,32 @@ function convertTransformToNumber(value) {
 
 
 //# sourceMappingURL=parse-transform.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/style-computed.mjs"
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/style-computed.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getComputedStyle: () => (/* binding */ getComputedStyle)
+/* harmony export */ });
+/* harmony import */ var _is_css_var_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./is-css-var.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs");
+
+
+function getComputedStyle(element, name) {
+    const computedStyle = window.getComputedStyle(element);
+    return (0,_is_css_var_mjs__WEBPACK_IMPORTED_MODULE_0__.isCSSVar)(name)
+        ? computedStyle.getPropertyValue(name)
+        : computedStyle[name];
+}
+
+
+//# sourceMappingURL=style-computed.mjs.map
 
 
 /***/ },
@@ -20664,6 +27186,64 @@ function scrapeMotionValuesFromProps(props, prevProps, visualElement) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/render/object/ObjectVisualElement.mjs"
+/*!***************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/render/object/ObjectVisualElement.mjs ***!
+  \***************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ObjectVisualElement: () => (/* binding */ ObjectVisualElement)
+/* harmony export */ });
+/* harmony import */ var _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../projection/geometry/models.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/models.mjs");
+/* harmony import */ var _VisualElement_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../VisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/VisualElement.mjs");
+
+
+
+function isObjectKey(key, object) {
+    return key in object;
+}
+class ObjectVisualElement extends _VisualElement_mjs__WEBPACK_IMPORTED_MODULE_1__.VisualElement {
+    constructor() {
+        super(...arguments);
+        this.type = "object";
+    }
+    readValueFromInstance(instance, key) {
+        if (isObjectKey(key, instance)) {
+            const value = instance[key];
+            if (typeof value === "string" || typeof value === "number") {
+                return value;
+            }
+        }
+        return undefined;
+    }
+    getBaseTargetFromProps() {
+        return undefined;
+    }
+    removeValueFromRenderState(key, renderState) {
+        delete renderState.output[key];
+    }
+    measureInstanceViewportBox() {
+        return (0,_projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_0__.createBox)();
+    }
+    build(renderState, latestValues) {
+        Object.assign(renderState.output, latestValues);
+    }
+    renderInstance(instance, { output }) {
+        Object.assign(instance, output);
+    }
+    sortInstanceNodePosition() {
+        return 0;
+    }
+}
+
+
+//# sourceMappingURL=ObjectVisualElement.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs"
 /*!******************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/render/store.mjs ***!
@@ -20696,14 +27276,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _value_types_maps_defaults_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../value/types/maps/defaults.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/maps/defaults.mjs");
 /* harmony import */ var _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../projection/geometry/models.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/geometry/models.mjs");
 /* harmony import */ var _dom_DOMVisualElement_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../dom/DOMVisualElement.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/DOMVisualElement.mjs");
-/* harmony import */ var _dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../dom/parse-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs");
-/* harmony import */ var _dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../dom/utils/camel-to-dash.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs");
-/* harmony import */ var _utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/build-attrs.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/build-attrs.mjs");
-/* harmony import */ var _utils_camel_case_attrs_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/camel-case-attrs.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/camel-case-attrs.mjs");
-/* harmony import */ var _utils_is_svg_tag_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./utils/is-svg-tag.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/is-svg-tag.mjs");
-/* harmony import */ var _utils_render_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./utils/render.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/render.mjs");
-/* harmony import */ var _utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./utils/scrape-motion-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/scrape-motion-values.mjs");
-
+/* harmony import */ var _dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../dom/utils/camel-to-dash.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs");
+/* harmony import */ var _utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./utils/build-attrs.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/build-attrs.mjs");
+/* harmony import */ var _utils_camel_case_attrs_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/camel-case-attrs.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/camel-case-attrs.mjs");
+/* harmony import */ var _utils_is_svg_tag_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/is-svg-tag.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/is-svg-tag.mjs");
+/* harmony import */ var _utils_render_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./utils/render.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/render.mjs");
+/* harmony import */ var _utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./utils/scrape-motion-values.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/svg/utils/scrape-motion-values.mjs");
 
 
 
@@ -20723,50 +27301,33 @@ class SVGVisualElement extends _dom_DOMVisualElement_mjs__WEBPACK_IMPORTED_MODUL
         this.measureInstanceViewportBox = _projection_geometry_models_mjs__WEBPACK_IMPORTED_MODULE_2__.createBox;
     }
     getBaseTargetFromProps(props, key) {
-        /**
-         * An independent transform's base is never an attribute of the same
-         * name, e.g. <rect x> is a position, not a translate. Like HTML it
-         * comes from style, falling back to the transform's default.
-         */
-        return _utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.transformProps.has(key)
-            ? super.getBaseTargetFromProps(props, key) ??
-                (0,_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_4__.defaultTransformValue)(key)
-            : props[key];
-    }
-    /**
-     * An independent transform's origin is never read from the DOM, so it
-     * starts from its latest or default value and renders on mount.
-     */
-    getDefaultValue(key) {
-        return _utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.transformProps.has(key)
-            ? this.latestValues[key] ?? (0,_dom_parse_transform_mjs__WEBPACK_IMPORTED_MODULE_4__.defaultTransformValue)(key)
-            : undefined;
+        return props[key];
     }
     readValueFromInstance(instance, key) {
         if (_utils_keys_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.transformProps.has(key)) {
             const defaultType = (0,_value_types_maps_defaults_mjs__WEBPACK_IMPORTED_MODULE_1__.getDefaultValueType)(key);
             return defaultType ? defaultType.default || 0 : 0;
         }
-        if (_utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_6__.cssStyleProperties.includes(key)) {
+        if (_utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_5__.cssStyleProperties.includes(key)) {
             const computedStyle = getComputedStyle(instance);
             const value = computedStyle[key];
             if (typeof value === "string" && value)
                 return value.trim();
         }
-        key = !_utils_camel_case_attrs_mjs__WEBPACK_IMPORTED_MODULE_7__.camelCaseAttributes.has(key) ? (0,_dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_5__.camelToDash)(key) : key;
+        key = !_utils_camel_case_attrs_mjs__WEBPACK_IMPORTED_MODULE_6__.camelCaseAttributes.has(key) ? (0,_dom_utils_camel_to_dash_mjs__WEBPACK_IMPORTED_MODULE_4__.camelToDash)(key) : key;
         return instance.getAttribute(key);
     }
     scrapeMotionValuesFromProps(props, prevProps, visualElement) {
-        return (0,_utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_10__.scrapeMotionValuesFromProps)(props, prevProps, visualElement);
+        return (0,_utils_scrape_motion_values_mjs__WEBPACK_IMPORTED_MODULE_9__.scrapeMotionValuesFromProps)(props, prevProps, visualElement);
     }
     build(renderState, latestValues, props) {
-        ;(0,_utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_6__.buildSVGAttrs)(renderState, latestValues, this.isSVGTag, props.transformTemplate, props.style);
+        ;(0,_utils_build_attrs_mjs__WEBPACK_IMPORTED_MODULE_5__.buildSVGAttrs)(renderState, latestValues, this.isSVGTag, props.transformTemplate, props.style);
     }
     renderInstance(instance, renderState, styleProp, projection) {
-        ;(0,_utils_render_mjs__WEBPACK_IMPORTED_MODULE_9__.renderSVG)(instance, renderState, styleProp, projection);
+        ;(0,_utils_render_mjs__WEBPACK_IMPORTED_MODULE_8__.renderSVG)(instance, renderState, styleProp, projection);
     }
     mount(instance) {
-        this.isSVGTag = (0,_utils_is_svg_tag_mjs__WEBPACK_IMPORTED_MODULE_8__.isSVGTag)(instance.tagName);
+        this.isSVGTag = (0,_utils_is_svg_tag_mjs__WEBPACK_IMPORTED_MODULE_7__.isSVGTag)(instance.tagName);
         super.mount(instance);
     }
 }
@@ -21047,12 +27608,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _animation_interfaces_visual_element_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../animation/interfaces/visual-element.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs");
 /* harmony import */ var _animation_utils_calc_child_stagger_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../animation/utils/calc-child-stagger.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/calc-child-stagger.mjs");
-/* harmony import */ var _value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../value/utils/is-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var _get_variant_context_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./get-variant-context.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/get-variant-context.mjs");
 /* harmony import */ var _is_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./is-animation-controls.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-animation-controls.mjs");
-/* harmony import */ var _is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./is-variant-label.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs");
-/* harmony import */ var _resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./resolve-dynamic-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/resolve-dynamic-variants.mjs");
-/* harmony import */ var _shallow_compare_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./shallow-compare.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/shallow-compare.mjs");
-/* harmony import */ var _variant_props_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./variant-props.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/variant-props.mjs");
+/* harmony import */ var _is_keyframes_target_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./is-keyframes-target.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-keyframes-target.mjs");
+/* harmony import */ var _is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./is-variant-label.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs");
+/* harmony import */ var _resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./resolve-dynamic-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/resolve-dynamic-variants.mjs");
+/* harmony import */ var _shallow_compare_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./shallow-compare.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/shallow-compare.mjs");
+/* harmony import */ var _variant_props_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./variant-props.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/variant-props.mjs");
 
 
 
@@ -21062,212 +27624,334 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const reversePriorityOrder = [..._variant_props_mjs__WEBPACK_IMPORTED_MODULE_7__.variantPriorityOrder].reverse();
-/**
- * Diffs the element's animation props (one layer per AnimationType, highest
- * priority wins each value) against the previous call and starts animations
- * for what changed.
- *
- * Uses `any` type for visualElement to avoid circular dependencies. It reads
- * props, parent, presenceContext, variantChildren, enteringChildren,
- * manuallyAnimateOnMount, blockInitialAnimation, getValue(),
- * getBaseTargetFromProps(), baseTarget and initialValues.
- */
+
+const reversePriorityOrder = [..._variant_props_mjs__WEBPACK_IMPORTED_MODULE_8__.variantPriorityOrder].reverse();
+const numAnimationTypes = _variant_props_mjs__WEBPACK_IMPORTED_MODULE_8__.variantPriorityOrder.length;
+function createAnimateFunction(visualElement) {
+    return (animations) => {
+        return Promise.all(animations.map(({ animation, options }) => (0,_animation_interfaces_visual_element_mjs__WEBPACK_IMPORTED_MODULE_0__.animateVisualElement)(visualElement, animation, options)));
+    };
+}
 function createAnimationState(visualElement) {
-    let animate = (animations) => Promise.all(animations.map(({ animation, options }) => (0,_animation_interfaces_visual_element_mjs__WEBPACK_IMPORTED_MODULE_0__.animateVisualElement)(visualElement, animation, options)));
+    let animate = createAnimateFunction(visualElement);
     let state = createState();
     let isInitialRender = true;
     /**
-     * After a reset (StrictMode, Suspense, AnimatePresence re-entry) the next
-     * animateChanges() mounts again, but initial={false} no longer applies.
+     * Track whether the animation state has been reset (e.g. via StrictMode
+     * double-invocation or Suspense unmount/remount). On the first
+     * animateChanges() call after a reset we need to behave like the initial
+     * render for variant-inheritance checks, even though isInitialRender is
+     * already false.
      */
     let wasReset = false;
+    /**
+     * This function will be used to reduce the animation definitions for
+     * each active animation type into an object of resolved values for it.
+     */
+    const buildResolvedTypeValues = (type) => (acc, definition) => {
+        const resolved = (0,_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_6__.resolveVariant)(visualElement, definition, type === "exit"
+            ? visualElement.presenceContext?.custom
+            : undefined);
+        if (resolved) {
+            const { transition, transitionEnd, ...target } = resolved;
+            acc = { ...acc, ...target, ...transitionEnd };
+        }
+        return acc;
+    };
+    /**
+     * This just allows us to inject mocked animation functions
+     * @internal
+     */
+    function setAnimateFunction(makeAnimator) {
+        animate = makeAnimator(visualElement);
+    }
+    /**
+     * When we receive new props, we need to:
+     * 1. Create a list of protected keys for each type. This is a directory of
+     *    value keys that are currently being "handled" by types of a higher priority
+     *    so that whenever an animation is played of a given type, these values are
+     *    protected from being animated.
+     * 2. Determine if an animation type needs animating.
+     * 3. Determine if any values have been removed from a type and figure out
+     *    what to animate those to.
+     */
     function animateChanges(changedActiveType) {
-        const { props, parent, manuallyAnimateOnMount } = visualElement;
-        const isMounting = isInitialRender || wasReset;
+        const { props } = visualElement;
+        const context = (0,_get_variant_context_mjs__WEBPACK_IMPORTED_MODULE_2__.getVariantContext)(visualElement.parent) || {};
+        /**
+         * A list of animations that we'll build into as we iterate through the animation
+         * types. This will get executed at the end of the function.
+         */
         const animations = [];
         /**
-         * Values removed from a type. A lower-priority type that defines
-         * them animates them back, otherwise they fall back to a base target.
+         * Keep track of which values have been removed. Then, as we hit lower priority
+         * animation types, we can check if they contain removed values and animate to that.
          */
         const removedKeys = new Set();
         /**
-         * Values claimed by active, higher-priority types.
+         * A dictionary of all encountered keys. This is an object to let us build into and
+         * copy it without iteration. Each time we hit an animation type we set its protected
+         * keys - the keys its not allowed to animate - to the latest version of this object.
          */
         let encounteredKeys = {};
         /**
-         * Once a type has been deactivated, lower-priority variant labels
-         * re-animate so variant children animate back too.
+         * If a variant has been removed at a given index, and this component is controlling
+         * variant animations, we want to ensure lower-priority variants are forced to animate.
          */
         let removedVariantIndex = Infinity;
         /**
-         * Variant labels are inherited from the closest variant-controlling
-         * ancestor, unless an element on the way has inherit={false}.
+         * Iterate through all animation types in reverse priority order. For each, we want to
+         * detect which values it's handling and whether or not they've changed (and therefore
+         * need to be animated). If any values have been removed, we want to detect those in
+         * lower priority props and flag for animation.
          */
-        let source = visualElement;
-        do
-            source = source.props.inherit !== false && source.parent;
-        while (source && !source.isControllingVariants);
-        reversePriorityOrder.forEach((type, i) => {
+        for (let i = 0; i < numAnimationTypes; i++) {
+            const type = reversePriorityOrder[i];
             const typeState = state[type];
-            const ownProp = props[type];
-            const inheritedProp = source && source.props[type];
-            const prop = ownProp !== undefined
-                ? ownProp
-                : (0,_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_4__.isVariantLabel)(inheritedProp) || inheritedProp === false
-                    ? inheritedProp
-                    : undefined;
-            const propIsVariant = (0,_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_4__.isVariantLabel)(prop);
+            const prop = props[type] !== undefined
+                ? props[type]
+                : context[type];
+            const propIsVariant = (0,_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_5__.isVariantLabel)(prop);
+            /**
+             * If this type has *just* changed isActive status, set activeDelta
+             * to that status. Otherwise set to null.
+             */
             const activeDelta = type === changedActiveType ? typeState.isActive : null;
             if (activeDelta === false)
                 removedVariantIndex = i;
             /**
-             * Inherited labels are animated by the parent through
-             * variantChildren, unless this element mounted after its parent.
+             * If this prop is an inherited variant, rather than been set directly on the
+             * component itself, we want to make sure we allow the parent to trigger animations.
+             *
+             * TODO: Can probably change this to a !isControllingVariants check
              */
-            const isInherited = propIsVariant &&
-                ownProp === undefined &&
-                !(isMounting && manuallyAnimateOnMount);
-            typeState.protectedKeys = { ...encounteredKeys };
-            if ((!typeState.isActive && activeDelta === null) ||
-                (!prop && !typeState.prevProp) ||
-                (0,_is_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_3__.isAnimationControls)(prop) ||
-                typeof prop === "boolean") {
-                return;
+            let isInherited = prop === context[type] &&
+                prop !== props[type] &&
+                propIsVariant;
+            if (isInherited &&
+                (isInitialRender || wasReset) &&
+                visualElement.manuallyAnimateOnMount) {
+                isInherited = false;
             }
             /**
-             * Don't re-resolve a running exit: a changed custom would start
-             * new value animations that stop the originals, leaving the exit
-             * promise unresolved and the element stuck in the DOM.
+             * Set all encountered keys so far as the protected keys for this type. This will
+             * be any key that has been animated or otherwise handled by active, higher-priortiy types.
+             */
+            typeState.protectedKeys = { ...encounteredKeys };
+            // Check if we can skip analysing this prop early
+            if (
+            // If it isn't active and hasn't *just* been set as inactive
+            (!typeState.isActive && activeDelta === null) ||
+                // If we didn't and don't have any defined prop for this animation type
+                (!prop && !typeState.prevProp) ||
+                // Or if the prop doesn't define an animation
+                (0,_is_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_3__.isAnimationControls)(prop) ||
+                typeof prop === "boolean") {
+                continue;
+            }
+            /**
+             * If exit is already active and wasn't just activated, skip
+             * re-processing to prevent interrupting running exit animations.
+             * Re-resolving exit with a changed custom value can start new
+             * value animations that stop the originals, leaving the exit
+             * animation promise unresolved and the component stuck in the DOM.
              */
             if (type === "exit" && typeState.isActive && activeDelta !== true) {
-                encounteredKeys = {
-                    ...encounteredKeys,
-                    ...typeState.prevResolvedValues,
-                };
-                return;
-            }
-            const variantDidChange = checkVariantsDidChange(typeState.prevProp, prop);
-            let shouldAnimateType = variantDidChange ||
-                (propIsVariant &&
-                    ((activeDelta && !isInherited) || i > removedVariantIndex));
-            let handledRemovedValues = false;
-            const definitionList = Array.isArray(prop) ? prop : [prop];
-            let resolvedValues = {};
-            if (activeDelta !== false) {
-                for (const definition of definitionList) {
-                    const { transition, transitionEnd, ...target } = (0,_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_5__.resolveVariant)(visualElement, definition, (0,_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_5__.getTypeCustom)(visualElement, type)) || {};
-                    resolvedValues = {
-                        ...resolvedValues,
-                        ...target,
-                        ...transitionEnd,
+                if (typeState.prevResolvedValues) {
+                    encounteredKeys = {
+                        ...encounteredKeys,
+                        ...typeState.prevResolvedValues,
                     };
                 }
+                continue;
             }
-            const { prevResolvedValues } = typeState;
-            for (const key in { ...prevResolvedValues, ...resolvedValues }) {
-                if (key in encounteredKeys)
-                    continue;
+            /**
+             * As we go look through the values defined on this type, if we detect
+             * a changed value or a value that was removed in a higher priority, we set
+             * this to true and add this prop to the animation list.
+             */
+            const variantDidChange = checkVariantsDidChange(typeState.prevProp, prop);
+            let shouldAnimateType = variantDidChange ||
+                // If we're making this variant active, we want to always make it active
+                (type === changedActiveType &&
+                    typeState.isActive &&
+                    !isInherited &&
+                    propIsVariant) ||
+                // If we removed a higher-priority variant (i is in reverse order)
+                (i > removedVariantIndex && propIsVariant);
+            let handledRemovedValues = false;
+            /**
+             * As animations can be set as variant lists, variants or target objects, we
+             * coerce everything to an array if it isn't one already
+             */
+            const definitionList = Array.isArray(prop) ? prop : [prop];
+            /**
+             * Build an object of all the resolved values. We'll use this in the subsequent
+             * animateChanges calls to determine whether a value has changed.
+             */
+            let resolvedValues = definitionList.reduce(buildResolvedTypeValues(type), {});
+            if (activeDelta === false)
+                resolvedValues = {};
+            /**
+             * Now we need to loop through all the keys in the prev prop and this prop,
+             * and decide:
+             * 1. If the value has changed, and needs animating
+             * 2. If it has been removed, and needs adding to the removedKeys set
+             * 3. If it has been removed in a higher priority type and needs animating
+             * 4. If it hasn't been removed in a higher priority but hasn't changed, and
+             *    needs adding to the type's protectedKeys list.
+             */
+            const { prevResolvedValues = {} } = typeState;
+            const allKeys = {
+                ...prevResolvedValues,
+                ...resolvedValues,
+            };
+            const markToAnimate = (key) => {
+                shouldAnimateType = true;
+                if (removedKeys.has(key)) {
+                    handledRemovedValues = true;
+                    removedKeys.delete(key);
+                }
+                typeState.needsAnimating[key] = true;
+                const motionValue = visualElement.getValue(key);
+                if (motionValue)
+                    motionValue.liveStyle = false;
+            };
+            for (const key in allKeys) {
                 const next = resolvedValues[key];
                 const prev = prevResolvedValues[key];
+                // If we've already handled this we can just skip ahead
+                if (encounteredKeys.hasOwnProperty(key))
+                    continue;
                 /**
-                 * Keyframes compare by value, but replay whenever the
-                 * variant label changed.
+                 * If the value has changed, we probably want to animate it.
                  */
-                const valueHasChanged = Array.isArray(next) && Array.isArray(prev)
-                    ? !(0,_shallow_compare_mjs__WEBPACK_IMPORTED_MODULE_6__.shallowCompare)(next, prev) || variantDidChange
-                    : next !== prev;
-                if (valueHasChanged &&
-                    (next === undefined || next === null)) {
-                    removedKeys.add(key);
-                }
-                else if (valueHasChanged ||
-                    (next !== undefined && removedKeys.has(key))) {
-                    shouldAnimateType = true;
-                    if (removedKeys.delete(key))
-                        handledRemovedValues = true;
-                    typeState.needsAnimating[key] = true;
-                    const motionValue = visualElement.getValue(key);
-                    if (motionValue)
-                        motionValue.liveStyle = false;
+                let valueHasChanged = false;
+                if ((0,_is_keyframes_target_mjs__WEBPACK_IMPORTED_MODULE_4__.isKeyframesTarget)(next) && (0,_is_keyframes_target_mjs__WEBPACK_IMPORTED_MODULE_4__.isKeyframesTarget)(prev)) {
+                    valueHasChanged =
+                        !(0,_shallow_compare_mjs__WEBPACK_IMPORTED_MODULE_7__.shallowCompare)(next, prev) || variantDidChange;
                 }
                 else {
+                    valueHasChanged = next !== prev;
+                }
+                if (valueHasChanged) {
+                    if (next !== undefined && next !== null) {
+                        // If next is defined and doesn't equal prev, it needs animating
+                        markToAnimate(key);
+                    }
+                    else {
+                        // If it's undefined, it's been removed.
+                        removedKeys.add(key);
+                    }
+                }
+                else if (next !== undefined && removedKeys.has(key)) {
+                    /**
+                     * If next hasn't changed and it isn't undefined, we want to check if it's
+                     * been removed by a higher priority
+                     */
+                    markToAnimate(key);
+                }
+                else {
+                    /**
+                     * If it hasn't changed, we add it to the list of protected values
+                     * to ensure it doesn't get animated.
+                     */
                     typeState.protectedKeys[key] = true;
                 }
             }
+            /**
+             * Update the typeState so next time animateChanges is called we can compare the
+             * latest prop and resolvedValues to these.
+             */
             typeState.prevProp = prop;
             typeState.prevResolvedValues = resolvedValues;
             if (typeState.isActive) {
                 encounteredKeys = { ...encounteredKeys, ...resolvedValues };
             }
-            if (shouldAnimateType &&
-                (!(isInherited && variantDidChange) || handledRemovedValues)) {
-                for (const animation of definitionList) {
+            if ((isInitialRender || wasReset) &&
+                visualElement.blockInitialAnimation) {
+                shouldAnimateType = false;
+            }
+            /**
+             * If this is an inherited prop we want to skip this animation
+             * unless the inherited variants haven't changed on this render.
+             */
+            const willAnimateViaParent = isInherited && variantDidChange;
+            const needsAnimating = !willAnimateViaParent || handledRemovedValues;
+            if (shouldAnimateType && needsAnimating) {
+                animations.push(...definitionList.map((animation) => {
                     const options = { type };
                     /**
-                     * Elements that mount into an already-mounted parent
-                     * animate themselves, staggered by the parent variant's
-                     * delayChildren.
+                     * If we're performing the initial animation, but we're not
+                     * rendering at the same time as the variant-controlling parent,
+                     * we want to use the parent's transition to calculate the stagger.
                      */
                     if (typeof animation === "string" &&
-                        isMounting &&
-                        manuallyAnimateOnMount &&
-                        parent?.enteringChildren) {
-                        const delayChildren = (0,_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_5__.resolveVariant)(parent, animation)
-                            ?.transition?.delayChildren;
-                        options.delay = (0,_animation_utils_calc_child_stagger_mjs__WEBPACK_IMPORTED_MODULE_1__.calcChildStagger)(parent.enteringChildren, visualElement, delayChildren);
+                        (isInitialRender || wasReset) &&
+                        !willAnimateViaParent &&
+                        visualElement.manuallyAnimateOnMount &&
+                        visualElement.parent) {
+                        const { parent } = visualElement;
+                        const parentVariant = (0,_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_6__.resolveVariant)(parent, animation);
+                        if (parent.enteringChildren && parentVariant) {
+                            const { delayChildren } = parentVariant.transition || {};
+                            options.delay = (0,_animation_utils_calc_child_stagger_mjs__WEBPACK_IMPORTED_MODULE_1__.calcChildStagger)(parent.enteringChildren, visualElement, delayChildren);
+                        }
                     }
-                    animations.push({ animation, options });
-                }
+                    return {
+                        animation: animation,
+                        options,
+                    };
+                }));
             }
-        });
+        }
         /**
-         * Removed values that no lower-priority type defines animate back to
-         * initial, then style, then the value as first read. If initial no
-         * longer defines a value it once did, it stays where it is.
+         * If there are some removed value that haven't been dealt with,
+         * we need to create a new animation that falls back either to the value
+         * defined in the style prop, or the last read value.
          */
         if (removedKeys.size) {
-            const { initial } = props;
             const fallbackAnimation = {};
-            const resolvedInitial = typeof initial !== "boolean" &&
-                (0,_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_5__.resolveVariant)(visualElement, Array.isArray(initial) ? initial[0] : initial, visualElement.presenceContext?.custom);
-            if (resolvedInitial && resolvedInitial.transition) {
-                fallbackAnimation.transition = resolvedInitial.transition;
+            /**
+             * If the initial prop contains a transition we can use that, otherwise
+             * allow the animation function to use the visual element's default.
+             */
+            if (typeof props.initial !== "boolean") {
+                const initialTransition = (0,_resolve_dynamic_variants_mjs__WEBPACK_IMPORTED_MODULE_6__.resolveVariant)(visualElement, Array.isArray(props.initial)
+                    ? props.initial[0]
+                    : props.initial);
+                if (initialTransition && initialTransition.transition) {
+                    fallbackAnimation.transition = initialTransition.transition;
+                }
             }
             removedKeys.forEach((key) => {
+                const fallbackTarget = visualElement.getBaseTarget(key);
                 const motionValue = visualElement.getValue(key);
                 if (motionValue)
                     motionValue.liveStyle = true;
-                const fromInitial = resolvedInitial && !Array.isArray(initial)
-                    ? resolvedInitial[key]
-                    : undefined;
-                const fromProps = visualElement.getBaseTargetFromProps(props, key);
-                fallbackAnimation[key] =
-                    (fromInitial !== undefined
-                        ? fromInitial
-                        : fromProps !== undefined && !(0,_value_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__.isMotionValue)(fromProps)
-                            ? fromProps
-                            : visualElement.initialValues[key] === undefined
-                                ? visualElement.baseTarget[key]
-                                : undefined) ?? null;
+                // @ts-expect-error - @mattgperry to figure if we should do something here
+                fallbackAnimation[key] = fallbackTarget ?? null;
             });
             animations.push({ animation: fallbackAnimation });
         }
-        const blockAnimation = (isMounting && visualElement.blockInitialAnimation) ||
-            (isInitialRender &&
-                !manuallyAnimateOnMount &&
-                (props.initial === false || props.initial === props.animate));
-        isInitialRender = wasReset = false;
-        return !blockAnimation && animations.length
-            ? animate(animations)
-            : Promise.resolve();
+        let shouldAnimate = Boolean(animations.length);
+        if (isInitialRender &&
+            (props.initial === false || props.initial === props.animate) &&
+            !visualElement.manuallyAnimateOnMount) {
+            shouldAnimate = false;
+        }
+        isInitialRender = false;
+        wasReset = false;
+        return shouldAnimate ? animate(animations) : Promise.resolve();
     }
     /**
      * Change whether a certain animation type is active.
      */
     function setActive(type, isActive) {
+        // If the active state hasn't changed, we can safely do nothing here
         if (state[type].isActive === isActive)
             return Promise.resolve();
+        // Propagate active change to children
         visualElement.variantChildren?.forEach((child) => child.animationState?.setActive(type, isActive));
         state[type].isActive = isActive;
         const animations = animateChanges(type);
@@ -21279,13 +27963,7 @@ function createAnimationState(visualElement) {
     return {
         animateChanges,
         setActive,
-        /**
-         * Allows tests to inject a mocked animate function.
-         * @internal
-         */
-        setAnimateFunction: (makeAnimator) => {
-            animate = makeAnimator(visualElement);
-        },
+        setAnimateFunction,
         getState: () => state,
         reset: () => {
             state = createState();
@@ -21298,25 +27976,81 @@ function checkVariantsDidChange(prev, next) {
         return next !== prev;
     }
     else if (Array.isArray(next)) {
-        return !(0,_shallow_compare_mjs__WEBPACK_IMPORTED_MODULE_6__.shallowCompare)(next, prev);
+        return !(0,_shallow_compare_mjs__WEBPACK_IMPORTED_MODULE_7__.shallowCompare)(next, prev);
     }
     return false;
 }
+function createTypeState(isActive = false) {
+    return {
+        isActive,
+        protectedKeys: {},
+        needsAnimating: {},
+        prevResolvedValues: {},
+    };
+}
 function createState() {
-    const state = {};
-    for (const type of _variant_props_mjs__WEBPACK_IMPORTED_MODULE_7__.variantPriorityOrder) {
-        state[type] = {
-            isActive: type === "animate",
-            protectedKeys: {},
-            needsAnimating: {},
-            prevResolvedValues: {},
-        };
-    }
-    return state;
+    return {
+        animate: createTypeState(true),
+        whileInView: createTypeState(),
+        whileHover: createTypeState(),
+        whileTap: createTypeState(),
+        whileDrag: createTypeState(),
+        whileFocus: createTypeState(),
+        exit: createTypeState(),
+    };
 }
 
 
 //# sourceMappingURL=animation-state.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/get-variant-context.mjs"
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/get-variant-context.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getVariantContext: () => (/* binding */ getVariantContext)
+/* harmony export */ });
+/* harmony import */ var _is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./is-variant-label.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs");
+/* harmony import */ var _variant_props_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./variant-props.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/variant-props.mjs");
+
+
+
+const numVariantProps = _variant_props_mjs__WEBPACK_IMPORTED_MODULE_1__.variantProps.length;
+/**
+ * Get variant context from a visual element's parent chain.
+ * Uses `any` type for visualElement to avoid circular dependencies.
+ */
+function getVariantContext(visualElement) {
+    if (!visualElement)
+        return undefined;
+    if (!visualElement.isControllingVariants) {
+        const context = visualElement.parent
+            ? getVariantContext(visualElement.parent) || {}
+            : {};
+        if (visualElement.props.initial !== undefined) {
+            context.initial = visualElement.props.initial;
+        }
+        return context;
+    }
+    const context = {};
+    for (let i = 0; i < numVariantProps; i++) {
+        const name = _variant_props_mjs__WEBPACK_IMPORTED_MODULE_1__.variantProps[i];
+        const prop = visualElement.props[name];
+        if ((0,_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_0__.isVariantLabel)(prop) || prop === false) {
+            context[name] = prop;
+        }
+    }
+    return context;
+}
+
+
+//# sourceMappingURL=get-variant-context.mjs.map
 
 
 /***/ },
@@ -21362,14 +28096,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function isControllingVariants(props) {
-    if ((0,_is_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_0__.isAnimationControls)(props.animate))
-        return true;
-    for (let i = 0; i < _variant_props_mjs__WEBPACK_IMPORTED_MODULE_2__.variantProps.length; i++) {
-        if ((0,_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_1__.isVariantLabel)(props[_variant_props_mjs__WEBPACK_IMPORTED_MODULE_2__.variantProps[i]])) {
-            return true;
-        }
-    }
-    return false;
+    return ((0,_is_animation_controls_mjs__WEBPACK_IMPORTED_MODULE_0__.isAnimationControls)(props.animate) ||
+        _variant_props_mjs__WEBPACK_IMPORTED_MODULE_2__.variantProps.some((name) => (0,_is_variant_label_mjs__WEBPACK_IMPORTED_MODULE_1__.isVariantLabel)(props[name])));
 }
 function isVariantNode(props) {
     return Boolean(isControllingVariants(props) || props.variants);
@@ -21388,9 +28116,11 @@ function isVariantNode(props) {
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
+/* empty/unused harmony star reexport */
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   isForcedMotionValue: () => (/* binding */ isForcedMotionValue)
 /* harmony export */ });
+/* empty/unused harmony star reexport */
 /* harmony import */ var _keys_transform_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./keys-transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs");
 /* harmony import */ var _projection_styles_scale_correction_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../projection/styles/scale-correction.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs");
 
@@ -21612,9 +28342,11 @@ function updateMotionValuesFromProps(element, next, prev) {
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
+/* empty/unused harmony star reexport */
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   initPrefersReducedMotion: () => (/* binding */ initPrefersReducedMotion)
 /* harmony export */ });
+/* empty/unused harmony star reexport */
 /* harmony import */ var _state_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./state.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs");
 
 
@@ -21669,20 +28401,15 @@ const hasReducedMotionListener = { current: false };
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   getTypeCustom: () => (/* binding */ getTypeCustom),
 /* harmony export */   resolveVariant: () => (/* binding */ resolveVariant)
 /* harmony export */ });
 /* harmony import */ var _resolve_variants_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./resolve-variants.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs");
 
 
 function resolveVariant(visualElement, definition, custom) {
-    return (0,_resolve_variants_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveVariantFromProps)(visualElement.getProps(), definition, custom, visualElement);
+    const props = visualElement.getProps();
+    return (0,_resolve_variants_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveVariantFromProps)(props, definition, custom !== undefined ? custom : props.custom, visualElement);
 }
-/**
- * Exit variants resolve with AnimatePresence's custom, every other type
- * with the element's own.
- */
-const getTypeCustom = (visualElement, type) => type === "exit" ? visualElement.presenceContext?.custom : undefined;
 
 
 //# sourceMappingURL=resolve-dynamic-variants.mjs.map
@@ -21709,19 +28436,30 @@ function getValueState(visualElement) {
     return state;
 }
 function resolveVariantFromProps(props, definition, custom, visualElement) {
-    const resolveFunction = (def) => typeof def === "function"
-        ? def(custom !== undefined ? custom : props.custom, ...getValueState(visualElement))
-        : def;
     /**
-     * Resolve a function, then a variant label (which the function may have
-     * returned), then a function again as the label may point to one. The
-     * final function can only return a target object.
+     * If the variant definition is a function, resolve.
      */
-    definition = resolveFunction(definition);
+    if (typeof definition === "function") {
+        const [current, velocity] = getValueState(visualElement);
+        definition = definition(custom !== undefined ? custom : props.custom, current, velocity);
+    }
+    /**
+     * If the variant definition is a variant label, or
+     * the function returned a variant label, resolve.
+     */
     if (typeof definition === "string") {
         definition = props.variants && props.variants[definition];
     }
-    return resolveFunction(definition);
+    /**
+     * At this point we've resolved both functions and variant labels,
+     * but the resolved variant label might itself have been a function.
+     * If so, resolve. This can only have returned a valid target object.
+     */
+    if (typeof definition === "function") {
+        const [current, velocity] = getValueState(visualElement);
+        definition = definition(custom !== undefined ? custom : props.custom, current, velocity);
+    }
+    return definition;
 }
 
 
@@ -21987,6 +28725,40 @@ function resize(a, b) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/scroll/observe.mjs"
+/*!********************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/scroll/observe.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   observeTimeline: () => (/* binding */ observeTimeline)
+/* harmony export */ });
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+
+
+function observeTimeline(update, timeline) {
+    let prevProgress;
+    const onFrame = () => {
+        const { currentTime } = timeline;
+        const percentage = currentTime === null ? 0 : currentTime.value;
+        const progress = percentage / 100;
+        if (prevProgress !== progress) {
+            update(progress);
+        }
+        prevProgress = progress;
+    };
+    _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__.frame.preUpdate(onFrame, true);
+    return () => (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__.cancelFrame)(onFrame);
+}
+
+
+//# sourceMappingURL=observe.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/stats/buffer.mjs"
 /*!******************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/stats/buffer.mjs ***!
@@ -22004,6 +28776,50 @@ const statsBuffer = {
 
 
 //# sourceMappingURL=buffer.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/stats/index.mjs"
+/*!*****************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/stats/index.mjs ***!
+  \*****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   recordStats: () => (/* binding */ recordStats)
+/* harmony export */ });
+/* harmony import */ var _buffer_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./buffer.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/stats/buffer.mjs");
+
+
+function clearStatsBuffer() {
+    _buffer_mjs__WEBPACK_IMPORTED_MODULE_0__.statsBuffer.value = null;
+    _buffer_mjs__WEBPACK_IMPORTED_MODULE_0__.statsBuffer.addProjectionMetrics = null;
+}
+function recordStats() {
+    if (_buffer_mjs__WEBPACK_IMPORTED_MODULE_0__.statsBuffer.value) {
+        clearStatsBuffer();
+        throw new Error("Stats are already being measured");
+    }
+    const buffer = _buffer_mjs__WEBPACK_IMPORTED_MODULE_0__.statsBuffer;
+    buffer.value = {
+        layoutProjection: {
+            nodes: [],
+            calculatedTargetDeltas: [],
+            calculatedProjections: [],
+        },
+    };
+    buffer.addProjectionMetrics = (metrics) => {
+        const { layoutProjection } = buffer.value;
+        layoutProjection.nodes.push(metrics.nodes);
+        layoutProjection.calculatedTargetDeltas.push(metrics.calculatedTargetDeltas);
+        layoutProjection.calculatedProjections.push(metrics.calculatedProjections);
+    };
+}
+
+
+//# sourceMappingURL=index.mjs.map
 
 
 /***/ },
@@ -22297,10 +29113,9 @@ const colorTypes = [_value_types_color_hex_mjs__WEBPACK_IMPORTED_MODULE_1__.hex,
 const getColorType = (v) => colorTypes.find((type) => type.test(v));
 function asRGBA(color) {
     const type = getColorType(color);
-    if (!type) {
-        (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warning)(false, `'${color}' is not an animatable color. Use the equivalent color code instead.`, "color-not-animatable");
+    (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.warning)(Boolean(type), `'${color}' is not an animatable color. Use the equivalent color code instead.`, "color-not-animatable");
+    if (!Boolean(type))
         return false;
-    }
     let model = type.parse(color);
     if (type === _value_types_color_hsla_mjs__WEBPACK_IMPORTED_MODULE_2__.hsla) {
         // TODO Remove this cast - needed since Motion's stricter typing
@@ -22479,47 +29294,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   mix: () => (/* binding */ mix)
 /* harmony export */ });
-/* harmony import */ var _value_types_utils_sanitize_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../value/types/utils/sanitize.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/sanitize.mjs");
-/* harmony import */ var _complex_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./complex.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/complex.mjs");
-/* harmony import */ var _number_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/number.mjs");
+/* harmony import */ var _complex_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./complex.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/complex.mjs");
+/* harmony import */ var _number_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./number.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/mix/number.mjs");
 
 
 
-
-/**
- * A single number with an optional unit, e.g. "50%", "-10px", ".5em".
- * Exponents don't match, so they fall through to the complex mixer.
- */
-const unitValue = /^(-?(?:\d+(?:\.\d*)?|\.\d+))([a-z%]*)$/iu;
-/**
- * Most CSS values Motion mixes are a single number with a unit. Mixing
- * these directly produces the same output as the complex mixer
- * ("25%", "0.33333px") without tokenising both strings.
- */
-function mixUnit(from, to) {
-    const a = unitValue.exec(from);
-    if (!a)
-        return;
-    const b = unitValue.exec(to);
-    if (!b || a[2] !== b[2])
-        return;
-    const unit = a[2];
-    const origin = parseFloat(a[1]);
-    const target = parseFloat(b[1]);
-    return (p) => (0,_value_types_utils_sanitize_mjs__WEBPACK_IMPORTED_MODULE_0__.sanitize)((0,_number_mjs__WEBPACK_IMPORTED_MODULE_2__.mixNumber)(origin, target, p)) + unit;
-}
 function mix(from, to, p) {
     if (typeof from === "number" &&
         typeof to === "number" &&
         typeof p === "number") {
-        return (0,_number_mjs__WEBPACK_IMPORTED_MODULE_2__.mixNumber)(from, to, p);
+        return (0,_number_mjs__WEBPACK_IMPORTED_MODULE_1__.mixNumber)(from, to, p);
     }
-    if (typeof from === "string" && typeof to === "string") {
-        const mixer = mixUnit(from, to);
-        if (mixer)
-            return mixer;
-    }
-    const mixer = (0,_complex_mjs__WEBPACK_IMPORTED_MODULE_1__.getMixer)(from);
+    const mixer = (0,_complex_mjs__WEBPACK_IMPORTED_MODULE_0__.getMixer)(from);
     return mixer(from, to);
 }
 
@@ -22637,6 +29423,49 @@ function resolveElements(elementOrSelector, scope, selectorCache) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/stagger.mjs"
+/*!*******************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/utils/stagger.mjs ***!
+  \*******************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getOriginIndex: () => (/* binding */ getOriginIndex),
+/* harmony export */   stagger: () => (/* binding */ stagger)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/map.mjs");
+
+
+function getOriginIndex(from, total) {
+    if (from === "first") {
+        return 0;
+    }
+    else {
+        const lastIndex = total - 1;
+        return from === "last" ? lastIndex : lastIndex / 2;
+    }
+}
+function stagger(duration = 0.1, { startDelay = 0, from = 0, ease } = {}) {
+    return (i, total) => {
+        const fromIndex = typeof from === "number" ? from : getOriginIndex(from, total);
+        const distance = Math.abs(fromIndex - i);
+        let delay = duration * distance;
+        if (ease) {
+            const maxDelay = total * duration;
+            const easingFunction = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.easingDefinitionToFunction)(ease);
+            delay = easingFunction(delay / maxDelay) * maxDelay;
+        }
+        return startDelay + delay;
+    };
+}
+
+
+//# sourceMappingURL=stagger.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/supports/flags.mjs"
 /*!**************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/utils/supports/flags.mjs ***!
@@ -22739,6 +29568,179 @@ const supportsViewTimeline = /* @__PURE__ */ (0,_memo_mjs__WEBPACK_IMPORTED_MODU
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/transform.mjs"
+/*!*********************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/utils/transform.mjs ***!
+  \*********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   transform: () => (/* binding */ transform)
+/* harmony export */ });
+/* harmony import */ var _interpolate_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./interpolate.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/interpolate.mjs");
+
+
+function transform(...args) {
+    const useImmediate = !Array.isArray(args[0]);
+    const argOffset = useImmediate ? 0 : -1;
+    const inputValue = args[0 + argOffset];
+    const inputRange = args[1 + argOffset];
+    const outputRange = args[2 + argOffset];
+    const options = args[3 + argOffset];
+    const interpolator = (0,_interpolate_mjs__WEBPACK_IMPORTED_MODULE_0__.interpolate)(inputRange, outputRange, options);
+    return useImmediate ? interpolator(inputValue) : interpolator;
+}
+
+
+//# sourceMappingURL=transform.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/follow-value.mjs"
+/*!************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/follow-value.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   attachFollow: () => (/* binding */ attachFollow),
+/* harmony export */   followValue: () => (/* binding */ followValue)
+/* harmony export */ });
+/* harmony import */ var _index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _animation_JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../animation/JSAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs");
+/* harmony import */ var _utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./utils/is-motion-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs");
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+
+
+
+
+
+/**
+ * Create a `MotionValue` that animates to its latest value using any transition type.
+ * Can either be a value or track another `MotionValue`.
+ *
+ * ```jsx
+ * const x = motionValue(0)
+ * const y = followValue(x, { type: "spring", stiffness: 300 })
+ * // or with tween
+ * const z = followValue(x, { type: "tween", duration: 0.5, ease: "easeOut" })
+ * ```
+ *
+ * @param source - Initial value or MotionValue to track
+ * @param options - Animation transition options
+ * @returns `MotionValue`
+ *
+ * @public
+ */
+function followValue(source, options) {
+    const initialValue = (0,_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__.isMotionValue)(source) ? source.get() : source;
+    const value = (0,_index_mjs__WEBPACK_IMPORTED_MODULE_0__.motionValue)(initialValue);
+    attachFollow(value, source, options);
+    return value;
+}
+/**
+ * Attach an animation to a MotionValue that will animate whenever the value changes.
+ * Similar to attachSpring but supports any transition type (spring, tween, inertia, etc.)
+ *
+ * @param value - The MotionValue to animate
+ * @param source - Initial value or MotionValue to track
+ * @param options - Animation transition options
+ * @returns Cleanup function
+ *
+ * @public
+ */
+function attachFollow(value, source, options = {}) {
+    const initialValue = value.get();
+    let activeAnimation = null;
+    let latestValue = initialValue;
+    let latestSetter;
+    const unit = typeof initialValue === "string"
+        ? initialValue.replace(/[\d.-]/g, "")
+        : undefined;
+    const stopAnimation = () => {
+        if (activeAnimation) {
+            activeAnimation.stop();
+            activeAnimation = null;
+        }
+        value.animation = undefined;
+    };
+    const startAnimation = () => {
+        const currentValue = asNumber(value.get());
+        const targetValue = asNumber(latestValue);
+        // Don't animate if we're already at the target
+        if (currentValue === targetValue) {
+            stopAnimation();
+            return;
+        }
+        // Use the running animation's analytical velocity for accuracy,
+        // falling back to the MotionValue's velocity for the initial animation.
+        // This prevents systematic velocity loss at high frame rates (240hz+).
+        const velocity = activeAnimation
+            ? activeAnimation.getGeneratorVelocity()
+            : value.getVelocity();
+        stopAnimation();
+        activeAnimation = new _animation_JSAnimation_mjs__WEBPACK_IMPORTED_MODULE_1__.JSAnimation({
+            keyframes: [currentValue, targetValue],
+            velocity,
+            // Default to spring if no type specified (matches useSpring behavior)
+            type: "spring",
+            restDelta: 0.001,
+            restSpeed: 0.01,
+            ...options,
+            onUpdate: latestSetter,
+        });
+    };
+    // Use a stable function reference so the frame loop Set deduplicates
+    // multiple calls within the same frame (e.g. rapid mouse events)
+    const scheduleAnimation = () => {
+        startAnimation();
+        value.animation = activeAnimation ?? undefined;
+        value["events"].animationStart?.notify();
+        activeAnimation?.then(() => {
+            value.animation = undefined;
+            value["events"].animationComplete?.notify();
+        });
+    };
+    value.attach((v, set) => {
+        latestValue = v;
+        latestSetter = (latest) => set(parseValue(latest, unit));
+        _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_3__.frame.postRender(scheduleAnimation);
+    }, stopAnimation);
+    if ((0,_utils_is_motion_value_mjs__WEBPACK_IMPORTED_MODULE_2__.isMotionValue)(source)) {
+        let skipNextAnimation = options.skipInitialAnimation === true;
+        const removeSourceOnChange = source.on("change", (v) => {
+            if (skipNextAnimation) {
+                skipNextAnimation = false;
+                value.jump(parseValue(v, unit), false);
+            }
+            else {
+                value.set(parseValue(v, unit));
+            }
+        });
+        const removeValueOnDestroy = value.on("destroy", removeSourceOnChange);
+        return () => {
+            removeSourceOnChange();
+            removeValueOnDestroy();
+        };
+    }
+    return stopAnimation;
+}
+function parseValue(v, unit) {
+    return unit ? v + unit : v;
+}
+function asNumber(v) {
+    return typeof v === "number" ? v : parseFloat(v);
+}
+
+
+//# sourceMappingURL=follow-value.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs"
 /*!*****************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs ***!
@@ -22810,7 +29812,7 @@ class MotionValue {
             this.setCurrent(v);
             // Update update subscribers
             if (this.current !== this.prev) {
-                this.notifyChange();
+                this.events.change?.notify(this.current);
                 if (this.dependents) {
                     for (const dependent of this.dependents) {
                         dependent.dirty();
@@ -22880,47 +29882,27 @@ class MotionValue {
         return this.on("change", subscription);
     }
     on(eventName, callback) {
-        var _a;
-        if (eventName === "change")
-            return this.onChangeSubscribe(callback);
-        return ((_a = this.events)[eventName] || (_a[eventName] = new motion_utils__WEBPACK_IMPORTED_MODULE_0__.SubscriptionManager())).add(callback);
-    }
-    onChangeSubscribe(callback) {
-        const { events } = this;
-        if (!events.change && !this.changeSubscriber) {
-            this.changeSubscriber = callback;
+        if (!this.events[eventName]) {
+            this.events[eventName] = new motion_utils__WEBPACK_IMPORTED_MODULE_0__.SubscriptionManager();
         }
-        else {
-            if (!events.change) {
-                events.change = new motion_utils__WEBPACK_IMPORTED_MODULE_0__.SubscriptionManager();
-                events.change.add(this.changeSubscriber);
-                this.changeSubscriber = undefined;
-            }
-            events.change.add(callback);
+        const unsubscribe = this.events[eventName].add(callback);
+        if (eventName === "change") {
+            return () => {
+                unsubscribe();
+                /**
+                 * If we have no more change listeners by the start
+                 * of the next frame, stop active animations.
+                 */
+                _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_4__.frame.read(() => {
+                    if (!this.events.change.getSize()) {
+                        this.stop();
+                    }
+                });
+            };
         }
-        return () => {
-            if (this.changeSubscriber === callback) {
-                this.changeSubscriber = undefined;
-            }
-            else {
-                events.change?.remove(callback);
-            }
-            this.stopIfUnobserved();
-        };
-    }
-    /**
-     * If we have no more change listeners by the start
-     * of the next frame, stop active animations.
-     */
-    stopIfUnobserved() {
-        _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_4__.frame.read(() => {
-            if (!this.changeSubscriber && !this.events.change?.getSize()) {
-                this.stop();
-            }
-        });
+        return unsubscribe;
     }
     clearListeners() {
-        this.changeSubscriber = undefined;
         for (const eventManagers in this.events) {
             this.events[eventManagers].clear();
         }
@@ -22974,21 +29956,7 @@ class MotionValue {
             this.stopPassiveEffect();
     }
     dirty() {
-        this.notifyChange();
-    }
-    notifyChange() {
-        const { current, changeSubscriber } = this;
-        /**
-         * One or the other exists. Subscribing during the direct
-         * subscriber's call moves it into a new manager, which must not
-         * then be notified for the same change.
-         */
-        if (changeSubscriber) {
-            changeSubscriber(current);
-        }
-        else {
-            this.events.change?.notify(current);
-        }
+        this.events.change?.notify(this.current);
     }
     addDependent(dependent) {
         if (!this.dependents) {
@@ -23053,24 +30021,15 @@ class MotionValue {
         this.stop();
         return new Promise((resolve) => {
             this.hasAnimated = true;
-            /**
-             * Complete synchronously via the callback rather than chaining a
-             * second promise per animation. Guard against animations that
-             * complete before startAnimation has returned.
-             */
-            let isComplete = false;
-            let animation;
-            // eslint-disable-next-line prefer-const -- read by the callback before assignment when completing synchronously
-            animation = startAnimation(() => {
-                isComplete = true;
-                this.events.animationComplete?.notify();
-                if (this.animation === animation)
-                    this.clearAnimation();
-                resolve();
-            });
-            if (!isComplete)
-                this.animation = animation;
-            this.events.animationStart?.notify();
+            this.animation = startAnimation(resolve);
+            if (this.events.animationStart) {
+                this.events.animationStart.notify();
+            }
+        }).then(() => {
+            if (this.events.animationComplete) {
+                this.events.animationComplete.notify();
+            }
+            this.clearAnimation();
         });
     }
     /**
@@ -23096,8 +30055,7 @@ class MotionValue {
         return !!this.animation;
     }
     clearAnimation() {
-        // Assign rather than delete to keep the object's shape stable
-        this.animation = undefined;
+        delete this.animation;
     }
     /**
      * Destroy and clean up subscribers to this `MotionValue`.
@@ -23124,6 +30082,202 @@ function motionValue(init, options) {
 
 
 //# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/map-value.mjs"
+/*!*********************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/map-value.mjs ***!
+  \*********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   mapValue: () => (/* binding */ mapValue)
+/* harmony export */ });
+/* harmony import */ var _utils_transform_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/transform.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/transform.mjs");
+/* harmony import */ var _transform_value_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./transform-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/transform-value.mjs");
+
+
+
+/**
+ * Create a `MotionValue` that maps the output of another `MotionValue` by
+ * mapping it from one range of values into another.
+ *
+ * @remarks
+ *
+ * Given an input range of `[-200, -100, 100, 200]` and an output range of
+ * `[0, 1, 1, 0]`, the returned `MotionValue` will:
+ *
+ * - When provided a value between `-200` and `-100`, will return a value between `0` and  `1`.
+ * - When provided a value between `-100` and `100`, will return `1`.
+ * - When provided a value between `100` and `200`, will return a value between `1` and  `0`
+ *
+ * The input range must be a linear series of numbers. The output range
+ * can be any value type supported by Motion: numbers, colors, shadows, etc.
+ *
+ * Every value in the output range must be of the same type and in the same format.
+ *
+ * ```jsx
+ * const x = motionValue(0)
+ * const xRange = [-200, -100, 100, 200]
+ * const opacityRange = [0, 1, 1, 0]
+ * const opacity = mapValue(x, xRange, opacityRange)
+ * ```
+ *
+ * @param inputValue - `MotionValue`
+ * @param inputRange - A linear series of numbers (either all increasing or decreasing)
+ * @param outputRange - A series of numbers, colors or strings. Must be the same length as `inputRange`.
+ * @param options -
+ *
+ *  - clamp: boolean. Clamp values to within the given range. Defaults to `true`
+ *  - ease: EasingFunction[]. Easing functions to use on the interpolations between each value in the input and output ranges. If provided as an array, the array must be one item shorter than the input and output ranges, as the easings apply to the transition between each.
+ *
+ * @returns `MotionValue`
+ *
+ * @public
+ */
+function mapValue(inputValue, inputRange, outputRange, options) {
+    const map = (0,_utils_transform_mjs__WEBPACK_IMPORTED_MODULE_0__.transform)(inputRange, outputRange, options);
+    return (0,_transform_value_mjs__WEBPACK_IMPORTED_MODULE_1__.transformValue)(() => map(inputValue.get()));
+}
+
+
+//# sourceMappingURL=map-value.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/spring-value.mjs"
+/*!************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/spring-value.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   attachSpring: () => (/* binding */ attachSpring),
+/* harmony export */   springValue: () => (/* binding */ springValue)
+/* harmony export */ });
+/* harmony import */ var _follow_value_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./follow-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/follow-value.mjs");
+
+
+/**
+ * Create a `MotionValue` that animates to its latest value using a spring.
+ * Can either be a value or track another `MotionValue`.
+ *
+ * ```jsx
+ * const x = motionValue(0)
+ * const y = springValue(x, { stiffness: 300 })
+ * ```
+ *
+ * @param source - Initial value or MotionValue to track
+ * @param options - Spring configuration options
+ * @returns `MotionValue`
+ *
+ * @public
+ */
+function springValue(source, options) {
+    return (0,_follow_value_mjs__WEBPACK_IMPORTED_MODULE_0__.followValue)(source, { type: "spring", ...options });
+}
+/**
+ * Attach a spring animation to a MotionValue that will animate whenever the value changes.
+ *
+ * @param value - The MotionValue to animate
+ * @param source - Initial value or MotionValue to track
+ * @param options - Spring configuration options
+ * @returns Cleanup function
+ *
+ * @public
+ */
+function attachSpring(value, source, options) {
+    return (0,_follow_value_mjs__WEBPACK_IMPORTED_MODULE_0__.attachFollow)(value, source, { type: "spring", ...options });
+}
+
+
+//# sourceMappingURL=spring-value.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/subscribe-value.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/subscribe-value.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   subscribeValue: () => (/* binding */ subscribeValue)
+/* harmony export */ });
+/* harmony import */ var _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../frameloop/frame.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/frame.mjs");
+
+
+function subscribeValue(inputValues, outputValue, getLatest) {
+    const update = () => outputValue.set(getLatest());
+    const scheduleUpdate = () => _frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__.frame.preRender(update, false, true);
+    const subscriptions = inputValues.map((v) => v.on("change", scheduleUpdate));
+    outputValue.on("destroy", () => {
+        subscriptions.forEach((unsubscribe) => unsubscribe());
+        (0,_frameloop_frame_mjs__WEBPACK_IMPORTED_MODULE_0__.cancelFrame)(update);
+    });
+}
+
+
+//# sourceMappingURL=subscribe-value.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/transform-value.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/transform-value.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   transformValue: () => (/* binding */ transformValue)
+/* harmony export */ });
+/* harmony import */ var _index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/index.mjs");
+/* harmony import */ var _subscribe_value_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./subscribe-value.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/subscribe-value.mjs");
+
+
+
+/**
+ * Create a `MotionValue` that transforms the output of other `MotionValue`s by
+ * passing their latest values through a transform function.
+ *
+ * Whenever a `MotionValue` referred to in the provided function is updated,
+ * it will be re-evaluated.
+ *
+ * ```jsx
+ * const x = motionValue(0)
+ * const y = transformValue(() => x.get() * 2) // double x
+ * ```
+ *
+ * @param transformer - A transform function. This function must be pure with no side-effects or conditional statements.
+ * @returns `MotionValue`
+ *
+ * @public
+ */
+function transformValue(transform) {
+    const collectedValues = [];
+    /**
+     * Open session of collectMotionValues. Any MotionValue that calls get()
+     * inside transform will be saved into this array.
+     */
+    _index_mjs__WEBPACK_IMPORTED_MODULE_0__.collectMotionValues.current = collectedValues;
+    const initialValue = transform();
+    _index_mjs__WEBPACK_IMPORTED_MODULE_0__.collectMotionValues.current = undefined;
+    const value = (0,_index_mjs__WEBPACK_IMPORTED_MODULE_0__.motionValue)(initialValue);
+    (0,_subscribe_value_mjs__WEBPACK_IMPORTED_MODULE_1__.subscribeValue)(collectedValues, value, transform);
+    return value;
+}
+
+
+//# sourceMappingURL=transform-value.mjs.map
 
 
 /***/ },
@@ -23506,8 +30660,7 @@ const filter = {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   analyseComplexValue: () => (/* binding */ analyseComplexValue),
-/* harmony export */   complex: () => (/* binding */ complex),
-/* harmony export */   hasComplexValues: () => (/* binding */ hasComplexValues)
+/* harmony export */   complex: () => (/* binding */ complex)
 /* harmony export */ });
 /* harmony import */ var _color_index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../color/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/color/index.mjs");
 /* harmony import */ var _utils_color_regex_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/color-regex.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/color-regex.mjs");
@@ -23518,16 +30671,12 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-/**
- * Non-global copies of the token regexes so test() can use .test()
- * (no match array, stops at the first token) without lastIndex state.
- */
-const hasFloat = /*@__PURE__*/ new RegExp(_utils_float_regex_mjs__WEBPACK_IMPORTED_MODULE_2__.floatRegex.source);
-const hasColor = /*@__PURE__*/ new RegExp(_utils_color_regex_mjs__WEBPACK_IMPORTED_MODULE_1__.colorRegex.source, "i");
 function test(v) {
     return (isNaN(v) &&
         typeof v === "string" &&
-        (hasFloat.test(v) || hasColor.test(v)));
+        (v.match(_utils_float_regex_mjs__WEBPACK_IMPORTED_MODULE_2__.floatRegex)?.length || 0) +
+            (v.match(_utils_color_regex_mjs__WEBPACK_IMPORTED_MODULE_1__.colorRegex)?.length || 0) >
+            0);
 }
 const NUMBER_TOKEN = "number";
 const COLOR_TOKEN = "color";
@@ -23536,15 +30685,6 @@ const VAR_FUNCTION_TOKEN = "var(";
 const SPLIT_TOKEN = "${}";
 // this regex consists of the `singleCssVariableRegex|rgbHSLValueRegex|digitRegex`
 const complexRegex = /var\s*\(\s*--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)|#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\)|-?(?:\d+(?:\.\d+)?|\.\d+)/giu;
-/**
- * Whether analyseComplexValue(value) would find any values, without
- * tokenising the string. CSS variables are resolved before this is
- * used, so it's enough to look for a number or a color.
- */
-function hasComplexValues(value) {
-    const asString = value.toString();
-    return hasFloat.test(asString) || hasColor.test(asString);
-}
 function analyseComplexValue(value) {
     const originalValue = value.toString();
     const values = [];
@@ -24075,6 +31215,40 @@ const colorRegex = /(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/find.mjs"
+/*!****************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/find.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   findValueType: () => (/* binding */ findValueType)
+/* harmony export */ });
+/* harmony import */ var _color_index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../color/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/color/index.mjs");
+/* harmony import */ var _complex_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../complex/index.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/complex/index.mjs");
+/* harmony import */ var _dimensions_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../dimensions.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/dimensions.mjs");
+/* harmony import */ var _test_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../test.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/test.mjs");
+
+
+
+
+
+/**
+ * A list of all ValueTypes
+ */
+const valueTypes = [..._dimensions_mjs__WEBPACK_IMPORTED_MODULE_2__.dimensionValueTypes, _color_index_mjs__WEBPACK_IMPORTED_MODULE_0__.color, _complex_index_mjs__WEBPACK_IMPORTED_MODULE_1__.complex];
+/**
+ * Tests a value against the list of ValueTypes
+ */
+const findValueType = (v) => valueTypes.find((0,_test_mjs__WEBPACK_IMPORTED_MODULE_3__.testValueType)(v));
+
+
+//# sourceMappingURL=find.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/float-regex.mjs"
 /*!***********************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/types/utils/float-regex.mjs ***!
@@ -24172,24 +31346,6 @@ const singleColorRegex = /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){
 
 
 //# sourceMappingURL=single-color-regex.mjs.map
-
-
-/***/ },
-
-/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/as-number.mjs"
-/*!***************************************************************************************!*\
-  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/value/utils/as-number.mjs ***!
-  \***************************************************************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   asNumber: () => (/* binding */ asNumber)
-/* harmony export */ });
-const asNumber = (v) => typeof v === "number" ? v : parseFloat(v);
-
-
-//# sourceMappingURL=as-number.mjs.map
 
 
 /***/ },
@@ -24294,6 +31450,1307 @@ function isWillChangeMotionValue(value) {
 
 
 //# sourceMappingURL=is.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/index.mjs"
+/*!****************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/index.mjs ***!
+  \****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ViewTransitionBuilder: () => (/* binding */ ViewTransitionBuilder),
+/* harmony export */   animateView: () => (/* binding */ animateView)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
+/* harmony import */ var _queue_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./queue.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/queue.mjs");
+
+
+
+class ViewTransitionBuilder {
+    constructor(update, options = {}) {
+        this.currentSubject = "root";
+        this.targets = new Map();
+        /**
+         * Definitions that must be resolved to elements (and assigned a
+         * `view-transition-name`) rather than treated as pre-named layers.
+         */
+        this.resolveDefs = new Set();
+        /**
+         * Per-subject crop override: `true` forces the crop (clip + object-fit:
+         * cover + animated corner radii) on, `false` forces it off. A subject with
+         * no entry uses the default - crop only a genuine morph (a layer present in
+         * both snapshots), so a fade-only enter/exit isn't clipped to nothing.
+         */
+        this.cropOverride = new Map();
+        /**
+         * Subjects paired with a different new-snapshot target (the second `.add()`
+         * argument), so two distinct elements share one name and morph into each
+         * other - a shared-element transition.
+         */
+        this.pairs = new Map();
+        /**
+         * A `view-transition-class` to apply to each subject's resolved elements,
+         * so authors can target the generated layers from CSS by class rather than
+         * the opaque generated name.
+         */
+        this.classNames = new Map();
+        /**
+         * Subjects opted out of automatic group nesting via `.group(false)`. Their
+         * layer stays a flat top-level group (`view-transition-group: none`) instead
+         * of nesting under its DOM-ancestor layer - so it animates independently and
+         * escapes an ancestor's clip/transform (e.g. an element that lifts out of a
+         * card and flies across, which nesting would clip to the card).
+         */
+        this.flatGroups = new Set();
+        this.notifyReady = motion_utils__WEBPACK_IMPORTED_MODULE_0__.noop;
+        this.notifyReject = motion_utils__WEBPACK_IMPORTED_MODULE_0__.noop;
+        this.readyPromise = new Promise((resolve, reject) => {
+            this.notifyReady = resolve;
+            this.notifyReject = reject;
+        });
+        this.update = update;
+        this.options = {
+            interrupt: "wait",
+            ...options,
+        };
+        // Avoid an unhandled rejection when a failed transition has no
+        // `.then(_, reject)` handler attached (e.g. fire-and-forget).
+        this.readyPromise.catch(motion_utils__WEBPACK_IMPORTED_MODULE_0__.noop);
+        (0,_queue_mjs__WEBPACK_IMPORTED_MODULE_1__.addToQueue)(this);
+    }
+    /**
+     * Target elements resolved from a selector or Element, each assigned a
+     * `view-transition-name` automatically.
+     *
+     * Passing a second target pairs them: the first is resolved in the old
+     * snapshot and the second in the new, sharing one name so two *different*
+     * elements morph into each other (e.g. `.add(card, ".modal")`). Symmetric -
+     * pass them the other way round to morph back.
+     */
+    add(subject, newSubject) {
+        this.currentSubject = subject;
+        this.resolveDefs.add(subject);
+        if (newSubject !== undefined)
+            this.pairs.set(subject, newSubject);
+        // Register the subject so it participates (and gets an automatic
+        // layout/morph animation) even without an explicit enter/exit/layout.
+        if (!this.targets.has(subject))
+            this.targets.set(subject, {});
+        return this;
+    }
+    /**
+     * Control this subject's crop (clip + `object-fit: cover` + animated
+     * corners). By default a subject auto-crops only when it actually morphs -
+     * present in both snapshots (a survivor, or an `.add(a, b)` pair). A
+     * fade-only enter/exit has no second box to crop against, so it's left to
+     * the browser default; in particular the `overflow: clip` a crop adds would
+     * otherwise clip a mis-sized enter/exit layer to nothing.
+     *
+     * `.crop(false)` forces the crop off (e.g. a text morph, where
+     * `object-fit: cover` clips glyphs as the box grows); `.crop(true)` forces
+     * it on for a non-morph the default wouldn't otherwise crop.
+     */
+    crop(enabled = true) {
+        this.cropOverride.set(this.currentSubject, enabled);
+        return this;
+    }
+    /**
+     * By default a subject's layer nests under its nearest DOM-ancestor layer
+     * (`view-transition-group: contain`), so the ancestor's clip/transform/opacity
+     * apply to it through the transition - mirroring how the DOM actually paints,
+     * and letting a wrapper crop its child for the whole morph rather than only
+     * once the live DOM takes back over. (Needs a browser that supports nested
+     * view-transition groups; elsewhere it degrades to the flat default.)
+     *
+     * Call `.group(false)` to opt out: the layer stays flat and top-level, so it
+     * animates independently and escapes an ancestor's clip - e.g. an element
+     * that should lift out of a card and fly across, which nesting would clip.
+     */
+    group(enabled = true) {
+        enabled
+            ? this.flatGroups.delete(this.currentSubject)
+            : this.flatGroups.add(this.currentSubject);
+        return this;
+    }
+    /**
+     * Tag this subject's generated layers with a `view-transition-class`, so
+     * they can be targeted from CSS - `::view-transition-group(.name)`,
+     * `::view-transition-old/new(.name)`, `::view-transition-image-pair(.name)`
+     * - without the opaque generated `view-transition-name`. Because `.add()`
+     * can match many elements, a shared class targets them all at once (and,
+     * for a pair, both ends). The escape hatch for z-index / custom keyframes
+     * on a morph layer.
+     */
+    class(name) {
+        this.classNames.set(this.currentSubject, name);
+        return this;
+    }
+    /**
+     * Set the transition for this subject's morph. The morph is enabled
+     * automatically by `.add()`; this just customises its timing (duration,
+     * easing, a `delay`/`stagger`, …). On the implicit `root` subject it also
+     * opts the page into the transition (the root crossfade).
+     */
+    layout(options = {}) {
+        this.updateTarget("layout", {}, options);
+        return this;
+    }
+    enter(keyframes, options) {
+        this.updateTarget("enter", keyframes, options);
+        return this;
+    }
+    exit(keyframes, options) {
+        this.updateTarget("exit", keyframes, options);
+        return this;
+    }
+    /**
+     * Animate the new view directly, whether the element is appearing or
+     * persisting (unlike `.enter()`, which only fires for a pure newcomer).
+     * Pair with `.old()` for a crossfade or slide-through.
+     */
+    new(keyframes, options) {
+        this.updateTarget("new", keyframes, options);
+        return this;
+    }
+    /**
+     * Animate the old view directly, whether the element is leaving or
+     * persisting (unlike `.exit()`, which only fires for a pure leaver).
+     */
+    old(keyframes, options) {
+        this.updateTarget("old", keyframes, options);
+        return this;
+    }
+    updateTarget(target, keyframes, options = {}) {
+        const { currentSubject, targets } = this;
+        if (!targets.has(currentSubject)) {
+            targets.set(currentSubject, {});
+        }
+        const targetData = targets.get(currentSubject);
+        targetData[target] = { keyframes, options };
+    }
+    then(resolve, reject) {
+        return this.readyPromise.then(resolve, reject);
+    }
+}
+function animateView(update, options = {}) {
+    return new ViewTransitionBuilder(update, options);
+}
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/queue.mjs"
+/*!****************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/queue.mjs ***!
+  \****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   addToQueue: () => (/* binding */ addToQueue)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/array.mjs");
+/* harmony import */ var _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../frameloop/microtask.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/frameloop/microtask.mjs");
+/* harmony import */ var _start_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./start.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/start.mjs");
+
+
+
+
+let builders = [];
+let current = null;
+function next() {
+    current = null;
+    const [nextBuilder] = builders;
+    if (nextBuilder)
+        start(nextBuilder);
+}
+function start(builder) {
+    ;(0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.removeItem)(builders, builder);
+    current = builder;
+    (0,_start_mjs__WEBPACK_IMPORTED_MODULE_2__.startViewAnimation)(builder)
+        .then((animation) => {
+        builder.notifyReady(animation);
+        return animation.finished;
+    })
+        // A genuinely failed transition (a throwing update) rejects the
+        // builder; a skipped/interrupted one resolves with no animations (see
+        // start.ts). Either way, advance the queue - else later transitions hang.
+        .catch((error) => builder.notifyReject(error))
+        .finally(next);
+}
+function processQueue() {
+    /**
+     * Iterate backwards over the builders array. We can ignore the
+     * "wait" animations. If we have an interrupting animation in the
+     * queue then we need to batch all preceeding animations into it.
+     * Currently this only batches the update functions but will also
+     * need to batch the targets.
+     */
+    for (let i = builders.length - 1; i >= 0; i--) {
+        const builder = builders[i];
+        const { interrupt } = builder.options;
+        if (interrupt === "immediate") {
+            const batchedUpdates = builders.slice(0, i + 1).map((b) => b.update);
+            const remaining = builders.slice(i + 1);
+            builder.update = () => {
+                batchedUpdates.forEach((update) => update());
+            };
+            // Put the current builder at the front, followed by any "wait" builders
+            builders = [builder, ...remaining];
+            break;
+        }
+    }
+    if (!current || builders[0]?.options.interrupt === "immediate") {
+        next();
+    }
+}
+function addToQueue(builder) {
+    builders.push(builder);
+    _frameloop_microtask_mjs__WEBPACK_IMPORTED_MODULE_1__.microtask.render(processQueue);
+}
+
+
+//# sourceMappingURL=queue.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/start.mjs"
+/*!****************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/start.mjs ***!
+  \****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   startViewAnimation: () => (/* binding */ startViewAnimation)
+/* harmony export */ });
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/time-conversion.mjs");
+/* harmony import */ var motion_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! motion-utils */ "./node_modules/motion/node_modules/motion-utils/dist/es/warn-once.mjs");
+/* harmony import */ var _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../animation/GroupAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/GroupAnimation.mjs");
+/* harmony import */ var _animation_NativeAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../animation/NativeAnimation.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs");
+/* harmony import */ var _animation_NativeAnimationWrapper_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../animation/NativeAnimationWrapper.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/NativeAnimationWrapper.mjs");
+/* harmony import */ var _animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../animation/utils/get-value-transition.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs");
+/* harmony import */ var _animation_waapi_easing_map_easing_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../animation/waapi/easing/map-easing.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs");
+/* harmony import */ var _animation_waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../animation/waapi/utils/apply-generator.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs");
+/* harmony import */ var _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../utils/border-radius.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/border-radius.mjs");
+/* harmony import */ var _utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../utils/resolve-elements.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+/* harmony import */ var _utils_assign_names_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./utils/assign-names.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/assign-names.mjs");
+/* harmony import */ var _utils_choose_layer_type_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./utils/choose-layer-type.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/choose-layer-type.mjs");
+/* harmony import */ var _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./utils/css.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/css.mjs");
+/* harmony import */ var _utils_get_layer_info_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./utils/get-layer-info.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-layer-info.mjs");
+/* harmony import */ var _utils_get_view_animations_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./utils/get-view-animations.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-view-animations.mjs");
+/* harmony import */ var _utils_has_target_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./utils/has-target.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/has-target.mjs");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const definitionNames = ["layout", "enter", "exit", "new", "old"];
+/**
+ * Whether a computed border-radius is square (every component zero). Splitting
+ * on whitespace handles two-value/elliptical radii like "0px 20px" - a leading
+ * `parseFloat` alone would misread the non-zero vertical radius as square.
+ */
+const isSquareRadius = (radius) => radius.split(" ").every((value) => parseFloat(value) === 0);
+/**
+ * The `ViewTransitionTarget` buckets driving each generated layer type, in
+ * priority order - the inverse of `chooseLayerType`. The new view is driven by
+ * `new`/`enter`, the old by `old`/`exit`. `group-children`/`image-pair` have no
+ * bucket; they follow the default layout timing.
+ */
+const typeBuckets = {
+    group: ["layout"],
+    new: ["new", "enter"],
+    old: ["old", "exit"],
+};
+/**
+ * Default "absent" origin for a single-value keyframe, by pseudo type, so e.g.
+ * `enter({ scale: 1 })` grows in from 0.85 and `exit({ opacity: 0 })` fades
+ * from 1. `enter` prefers the matching `exit` value over these (see below).
+ */
+const ORIGIN_DEFAULTS = {
+    new: { opacity: 0, scale: 0.85 },
+    old: { opacity: 1, scale: 1 },
+};
+/**
+ * How much two box aspect ratios must differ before a morph is treated as
+ * aspect-changing (and so worth cropping). Matches the projection engine's
+ * `preserve-aspect` threshold, so small layout jitter doesn't trigger a crop.
+ */
+const ASPECT_TOLERANCE = 0.2;
+function startViewAnimation(builder) {
+    const { update, targets, resolveDefs, cropOverride, pairs, classNames, flatGroups, options: defaultOptions, } = builder;
+    if (!document.startViewTransition) {
+        // An async IIFE (not `new Promise(async …)`) so a throwing/rejecting
+        // update rejects this promise rather than leaving it unsettled.
+        return (async () => {
+            await update();
+            return new _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_2__.GroupAnimation([]);
+        })();
+    }
+    /**
+     * Resolve any selector/Element targets to layer names, assigning a
+     * `view-transition-name` to each element as we go. We run this before the
+     * update (so the elements are captured in the old snapshot) and again
+     * after it (for the new snapshot). An element present in both keeps the
+     * same name and animates as a single `group` layer.
+     */
+    const nameRegistry = new Map();
+    const assigned = [];
+    /**
+     * Elements we tagged with a `view-transition-class` (via `.class()`),
+     * tracked separately from `assigned` so cleanup removes the class without
+     * ever stripping an author's own inline `view-transition-name`.
+     */
+    const classed = [];
+    /**
+     * Elements we set a `view-transition-group` on (for nesting), tracked for
+     * cleanup. `clipChildren` collects the names of nested parents that clip in
+     * the live layout, so their `::view-transition-group-children` is clipped
+     * through the transition - not just once the live DOM takes back over.
+     */
+    const grouped = [];
+    const clipChildren = new Set();
+    const layerTargets = new Map();
+    const croppedNames = new Set();
+    /**
+     * Each layer's explicit `.crop(true | false)` override (by resolved name),
+     * so `finalizeCrop` can let an author's choice win over the morph default.
+     */
+    const cropForName = new Map();
+    /**
+     * Each layer's stagger position (index + total) within its subject, per
+     * snapshot. Resolving against the snapshot the layer belongs to keeps
+     * stagger correct when `update()` replaces the matched elements, and lets
+     * us skip a layer that's absent from a snapshot (e.g. an exited element
+     * has no `new` pseudo-element).
+     */
+    const layerStagger = new Map();
+    /**
+     * Names allocated for a paired subject in the old snapshot, replayed onto
+     * its new-snapshot target so both ends share a layer and morph.
+     */
+    const pairNames = new Map();
+    /**
+     * The old (`from`) elements of each paired subject, so their names can be
+     * transferred off before the new (`to`) elements inherit them.
+     */
+    const pairFrom = new Map();
+    const resolveLayers = (phase) => {
+        targets.forEach((target, definition) => {
+            const className = classNames.get(definition);
+            /**
+             * Nest each resolved layer under its DOM-ancestor layer by default
+             * (`contain`), so an ancestor's clip/transform/opacity reach it
+             * through the transition; `.group(false)` opts a subject out (`none`)
+             * to stay flat and escape. Skipped for root / pre-named layers, which
+             * aren't elements we resolve and style.
+             */
+            const group = definition === "root" || !resolveDefs.has(definition)
+                ? undefined
+                : flatGroups.has(definition)
+                    ? "none"
+                    : "contain";
+            let names;
+            if (definition === "root" || !resolveDefs.has(definition)) {
+                names = [definition];
+            }
+            else if (pairs.has(definition)) {
+                /**
+                 * Paired morph: name the old target in the old snapshot, then
+                 * force the same name(s) onto the new target in the new one, so
+                 * two different elements morph as a single layer.
+                 */
+                if (phase === "old") {
+                    pairFrom.set(definition, (0,_utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_9__.resolveElements)(definition));
+                    names = (0,_utils_assign_names_mjs__WEBPACK_IMPORTED_MODULE_10__.assignViewTransitionNames)(definition, nameRegistry, assigned, undefined, className, classed, group, grouped, clipChildren);
+                    pairNames.set(definition, names);
+                }
+                else {
+                    /**
+                     * Transfer the name(s) off the `from` elements before the
+                     * `to` elements inherit them. A `from` that survives into
+                     * the new snapshot (e.g. hidden with `visibility: hidden`
+                     * rather than removed) would otherwise keep the name and
+                     * collide - "duplicate view-transition-name".
+                     */
+                    for (const el of pairFrom.get(definition) ?? []) {
+                        el.style?.removeProperty("view-transition-name");
+                        /**
+                         * Drop the old end from the registry too, so the new
+                         * end alone supplies this name's `new` crop radii - we
+                         * neither re-measure nor get ordered by a stale element.
+                         */
+                        nameRegistry.delete(el);
+                    }
+                    names = (0,_utils_assign_names_mjs__WEBPACK_IMPORTED_MODULE_10__.assignViewTransitionNames)(pairs.get(definition), nameRegistry, assigned, pairNames.get(definition), className, classed, group, grouped, clipChildren);
+                }
+            }
+            else {
+                names = (0,_utils_assign_names_mjs__WEBPACK_IMPORTED_MODULE_10__.assignViewTransitionNames)(definition, nameRegistry, assigned, undefined, className, classed, group, grouped, clipChildren);
+            }
+            // Record any explicit `.crop(true | false)` per resolved name; the
+            // crop set itself is computed later by `finalizeCrop` (it needs both
+            // snapshots to know which morphs change aspect ratio).
+            const override = cropOverride.get(definition);
+            names.forEach((name, index) => {
+                /**
+                 * If two subjects resolve to the same element, merge their
+                 * definitions so neither subject's animations are dropped.
+                 */
+                const existing = layerTargets.get(name);
+                layerTargets.set(name, existing && existing !== target
+                    ? { ...existing, ...target }
+                    : target);
+                if (override !== undefined)
+                    cropForName.set(name, override);
+                const stagger = layerStagger.get(name) ?? {};
+                stagger[phase] = [index, names.length];
+                layerStagger.set(name, stagger);
+            });
+        });
+    };
+    /**
+     * The stagger index/total for a layer, resolved against the snapshot it
+     * belongs to. Returns index -1 when the layer is absent from that snapshot
+     * so the caller can skip a pseudo-element that doesn't exist.
+     */
+    const staggerPosition = (name, type) => {
+        const stagger = layerStagger.get(name);
+        const position = type === "old"
+            ? stagger?.old
+            : type === "new"
+                ? stagger?.new
+                : // group / group-children / image-pair persist across both.
+                    stagger?.new ?? stagger?.old;
+        return position ?? [-1, 1];
+    };
+    /**
+     * Merge default + per-layer transition options for a generated layer and
+     * resolve any stagger/delay function against this element's position. Used
+     * by both the morph-retiming and crop corner-radius passes.
+     */
+    const resolveLayerTransition = (target, type, transitionName, index, total) => {
+        const transition = mergeTransition((0,_animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_5__.getValueTransition)(defaultOptions, transitionName), (0,_animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_5__.getValueTransition)((layerOptions(target, type) ?? {}), transitionName));
+        if (typeof transition.delay === "function") {
+            transition.delay = transition.delay(index, total);
+        }
+        return transition;
+    };
+    /**
+     * Resolve a layer's group (`layout`) timing to plain WAAPI values: native
+     * ms `delay`/`duration` and a baked `ease`. The single source of group
+     * timing, shared by the generated-group retiming and the crop corner-radius
+     * pass so the rounded clip animates on exactly the box's timing. It returns
+     * no generator `type` (the WAAPI-only `NativeAnimation` rejects a string
+     * type) nor `repeat`/`times` (which the group's `updateTiming` ignores), so
+     * none of them can leak into the radius animation and desync it.
+     */
+    const resolveGroupTiming = (name) => {
+        const [index, total] = staggerPosition(name, "group");
+        const transition = resolveLayerTransition(layerTargets.get(name), "group", "layout", index === -1 ? 0 : index, total);
+        transition.duration && (transition.duration = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.secondsToMilliseconds)(transition.duration));
+        const { delay = 0, duration, ease } = (0,_animation_waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_7__.applyGeneratorOptions)(transition);
+        return { delay: (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.secondsToMilliseconds)(delay), duration, ease };
+    };
+    /**
+     * Each layer's measured box + corner radii per snapshot. The box lets
+     * `finalizeCrop` tell whether a morph's aspect ratio changed (the only case
+     * worth cropping); the radii let a cropped morph's group clip animate each
+     * corner from the old element's radius to the new element's, keeping it
+     * rounded where `overflow: clip` would otherwise square the corners.
+     *
+     * We never flatten the source for capture (a snapshot is a paint of the live
+     * DOM, so squaring an element just for its capture would flash one real
+     * square frame). For an aspect-changing morph `object-fit: cover` crops each
+     * snapshot's own baked corners off-screen mid-morph, so the animated clip is
+     * the only visible corner; a near-same-aspect forced crop (`.crop(true)`)
+     * can't hide the outgoing snapshot's silhouette, but the endpoints coincide.
+     */
+    const cropMeasurements = new Map();
+    const measureLayers = (phase) => nameRegistry.forEach((name, element) => {
+        const el = element;
+        const rect = el.getBoundingClientRect?.();
+        if (rect && rect.height) {
+            const style = getComputedStyle(el);
+            const radii = {};
+            for (const corner of _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_8__.cornerRadiusProps) {
+                radii[corner] = style[corner];
+            }
+            const entry = cropMeasurements.get(name) ?? {};
+            entry[phase] = { width: rect.width, height: rect.height, radii };
+            cropMeasurements.set(name, entry);
+        }
+    });
+    /**
+     * With both snapshots measured, settle which layers crop. The default crops
+     * only a morph whose aspect ratio *changes* between snapshots - the one case
+     * where `object-fit: cover` does real work. A same-aspect morph or a
+     * fade-only layer is left uncropped: its corners scale naturally (no flash
+     * from squaring, no `overflow: clip` eating its shadow) and a backdrop can't
+     * be clipped to nothing. An explicit `.crop(true | false)` overrides either
+     * way. Runs after both snapshots are measured, since aspect needs both.
+     */
+    const finalizeCrop = () => {
+        croppedNames.clear();
+        for (const name of layerStagger.keys()) {
+            if (name === "root")
+                continue;
+            // An explicit `.crop(true | false)` wins; otherwise crop a morph
+            // whose aspect ratio changed.
+            if (cropForName.get(name) ?? aspectChanged(name)) {
+                croppedNames.add(name);
+            }
+        }
+    };
+    /**
+     * Whether a layer is a morph whose box aspect ratio changed between
+     * snapshots (beyond a small tolerance). Fade-only layers (one snapshot) are
+     * never "changed".
+     */
+    const aspectChanged = (name) => {
+        const box = cropMeasurements.get(name);
+        if (!box?.old || !box?.new || !box.old.height || !box.new.height) {
+            return false;
+        }
+        return (Math.abs(box.old.width / box.old.height -
+            box.new.width / box.new.height) > ASPECT_TOLERANCE);
+    };
+    /**
+     * Write the persistent view-transition CSS: suppress root capture when the
+     * root has no animations of its own; force linear timing (baked into the
+     * keyframes, so we can retime later via updateTiming); and clip +
+     * object-fit: cover every cropped morph (the UA default overflows on
+     * aspect-ratio change).
+     *
+     * `css.commit` replaces rather than appends, so we re-set the full rule set
+     * each call - the crop rules are only known after `finalizeCrop` runs in the
+     * update callback, so the second call writes them.
+     */
+    const commitViewCSS = () => {
+        if (!(0,_utils_has_target_mjs__WEBPACK_IMPORTED_MODULE_15__.hasTarget)("root", targets)) {
+            _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__.css.set(":root", { "view-transition-name": "none" });
+        }
+        _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__.css.set("::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*)", { "animation-timing-function": "linear !important" });
+        croppedNames.forEach((name) => {
+            _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__.css.set(`::view-transition-group(${name})`, { overflow: "clip" });
+            _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__.css.set(`::view-transition-old(${name}), ::view-transition-new(${name})`, { width: "100%", height: "100%", "object-fit": "cover" });
+        });
+        /**
+         * Clip the nested children of any layer that clips in the live layout,
+         * so a wrapper crops its child for the whole morph (mirroring the DOM)
+         * rather than only at the live-DOM handoff. No-op on browsers without
+         * nested view-transition groups.
+         */
+        clipChildren.forEach((name) => {
+            _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__.css.set(`::view-transition-group-children(${name})`, {
+                overflow: "clip",
+            });
+        });
+        _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__.css.commit(); // Write
+    };
+    const cleanup = () => {
+        (0,_utils_assign_names_mjs__WEBPACK_IMPORTED_MODULE_10__.releaseViewTransitionNames)(assigned, classed, grouped);
+        _utils_css_mjs__WEBPACK_IMPORTED_MODULE_12__.css.remove(); // Write
+    };
+    const callback = async () => {
+        await update();
+        /**
+         * Re-resolve so elements created by the update are named for the new
+         * snapshot, then measure them. With both snapshots measured we can
+         * settle the crop set (aspect-changing morphs + forced).
+         */
+        resolveLayers("new");
+        measureLayers("new");
+        finalizeCrop();
+        /**
+         * Re-commit the crop CSS unconditionally: `finalizeCrop` is computed
+         * here (after both snapshots are measured), so the clip rules must be
+         * (re)written to match the settled set.
+         */
+        commitViewCSS();
+    };
+    let transition;
+    try {
+        resolveLayers("old");
+        /**
+         * Measure the old snapshot against the optimistic crop set (the new
+         * snapshot doesn't exist yet, so aspect change can't be known here;
+         * `finalizeCrop` settles it post-update).
+         */
+        measureLayers("old");
+        commitViewCSS();
+        transition = document.startViewTransition(callback);
+    }
+    catch (error) {
+        /**
+         * The prelude writes inline names before the transition exists. If it
+         * throws (e.g. startViewTransition rejects in a bad UA state), release
+         * them so we neither leak DOM state nor stall the queue on a promise
+         * that never settles - hand back a rejection it can advance past.
+         */
+        cleanup();
+        return Promise.reject(error);
+    }
+    transition.finished.finally(cleanup);
+    return new Promise((resolve, reject) => {
+        transition.ready
+            .then(() => {
+            const generatedViewAnimations = (0,_utils_get_view_animations_mjs__WEBPACK_IMPORTED_MODULE_14__.getViewAnimations)();
+            const animations = [];
+            /**
+             * Create animations for each of our explicitly-defined subjects.
+             * `opacityAnimated` additionally tracks which `${name}:${type}`
+             * we faded, so we can keep the UA `plus-lighter` blend only for a
+             * genuine opacity crossfade (both sides fading) and drop it for a
+             * slide/transform, where additive compositing would flash bright.
+             */
+            const explicitlyAnimated = new Set();
+            const opacityAnimated = new Set();
+            layerTargets.forEach((target, name) => {
+                const stagger = layerStagger.get(name);
+                /**
+                 * Presence: `enter` only fires for a pure newcomer (a new
+                 * view with no old), `exit` only for a pure leaver. A
+                 * survivor (both) gets neither - it just morphs.
+                 */
+                const enterApplies = !!stagger?.new && !stagger?.old;
+                const exitApplies = !!stagger?.old && !stagger?.new;
+                for (const key of definitionNames) {
+                    if (!target[key])
+                        continue;
+                    if (key === "enter" && !enterApplies)
+                        continue;
+                    if (key === "exit" && !exitApplies)
+                        continue;
+                    const type = (0,_utils_choose_layer_type_mjs__WEBPACK_IMPORTED_MODULE_11__.chooseLayerType)(key);
+                    const [index, total] = staggerPosition(name, type);
+                    // Skip a layer absent from its snapshot.
+                    if (index === -1)
+                        continue;
+                    const { keyframes, options } = target[key];
+                    for (let [valueName, valueKeyframes] of Object.entries(keyframes)) {
+                        // Skip only missing values - `0` (e.g. opacity: 0)
+                        // is valid and must reach the from-value inference.
+                        if (valueKeyframes == null)
+                            continue;
+                        /**
+                         * The view path hands keyframes straight to WAAPI,
+                         * so Motion's `x`/`y` shorthands (compiled to
+                         * `transform` only via the value pipeline) have no
+                         * effect. Warn and skip - use `transform`/`translate`.
+                         */
+                        if (valueName === "x" || valueName === "y") {
+                            (0,motion_utils__WEBPACK_IMPORTED_MODULE_1__.warnOnce)(false, `animateView() animates view-transition layers with CSS properties; the "${valueName}" shorthand has no effect - use transform, e.g. { transform: "translateX(40px)" }.`);
+                            continue;
+                        }
+                        /**
+                         * enter/exit win over new/old on a shared property -
+                         * skip it here when the gated bucket also defines it.
+                         */
+                        if (key === "new" &&
+                            enterApplies &&
+                            target.enter?.keyframes[valueName] != null) {
+                            continue;
+                        }
+                        if (key === "old" &&
+                            exitApplies &&
+                            target.exit?.keyframes[valueName] != null) {
+                            continue;
+                        }
+                        const valueOptions = mergeTransition((0,_animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_5__.getValueTransition)(defaultOptions, valueName), (0,_animation_utils_get_value_transition_mjs__WEBPACK_IMPORTED_MODULE_5__.getValueTransition)(options, valueName));
+                        /**
+                         * Infer an origin for a single-value keyframe. An
+                         * `enter` mirrors the matching `exit` value (a
+                         * defined exit reverses into the enter for free);
+                         * otherwise the per-type default (opacity 0/1, scale
+                         * 0.85). No default -> left as-is (animates from the
+                         * live value).
+                         *
+                         * `new`/`old` fire for survivors too, where only the
+                         * opacity crossfade default applies - a transform
+                         * default like scale 0.85 would pop a persisting
+                         * element, so gate it on the layer actually
+                         * entering/leaving.
+                         */
+                        if (!Array.isArray(valueKeyframes)) {
+                            const exitValue = key === "enter"
+                                ? target.exit?.keyframes[valueName]
+                                : undefined;
+                            const allowDefault = valueName === "opacity" ||
+                                (type === "new" ? enterApplies : exitApplies);
+                            const from = exitValue != null
+                                ? Array.isArray(exitValue)
+                                    ? exitValue[exitValue.length - 1]
+                                    : exitValue
+                                : allowDefault
+                                    ? ORIGIN_DEFAULTS[type]?.[valueName]
+                                    : undefined;
+                            if (from !== undefined) {
+                                valueKeyframes = [from, valueKeyframes];
+                            }
+                        }
+                        /**
+                         * Resolve stagger function if provided, per element
+                         * across this subject's resolved layers.
+                         */
+                        if (typeof valueOptions.delay === "function") {
+                            valueOptions.delay = valueOptions.delay(index, total);
+                        }
+                        valueOptions.duration && (valueOptions.duration = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.secondsToMilliseconds)(valueOptions.duration));
+                        valueOptions.delay && (valueOptions.delay = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.secondsToMilliseconds)(valueOptions.delay));
+                        animations.push(new _animation_NativeAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__.NativeAnimation({
+                            ...valueOptions,
+                            element: document.documentElement,
+                            name: valueName,
+                            pseudoElement: `::view-transition-${type}(${name})`,
+                            keyframes: valueKeyframes,
+                        }));
+                        explicitlyAnimated.add(`${name}:${type}`);
+                        if (valueName === "opacity") {
+                            opacityAnimated.add(`${name}:${type}`);
+                        }
+                    }
+                }
+            });
+            /**
+             * Handle browser generated animations
+             */
+            for (const animation of generatedViewAnimations) {
+                if (animation.playState === "finished")
+                    continue;
+                const { effect } = animation;
+                if (!effect || !(effect instanceof KeyframeEffect))
+                    continue;
+                const { pseudoElement } = effect;
+                if (!pseudoElement)
+                    continue;
+                const name = (0,_utils_get_layer_info_mjs__WEBPACK_IMPORTED_MODULE_13__.getViewAnimationLayerInfo)(pseudoElement);
+                if (!name)
+                    continue;
+                const targetDefinition = layerTargets.get(name.layer);
+                /**
+                 * We built our own animation for this layer, so drop the
+                 * browser-generated fade we're replacing. The UA
+                 * `plus-lighter` blend is a *separate* generated animation on
+                 * the same pseudo (it sets `mix-blend-mode` in its keyframes):
+                 * keep it *only* for a true opacity crossfade - both sides
+                 * fading - so a symmetric crossfade composites without
+                 * darkening, but a slide/transform (where both layers stay
+                 * opaque and overlap) doesn't flash bright from the addition.
+                 */
+                if (explicitlyAnimated.has(`${name.layer}:${name.type}`)) {
+                    const isCrossfade = opacityAnimated.has(`${name.layer}:new`) &&
+                        opacityAnimated.has(`${name.layer}:old`);
+                    if (isCrossfade &&
+                        effect
+                            .getKeyframes()
+                            .some((keyframe) => keyframe.mixBlendMode)) {
+                        animations.push(new _animation_NativeAnimationWrapper_mjs__WEBPACK_IMPORTED_MODULE_4__.NativeAnimationWrapper(animation));
+                    }
+                    else {
+                        animation.cancel();
+                    }
+                    continue;
+                }
+                /**
+                 * Drop the orphaned half of the default crossfade. The UA
+                 * fades old out and new in as a *pair*; if the opposing half
+                 * was explicitly overridden with something other than an
+                 * opacity fade (a clip or transform reveal), this side's
+                 * default opacity fade has no partner - left to run it would
+                 * dissolve what should be a static backdrop (e.g.
+                 * `.new({ clipPath })` should reveal over a still old view,
+                 * not fade the old out around the growing clip). Cancel it -
+                 * and its `plus-lighter` sibling on the same pseudo, which
+                 * would otherwise flash bright where the two opaque layers
+                 * overlap. A genuine crossfade (the opposing side also fading
+                 * opacity) keeps both halves and is handled above.
+                 */
+                const opposite = name.type === "old"
+                    ? "new"
+                    : name.type === "new"
+                        ? "old"
+                        : undefined;
+                if (opposite &&
+                    explicitlyAnimated.has(`${name.layer}:${opposite}`) &&
+                    !opacityAnimated.has(`${name.layer}:${opposite}`)) {
+                    animation.cancel();
+                    continue;
+                }
+                /**
+                 * Otherwise retime the browser-generated animation to
+                 * Motion's timing. This auto-enables the layout (group)
+                 * morph for any resolved/named target, and applies the
+                 * default timing to old/new layers we haven't explicitly
+                 * overridden.
+                 *
+                 * group + group-children both follow the layout timing so
+                 * the nesting container stays in sync with the morph.
+                 */
+                /**
+                 * A survivor's old + new are the two halves of one
+                 * `plus-lighter` crossfade. They must share identical timing
+                 * (so their opacities stay mirrored and sum to 1 - else the
+                 * additive blend flashes bright wherever both are partly
+                 * visible) and fade linearly (the bounce belongs on the
+                 * group's geometry, not the opacity). So time them as the
+                 * group, rather than via their own - potentially staggered,
+                 * or enter/exit-derived - old/new options.
+                 */
+                const stagger = layerStagger.get(name.layer);
+                const isMorphCrossfade = (name.type === "old" || name.type === "new") &&
+                    !!stagger?.old &&
+                    !!stagger?.new;
+                let timing;
+                if (name.type.startsWith("group")) {
+                    // group + group-children follow the resolved group
+                    // timing - the single source shared with the crop
+                    // corner-radius pass below.
+                    const { delay, duration, ease } = resolveGroupTiming(name.layer);
+                    timing = {
+                        delay,
+                        duration,
+                        easing: (0,_animation_waapi_easing_map_easing_mjs__WEBPACK_IMPORTED_MODULE_6__.mapEasingToNativeEasing)(ease, duration),
+                    };
+                }
+                else {
+                    const timingType = isMorphCrossfade ? "group" : name.type;
+                    const [index, total] = staggerPosition(name.layer, timingType);
+                    const transitionName = timingType === "group" ? "layout" : "";
+                    let animationTransition = resolveLayerTransition(targetDefinition, timingType, transitionName, index === -1 ? 0 : index, total);
+                    /**
+                     * The crossfade should resolve at the spring's
+                     * *perceptual* (visual) duration - the geometry can keep
+                     * bouncing, but the opacity shouldn't drag through the
+                     * settle. So capture `visualDuration` before
+                     * `applyGeneratorOptions` replaces it with the full
+                     * overshoot duration, and use it for the fade.
+                     */
+                    const visualDuration = animationTransition.visualDuration;
+                    animationTransition.duration && (animationTransition.duration = (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.secondsToMilliseconds)(animationTransition.duration));
+                    animationTransition =
+                        (0,_animation_waapi_utils_apply_generator_mjs__WEBPACK_IMPORTED_MODULE_7__.applyGeneratorOptions)(animationTransition);
+                    timing = {
+                        delay: (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.secondsToMilliseconds)(animationTransition.delay ?? 0),
+                        duration: isMorphCrossfade && visualDuration !== undefined
+                            ? (0,motion_utils__WEBPACK_IMPORTED_MODULE_0__.secondsToMilliseconds)(visualDuration)
+                            : animationTransition.duration,
+                        easing: isMorphCrossfade
+                            ? "linear"
+                            : (0,_animation_waapi_easing_map_easing_mjs__WEBPACK_IMPORTED_MODULE_6__.mapEasingToNativeEasing)(animationTransition.ease, animationTransition.duration),
+                    };
+                }
+                effect.updateTiming(timing);
+                animations.push(new _animation_NativeAnimationWrapper_mjs__WEBPACK_IMPORTED_MODULE_4__.NativeAnimationWrapper(animation));
+            }
+            /**
+             * Round each cropped layer's clip. Its `::view-transition-group`
+             * has `overflow: clip`, which would otherwise square the corners
+             * mid-morph; animate each corner from the old element's radius to
+             * the new element's so the crop stays rounded. Timed as the group
+             * (`layout`) so the radius tracks the morphing box.
+             */
+            cropMeasurements.forEach((entry, name) => {
+                if (!croppedNames.has(name))
+                    return;
+                // Reuse the group's resolved timing - native ms delay/
+                // duration + a baked ease, with no generator `type` or
+                // repeat/times to leak into (or throw inside) NativeAnimation.
+                const { delay, duration, ease } = resolveGroupTiming(name);
+                for (const corner of _utils_border_radius_mjs__WEBPACK_IMPORTED_MODULE_8__.cornerRadiusProps) {
+                    // `||` (not `??`) so an empty measurement falls back to
+                    // the other snapshot rather than an invalid keyframe.
+                    const from = entry.old?.radii[corner] ||
+                        entry.new?.radii[corner] ||
+                        "0px";
+                    const to = entry.new?.radii[corner] ||
+                        entry.old?.radii[corner] ||
+                        "0px";
+                    // Nothing to round if the corner is square at both ends.
+                    if (isSquareRadius(from) && isSquareRadius(to))
+                        continue;
+                    animations.push(new _animation_NativeAnimation_mjs__WEBPACK_IMPORTED_MODULE_3__.NativeAnimation({
+                        element: document.documentElement,
+                        name: corner,
+                        pseudoElement: `::view-transition-group(${name})`,
+                        keyframes: [from, to],
+                        delay,
+                        duration,
+                        ease,
+                    }));
+                }
+            });
+            resolve(new _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_2__.GroupAnimation(animations));
+        })
+            .catch(() => 
+        /**
+         * `ready` rejects when the transition is skipped - no visual
+         * change, or superseded by an interrupting transition. The DOM
+         * update still applied, so settle with no animations rather than
+         * surfacing it as an error to an awaiting caller. A genuine
+         * failure in `update()` rejects `updateCallbackDone` (already
+         * settled by now), so propagate that instead.
+         */
+        transition.updateCallbackDone.then(() => resolve(new _animation_GroupAnimation_mjs__WEBPACK_IMPORTED_MODULE_2__.GroupAnimation([])), reject));
+    });
+}
+/**
+ * The options that should time a given generated layer type, so a retimed
+ * group/old/new picks up any per-target transition the user provided. Checks
+ * the type's buckets in priority order (e.g. `new` before `enter`).
+ */
+function layerOptions(target, type) {
+    for (const bucket of typeBuckets[type] ?? []) {
+        const options = target?.[bucket]?.options;
+        if (options)
+            return options;
+    }
+}
+/**
+ * Merge a base transition (e.g. the default `options`) with a per-layer/value
+ * override. An explicit `duration` on the override must win over an inherited
+ * generator's own timing: a spring prefers `visualDuration`, and
+ * `spring.applyToOptions` overwrites `duration` with the computed settle time -
+ * so without this the override is silently discarded. Dropping the inherited
+ * `type`/`visualDuration` makes the layer a plain tween of that duration, unless
+ * it asked for its own generator `type`/`visualDuration`.
+ */
+function mergeTransition(base, override) {
+    const merged = { ...base, ...override };
+    if (override.duration !== undefined) {
+        if (override.visualDuration === undefined)
+            delete merged.visualDuration;
+        if (override.type === undefined)
+            delete merged.type;
+    }
+    return merged;
+}
+
+
+//# sourceMappingURL=start.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/assign-names.mjs"
+/*!*****************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/assign-names.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   assignViewTransitionNames: () => (/* binding */ assignViewTransitionNames),
+/* harmony export */   releaseViewTransitionNames: () => (/* binding */ releaseViewTransitionNames)
+/* harmony export */ });
+/* harmony import */ var _utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/resolve-elements.mjs */ "./node_modules/motion/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs");
+
+
+let nameCount = 0;
+/**
+ * Generated names live in their own namespace so we can tell a name we own
+ * (and must clean up) from an author-defined one - and so a stale generated
+ * name left behind by an interrupted transition is re-owned, not mistaken for
+ * the author's and leaked.
+ */
+const generatedName = () => `motion-view-${nameCount++}`;
+const isGeneratedName = (name) => name.startsWith("motion-view-");
+/**
+ * Tag a captured element with a `view-transition-class` so authors can target
+ * its generated layer from CSS (e.g. `::view-transition-group(.hero)`) without
+ * the opaque generated name. Tracked in `classed` - separate from the generated
+ * names in `assigned` - so cleanup removes the class without ever stripping an
+ * author's own inline `view-transition-name`.
+ */
+function tagClass(element, className, classed) {
+    if (!className)
+        return;
+    element.style?.setProperty("view-transition-class", className);
+    classed.push(element);
+}
+/**
+ * Set the element's `view-transition-group` so its layer reconstructs the DOM
+ * hierarchy in the pseudo-tree (`contain`) - or stays flat (`none`). Tracked in
+ * `grouped` for cleanup. When the element clips (any non-`visible` overflow) its
+ * name is recorded in `clipChildren` so the caller can clip the nested children
+ * (`::view-transition-group-children(name)`), mirroring the live clip through
+ * the whole transition rather than only at the live-DOM handoff.
+ *
+ * Ignored by browsers without nested view-transition groups, where it harmlessly
+ * degrades to the flat default.
+ */
+function applyGroup(element, name, group, grouped, clipChildren) {
+    if (!group)
+        return;
+    element.style?.setProperty("view-transition-group", group);
+    grouped.push(element);
+    if (group !== "none" && clipChildren) {
+        const style = getComputedStyle(element);
+        if (style.overflowX !== "visible" || style.overflowY !== "visible") {
+            clipChildren.add(name);
+        }
+    }
+}
+/**
+ * Resolve a selector/Element to elements and ensure each one carries a
+ * `view-transition-name` we can target from script.
+ *
+ * Author-defined names are reused as-is. Elements that are unnamed (or use
+ * the browser's `auto`/`match-element`, whose generated name is not exposed
+ * to script) are given a unique generated name, set inline so it's captured,
+ * and tracked in `assigned` for later cleanup.
+ *
+ * `registry` maps each Element to its name so the same element keeps its name
+ * across both captures (before and after the update), which is what allows a
+ * persistent element to animate as a single `group` layer.
+ */
+function assignViewTransitionNames(definition, registry, assigned, forcedNames, className, classed = [], group, grouped = [], clipChildren) {
+    const elements = (0,_utils_resolve_elements_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveElements)(definition);
+    /**
+     * The new end of a paired morph: give each element the matching name from
+     * the old end (by index) so the two share one layer and morph. If the new
+     * end resolves to *more* elements than the old end named, the extras have no
+     * counterpart - give them a fresh name so they animate as newcomers rather
+     * than being silently left unnamed. We return the names actually assigned
+     * (sized to the resolved elements), not the raw `forcedNames`, so stagger
+     * totals and the layer set stay in step with what's on the page.
+     */
+    if (forcedNames) {
+        return elements.map((element, i) => {
+            const existing = registry.get(element);
+            if (existing)
+                return existing;
+            const name = forcedNames[i] ?? generatedName();
+            element.style?.setProperty("view-transition-name", name);
+            assigned.push(element);
+            registry.set(element, name);
+            tagClass(element, className, classed);
+            applyGroup(element, name, group, grouped, clipChildren);
+            return name;
+        });
+    }
+    /**
+     * Read every current name up front, before assigning any. Interleaving the
+     * reads with the inline `setProperty` writes below would dirty styles
+     * between reads and force a style recalc per element; batching the reads
+     * keeps it to one. Elements already in the registry keep their name and
+     * need no read.
+     */
+    const currentNames = elements.map((element) => registry.has(element)
+        ? undefined
+        : getComputedStyle(element).getPropertyValue("view-transition-name"));
+    return elements.map((element, i) => {
+        const existing = registry.get(element);
+        if (existing)
+            return existing;
+        const current = currentNames[i];
+        let name;
+        if (current &&
+            current !== "none" &&
+            current !== "auto" &&
+            current !== "match-element" &&
+            !isGeneratedName(current)) {
+            /**
+             * The author already named this layer - target it as-is and leave
+             * it to them to clean up. `auto`/`match-element` are overridden
+             * because their generated name is not exposed to script, and a
+             * stale `motion-view-*` (e.g. left by an interrupted transition) is
+             * re-owned rather than adopted as an author name and leaked.
+             */
+            name = current;
+        }
+        else {
+            name = generatedName();
+            element.style?.setProperty("view-transition-name", name);
+            assigned.push(element);
+        }
+        registry.set(element, name);
+        tagClass(element, className, classed);
+        applyGroup(element, name, group, grouped, clipChildren);
+        return name;
+    });
+}
+/**
+ * Remove the `view-transition-name`s we generated and the
+ * `view-transition-class`es we applied. Author-defined names are never touched
+ * (they're not in `assigned`). Safe to call more than once (e.g. on both a
+ * finished and an interrupted transition).
+ */
+function releaseViewTransitionNames(assigned, classed = [], grouped = []) {
+    for (const element of assigned) {
+        element.style?.removeProperty("view-transition-name");
+    }
+    for (const element of classed) {
+        element.style?.removeProperty("view-transition-class");
+    }
+    for (const element of grouped) {
+        element.style?.removeProperty("view-transition-group");
+    }
+}
+
+
+//# sourceMappingURL=assign-names.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/choose-layer-type.mjs"
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/choose-layer-type.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   chooseLayerType: () => (/* binding */ chooseLayerType)
+/* harmony export */ });
+function chooseLayerType(valueName) {
+    if (valueName === "layout")
+        return "group";
+    if (valueName === "enter" || valueName === "new")
+        return "new";
+    return "old";
+}
+
+
+//# sourceMappingURL=choose-layer-type.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/css.mjs"
+/*!********************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/css.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   css: () => (/* binding */ css)
+/* harmony export */ });
+let pendingRules = {};
+let style = null;
+const css = {
+    set: (selector, values) => {
+        pendingRules[selector] = values;
+    },
+    commit: () => {
+        if (!style) {
+            style = document.createElement("style");
+            style.id = "motion-view";
+        }
+        let cssText = "";
+        for (const selector in pendingRules) {
+            const rule = pendingRules[selector];
+            cssText += `${selector} {\n`;
+            for (const [property, value] of Object.entries(rule)) {
+                cssText += `  ${property}: ${value};\n`;
+            }
+            cssText += "}\n";
+        }
+        style.textContent = cssText;
+        document.head.appendChild(style);
+        pendingRules = {};
+    },
+    remove: () => {
+        if (style && style.parentElement) {
+            style.parentElement.removeChild(style);
+        }
+    },
+};
+
+
+//# sourceMappingURL=css.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-layer-info.mjs"
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-layer-info.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getViewAnimationLayerInfo: () => (/* binding */ getViewAnimationLayerInfo)
+/* harmony export */ });
+function getViewAnimationLayerInfo(pseudoElement) {
+    const match = pseudoElement.match(
+    // `group-children` (nested transitions) before `group` so it wins.
+    /::view-transition-(old|new|group-children|group|image-pair)\((.*?)\)/);
+    if (!match)
+        return null;
+    return { layer: match[2], type: match[1] };
+}
+
+
+//# sourceMappingURL=get-layer-info.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-view-animations.mjs"
+/*!************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/get-view-animations.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getViewAnimations: () => (/* binding */ getViewAnimations)
+/* harmony export */ });
+function getViewAnimations() {
+    return document.getAnimations().filter((animation) => {
+        const { effect } = animation;
+        return (!!effect &&
+            effect.target === document.documentElement &&
+            effect.pseudoElement?.startsWith("::view-transition"));
+    });
+}
+
+
+//# sourceMappingURL=get-view-animations.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/has-target.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-dom/dist/es/view/utils/has-target.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   hasTarget: () => (/* binding */ hasTarget)
+/* harmony export */ });
+function hasTarget(target, targets) {
+    return targets.has(target) && Object.keys(targets.get(target)).length > 0;
+}
+
+
+//# sourceMappingURL=has-target.mjs.map
 
 
 /***/ },
@@ -24576,6 +33033,64 @@ const reverseEasing = (easing) => (p) => 1 - easing(1 - p);
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/steps.mjs"
+/*!********************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-utils/dist/es/easing/steps.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   steps: () => (/* binding */ steps)
+/* harmony export */ });
+/* harmony import */ var _clamp_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../clamp.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/clamp.mjs");
+
+
+/*#__NO_SIDE_EFFECTS__*/
+function steps(numSteps, direction = "end") {
+    return (progress) => {
+        progress =
+            direction === "end"
+                ? Math.min(progress, 0.999)
+                : Math.max(progress, 0.001);
+        const expanded = progress * numSteps;
+        const rounded = direction === "end" ? Math.floor(expanded) : Math.ceil(expanded);
+        return (0,_clamp_mjs__WEBPACK_IMPORTED_MODULE_0__.clamp)(0, 1, rounded / numSteps);
+    };
+}
+
+
+//# sourceMappingURL=steps.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/get-easing-for-segment.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/get-easing-for-segment.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getEasingForSegment: () => (/* binding */ getEasingForSegment)
+/* harmony export */ });
+/* harmony import */ var _wrap_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../wrap.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/wrap.mjs");
+/* harmony import */ var _is_easing_array_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./is-easing-array.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs");
+
+
+
+/*#__NO_SIDE_EFFECTS__*/
+function getEasingForSegment(easing, i) {
+    return (0,_is_easing_array_mjs__WEBPACK_IMPORTED_MODULE_1__.isEasingArray)(easing) ? easing[(0,_wrap_mjs__WEBPACK_IMPORTED_MODULE_0__.wrap)(0, easing.length, i)] : easing;
+}
+
+
+//# sourceMappingURL=get-easing-for-segment.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs"
 /*!*****************************************************************************************************!*\
   !*** ./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs ***!
@@ -24696,7 +33211,8 @@ __webpack_require__.r(__webpack_exports__);
 
 let warning = () => { };
 let invariant = () => { };
-if (typeof process !== "undefined" && "development" !== "production") {
+if (typeof process !== "undefined" &&
+    "development" !== "production") {
     warning = (check, message, errorCode) => {
         if (!check && typeof console !== "undefined") {
             console.warn((0,_format_error_message_mjs__WEBPACK_IMPORTED_MODULE_0__.formatErrorMessage)(message, errorCode));
@@ -24751,6 +33267,115 @@ const MotionGlobalConfig = {};
 
 
 //# sourceMappingURL=global-config.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/motion/node_modules/motion-utils/dist/es/index.mjs"
+/*!*************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-utils/dist/es/index.mjs ***!
+  \*************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MotionGlobalConfig: () => (/* reexport safe */ _global_config_mjs__WEBPACK_IMPORTED_MODULE_3__.MotionGlobalConfig),
+/* harmony export */   SubscriptionManager: () => (/* reexport safe */ _subscription_manager_mjs__WEBPACK_IMPORTED_MODULE_11__.SubscriptionManager),
+/* harmony export */   addUniqueItem: () => (/* reexport safe */ _array_mjs__WEBPACK_IMPORTED_MODULE_0__.addUniqueItem),
+/* harmony export */   anticipate: () => (/* reexport safe */ _easing_anticipate_mjs__WEBPACK_IMPORTED_MODULE_16__.anticipate),
+/* harmony export */   backIn: () => (/* reexport safe */ _easing_back_mjs__WEBPACK_IMPORTED_MODULE_17__.backIn),
+/* harmony export */   backInOut: () => (/* reexport safe */ _easing_back_mjs__WEBPACK_IMPORTED_MODULE_17__.backInOut),
+/* harmony export */   backOut: () => (/* reexport safe */ _easing_back_mjs__WEBPACK_IMPORTED_MODULE_17__.backOut),
+/* harmony export */   circIn: () => (/* reexport safe */ _easing_circ_mjs__WEBPACK_IMPORTED_MODULE_18__.circIn),
+/* harmony export */   circInOut: () => (/* reexport safe */ _easing_circ_mjs__WEBPACK_IMPORTED_MODULE_18__.circInOut),
+/* harmony export */   circOut: () => (/* reexport safe */ _easing_circ_mjs__WEBPACK_IMPORTED_MODULE_18__.circOut),
+/* harmony export */   clamp: () => (/* reexport safe */ _clamp_mjs__WEBPACK_IMPORTED_MODULE_1__.clamp),
+/* harmony export */   cubicBezier: () => (/* reexport safe */ _easing_cubic_bezier_mjs__WEBPACK_IMPORTED_MODULE_19__.cubicBezier),
+/* harmony export */   easeIn: () => (/* reexport safe */ _easing_ease_mjs__WEBPACK_IMPORTED_MODULE_20__.easeIn),
+/* harmony export */   easeInOut: () => (/* reexport safe */ _easing_ease_mjs__WEBPACK_IMPORTED_MODULE_20__.easeInOut),
+/* harmony export */   easeOut: () => (/* reexport safe */ _easing_ease_mjs__WEBPACK_IMPORTED_MODULE_20__.easeOut),
+/* harmony export */   easingDefinitionToFunction: () => (/* reexport safe */ _easing_utils_map_mjs__WEBPACK_IMPORTED_MODULE_27__.easingDefinitionToFunction),
+/* harmony export */   getEasingForSegment: () => (/* reexport safe */ _easing_utils_get_easing_for_segment_mjs__WEBPACK_IMPORTED_MODULE_24__.getEasingForSegment),
+/* harmony export */   hasWarned: () => (/* reexport safe */ _warn_once_mjs__WEBPACK_IMPORTED_MODULE_14__.hasWarned),
+/* harmony export */   invariant: () => (/* reexport safe */ _errors_mjs__WEBPACK_IMPORTED_MODULE_2__.invariant),
+/* harmony export */   isBezierDefinition: () => (/* reexport safe */ _easing_utils_is_bezier_definition_mjs__WEBPACK_IMPORTED_MODULE_25__.isBezierDefinition),
+/* harmony export */   isEasingArray: () => (/* reexport safe */ _easing_utils_is_easing_array_mjs__WEBPACK_IMPORTED_MODULE_26__.isEasingArray),
+/* harmony export */   isNumericalString: () => (/* reexport safe */ _is_numerical_string_mjs__WEBPACK_IMPORTED_MODULE_4__.isNumericalString),
+/* harmony export */   isObject: () => (/* reexport safe */ _is_object_mjs__WEBPACK_IMPORTED_MODULE_5__.isObject),
+/* harmony export */   isZeroValueString: () => (/* reexport safe */ _is_zero_value_string_mjs__WEBPACK_IMPORTED_MODULE_6__.isZeroValueString),
+/* harmony export */   memo: () => (/* reexport safe */ _memo_mjs__WEBPACK_IMPORTED_MODULE_7__.memo),
+/* harmony export */   millisecondsToSeconds: () => (/* reexport safe */ _time_conversion_mjs__WEBPACK_IMPORTED_MODULE_12__.millisecondsToSeconds),
+/* harmony export */   mirrorEasing: () => (/* reexport safe */ _easing_modifiers_mirror_mjs__WEBPACK_IMPORTED_MODULE_21__.mirrorEasing),
+/* harmony export */   moveItem: () => (/* reexport safe */ _array_mjs__WEBPACK_IMPORTED_MODULE_0__.moveItem),
+/* harmony export */   noop: () => (/* reexport safe */ _noop_mjs__WEBPACK_IMPORTED_MODULE_8__.noop),
+/* harmony export */   pipe: () => (/* reexport safe */ _pipe_mjs__WEBPACK_IMPORTED_MODULE_9__.pipe),
+/* harmony export */   progress: () => (/* reexport safe */ _progress_mjs__WEBPACK_IMPORTED_MODULE_10__.progress),
+/* harmony export */   removeItem: () => (/* reexport safe */ _array_mjs__WEBPACK_IMPORTED_MODULE_0__.removeItem),
+/* harmony export */   reverseEasing: () => (/* reexport safe */ _easing_modifiers_reverse_mjs__WEBPACK_IMPORTED_MODULE_22__.reverseEasing),
+/* harmony export */   secondsToMilliseconds: () => (/* reexport safe */ _time_conversion_mjs__WEBPACK_IMPORTED_MODULE_12__.secondsToMilliseconds),
+/* harmony export */   steps: () => (/* reexport safe */ _easing_steps_mjs__WEBPACK_IMPORTED_MODULE_23__.steps),
+/* harmony export */   velocityPerSecond: () => (/* reexport safe */ _velocity_per_second_mjs__WEBPACK_IMPORTED_MODULE_13__.velocityPerSecond),
+/* harmony export */   warnOnce: () => (/* reexport safe */ _warn_once_mjs__WEBPACK_IMPORTED_MODULE_14__.warnOnce),
+/* harmony export */   warning: () => (/* reexport safe */ _errors_mjs__WEBPACK_IMPORTED_MODULE_2__.warning),
+/* harmony export */   wrap: () => (/* reexport safe */ _wrap_mjs__WEBPACK_IMPORTED_MODULE_15__.wrap)
+/* harmony export */ });
+/* harmony import */ var _array_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./array.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/array.mjs");
+/* harmony import */ var _clamp_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./clamp.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/clamp.mjs");
+/* harmony import */ var _errors_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./errors.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/errors.mjs");
+/* harmony import */ var _global_config_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./global-config.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/global-config.mjs");
+/* harmony import */ var _is_numerical_string_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./is-numerical-string.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/is-numerical-string.mjs");
+/* harmony import */ var _is_object_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./is-object.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/is-object.mjs");
+/* harmony import */ var _is_zero_value_string_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./is-zero-value-string.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/is-zero-value-string.mjs");
+/* harmony import */ var _memo_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./memo.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/memo.mjs");
+/* harmony import */ var _noop_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./noop.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/noop.mjs");
+/* harmony import */ var _pipe_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./pipe.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/pipe.mjs");
+/* harmony import */ var _progress_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./progress.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/progress.mjs");
+/* harmony import */ var _subscription_manager_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./subscription-manager.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/subscription-manager.mjs");
+/* harmony import */ var _time_conversion_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./time-conversion.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/time-conversion.mjs");
+/* harmony import */ var _velocity_per_second_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./velocity-per-second.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/velocity-per-second.mjs");
+/* harmony import */ var _warn_once_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./warn-once.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/warn-once.mjs");
+/* harmony import */ var _wrap_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./wrap.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/wrap.mjs");
+/* harmony import */ var _easing_anticipate_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./easing/anticipate.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/anticipate.mjs");
+/* harmony import */ var _easing_back_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./easing/back.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/back.mjs");
+/* harmony import */ var _easing_circ_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./easing/circ.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/circ.mjs");
+/* harmony import */ var _easing_cubic_bezier_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./easing/cubic-bezier.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/cubic-bezier.mjs");
+/* harmony import */ var _easing_ease_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./easing/ease.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/ease.mjs");
+/* harmony import */ var _easing_modifiers_mirror_mjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./easing/modifiers/mirror.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/modifiers/mirror.mjs");
+/* harmony import */ var _easing_modifiers_reverse_mjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./easing/modifiers/reverse.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/modifiers/reverse.mjs");
+/* harmony import */ var _easing_steps_mjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./easing/steps.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/steps.mjs");
+/* harmony import */ var _easing_utils_get_easing_for_segment_mjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./easing/utils/get-easing-for-segment.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/get-easing-for-segment.mjs");
+/* harmony import */ var _easing_utils_is_bezier_definition_mjs__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./easing/utils/is-bezier-definition.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs");
+/* harmony import */ var _easing_utils_is_easing_array_mjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./easing/utils/is-easing-array.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs");
+/* harmony import */ var _easing_utils_map_mjs__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./easing/utils/map.mjs */ "./node_modules/motion/node_modules/motion-utils/dist/es/easing/utils/map.mjs");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
 
 
 /***/ },
@@ -24933,10 +33558,7 @@ class SubscriptionManager {
     }
     add(handler) {
         ;(0,_array_mjs__WEBPACK_IMPORTED_MODULE_0__.addUniqueItem)(this.subscriptions, handler);
-        return () => this.remove(handler);
-    }
-    remove(handler) {
-        ;(0,_array_mjs__WEBPACK_IMPORTED_MODULE_0__.removeItem)(this.subscriptions, handler);
+        return () => (0,_array_mjs__WEBPACK_IMPORTED_MODULE_0__.removeItem)(this.subscriptions, handler);
     }
     notify(a, b, c) {
         const numSubscriptions = this.subscriptions.length;
@@ -25054,6 +33676,27 @@ function warnOnce(condition, message, errorCode) {
 
 /***/ },
 
+/***/ "./node_modules/motion/node_modules/motion-utils/dist/es/wrap.mjs"
+/*!************************************************************************!*\
+  !*** ./node_modules/motion/node_modules/motion-utils/dist/es/wrap.mjs ***!
+  \************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   wrap: () => (/* binding */ wrap)
+/* harmony export */ });
+const wrap = (min, max, v) => {
+    const rangeSize = max - min;
+    return ((((v - min) % rangeSize) + rangeSize) % rangeSize) + min;
+};
+
+
+//# sourceMappingURL=wrap.mjs.map
+
+
+/***/ },
+
 /***/ "./src/blocks/maes_container/block.json"
 /*!**********************************************!*\
   !*** ./src/blocks/maes_container/block.json ***!
@@ -25103,19 +33746,23 @@ module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/tru
 /******/ 	/* webpack/runtime/chunk loaded */
 /******/ 	(() => {
 /******/ 		const deferred = [];
-/******/ 		__webpack_require__.O = (result, chunkIds, fn) => {
+/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
 /******/ 			if(chunkIds) {
-/******/ 				deferred.push([chunkIds, fn]);
+/******/ 				priority ||= 0;
+/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
+/******/ 				deferred[i] = [chunkIds, fn, priority];
 /******/ 				return;
 /******/ 			}
+/******/ 			let notFulfilled = Infinity;
 /******/ 			for (var i = 0; i < deferred.length; i++) {
-/******/ 				let [chunkIds, fn] = deferred[i];
+/******/ 				let [chunkIds, fn, priority] = deferred[i];
 /******/ 				let fulfilled = true;
 /******/ 				for (var j = 0; j < chunkIds.length; j++) {
-/******/ 					if (__webpack_require__.O.j(chunkIds[j])) {
+/******/ 					if (((priority & 1) === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
 /******/ 						chunkIds.splice(j--, 1);
 /******/ 					} else {
 /******/ 						fulfilled = false;
+/******/ 						if(priority < notFulfilled) notFulfilled = priority;
 /******/ 					}
 /******/ 				}
 /******/ 				if(fulfilled) {
