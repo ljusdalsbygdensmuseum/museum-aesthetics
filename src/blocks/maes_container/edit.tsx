@@ -4,10 +4,12 @@ import {
 	InspectorControls,
 	useBlockProps,
 	useSettings,
+	store as blockEditStore,
 } from '@wordpress/block-editor'
 import { Button, PanelBody } from '@wordpress/components'
 import { create } from '@wordpress/icons'
 import { BlockEditProps } from '@wordpress/blocks'
+import { select } from '@wordpress/data'
 
 import { AnimatePresence, motion } from 'motion/react'
 
@@ -26,6 +28,7 @@ import './editor.scss'
 export default function Edit({
 	attributes,
 	setAttributes,
+	clientId,
 }: BlockEditProps<ContainerAttributes>) {
 	// could be refactored to work with multiple palettes
 	const colorPalette: Color[] = useSettings('color.palette.theme')[0]
@@ -37,6 +40,10 @@ export default function Edit({
 			gradient: `linear-gradient(0deg, ${color.color} 0%, transparent 100%)`,
 		}
 	})
+
+	const parents = select(blockEditStore).getBlockParents(clientId, true)
+
+	console.log(parent)
 
 	const setBackground = (item: ContainerBackground, index: number) => {
 		setAttributes((oldAttributes) => {
