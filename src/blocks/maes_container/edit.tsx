@@ -28,8 +28,6 @@ export default function Edit({
 	attributes,
 	setAttributes,
 }: BlockEditProps<ContainerAttributes>) {
-	const [visible, setVisible] = useState(true)
-
 	// could be refactored to work with multiple palettes
 	const colorPalette: Color[] = useSettings('color.palette.theme')[0]
 

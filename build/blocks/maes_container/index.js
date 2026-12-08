@@ -26,9 +26,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_sidebar_maes_container_background_control__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../components/sidebar/maes-container-background-control */ "./src/components/sidebar/maes-container-background-control.tsx");
 /* harmony import */ var _components_maes_container__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../components/maes-container */ "./src/components/maes-container.tsx");
 /* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./editor.scss */ "./src/blocks/maes_container/editor.scss");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_10__);
-
 
 
 
@@ -42,7 +39,6 @@ function Edit({
   attributes,
   setAttributes
 }) {
-  const [visible, setVisible] = (0,react__WEBPACK_IMPORTED_MODULE_10__.useState)(true);
   // could be refactored to work with multiple palettes
   const colorPalette = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useSettings)('color.palette.theme')[0];
   const gradientPalette = colorPalette.map(color => {
