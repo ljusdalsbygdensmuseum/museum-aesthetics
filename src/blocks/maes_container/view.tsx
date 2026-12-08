@@ -1,8 +1,6 @@
 import domReady from '@wordpress/dom-ready'
 import { createRoot } from '@wordpress/element'
 
-import DOMPurify from 'dompurify'
-import MAESContainer from '../../components/maes-container'
 import { isJSON } from '../../utility/is-JSON'
 import MAESContainerBackground from '../../components/maes-container-background'
 import { ContainerAttributesSchema } from '../../types/container_types'
@@ -39,6 +37,7 @@ domReady(() => {
 			JSON.parse(parent.dataset.attributes),
 		)
 
+		// Root
 		const root = createRoot(element!)
 
 		root.render(

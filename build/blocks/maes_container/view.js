@@ -10390,6 +10390,7 @@ _wordpress_dom_ready__WEBPACK_IMPORTED_MODULE_1___default()(() => {
       throw new Error((_a = _types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.safeParse(JSON.parse(parent.dataset.attributes)).error) === null || _a === void 0 ? void 0 : _a.message);
     }
     const attributes = _types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.parse(JSON.parse(parent.dataset.attributes));
+    // Root
     const root = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createRoot)(element);
     root.render((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
       children: attributes.backgrounds.map(item => {

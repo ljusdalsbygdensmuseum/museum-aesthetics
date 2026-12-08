@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-	ContainerAttributes,
-	ContainerBackground,
-} from '../types/container_types'
+import { ContainerBackground } from '../types/container_types'
 
 interface Props {
 	attributes: ContainerBackground

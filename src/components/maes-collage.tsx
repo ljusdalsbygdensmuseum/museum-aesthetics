@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import { motion, stagger, useMotionValueEvent, useScroll } from 'motion/react'
+import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 
 import type {
 	CollageImage,

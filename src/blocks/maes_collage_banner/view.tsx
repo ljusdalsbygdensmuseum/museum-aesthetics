@@ -1,7 +1,6 @@
 import domReady from '@wordpress/dom-ready'
 import { createRoot } from '@wordpress/element'
 
-import { MAESCollageBanner } from '../../components/maes-collage-banner'
 import { isJSON } from '../../utility/is-JSON'
 import { CollageBannerSchema } from '../../types/collage_banner_types'
 import { MAESCollage } from '../../components/maes-collage'
@@ -33,6 +32,7 @@ domReady(() => {
 			JSON.parse(parent.dataset.attributes),
 		)
 
+		// Root
 		const root = createRoot(element!)
 
 		root.render(
