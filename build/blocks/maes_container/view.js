@@ -10380,20 +10380,19 @@ __webpack_require__.r(__webpack_exports__);
 _wordpress_dom_ready__WEBPACK_IMPORTED_MODULE_1___default()(() => {
   const elements = document.querySelectorAll('.wp-block-maes-container__background');
   elements.forEach(element => {
+    var _a;
     const parent = element.closest('.wp-block-maes-container');
     // Attributes
     if (!parent || !parent.dataset.attributes || !(0,_utility_is_JSON__WEBPACK_IMPORTED_MODULE_3__.isJSON)(parent.dataset.attributes)) {
       throw new Error('attributes not found');
     }
-    let attributes = JSON.parse(parent.dataset.attributes);
-    console.log(attributes);
-    console.log(_types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.safeParse(attributes));
-    if (!_types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.safeParse(attributes)) {
-      return;
+    if (!_types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.safeParse(JSON.parse(parent.dataset.attributes))) {
+      throw new Error((_a = _types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.safeParse(JSON.parse(parent.dataset.attributes)).error) === null || _a === void 0 ? void 0 : _a.message);
     }
+    const attributes = _types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.parse(JSON.parse(parent.dataset.attributes));
     const root = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createRoot)(element);
     root.render((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-      children: _types_container_types__WEBPACK_IMPORTED_MODULE_5__.ContainerAttributesSchema.parse(attributes).backgrounds.map(item => {
+      children: attributes.backgrounds.map(item => {
         return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_maes_container_background__WEBPACK_IMPORTED_MODULE_4__["default"], {
           attributes: item
         });

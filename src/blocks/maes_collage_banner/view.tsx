@@ -21,11 +21,17 @@ domReady(() => {
 		) {
 			throw new Error('attributes not found')
 		}
-		let attributes = JSON.parse(parent.dataset.attributes)
 
-		if (!CollageBannerSchema.safeParse(attributes)) {
-			return
+		if (!CollageBannerSchema.safeParse(JSON.parse(parent.dataset.attributes))) {
+			throw new Error(
+				CollageBannerSchema.safeParse(JSON.parse(parent.dataset.attributes))
+					.error?.message,
+			)
 		}
+
+		const attributes = CollageBannerSchema.parse(
+			JSON.parse(parent.dataset.attributes),
+		)
 
 		const root = createRoot(element!)
 

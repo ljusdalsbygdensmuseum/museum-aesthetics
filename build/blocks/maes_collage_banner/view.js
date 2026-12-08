@@ -37985,15 +37985,16 @@ __webpack_require__.r(__webpack_exports__);
 _wordpress_dom_ready__WEBPACK_IMPORTED_MODULE_1___default()(() => {
   const elements = document.querySelectorAll('.wp-block-maes-collage-banner__background');
   elements.forEach(element => {
+    var _a;
     const parent = element.closest('.wp-block-maes-collage-banner');
     // Attributes
     if (!parent || !parent.dataset.attributes || !(0,_utility_is_JSON__WEBPACK_IMPORTED_MODULE_3__.isJSON)(parent.dataset.attributes)) {
       throw new Error('attributes not found');
     }
-    let attributes = JSON.parse(parent.dataset.attributes);
-    if (!_types_collage_banner_types__WEBPACK_IMPORTED_MODULE_4__.CollageBannerSchema.safeParse(attributes)) {
-      return;
+    if (!_types_collage_banner_types__WEBPACK_IMPORTED_MODULE_4__.CollageBannerSchema.safeParse(JSON.parse(parent.dataset.attributes))) {
+      throw new Error((_a = _types_collage_banner_types__WEBPACK_IMPORTED_MODULE_4__.CollageBannerSchema.safeParse(JSON.parse(parent.dataset.attributes)).error) === null || _a === void 0 ? void 0 : _a.message);
     }
+    const attributes = _types_collage_banner_types__WEBPACK_IMPORTED_MODULE_4__.CollageBannerSchema.parse(JSON.parse(parent.dataset.attributes));
     const root = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createRoot)(element);
     root.render((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
       children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_maes_collage__WEBPACK_IMPORTED_MODULE_5__.MAESCollage, {

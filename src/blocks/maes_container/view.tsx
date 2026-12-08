@@ -23,20 +23,27 @@ domReady(() => {
 			throw new Error('attributes not found')
 		}
 
-		let attributes = JSON.parse(parent.dataset.attributes)
-
-		console.log(attributes)
-		console.log(ContainerAttributesSchema.safeParse(attributes))
-
-		if (!ContainerAttributesSchema.safeParse(attributes)) {
-			return
+		if (
+			!ContainerAttributesSchema.safeParse(
+				JSON.parse(parent.dataset.attributes),
+			)
+		) {
+			throw new Error(
+				ContainerAttributesSchema.safeParse(
+					JSON.parse(parent.dataset.attributes),
+				).error?.message,
+			)
 		}
+
+		const attributes = ContainerAttributesSchema.parse(
+			JSON.parse(parent.dataset.attributes),
+		)
 
 		const root = createRoot(element!)
 
 		root.render(
 			<>
-				{ContainerAttributesSchema.parse(attributes).backgrounds.map((item) => {
+				{attributes.backgrounds.map((item) => {
 					return <MAESContainerBackground attributes={item} />
 				})}
 			</>,
