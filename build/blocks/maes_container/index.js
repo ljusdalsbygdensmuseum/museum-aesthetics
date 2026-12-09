@@ -47,8 +47,8 @@ function Edit({
       gradient: `linear-gradient(0deg, ${color.color} 0%, transparent 100%)`
     };
   });
-  const parents = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParents(clientId, true);
-  console.log(parent);
+  const columns = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/columns', true);
+  const column = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/column', true);
   const setBackground = (item, index) => {
     setAttributes(oldAttributes => {
       const newAttributes = structuredClone(oldAttributes);

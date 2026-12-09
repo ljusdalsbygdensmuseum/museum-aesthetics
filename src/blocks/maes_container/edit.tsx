@@ -41,9 +41,16 @@ export default function Edit({
 		}
 	})
 
-	const parents = select(blockEditStore).getBlockParents(clientId, true)
-
-	console.log(parent)
+	const columns = select(blockEditStore).getBlockParentsByBlockName(
+		clientId,
+		'core/columns',
+		true,
+	)
+	const column = select(blockEditStore).getBlockParentsByBlockName(
+		clientId,
+		'core/column',
+		true,
+	)
 
 	const setBackground = (item: ContainerBackground, index: number) => {
 		setAttributes((oldAttributes) => {
