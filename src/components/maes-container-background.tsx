@@ -15,6 +15,7 @@ function MAESContainerBackground({ attributes }: Props) {
 	const { width, height } = useWindowSize()
 
 	const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
+	const [xPos, setXPos] = useState(0)
 
 	const contanierRef = useRef<HTMLDivElement>(null)
 
@@ -24,9 +25,20 @@ function MAESContainerBackground({ attributes }: Props) {
 				width: contanierRef.current.getBoundingClientRect().width,
 				height: contanierRef.current.getBoundingClientRect().height,
 			})
-			console.log(contanierRef.current.getBoundingClientRect())
+			setXPos(contanierRef.current.getBoundingClientRect().x)
 		}
 	}, [width])
+
+	//wrong calculation neds to be fixed
+
+	let columnWidth = '100vw'
+
+	if (attributes.atBeg && !attributes.atEnd) {
+		columnWidth = `${xPos + width}px`
+	}
+	if (!attributes.atBeg && attributes.atEnd) {
+		columnWidth = `(100vw - ${xPos}px)`
+	}
 
 	//Width when full width
 	//Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
@@ -45,7 +57,7 @@ function MAESContainerBackground({ attributes }: Props) {
 	}
 
 	//Said trigonometry, soh cah toa formula
-	const containerWidth = `calc((100vw / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`
+	const containerWidth = `calc((${columnWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`
 
 	const widthStyle = attributes.fullWidth
 		? {

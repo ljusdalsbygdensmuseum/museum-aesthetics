@@ -307,6 +307,7 @@ function MAESContainerBackground({
     width: 0,
     height: 0
   });
+  const [xPos, setXPos] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0);
   const contanierRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
     if (contanierRef.current) {
@@ -314,9 +315,17 @@ function MAESContainerBackground({
         width: contanierRef.current.getBoundingClientRect().width,
         height: contanierRef.current.getBoundingClientRect().height
       });
-      console.log(contanierRef.current.getBoundingClientRect());
+      setXPos(contanierRef.current.getBoundingClientRect().x);
     }
   }, [width]);
+  //wrong calculation neds to be fixed
+  let columnWidth = '100vw';
+  if (attributes.atBeg && !attributes.atEnd) {
+    columnWidth = `${xPos + width}px`;
+  }
+  if (!attributes.atBeg && attributes.atEnd) {
+    columnWidth = `(100vw - ${xPos}px)`;
+  }
   //Width when full width
   //Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
   const angleRange = attributes.rotation / 90;
@@ -331,7 +340,7 @@ function MAESContainerBackground({
     angle = (1 - (angleRange - 3)) * 90;
   }
   //Said trigonometry, soh cah toa formula
-  const containerWidth = `calc((100vw / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`;
+  const containerWidth = `calc((${columnWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`;
   const widthStyle = attributes.fullWidth ? {
     width: containerWidth,
     left: '50%'
