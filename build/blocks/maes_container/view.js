@@ -157,7 +157,9 @@ const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   opacity: zod__WEBPACK_IMPORTED_MODULE_0__.number(),
   gradientBackground: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
   background: zod__WEBPACK_IMPORTED_MODULE_0__.string(),
-  id: zod__WEBPACK_IMPORTED_MODULE_0__.number()
+  id: zod__WEBPACK_IMPORTED_MODULE_0__.number(),
+  atEnd: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
+  atBeg: zod__WEBPACK_IMPORTED_MODULE_0__.boolean()
 });
 const ContainerAttributesSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   backgrounds: zod__WEBPACK_IMPORTED_MODULE_0__.array(ContainerBackgroundSchema)

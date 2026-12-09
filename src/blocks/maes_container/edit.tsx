@@ -41,17 +41,6 @@ export default function Edit({
 		}
 	})
 
-	const columns = select(blockEditStore).getBlockParentsByBlockName(
-		clientId,
-		'core/columns',
-		true,
-	)
-	const column = select(blockEditStore).getBlockParentsByBlockName(
-		clientId,
-		'core/column',
-		true,
-	)
-
 	const setBackground = (item: ContainerBackground, index: number) => {
 		setAttributes((oldAttributes) => {
 			const newAttributes = structuredClone(oldAttributes)
@@ -73,6 +62,51 @@ export default function Edit({
 
 			return newAttributes
 		})
+	}
+
+	// Set is at end and at beg when it is in column
+	const columns = select(blockEditStore).getBlockParentsByBlockName(
+		clientId,
+		'core/columns',
+		true,
+	)
+
+	if (columns.length) {
+		const column = select(blockEditStore).getBlockParentsByBlockName(
+			clientId,
+			'core/column',
+			true,
+		)
+
+		if (select(blockEditStore).getBlockIndex(column[0]) === 0) {
+			attributes.backgrounds.forEach((item, index) => {
+				if (!item.atBeg) {
+					setBackground({ ...item, atBeg: true }, index)
+				}
+			})
+		} else {
+			attributes.backgrounds.forEach((item, index) => {
+				if (item.atBeg) {
+					setBackground({ ...item, atBeg: false }, index)
+				}
+			})
+		}
+		if (
+			select(blockEditStore).getBlockIndex(column[0]) + 1 ===
+			select(blockEditStore).getBlock(columns[0])?.innerBlocks.length
+		) {
+			attributes.backgrounds.forEach((item, index) => {
+				if (!item.atEnd) {
+					setBackground({ ...item, atEnd: true }, index)
+				}
+			})
+		} else {
+			attributes.backgrounds.forEach((item, index) => {
+				if (item.atEnd) {
+					setBackground({ ...item, atEnd: false }, index)
+				}
+			})
+		}
 	}
 
 	return (
@@ -169,6 +203,8 @@ export default function Edit({
 									gradientBackground: false,
 									background: 'rgba(0, 0, 0, .5)',
 									id: id,
+									atEnd: false,
+									atBeg: false,
 								})
 
 								return newAttributes

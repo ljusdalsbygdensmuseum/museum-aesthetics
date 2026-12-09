@@ -158,6 +158,12 @@
 					},
 					"id": {
 						"type": "number"
+					},
+					"atEnd": {
+						"type": "boolean"
+					},
+					"atBeg": {
+						"type": "boolean"
 					}
 				}
 			}
