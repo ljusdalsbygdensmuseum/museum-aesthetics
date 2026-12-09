@@ -287,6 +287,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _reactuses_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @reactuses/core */ "./node_modules/@reactuses/core/dist/useWindowSize/index.mjs");
+
 
 
 function MAESContainerBackground({
@@ -297,13 +299,24 @@ function MAESContainerBackground({
   const offset = attributes.offset;
   const fade = attributes.fade;
   const shadow = attributes.shadow;
-  const [height, setHeight] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(0);
+  const {
+    width,
+    height
+  } = (0,_reactuses_core__WEBPACK_IMPORTED_MODULE_2__.useWindowSize)();
+  const [dimensions, setDimensions] = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
+    width: 0,
+    height: 0
+  });
   const contanierRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
     if (contanierRef.current) {
-      setHeight(contanierRef.current.getBoundingClientRect().height);
+      setDimensions({
+        width: contanierRef.current.getBoundingClientRect().width,
+        height: contanierRef.current.getBoundingClientRect().height
+      });
+      console.log(contanierRef.current.getBoundingClientRect());
     }
-  });
+  }, [width]);
   //Width when full width
   //Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
   const angleRange = attributes.rotation / 90;
@@ -318,9 +331,9 @@ function MAESContainerBackground({
     angle = (1 - (angleRange - 3)) * 90;
   }
   //Said trigonometry, soh cah toa formula
-  const width = `calc((100vw / cos(${angle}deg) + (tan(${angle}deg)*(${height}px)))`;
+  const containerWidth = `calc((100vw / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`;
   const widthStyle = attributes.fullWidth ? {
-    width: width,
+    width: containerWidth,
     left: '50%'
   } : {
     left: offset.left ? offset.left : 0,
@@ -842,6 +855,127 @@ __webpack_require__.r(__webpack_exports__);
 
 __webpack_require__.r(__webpack_exports__);
 // extracted by mini-css-extract-plugin
+
+
+/***/ },
+
+/***/ "./node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js"
+/*!**********************************************************************************************!*\
+  !*** ./node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js ***!
+  \**********************************************************************************************/
+(__unused_webpack_module, exports, __webpack_require__) {
+
+/**
+ * @license React
+ * use-sync-external-store-shim.development.js
+ *
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+
+ true &&
+  (function () {
+    function is(x, y) {
+      return (x === y && (0 !== x || 1 / x === 1 / y)) || (x !== x && y !== y);
+    }
+    function useSyncExternalStore$2(subscribe, getSnapshot) {
+      didWarnOld18Alpha ||
+        void 0 === React.startTransition ||
+        ((didWarnOld18Alpha = !0),
+        console.error(
+          "You are using an outdated, pre-release alpha of React 18 that does not support useSyncExternalStore. The use-sync-external-store shim will not work correctly. Upgrade to a newer pre-release."
+        ));
+      var value = getSnapshot();
+      if (!didWarnUncachedGetSnapshot) {
+        var cachedValue = getSnapshot();
+        objectIs(value, cachedValue) ||
+          (console.error(
+            "The result of getSnapshot should be cached to avoid an infinite loop"
+          ),
+          (didWarnUncachedGetSnapshot = !0));
+      }
+      cachedValue = useState({
+        inst: { value: value, getSnapshot: getSnapshot }
+      });
+      var inst = cachedValue[0].inst,
+        forceUpdate = cachedValue[1];
+      useLayoutEffect(
+        function () {
+          inst.value = value;
+          inst.getSnapshot = getSnapshot;
+          checkIfSnapshotChanged(inst) && forceUpdate({ inst: inst });
+        },
+        [subscribe, value, getSnapshot]
+      );
+      useEffect(
+        function () {
+          checkIfSnapshotChanged(inst) && forceUpdate({ inst: inst });
+          return subscribe(function () {
+            checkIfSnapshotChanged(inst) && forceUpdate({ inst: inst });
+          });
+        },
+        [subscribe]
+      );
+      useDebugValue(value);
+      return value;
+    }
+    function checkIfSnapshotChanged(inst) {
+      var latestGetSnapshot = inst.getSnapshot;
+      inst = inst.value;
+      try {
+        var nextValue = latestGetSnapshot();
+        return !objectIs(inst, nextValue);
+      } catch (error) {
+        return !0;
+      }
+    }
+    function useSyncExternalStore$1(subscribe, getSnapshot) {
+      return getSnapshot();
+    }
+    "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ &&
+      "function" ===
+        typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart &&
+      __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
+    var React = __webpack_require__(/*! react */ "react"),
+      objectIs = "function" === typeof Object.is ? Object.is : is,
+      useState = React.useState,
+      useEffect = React.useEffect,
+      useLayoutEffect = React.useLayoutEffect,
+      useDebugValue = React.useDebugValue,
+      didWarnOld18Alpha = !1,
+      didWarnUncachedGetSnapshot = !1,
+      shim =
+        "undefined" === typeof window ||
+        "undefined" === typeof window.document ||
+        "undefined" === typeof window.document.createElement
+          ? useSyncExternalStore$1
+          : useSyncExternalStore$2;
+    exports.useSyncExternalStore =
+      void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
+    "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ &&
+      "function" ===
+        typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop &&
+      __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
+  })();
+
+
+/***/ },
+
+/***/ "./node_modules/use-sync-external-store/shim/index.js"
+/*!************************************************************!*\
+  !*** ./node_modules/use-sync-external-store/shim/index.js ***!
+  \************************************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+
+
+if (false) // removed by dead control flow
+{} else {
+  module.exports = __webpack_require__(/*! ../cjs/use-sync-external-store-shim.development.js */ "./node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js");
+}
 
 
 /***/ },
@@ -4697,6 +4831,70 @@ function getFrameElement(win) {
 }
 
 ;
+
+
+/***/ },
+
+/***/ "./node_modules/@reactuses/core/dist/useWindowSize/index.mjs"
+/*!*******************************************************************!*\
+  !*** ./node_modules/@reactuses/core/dist/useWindowSize/index.mjs ***!
+  \*******************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useWindowSize: () => (/* binding */ useWindowSize)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var use_sync_external_store_shim_index_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! use-sync-external-store/shim/index.js */ "./node_modules/use-sync-external-store/shim/index.js");
+
+
+//#region src/useWindowSize/index.ts
+function subscribe(callback) {
+	window.addEventListener("resize", callback);
+	return () => {
+		window.removeEventListener("resize", callback);
+	};
+}
+const useWindowSize = () => {
+	const stateDependencies = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)({}).current;
+	const previous = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)({
+		width: 0,
+		height: 0
+	});
+	const isEqual = (prev, current) => {
+		for (const _ in stateDependencies) {
+			const t = _;
+			if (current[t] !== prev[t]) return false;
+		}
+		return true;
+	};
+	const cached = (0,use_sync_external_store_shim_index_js__WEBPACK_IMPORTED_MODULE_1__.useSyncExternalStore)(subscribe, () => {
+		const data = {
+			width: window.innerWidth,
+			height: window.innerHeight
+		};
+		if (!isEqual(previous.current, data)) {
+			previous.current = data;
+			return data;
+		}
+		return previous.current;
+	}, () => {
+		return previous.current;
+	});
+	return {
+		get width() {
+			stateDependencies.width = true;
+			return cached.width;
+		},
+		get height() {
+			stateDependencies.height = true;
+			return cached.height;
+		}
+	};
+};
+//#endregion
+
 
 
 /***/ },

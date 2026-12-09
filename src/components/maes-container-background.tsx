@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContainerBackground } from '../types/container_types'
+import { useWindowSize } from '@reactuses/core'
 
 interface Props {
 	attributes: ContainerBackground
@@ -11,15 +12,21 @@ function MAESContainerBackground({ attributes }: Props) {
 	const fade = attributes.fade
 	const shadow = attributes.shadow
 
-	const [height, setHeight] = useState(0)
+	const { width, height } = useWindowSize()
+
+	const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
 
 	const contanierRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
 		if (contanierRef.current) {
-			setHeight(contanierRef.current.getBoundingClientRect().height)
+			setDimensions({
+				width: contanierRef.current.getBoundingClientRect().width,
+				height: contanierRef.current.getBoundingClientRect().height,
+			})
+			console.log(contanierRef.current.getBoundingClientRect())
 		}
-	})
+	}, [width])
 
 	//Width when full width
 	//Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
@@ -38,13 +45,13 @@ function MAESContainerBackground({ attributes }: Props) {
 	}
 
 	//Said trigonometry, soh cah toa formula
-	const width = `calc((100vw / cos(${angle}deg) + (tan(${angle}deg)*(${height}px)))`
+	const containerWidth = `calc((100vw / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`
 
 	const widthStyle = attributes.fullWidth
 		? {
-				width: width,
+				width: containerWidth,
 				left: '50%',
-		  }
+			}
 		: {
 				left: offset.left ? offset.left : 0,
 				right: offset.right ? offset.right : 0,
@@ -58,7 +65,7 @@ function MAESContainerBackground({ attributes }: Props) {
 				borderRightStyle: border.right?.style,
 
 				transformOrigin: 'center',
-		  }
+			}
 
 	return (
 		<div
@@ -67,7 +74,7 @@ function MAESContainerBackground({ attributes }: Props) {
 				shadow.toggle
 					? {
 							filter: `drop-shadow(${shadow.horizontal} ${shadow.vertical} ${shadow.size} ${shadow.color})`,
-					  }
+						}
 					: {}
 			}
 		>
