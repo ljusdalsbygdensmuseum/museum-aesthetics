@@ -72,6 +72,31 @@ export default function Edit({
 	)
 
 	if (columns.length) {
+		//checks if columns has stack on mobile on
+		const columnsAttributes = select(blockEditStore).getBlockAttributes(
+			columns[0],
+		)
+		if (
+			columnsAttributes != null &&
+			columnsAttributes.isStackedOnMobile != undefined
+		) {
+			attributes.backgrounds.forEach((item, index) => {
+				if (item.inColumn.stackOnMobile) {
+					setBackground(
+						{
+							...item,
+							inColumn: {
+								...item.inColumn,
+								stackOnMobile: columnsAttributes.isStackedOnMobile,
+							},
+						},
+						index,
+					)
+				}
+			})
+		}
+
+		//Checks and sets if parent column is at end or start
 		const column = select(blockEditStore).getBlockParentsByBlockName(
 			clientId,
 			'core/column',
@@ -80,14 +105,20 @@ export default function Edit({
 
 		if (select(blockEditStore).getBlockIndex(column[0]) === 0) {
 			attributes.backgrounds.forEach((item, index) => {
-				if (!item.atBeg) {
-					setBackground({ ...item, atBeg: true }, index)
+				if (!item.inColumn.atBeg) {
+					setBackground(
+						{ ...item, inColumn: { ...item.inColumn, atBeg: true } },
+						index,
+					)
 				}
 			})
 		} else {
 			attributes.backgrounds.forEach((item, index) => {
-				if (item.atBeg) {
-					setBackground({ ...item, atBeg: false }, index)
+				if (item.inColumn.atBeg) {
+					setBackground(
+						{ ...item, inColumn: { ...item.inColumn, atBeg: false } },
+						index,
+					)
 				}
 			})
 		}
@@ -96,14 +127,20 @@ export default function Edit({
 			select(blockEditStore).getBlock(columns[0])?.innerBlocks.length
 		) {
 			attributes.backgrounds.forEach((item, index) => {
-				if (!item.atEnd) {
-					setBackground({ ...item, atEnd: true }, index)
+				if (!item.inColumn.atEnd) {
+					setBackground(
+						{ ...item, inColumn: { ...item.inColumn, atEnd: true } },
+						index,
+					)
 				}
 			})
 		} else {
 			attributes.backgrounds.forEach((item, index) => {
-				if (item.atEnd) {
-					setBackground({ ...item, atEnd: false }, index)
+				if (item.inColumn.atEnd) {
+					setBackground(
+						{ ...item, inColumn: { ...item.inColumn, atEnd: false } },
+						index,
+					)
 				}
 			})
 		}
@@ -203,8 +240,11 @@ export default function Edit({
 									gradientBackground: false,
 									background: 'rgba(0, 0, 0, .5)',
 									id: id,
-									atEnd: false,
-									atBeg: false,
+									inColumn: {
+										stackOnMobile: false,
+										atEnd: false,
+										atBeg: false,
+									},
 								})
 
 								return newAttributes

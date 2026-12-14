@@ -54,17 +54,17 @@ function MAESContainerBackground({
   let backgroundWidth = '100vw';
   let backgroundPosition = '50%';
   let backgroundTranslation = '0';
-  if (attributes.atBeg && !attributes.atEnd) {
+  if (attributes.inColumn.atBeg && !attributes.inColumn.atEnd) {
     backgroundWidth = `${xPos + dimensions.width}px`;
     backgroundPosition = `-${xPos}px`;
     backgroundTranslation = '0';
   }
-  if (!attributes.atBeg && attributes.atEnd) {
+  if (!attributes.inColumn.atBeg && attributes.inColumn.atEnd) {
     backgroundWidth = `(100vw - ${xPos}px)`;
     backgroundPosition = '0';
     backgroundTranslation = '0';
   }
-  if (width <= 782 && attributes.fullWidth) {
+  if (width <= 782 && attributes.fullWidth && attributes.inColumn.stackOnMobile) {
     backgroundWidth = '100vw';
     backgroundPosition = '50%';
     backgroundTranslation = '-50%';
@@ -111,7 +111,7 @@ function MAESContainerBackground({
         opacity: attributes.opacity / 100,
         top: offset.top ? invertMeasurement(offset.top) : 0,
         bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
-        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth && !attributes.atBeg && !attributes.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
+        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left',
         borderTopWidth: (_g = border.top) === null || _g === void 0 ? void 0 : _g.width,
         borderTopColor: (_h = border.top) === null || _h === void 0 ? void 0 : _h.color,
@@ -196,8 +196,11 @@ const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   gradientBackground: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
   background: zod__WEBPACK_IMPORTED_MODULE_0__.string(),
   id: zod__WEBPACK_IMPORTED_MODULE_0__.number(),
-  atEnd: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
-  atBeg: zod__WEBPACK_IMPORTED_MODULE_0__.boolean()
+  inColumn: zod__WEBPACK_IMPORTED_MODULE_0__.object({
+    stackOnMobile: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
+    atEnd: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
+    atBeg: zod__WEBPACK_IMPORTED_MODULE_0__.boolean()
+  })
 });
 const ContainerAttributesSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   backgrounds: zod__WEBPACK_IMPORTED_MODULE_0__.array(ContainerBackgroundSchema)

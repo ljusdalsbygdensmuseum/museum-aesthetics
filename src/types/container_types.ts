@@ -45,8 +45,11 @@ export const ContainerBackgroundSchema = z.object({
 	gradientBackground: z.boolean(),
 	background: z.string(),
 	id: z.number(),
-	atEnd: z.boolean(),
-	atBeg: z.boolean(),
+	inColumn: z.object({
+		stackOnMobile: z.boolean(),
+		atEnd: z.boolean(),
+		atBeg: z.boolean(),
+	}),
 })
 
 export const ContainerAttributesSchema = z.object({

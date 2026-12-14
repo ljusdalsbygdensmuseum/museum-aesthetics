@@ -40,17 +40,21 @@ function MAESContainerBackground({ attributes }: Props) {
 	let backgroundPosition = '50%'
 	let backgroundTranslation = '0'
 
-	if (attributes.atBeg && !attributes.atEnd) {
+	if (attributes.inColumn.atBeg && !attributes.inColumn.atEnd) {
 		backgroundWidth = `${xPos + dimensions.width}px`
 		backgroundPosition = `-${xPos}px`
 		backgroundTranslation = '0'
 	}
-	if (!attributes.atBeg && attributes.atEnd) {
+	if (!attributes.inColumn.atBeg && attributes.inColumn.atEnd) {
 		backgroundWidth = `(100vw - ${xPos}px)`
 		backgroundPosition = '0'
 		backgroundTranslation = '0'
 	}
-	if (width <= 782 && attributes.fullWidth) {
+	if (
+		width <= 782 &&
+		attributes.fullWidth &&
+		attributes.inColumn.stackOnMobile
+	) {
 		backgroundWidth = '100vw'
 		backgroundPosition = '50%'
 		backgroundTranslation = '-50%'
@@ -117,7 +121,9 @@ function MAESContainerBackground({ attributes }: Props) {
 					bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
 
 					transform: `rotate(${attributes.rotation}deg) ${
-						attributes.fullWidth && !attributes.atBeg && !attributes.atEnd
+						attributes.fullWidth &&
+						!attributes.inColumn.atBeg &&
+						!attributes.inColumn.atEnd
 							? `translate(-50%)`
 							: `translate(${backgroundTranslation})`
 					}`,

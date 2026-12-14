@@ -65,37 +65,59 @@ function Edit({
   // Set is at end and at beg when it is in column
   const columns = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/columns', true);
   if (columns.length) {
+    //checks if columns has stack on mobile on
+    const columnsAttributes = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockAttributes(columns[0]);
+    if (columnsAttributes != null && columnsAttributes.isStackedOnMobile != undefined) {
+      attributes.backgrounds.forEach((item, index) => {
+        if (item.inColumn.stackOnMobile) {
+          setBackground(Object.assign(Object.assign({}, item), {
+            inColumn: Object.assign(Object.assign({}, item.inColumn), {
+              stackOnMobile: columnsAttributes.isStackedOnMobile
+            })
+          }), index);
+        }
+      });
+    }
+    //Checks and sets if parent column is at end or start
     const column = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/column', true);
     if ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockIndex(column[0]) === 0) {
       attributes.backgrounds.forEach((item, index) => {
-        if (!item.atBeg) {
+        if (!item.inColumn.atBeg) {
           setBackground(Object.assign(Object.assign({}, item), {
-            atBeg: true
+            inColumn: Object.assign(Object.assign({}, item.inColumn), {
+              atBeg: true
+            })
           }), index);
         }
       });
     } else {
       attributes.backgrounds.forEach((item, index) => {
-        if (item.atBeg) {
+        if (item.inColumn.atBeg) {
           setBackground(Object.assign(Object.assign({}, item), {
-            atBeg: false
+            inColumn: Object.assign(Object.assign({}, item.inColumn), {
+              atBeg: false
+            })
           }), index);
         }
       });
     }
     if ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockIndex(column[0]) + 1 === ((_a = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlock(columns[0])) === null || _a === void 0 ? void 0 : _a.innerBlocks.length)) {
       attributes.backgrounds.forEach((item, index) => {
-        if (!item.atEnd) {
+        if (!item.inColumn.atEnd) {
           setBackground(Object.assign(Object.assign({}, item), {
-            atEnd: true
+            inColumn: Object.assign(Object.assign({}, item.inColumn), {
+              atEnd: true
+            })
           }), index);
         }
       });
     } else {
       attributes.backgrounds.forEach((item, index) => {
-        if (item.atEnd) {
+        if (item.inColumn.atEnd) {
           setBackground(Object.assign(Object.assign({}, item), {
-            atEnd: false
+            inColumn: Object.assign(Object.assign({}, item.inColumn), {
+              atEnd: false
+            })
           }), index);
         }
       });
@@ -188,8 +210,11 @@ function Edit({
                 gradientBackground: false,
                 background: 'rgba(0, 0, 0, .5)',
                 id: id,
-                atEnd: false,
-                atBeg: false
+                inColumn: {
+                  stackOnMobile: false,
+                  atEnd: false,
+                  atBeg: false
+                }
               });
               return newAttributes;
             });
@@ -327,17 +352,17 @@ function MAESContainerBackground({
   let backgroundWidth = '100vw';
   let backgroundPosition = '50%';
   let backgroundTranslation = '0';
-  if (attributes.atBeg && !attributes.atEnd) {
+  if (attributes.inColumn.atBeg && !attributes.inColumn.atEnd) {
     backgroundWidth = `${xPos + dimensions.width}px`;
     backgroundPosition = `-${xPos}px`;
     backgroundTranslation = '0';
   }
-  if (!attributes.atBeg && attributes.atEnd) {
+  if (!attributes.inColumn.atBeg && attributes.inColumn.atEnd) {
     backgroundWidth = `(100vw - ${xPos}px)`;
     backgroundPosition = '0';
     backgroundTranslation = '0';
   }
-  if (width <= 782 && attributes.fullWidth) {
+  if (width <= 782 && attributes.fullWidth && attributes.inColumn.stackOnMobile) {
     backgroundWidth = '100vw';
     backgroundPosition = '50%';
     backgroundTranslation = '-50%';
@@ -384,7 +409,7 @@ function MAESContainerBackground({
         opacity: attributes.opacity / 100,
         top: offset.top ? invertMeasurement(offset.top) : 0,
         bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
-        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth && !attributes.atBeg && !attributes.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
+        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left',
         borderTopWidth: (_g = border.top) === null || _g === void 0 ? void 0 : _g.width,
         borderTopColor: (_h = border.top) === null || _h === void 0 ? void 0 : _h.color,
@@ -25305,7 +25330,7 @@ function warnOnce(condition, message, errorCode) {
   \**********************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"},"atEnd":{"type":"boolean"},"atBeg":{"type":"boolean"}}}}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"inColumn":{"type":"object","properties":{"stackOnMobile":{"type":"boolean"},"atEnd":{"type":"boolean"},"atBeg":{"type":"boolean"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"}}}}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ }
 
