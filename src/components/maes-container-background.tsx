@@ -7,6 +7,13 @@ interface Props {
 }
 
 function MAESContainerBackground({ attributes }: Props) {
+	const invertMeasurement = (value: String | undefined) => {
+		if (value) {
+			return value.includes('-') ? value.slice(1) : `-${value}`
+		}
+		return value
+	}
+
 	const border = attributes.border
 	const offset = attributes.offset
 	const fade = attributes.fade
@@ -28,8 +35,6 @@ function MAESContainerBackground({ attributes }: Props) {
 			setXPos(contanierRef.current.getBoundingClientRect().x)
 		}
 	}, [width])
-
-	//wrong calculation neds to be fixed
 
 	let backgroundWidth = '100vw'
 	let backgroundPosition = '50%'
@@ -76,8 +81,8 @@ function MAESContainerBackground({ attributes }: Props) {
 				left: backgroundPosition,
 			}
 		: {
-				left: offset.left ? offset.left : 0,
-				right: offset.right ? offset.right : 0,
+				left: offset.left ? invertMeasurement(offset.left) : 0,
+				right: offset.right ? invertMeasurement(offset.right) : 0,
 
 				borderLeftWidth: border.left?.width,
 				borderLeftColor: border.left?.color,
@@ -108,8 +113,8 @@ function MAESContainerBackground({ attributes }: Props) {
 					background: attributes.background,
 					opacity: attributes.opacity / 100,
 
-					top: offset.top ? offset.top : 0,
-					bottom: offset.bottom ? offset.bottom : 0,
+					top: offset.top ? invertMeasurement(offset.top) : 0,
+					bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
 
 					transform: `rotate(${attributes.rotation}deg) ${
 						attributes.fullWidth && !attributes.atBeg && !attributes.atEnd
