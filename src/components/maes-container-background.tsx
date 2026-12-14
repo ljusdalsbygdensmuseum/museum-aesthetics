@@ -31,13 +31,24 @@ function MAESContainerBackground({ attributes }: Props) {
 
 	//wrong calculation neds to be fixed
 
-	let columnWidth = '100vw'
+	let backgroundWidth = '100vw'
+	let backgroundPosition = '50%'
+	let backgroundTranslation = '0'
 
 	if (attributes.atBeg && !attributes.atEnd) {
-		columnWidth = `${xPos + width}px`
+		backgroundWidth = `${xPos + dimensions.width}px`
+		backgroundPosition = `-${xPos}px`
+		backgroundTranslation = '0'
 	}
 	if (!attributes.atBeg && attributes.atEnd) {
-		columnWidth = `(100vw - ${xPos}px)`
+		backgroundWidth = `(100vw - ${xPos}px)`
+		backgroundPosition = '0'
+		backgroundTranslation = '0'
+	}
+	if (width <= 782 && attributes.fullWidth) {
+		backgroundWidth = '100vw'
+		backgroundPosition = '50%'
+		backgroundTranslation = '-50%'
 	}
 
 	//Width when full width
@@ -57,12 +68,12 @@ function MAESContainerBackground({ attributes }: Props) {
 	}
 
 	//Said trigonometry, soh cah toa formula
-	const containerWidth = `calc((${columnWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`
+	const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`
 
 	const widthStyle = attributes.fullWidth
 		? {
-				width: containerWidth,
-				left: '50%',
+				width: calculatedWidth,
+				left: backgroundPosition,
 			}
 		: {
 				left: offset.left ? offset.left : 0,
@@ -81,6 +92,7 @@ function MAESContainerBackground({ attributes }: Props) {
 
 	return (
 		<div
+			ref={contanierRef}
 			className='maes-container__background-wrap'
 			style={
 				shadow.toggle
@@ -91,7 +103,6 @@ function MAESContainerBackground({ attributes }: Props) {
 			}
 		>
 			<div
-				ref={contanierRef}
 				className='maes-container__background'
 				style={{
 					background: attributes.background,
@@ -101,7 +112,9 @@ function MAESContainerBackground({ attributes }: Props) {
 					bottom: offset.bottom ? offset.bottom : 0,
 
 					transform: `rotate(${attributes.rotation}deg) ${
-						attributes.fullWidth ? `translate(-50%)` : ``
+						attributes.fullWidth && !attributes.atBeg && !attributes.atEnd
+							? `translate(-50%)`
+							: `translate(${backgroundTranslation})`
 					}`,
 					transformOrigin: 'left',
 

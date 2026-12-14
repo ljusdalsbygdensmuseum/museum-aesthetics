@@ -319,12 +319,23 @@ function MAESContainerBackground({
     }
   }, [width]);
   //wrong calculation neds to be fixed
-  let columnWidth = '100vw';
+  let backgroundWidth = '100vw';
+  let backgroundPosition = '50%';
+  let backgroundTranslation = '0';
   if (attributes.atBeg && !attributes.atEnd) {
-    columnWidth = `${xPos + width}px`;
+    backgroundWidth = `${xPos + dimensions.width}px`;
+    backgroundPosition = `-${xPos}px`;
+    backgroundTranslation = '0';
   }
   if (!attributes.atBeg && attributes.atEnd) {
-    columnWidth = `(100vw - ${xPos}px)`;
+    backgroundWidth = `(100vw - ${xPos}px)`;
+    backgroundPosition = '0';
+    backgroundTranslation = '0';
+  }
+  if (width <= 782 && attributes.fullWidth) {
+    backgroundWidth = '100vw';
+    backgroundPosition = '50%';
+    backgroundTranslation = '-50%';
   }
   //Width when full width
   //Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
@@ -340,10 +351,10 @@ function MAESContainerBackground({
     angle = (1 - (angleRange - 3)) * 90;
   }
   //Said trigonometry, soh cah toa formula
-  const containerWidth = `calc((${columnWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px)))`;
+  const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`;
   const widthStyle = attributes.fullWidth ? {
-    width: containerWidth,
-    left: '50%'
+    width: calculatedWidth,
+    left: backgroundPosition
   } : {
     left: offset.left ? offset.left : 0,
     right: offset.right ? offset.right : 0,
@@ -356,19 +367,19 @@ function MAESContainerBackground({
     transformOrigin: 'center'
   };
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+    ref: contanierRef,
     className: 'maes-container__background-wrap',
     style: shadow.toggle ? {
       filter: `drop-shadow(${shadow.horizontal} ${shadow.vertical} ${shadow.size} ${shadow.color})`
     } : {},
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
-      ref: contanierRef,
       className: 'maes-container__background',
       style: Object.assign(Object.assign({
         background: attributes.background,
         opacity: attributes.opacity / 100,
         top: offset.top ? offset.top : 0,
         bottom: offset.bottom ? offset.bottom : 0,
-        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth ? `translate(-50%)` : ``}`,
+        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth && !attributes.atBeg && !attributes.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left',
         borderTopWidth: (_g = border.top) === null || _g === void 0 ? void 0 : _g.width,
         borderTopColor: (_h = border.top) === null || _h === void 0 ? void 0 : _h.color,
