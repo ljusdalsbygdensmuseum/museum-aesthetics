@@ -51,7 +51,6 @@ function MAESContainerBackground({
       setXPos(contanierRef.current.getBoundingClientRect().x);
     }
   }, [width]);
-  //wrong calculation neds to be fixed
   let backgroundWidth = '100vw';
   let backgroundPosition = '50%';
   let backgroundTranslation = '0';
