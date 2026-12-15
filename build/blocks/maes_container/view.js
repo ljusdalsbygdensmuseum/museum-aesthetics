@@ -19,7 +19,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function MAESContainerBackground({
-  attributes
+  attributes,
+  index
 }) {
   var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
   const invertMeasurement = value => {
@@ -28,10 +29,11 @@ function MAESContainerBackground({
     }
     return value;
   };
-  const border = attributes.border;
-  const offset = attributes.offset;
-  const fade = attributes.fade;
-  const shadow = attributes.shadow;
+  const bgAttributes = attributes.backgrounds[index];
+  const border = bgAttributes.border;
+  const offset = bgAttributes.offset;
+  const fade = bgAttributes.fade;
+  const shadow = bgAttributes.shadow;
   const {
     width,
     height
@@ -64,14 +66,14 @@ function MAESContainerBackground({
     backgroundPosition = '0';
     backgroundTranslation = '0';
   }
-  if (width <= 782 && attributes.fullWidth && attributes.inColumn.stackOnMobile) {
+  if (width <= 782 && bgAttributes.fullWidth && attributes.inColumn.isStackedOnMobile) {
     backgroundWidth = '100vw';
     backgroundPosition = '50%';
     backgroundTranslation = '-50%';
   }
   //Width when full width
   //Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
-  const angleRange = attributes.rotation / 90;
+  const angleRange = bgAttributes.rotation / 90;
   let angle = angleRange * 90;
   if (angleRange > 1 && angleRange <= 2) {
     angle = (1 - (angleRange - 1)) * 90;
@@ -84,7 +86,7 @@ function MAESContainerBackground({
   }
   //Said trigonometry, soh cah toa formula
   const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`;
-  const widthStyle = attributes.fullWidth ? {
+  const widthStyle = bgAttributes.fullWidth ? {
     width: calculatedWidth,
     left: backgroundPosition
   } : {
@@ -107,11 +109,11 @@ function MAESContainerBackground({
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
       style: Object.assign(Object.assign({
-        background: attributes.background,
-        opacity: attributes.opacity / 100,
+        background: bgAttributes.background,
+        opacity: bgAttributes.opacity / 100,
         top: offset.top ? invertMeasurement(offset.top) : 0,
         bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
-        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
+        transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left',
         borderTopWidth: (_g = border.top) === null || _g === void 0 ? void 0 : _g.width,
         borderTopColor: (_h = border.top) === null || _h === void 0 ? void 0 : _h.color,

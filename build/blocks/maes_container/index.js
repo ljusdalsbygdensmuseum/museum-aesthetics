@@ -83,8 +83,25 @@ function Edit({
       return newAttributes;
     });
   };
-  // Stack on mobile in block
-  (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => {
+  const setColumnBegEnd = () => {
+    if (columns.block) {
+      if (attributes.inColumn.atBeg != (column.index === 0)) {
+        setAttributes({
+          inColumn: Object.assign(Object.assign({}, attributes.inColumn), {
+            atBeg: column.index === 0
+          })
+        });
+      }
+      if (attributes.inColumn.atEnd != (column.index + 1 === columns.childLength)) {
+        setAttributes({
+          inColumn: Object.assign(Object.assign({}, attributes.inColumn), {
+            atEnd: column.index + 1 === columns.childLength
+          })
+        });
+      }
+    }
+  };
+  const setColumnStackedOnMobile = () => {
     if (columns.block && columns.attibutes != null && columns.attibutes.isStackedOnMobile != attributes.inColumn.isStackedOnMobile) {
       setAttributes({
         inColumn: Object.assign(Object.assign({}, attributes.inColumn), {
@@ -92,49 +109,16 @@ function Edit({
         })
       });
     }
-  }, [columns.attibutes]);
+  };
+  // Stack on mobile in block & Parent column is at end or start on initial commit
   (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => {
-    if (columns.block) {
-      setAttributes({
-        inColumn: Object.assign(Object.assign({}, attributes.inColumn), {
-          atEnd: column.index + 1 === columns.childLength
-        })
-      });
-      //Checks and sets if parent column is at end or start
-      /*if (column.index === 0) {
-          attributes.backgrounds.forEach((item, index) => {
-              if (!item.inColumn.atBeg) {
-                  setBackground(
-                      { ...item, inColumn: { ...item.inColumn, atBeg: true } },
-                      index,
-                  )
-              }
-          })
-      } else {
-          attributes.backgrounds.forEach((item, index) => {
-              if (item.inColumn.atBeg) {
-                  setBackground(
-                      { ...item, inColumn: { ...item.inColumn, atBeg: false } },
-                      index,
-                  )
-              }
-          })
-      }
-      if (column.index + 1 === columns.childLength) {
-          attributes.backgrounds.forEach((item, index) => {
-              if (!item.inColumn.atEnd) {
-                  setBackground(
-                      { ...item, inColumn: { ...item.inColumn, atEnd: true } },
-                      index,
-                  )
-              }
-          })
-      } else {
-          
-      }
-          */
-    }
-  }, [column.index]);
+    setColumnStackedOnMobile();
+    setColumnBegEnd();
+  }, []);
+  // Stack on mobile in block on columns attribute change
+  (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => setColumnStackedOnMobile(), [columns.attibutes]);
+  // Parent column is at end or start on column index change
+  (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => setColumnBegEnd(), [column.index]);
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, {
       children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
@@ -324,7 +308,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function MAESContainerBackground({
-  attributes
+  attributes,
+  index
 }) {
   var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
   const invertMeasurement = value => {
@@ -333,10 +318,11 @@ function MAESContainerBackground({
     }
     return value;
   };
-  const border = attributes.border;
-  const offset = attributes.offset;
-  const fade = attributes.fade;
-  const shadow = attributes.shadow;
+  const bgAttributes = attributes.backgrounds[index];
+  const border = bgAttributes.border;
+  const offset = bgAttributes.offset;
+  const fade = bgAttributes.fade;
+  const shadow = bgAttributes.shadow;
   const {
     width,
     height
@@ -369,14 +355,14 @@ function MAESContainerBackground({
     backgroundPosition = '0';
     backgroundTranslation = '0';
   }
-  if (width <= 782 && attributes.fullWidth && attributes.inColumn.stackOnMobile) {
+  if (width <= 782 && bgAttributes.fullWidth && attributes.inColumn.isStackedOnMobile) {
     backgroundWidth = '100vw';
     backgroundPosition = '50%';
     backgroundTranslation = '-50%';
   }
   //Width when full width
   //Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
-  const angleRange = attributes.rotation / 90;
+  const angleRange = bgAttributes.rotation / 90;
   let angle = angleRange * 90;
   if (angleRange > 1 && angleRange <= 2) {
     angle = (1 - (angleRange - 1)) * 90;
@@ -389,7 +375,7 @@ function MAESContainerBackground({
   }
   //Said trigonometry, soh cah toa formula
   const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`;
-  const widthStyle = attributes.fullWidth ? {
+  const widthStyle = bgAttributes.fullWidth ? {
     width: calculatedWidth,
     left: backgroundPosition
   } : {
@@ -412,11 +398,11 @@ function MAESContainerBackground({
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
       style: Object.assign(Object.assign({
-        background: attributes.background,
-        opacity: attributes.opacity / 100,
+        background: bgAttributes.background,
+        opacity: bgAttributes.opacity / 100,
         top: offset.top ? invertMeasurement(offset.top) : 0,
         bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
-        transform: `rotate(${attributes.rotation}deg) ${attributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
+        transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left',
         borderTopWidth: (_g = border.top) === null || _g === void 0 ? void 0 : _g.width,
         borderTopColor: (_h = border.top) === null || _h === void 0 ? void 0 : _h.color,
@@ -466,9 +452,10 @@ function MAESContainer({
 }) {
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
     className: 'maes-container__container',
-    children: [children, attributes.backgrounds.map(item => {
+    children: [children, attributes.backgrounds.map((item, index) => {
       return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_container_background__WEBPACK_IMPORTED_MODULE_1__["default"], {
-        attributes: item
+        attributes: attributes,
+        index: index
       });
     })]
   });
@@ -25337,7 +25324,7 @@ function warnOnce(condition, message, errorCode) {
   \**********************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"}}}},"inColumn":{"type":"object","properties":{"isStackedOnMobile":{"type":"boolean"},"atBeg":{"type":"boolean"},"atEnd":{"type":"boolean"}},"default":{"isStackedOnMobile":true,"atBeg":false,"atEnd":false}}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"}}}},"inColumn":{"type":"object","default":{"isStackedOnMobile":true,"atBeg":false,"atEnd":false},"properties":{"isStackedOnMobile":{"type":"boolean"},"atBeg":{"type":"boolean"},"atEnd":{"type":"boolean"}}}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ }
 

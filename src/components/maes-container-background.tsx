@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { ContainerBackground } from '../types/container_types'
+import { ContainerAttributes } from '../types/container_types'
 import { useWindowSize } from '@reactuses/core'
 
 interface Props {
-	attributes: ContainerBackground
+	attributes: ContainerAttributes
+	index: number
 }
 
-function MAESContainerBackground({ attributes }: Props) {
+function MAESContainerBackground({ attributes, index }: Props) {
 	const invertMeasurement = (value: String | undefined) => {
 		if (value) {
 			return value.includes('-') ? value.slice(1) : `-${value}`
@@ -14,10 +15,12 @@ function MAESContainerBackground({ attributes }: Props) {
 		return value
 	}
 
-	const border = attributes.border
-	const offset = attributes.offset
-	const fade = attributes.fade
-	const shadow = attributes.shadow
+	const bgAttributes = attributes.backgrounds[index]
+
+	const border = bgAttributes.border
+	const offset = bgAttributes.offset
+	const fade = bgAttributes.fade
+	const shadow = bgAttributes.shadow
 
 	const { width, height } = useWindowSize()
 
@@ -52,8 +55,8 @@ function MAESContainerBackground({ attributes }: Props) {
 	}
 	if (
 		width <= 782 &&
-		attributes.fullWidth &&
-		attributes.inColumn.stackOnMobile
+		bgAttributes.fullWidth &&
+		attributes.inColumn.isStackedOnMobile
 	) {
 		backgroundWidth = '100vw'
 		backgroundPosition = '50%'
@@ -62,7 +65,7 @@ function MAESContainerBackground({ attributes }: Props) {
 
 	//Width when full width
 	//Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
-	const angleRange = attributes.rotation / 90
+	const angleRange = bgAttributes.rotation / 90
 
 	let angle = angleRange * 90
 
@@ -79,7 +82,7 @@ function MAESContainerBackground({ attributes }: Props) {
 	//Said trigonometry, soh cah toa formula
 	const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`
 
-	const widthStyle = attributes.fullWidth
+	const widthStyle = bgAttributes.fullWidth
 		? {
 				width: calculatedWidth,
 				left: backgroundPosition,
@@ -114,14 +117,14 @@ function MAESContainerBackground({ attributes }: Props) {
 			<div
 				className='maes-container__background'
 				style={{
-					background: attributes.background,
-					opacity: attributes.opacity / 100,
+					background: bgAttributes.background,
+					opacity: bgAttributes.opacity / 100,
 
 					top: offset.top ? invertMeasurement(offset.top) : 0,
 					bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
 
-					transform: `rotate(${attributes.rotation}deg) ${
-						attributes.fullWidth &&
+					transform: `rotate(${bgAttributes.rotation}deg) ${
+						bgAttributes.fullWidth &&
 						!attributes.inColumn.atBeg &&
 						!attributes.inColumn.atEnd
 							? `translate(-50%)`

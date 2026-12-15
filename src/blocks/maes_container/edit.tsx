@@ -92,8 +92,28 @@ export default function Edit({
 		})
 	}
 
-	// Stack on mobile in block
-	useEffect(() => {
+	const setColumnBegEnd = () => {
+		if (columns.block) {
+			if (attributes.inColumn.atBeg != (column.index === 0)) {
+				setAttributes({
+					inColumn: { ...attributes.inColumn, atBeg: column.index === 0 },
+				})
+			}
+			if (
+				attributes.inColumn.atEnd !=
+				(column.index + 1 === columns.childLength)
+			) {
+				setAttributes({
+					inColumn: {
+						...attributes.inColumn,
+						atEnd: column.index + 1 === columns.childLength,
+					},
+				})
+			}
+		}
+	}
+
+	const setColumnStackedOnMobile = () => {
 		if (
 			columns.block &&
 			columns.attibutes != null &&
@@ -107,51 +127,19 @@ export default function Edit({
 				},
 			})
 		}
-	}, [columns.attibutes])
+	}
 
+	// Stack on mobile in block & Parent column is at end or start on initial commit
 	useEffect(() => {
-		if (columns.block) {
-			setAttributes({
-				inColumn: {
-					...attributes.inColumn,
-					atEnd: column.index + 1 === columns.childLength,
-				},
-			})
-			//Checks and sets if parent column is at end or start
-			/*if (column.index === 0) {
-				attributes.backgrounds.forEach((item, index) => {
-					if (!item.inColumn.atBeg) {
-						setBackground(
-							{ ...item, inColumn: { ...item.inColumn, atBeg: true } },
-							index,
-						)
-					}
-				})
-			} else {
-				attributes.backgrounds.forEach((item, index) => {
-					if (item.inColumn.atBeg) {
-						setBackground(
-							{ ...item, inColumn: { ...item.inColumn, atBeg: false } },
-							index,
-						)
-					}
-				})
-			}
-			if (column.index + 1 === columns.childLength) {
-				attributes.backgrounds.forEach((item, index) => {
-					if (!item.inColumn.atEnd) {
-						setBackground(
-							{ ...item, inColumn: { ...item.inColumn, atEnd: true } },
-							index,
-						)
-					}
-				})
-			} else {
-				
-			}
-				*/
-		}
-	}, [column.index])
+		setColumnStackedOnMobile()
+		setColumnBegEnd()
+	}, [])
+
+	// Stack on mobile in block on columns attribute change
+	useEffect(() => setColumnStackedOnMobile(), [columns.attibutes])
+
+	// Parent column is at end or start on column index change
+	useEffect(() => setColumnBegEnd(), [column.index])
 
 	return (
 		<>

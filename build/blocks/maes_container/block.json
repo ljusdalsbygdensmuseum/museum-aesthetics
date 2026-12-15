@@ -164,6 +164,11 @@
     },
     "inColumn": {
       "type": "object",
+      "default": {
+        "isStackedOnMobile": true,
+        "atBeg": false,
+        "atEnd": false
+      },
       "properties": {
         "isStackedOnMobile": {
           "type": "boolean"
@@ -174,11 +179,6 @@
         "atEnd": {
           "type": "boolean"
         }
-      },
-      "default": {
-        "isStackedOnMobile": true,
-        "atBeg": false,
-        "atEnd": false
       }
     }
   },
