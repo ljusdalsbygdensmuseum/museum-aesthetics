@@ -94,31 +94,31 @@ export default function Edit({
 
 	// Stack on mobile in block
 	useEffect(() => {
-		if (columns.block && columns.attibutes) {
-			attributes.backgrounds.forEach((item, index) => {
-				if (
-					columns.attibutes != null &&
-					columns.attibutes.isStackedOnMobile != item.inColumn.stackOnMobile
-				) {
-					setBackground(
-						{
-							...item,
-							inColumn: {
-								...item.inColumn,
-								stackOnMobile: columns.attibutes.isStackedOnMobile,
-							},
-						},
-						index,
-					)
-				}
+		if (
+			columns.block &&
+			columns.attibutes != null &&
+			columns.attibutes.isStackedOnMobile !=
+				attributes.inColumn.isStackedOnMobile
+		) {
+			setAttributes({
+				inColumn: {
+					...attributes.inColumn,
+					isStackedOnMobile: columns.attibutes.isStackedOnMobile,
+				},
 			})
 		}
 	}, [columns.attibutes])
 
 	useEffect(() => {
 		if (columns.block) {
+			setAttributes({
+				inColumn: {
+					...attributes.inColumn,
+					atEnd: column.index + 1 === columns.childLength,
+				},
+			})
 			//Checks and sets if parent column is at end or start
-			if (column.index === 0) {
+			/*if (column.index === 0) {
 				attributes.backgrounds.forEach((item, index) => {
 					if (!item.inColumn.atBeg) {
 						setBackground(
@@ -147,15 +147,9 @@ export default function Edit({
 					}
 				})
 			} else {
-				attributes.backgrounds.forEach((item, index) => {
-					if (item.inColumn.atEnd) {
-						setBackground(
-							{ ...item, inColumn: { ...item.inColumn, atEnd: false } },
-							index,
-						)
-					}
-				})
+				
 			}
+				*/
 		}
 	}, [column.index])
 
@@ -253,11 +247,6 @@ export default function Edit({
 									gradientBackground: false,
 									background: 'rgba(0, 0, 0, .5)',
 									id: id,
-									inColumn: {
-										stackOnMobile: false,
-										atEnd: false,
-										atBeg: false,
-									},
 								})
 
 								return newAttributes

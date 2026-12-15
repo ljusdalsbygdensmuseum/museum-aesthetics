@@ -141,20 +141,6 @@
               }
             }
           },
-          "inColumn": {
-            "type": "object",
-            "properties": {
-              "stackOnMobile": {
-                "type": "boolean"
-              },
-              "atEnd": {
-                "type": "boolean"
-              },
-              "atBeg": {
-                "type": "boolean"
-              }
-            }
-          },
           "fullWidth": {
             "type": "boolean"
           },
@@ -174,6 +160,25 @@
             "type": "number"
           }
         }
+      }
+    },
+    "inColumn": {
+      "type": "object",
+      "properties": {
+        "isStackedOnMobile": {
+          "type": "boolean"
+        },
+        "atBeg": {
+          "type": "boolean"
+        },
+        "atEnd": {
+          "type": "boolean"
+        }
+      },
+      "default": {
+        "isStackedOnMobile": true,
+        "atBeg": false,
+        "atEnd": false
       }
     }
   },

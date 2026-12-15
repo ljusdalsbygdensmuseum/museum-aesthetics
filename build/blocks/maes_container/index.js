@@ -85,63 +85,54 @@ function Edit({
   };
   // Stack on mobile in block
   (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => {
-    if (columns.block && columns.attibutes) {
-      attributes.backgrounds.forEach((item, index) => {
-        if (columns.attibutes != null && columns.attibutes.isStackedOnMobile != item.inColumn.stackOnMobile) {
-          setBackground(Object.assign(Object.assign({}, item), {
-            inColumn: Object.assign(Object.assign({}, item.inColumn), {
-              stackOnMobile: columns.attibutes.isStackedOnMobile
-            })
-          }), index);
-        }
+    if (columns.block && columns.attibutes != null && columns.attibutes.isStackedOnMobile != attributes.inColumn.isStackedOnMobile) {
+      setAttributes({
+        inColumn: Object.assign(Object.assign({}, attributes.inColumn), {
+          isStackedOnMobile: columns.attibutes.isStackedOnMobile
+        })
       });
     }
   }, [columns.attibutes]);
   (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => {
     if (columns.block) {
+      setAttributes({
+        inColumn: Object.assign(Object.assign({}, attributes.inColumn), {
+          atEnd: column.index + 1 === columns.childLength
+        })
+      });
       //Checks and sets if parent column is at end or start
-      if (column.index === 0) {
-        attributes.backgrounds.forEach((item, index) => {
-          if (!item.inColumn.atBeg) {
-            setBackground(Object.assign(Object.assign({}, item), {
-              inColumn: Object.assign(Object.assign({}, item.inColumn), {
-                atBeg: true
-              })
-            }), index);
-          }
-        });
+      /*if (column.index === 0) {
+          attributes.backgrounds.forEach((item, index) => {
+              if (!item.inColumn.atBeg) {
+                  setBackground(
+                      { ...item, inColumn: { ...item.inColumn, atBeg: true } },
+                      index,
+                  )
+              }
+          })
       } else {
-        attributes.backgrounds.forEach((item, index) => {
-          if (item.inColumn.atBeg) {
-            setBackground(Object.assign(Object.assign({}, item), {
-              inColumn: Object.assign(Object.assign({}, item.inColumn), {
-                atBeg: false
-              })
-            }), index);
-          }
-        });
+          attributes.backgrounds.forEach((item, index) => {
+              if (item.inColumn.atBeg) {
+                  setBackground(
+                      { ...item, inColumn: { ...item.inColumn, atBeg: false } },
+                      index,
+                  )
+              }
+          })
       }
       if (column.index + 1 === columns.childLength) {
-        attributes.backgrounds.forEach((item, index) => {
-          if (!item.inColumn.atEnd) {
-            setBackground(Object.assign(Object.assign({}, item), {
-              inColumn: Object.assign(Object.assign({}, item.inColumn), {
-                atEnd: true
-              })
-            }), index);
-          }
-        });
+          attributes.backgrounds.forEach((item, index) => {
+              if (!item.inColumn.atEnd) {
+                  setBackground(
+                      { ...item, inColumn: { ...item.inColumn, atEnd: true } },
+                      index,
+                  )
+              }
+          })
       } else {
-        attributes.backgrounds.forEach((item, index) => {
-          if (item.inColumn.atEnd) {
-            setBackground(Object.assign(Object.assign({}, item), {
-              inColumn: Object.assign(Object.assign({}, item.inColumn), {
-                atEnd: false
-              })
-            }), index);
-          }
-        });
+          
       }
+          */
     }
   }, [column.index]);
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
@@ -230,12 +221,7 @@ function Edit({
                 rotation: 0,
                 gradientBackground: false,
                 background: 'rgba(0, 0, 0, .5)',
-                id: id,
-                inColumn: {
-                  stackOnMobile: false,
-                  atEnd: false,
-                  atBeg: false
-                }
+                id: id
               });
               return newAttributes;
             });
@@ -25351,7 +25337,7 @@ function warnOnce(condition, message, errorCode) {
   \**********************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"inColumn":{"type":"object","properties":{"stackOnMobile":{"type":"boolean"},"atEnd":{"type":"boolean"},"atBeg":{"type":"boolean"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"}}}}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"}}}},"inColumn":{"type":"object","properties":{"isStackedOnMobile":{"type":"boolean"},"atBeg":{"type":"boolean"},"atEnd":{"type":"boolean"}},"default":{"isStackedOnMobile":true,"atBeg":false,"atEnd":false}}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ }
 
