@@ -18,11 +18,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/create.mjs");
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
-/* harmony import */ var motion_react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! motion/react */ "./node_modules/motion/dist/es/react.mjs");
-/* harmony import */ var motion_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! motion/react */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs");
-/* harmony import */ var _components_sidebar_maes_container_background_control__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../components/sidebar/maes-container-background-control */ "./src/components/sidebar/maes-container-background-control.tsx");
-/* harmony import */ var _components_maes_container__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../components/maes-container */ "./src/components/maes-container.tsx");
-/* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./editor.scss */ "./src/blocks/maes_container/editor.scss");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var motion_react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! motion/react */ "./node_modules/motion/dist/es/react.mjs");
+/* harmony import */ var motion_react__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! motion/react */ "./node_modules/motion/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs");
+/* harmony import */ var _components_sidebar_maes_container_background_control__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../components/sidebar/maes-container-background-control */ "./src/components/sidebar/maes-container-background-control.tsx");
+/* harmony import */ var _components_maes_container__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../components/maes-container */ "./src/components/maes-container.tsx");
+/* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./editor.scss */ "./src/blocks/maes_container/editor.scss");
+
 
 
 
@@ -81,12 +83,11 @@ function Edit({
       return newAttributes;
     });
   };
-  // Set is at end and at beg when it is in column
-  if (columns.block) {
-    //checks if columns has stack on mobile on
-    if (columns.attibutes != null && columns.attibutes.isStackedOnMobile != undefined) {
+  // Stack on mobile in block
+  (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => {
+    if (columns.block && columns.attibutes) {
       attributes.backgrounds.forEach((item, index) => {
-        if (item.inColumn.stackOnMobile) {
+        if (columns.attibutes != null && columns.attibutes.isStackedOnMobile != item.inColumn.stackOnMobile) {
           setBackground(Object.assign(Object.assign({}, item), {
             inColumn: Object.assign(Object.assign({}, item.inColumn), {
               stackOnMobile: columns.attibutes.isStackedOnMobile
@@ -95,57 +96,61 @@ function Edit({
         }
       });
     }
-    //Checks and sets if parent column is at end or start
-    if (column.index === 0) {
-      attributes.backgrounds.forEach((item, index) => {
-        if (!item.inColumn.atBeg) {
-          setBackground(Object.assign(Object.assign({}, item), {
-            inColumn: Object.assign(Object.assign({}, item.inColumn), {
-              atBeg: true
-            })
-          }), index);
-        }
-      });
-    } else {
-      attributes.backgrounds.forEach((item, index) => {
-        if (item.inColumn.atBeg) {
-          setBackground(Object.assign(Object.assign({}, item), {
-            inColumn: Object.assign(Object.assign({}, item.inColumn), {
-              atBeg: false
-            })
-          }), index);
-        }
-      });
+  }, [columns.attibutes]);
+  (0,react__WEBPACK_IMPORTED_MODULE_6__.useEffect)(() => {
+    if (columns.block) {
+      //Checks and sets if parent column is at end or start
+      if (column.index === 0) {
+        attributes.backgrounds.forEach((item, index) => {
+          if (!item.inColumn.atBeg) {
+            setBackground(Object.assign(Object.assign({}, item), {
+              inColumn: Object.assign(Object.assign({}, item.inColumn), {
+                atBeg: true
+              })
+            }), index);
+          }
+        });
+      } else {
+        attributes.backgrounds.forEach((item, index) => {
+          if (item.inColumn.atBeg) {
+            setBackground(Object.assign(Object.assign({}, item), {
+              inColumn: Object.assign(Object.assign({}, item.inColumn), {
+                atBeg: false
+              })
+            }), index);
+          }
+        });
+      }
+      if (column.index + 1 === columns.childLength) {
+        attributes.backgrounds.forEach((item, index) => {
+          if (!item.inColumn.atEnd) {
+            setBackground(Object.assign(Object.assign({}, item), {
+              inColumn: Object.assign(Object.assign({}, item.inColumn), {
+                atEnd: true
+              })
+            }), index);
+          }
+        });
+      } else {
+        attributes.backgrounds.forEach((item, index) => {
+          if (item.inColumn.atEnd) {
+            setBackground(Object.assign(Object.assign({}, item), {
+              inColumn: Object.assign(Object.assign({}, item.inColumn), {
+                atEnd: false
+              })
+            }), index);
+          }
+        });
+      }
     }
-    if (column.index + 1 === columns.childLength) {
-      attributes.backgrounds.forEach((item, index) => {
-        if (!item.inColumn.atEnd) {
-          setBackground(Object.assign(Object.assign({}, item), {
-            inColumn: Object.assign(Object.assign({}, item.inColumn), {
-              atEnd: true
-            })
-          }), index);
-        }
-      });
-    } else {
-      attributes.backgrounds.forEach((item, index) => {
-        if (item.inColumn.atEnd) {
-          setBackground(Object.assign(Object.assign({}, item), {
-            inColumn: Object.assign(Object.assign({}, item.inColumn), {
-              atEnd: false
-            })
-          }), index);
-        }
-      });
-    }
-  }
+  }, [column.index]);
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, {
       children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
         title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Style', 'maes-domain'),
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(motion_react__WEBPACK_IMPORTED_MODULE_7__.AnimatePresence, {
+        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(motion_react__WEBPACK_IMPORTED_MODULE_8__.AnimatePresence, {
           children: attributes.backgrounds.map((item, index) => {
-            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(motion_react__WEBPACK_IMPORTED_MODULE_6__.motion.div, {
+            return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(motion_react__WEBPACK_IMPORTED_MODULE_7__.motion.div, {
               initial: {
                 opacity: 0
               },
@@ -156,7 +161,7 @@ function Edit({
                 opacity: 1
               },
               layout: true,
-              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_container_background_control__WEBPACK_IMPORTED_MODULE_8__["default"], {
+              children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_container_background_control__WEBPACK_IMPORTED_MODULE_9__["default"], {
                 attributes: attributes,
                 setBackground: setBackground,
                 removeBackground: removeBackground,
@@ -239,7 +244,7 @@ function Edit({
         })]
       })
     }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", Object.assign({}, (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps)(), {
-      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_maes_container__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_maes_container__WEBPACK_IMPORTED_MODULE_10__["default"], {
         attributes: attributes,
         children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InnerBlocks, {})
       })

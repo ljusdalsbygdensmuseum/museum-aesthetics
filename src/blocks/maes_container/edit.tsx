@@ -9,8 +9,9 @@ import {
 import { Button, PanelBody } from '@wordpress/components'
 import { create } from '@wordpress/icons'
 import { BlockEditProps } from '@wordpress/blocks'
-import { select, subscribe, useSelect } from '@wordpress/data'
+import { useSelect } from '@wordpress/data'
 
+import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
 import ContainerBackgroundControl from '../../components/sidebar/maes-container-background-control'
@@ -91,16 +92,14 @@ export default function Edit({
 		})
 	}
 
-	// Set is at end and at beg when it is in column
-
-	if (columns.block) {
-		//checks if columns has stack on mobile on
-		if (
-			columns.attibutes != null &&
-			columns.attibutes.isStackedOnMobile != undefined
-		) {
+	// Stack on mobile in block
+	useEffect(() => {
+		if (columns.block && columns.attibutes) {
 			attributes.backgrounds.forEach((item, index) => {
-				if (item.inColumn.stackOnMobile) {
+				if (
+					columns.attibutes != null &&
+					columns.attibutes.isStackedOnMobile != item.inColumn.stackOnMobile
+				) {
 					setBackground(
 						{
 							...item,
@@ -114,48 +113,51 @@ export default function Edit({
 				}
 			})
 		}
+	}, [columns.attibutes])
 
-		//Checks and sets if parent column is at end or start
-
-		if (column.index === 0) {
-			attributes.backgrounds.forEach((item, index) => {
-				if (!item.inColumn.atBeg) {
-					setBackground(
-						{ ...item, inColumn: { ...item.inColumn, atBeg: true } },
-						index,
-					)
-				}
-			})
-		} else {
-			attributes.backgrounds.forEach((item, index) => {
-				if (item.inColumn.atBeg) {
-					setBackground(
-						{ ...item, inColumn: { ...item.inColumn, atBeg: false } },
-						index,
-					)
-				}
-			})
+	useEffect(() => {
+		if (columns.block) {
+			//Checks and sets if parent column is at end or start
+			if (column.index === 0) {
+				attributes.backgrounds.forEach((item, index) => {
+					if (!item.inColumn.atBeg) {
+						setBackground(
+							{ ...item, inColumn: { ...item.inColumn, atBeg: true } },
+							index,
+						)
+					}
+				})
+			} else {
+				attributes.backgrounds.forEach((item, index) => {
+					if (item.inColumn.atBeg) {
+						setBackground(
+							{ ...item, inColumn: { ...item.inColumn, atBeg: false } },
+							index,
+						)
+					}
+				})
+			}
+			if (column.index + 1 === columns.childLength) {
+				attributes.backgrounds.forEach((item, index) => {
+					if (!item.inColumn.atEnd) {
+						setBackground(
+							{ ...item, inColumn: { ...item.inColumn, atEnd: true } },
+							index,
+						)
+					}
+				})
+			} else {
+				attributes.backgrounds.forEach((item, index) => {
+					if (item.inColumn.atEnd) {
+						setBackground(
+							{ ...item, inColumn: { ...item.inColumn, atEnd: false } },
+							index,
+						)
+					}
+				})
+			}
 		}
-		if (column.index + 1 === columns.childLength) {
-			attributes.backgrounds.forEach((item, index) => {
-				if (!item.inColumn.atEnd) {
-					setBackground(
-						{ ...item, inColumn: { ...item.inColumn, atEnd: true } },
-						index,
-					)
-				}
-			})
-		} else {
-			attributes.backgrounds.forEach((item, index) => {
-				if (item.inColumn.atEnd) {
-					setBackground(
-						{ ...item, inColumn: { ...item.inColumn, atEnd: false } },
-						index,
-					)
-				}
-			})
-		}
-	}
+	}, [column.index])
 
 	return (
 		<>
