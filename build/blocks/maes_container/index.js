@@ -38,7 +38,26 @@ function Edit({
   setAttributes,
   clientId
 }) {
-  var _a;
+  // Grab parents
+  const {
+    columns,
+    column
+  } = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.useSelect)(select => {
+    var _a;
+    const columns = select(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/columns', true);
+    const column = select(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/column', true);
+    return {
+      columns: {
+        block: columns[0],
+        attibutes: select(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockAttributes(columns[0]),
+        childLength: (_a = select(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlock(columns[0])) === null || _a === void 0 ? void 0 : _a.innerBlocks.length
+      },
+      column: {
+        block: column[0],
+        index: select(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockIndex(column[0])
+      }
+    };
+  });
   // could be refactored to work with multiple palettes
   const colorPalette = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useSettings)('color.palette.theme')[0];
   const gradientPalette = colorPalette.map(color => {
@@ -63,24 +82,21 @@ function Edit({
     });
   };
   // Set is at end and at beg when it is in column
-  const columns = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/columns', true);
-  if (columns.length) {
+  if (columns.block) {
     //checks if columns has stack on mobile on
-    const columnsAttributes = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockAttributes(columns[0]);
-    if (columnsAttributes != null && columnsAttributes.isStackedOnMobile != undefined) {
+    if (columns.attibutes != null && columns.attibutes.isStackedOnMobile != undefined) {
       attributes.backgrounds.forEach((item, index) => {
         if (item.inColumn.stackOnMobile) {
           setBackground(Object.assign(Object.assign({}, item), {
             inColumn: Object.assign(Object.assign({}, item.inColumn), {
-              stackOnMobile: columnsAttributes.isStackedOnMobile
+              stackOnMobile: columns.attibutes.isStackedOnMobile
             })
           }), index);
         }
       });
     }
     //Checks and sets if parent column is at end or start
-    const column = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockParentsByBlockName(clientId, 'core/column', true);
-    if ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockIndex(column[0]) === 0) {
+    if (column.index === 0) {
       attributes.backgrounds.forEach((item, index) => {
         if (!item.inColumn.atBeg) {
           setBackground(Object.assign(Object.assign({}, item), {
@@ -101,7 +117,7 @@ function Edit({
         }
       });
     }
-    if ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlockIndex(column[0]) + 1 === ((_a = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_5__.select)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.store).getBlock(columns[0])) === null || _a === void 0 ? void 0 : _a.innerBlocks.length)) {
+    if (column.index + 1 === columns.childLength) {
       attributes.backgrounds.forEach((item, index) => {
         if (!item.inColumn.atEnd) {
           setBackground(Object.assign(Object.assign({}, item), {

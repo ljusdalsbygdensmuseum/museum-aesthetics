@@ -9,7 +9,7 @@ import {
 import { Button, PanelBody } from '@wordpress/components'
 import { create } from '@wordpress/icons'
 import { BlockEditProps } from '@wordpress/blocks'
-import { select } from '@wordpress/data'
+import { select, subscribe, useSelect } from '@wordpress/data'
 
 import { AnimatePresence, motion } from 'motion/react'
 
@@ -30,6 +30,33 @@ export default function Edit({
 	setAttributes,
 	clientId,
 }: BlockEditProps<ContainerAttributes>) {
+	// Grab parents
+	const { columns, column } = useSelect((select) => {
+		const columns = select(blockEditStore).getBlockParentsByBlockName(
+			clientId,
+			'core/columns',
+			true,
+		)
+
+		const column = select(blockEditStore).getBlockParentsByBlockName(
+			clientId,
+			'core/column',
+			true,
+		)
+		return {
+			columns: {
+				block: columns[0],
+				attibutes: select(blockEditStore).getBlockAttributes(columns[0]),
+				childLength: select(blockEditStore).getBlock(columns[0])?.innerBlocks
+					.length,
+			},
+			column: {
+				block: column[0],
+				index: select(blockEditStore).getBlockIndex(column[0]),
+			},
+		}
+	})
+
 	// could be refactored to work with multiple palettes
 	const colorPalette: Color[] = useSettings('color.palette.theme')[0]
 
@@ -65,20 +92,12 @@ export default function Edit({
 	}
 
 	// Set is at end and at beg when it is in column
-	const columns = select(blockEditStore).getBlockParentsByBlockName(
-		clientId,
-		'core/columns',
-		true,
-	)
 
-	if (columns.length) {
+	if (columns.block) {
 		//checks if columns has stack on mobile on
-		const columnsAttributes = select(blockEditStore).getBlockAttributes(
-			columns[0],
-		)
 		if (
-			columnsAttributes != null &&
-			columnsAttributes.isStackedOnMobile != undefined
+			columns.attibutes != null &&
+			columns.attibutes.isStackedOnMobile != undefined
 		) {
 			attributes.backgrounds.forEach((item, index) => {
 				if (item.inColumn.stackOnMobile) {
@@ -87,7 +106,7 @@ export default function Edit({
 							...item,
 							inColumn: {
 								...item.inColumn,
-								stackOnMobile: columnsAttributes.isStackedOnMobile,
+								stackOnMobile: columns.attibutes.isStackedOnMobile,
 							},
 						},
 						index,
@@ -97,13 +116,8 @@ export default function Edit({
 		}
 
 		//Checks and sets if parent column is at end or start
-		const column = select(blockEditStore).getBlockParentsByBlockName(
-			clientId,
-			'core/column',
-			true,
-		)
 
-		if (select(blockEditStore).getBlockIndex(column[0]) === 0) {
+		if (column.index === 0) {
 			attributes.backgrounds.forEach((item, index) => {
 				if (!item.inColumn.atBeg) {
 					setBackground(
@@ -122,10 +136,7 @@ export default function Edit({
 				}
 			})
 		}
-		if (
-			select(blockEditStore).getBlockIndex(column[0]) + 1 ===
-			select(blockEditStore).getBlock(columns[0])?.innerBlocks.length
-		) {
+		if (column.index + 1 === columns.childLength) {
 			attributes.backgrounds.forEach((item, index) => {
 				if (!item.inColumn.atEnd) {
 					setBackground(
