@@ -93,23 +93,18 @@ export default function Edit({
 	}
 
 	const setColumnBegEnd = () => {
-		if (columns.block) {
-			if (attributes.inColumn.atBeg != (column.index === 0)) {
-				setAttributes({
-					inColumn: { ...attributes.inColumn, atBeg: column.index === 0 },
-				})
-			}
-			if (
-				attributes.inColumn.atEnd !=
-				(column.index + 1 === columns.childLength)
-			) {
-				setAttributes({
-					inColumn: {
-						...attributes.inColumn,
-						atEnd: column.index + 1 === columns.childLength,
-					},
-				})
-			}
+		if (
+			columns.block &&
+			(attributes.inColumn.atBeg != (column.index === 0) ||
+				attributes.inColumn.atEnd != (column.index + 1 === columns.childLength))
+		) {
+			setAttributes({
+				inColumn: {
+					...attributes.inColumn,
+					atBeg: column.index === 0,
+					atEnd: column.index + 1 === columns.childLength,
+				},
+			})
 		}
 	}
 
