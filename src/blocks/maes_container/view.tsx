@@ -42,8 +42,10 @@ domReady(() => {
 
 		root.render(
 			<>
-				{attributes.backgrounds.map((item) => {
-					return <MAESContainerBackground attributes={item} />
+				{attributes.backgrounds.map((item, index) => {
+					return (
+						<MAESContainerBackground attributes={attributes} index={index} />
+					)
 				})}
 			</>,
 		)

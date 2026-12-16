@@ -11020,9 +11020,10 @@ _wordpress_dom_ready__WEBPACK_IMPORTED_MODULE_1___default()(() => {
     // Root
     const root = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createRoot)(element);
     root.render((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-      children: attributes.backgrounds.map(item => {
+      children: attributes.backgrounds.map((item, index) => {
         return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_maes_container_background__WEBPACK_IMPORTED_MODULE_4__["default"], {
-          attributes: item
+          attributes: attributes,
+          index: index
         });
       })
     }));
