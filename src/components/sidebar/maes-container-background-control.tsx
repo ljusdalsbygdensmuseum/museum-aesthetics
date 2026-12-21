@@ -7,7 +7,14 @@ import {
 	ColorPalette,
 	GradientPicker,
 } from '@wordpress/components'
-import { trash } from '@wordpress/icons'
+import {
+	trash,
+	cornerBottomLeft,
+	cornerBottomRight,
+	cornerTopLeft,
+	cornerTopRight,
+	cornerAll,
+} from '@wordpress/icons'
 import { __ } from '@wordpress/i18n'
 
 import { motion } from 'motion/react'
