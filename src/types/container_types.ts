@@ -54,6 +54,11 @@ export const ContainerAttributesSchema = z.object({
 		atBeg: z.boolean(),
 		atEnd: z.boolean(),
 	}),
+	padding: z.object({
+		vertical: z.union([z.string(), z.undefined()]),
+		horizontal: z.union([z.string(), z.undefined()]),
+	}),
+	margin: z.union([z.string(), z.undefined()]),
 })
 
 export type ContainerBackground = z.infer<typeof ContainerBackgroundSchema>
