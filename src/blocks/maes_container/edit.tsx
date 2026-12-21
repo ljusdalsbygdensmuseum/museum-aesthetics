@@ -11,7 +11,7 @@ import {
 	PanelBody,
 	__experimentalUnitControl as UnitControl,
 } from '@wordpress/components'
-import { Fieldset } from '@wordpress/ui'
+import { Fieldset, Stack } from '@wordpress/ui'
 import { create } from '@wordpress/icons'
 import { BlockEditProps } from '@wordpress/blocks'
 import { useSelect } from '@wordpress/data'
@@ -158,24 +158,26 @@ export default function Edit({
 				<PanelBody title={__('General', 'maes-domain')}>
 					<Fieldset.Root>
 						<Fieldset.Legend>{__('Padding', 'maes-domain')}</Fieldset.Legend>
-						<UnitControl
-							label={__('Vertical', 'maes-domain')}
-							value={attributes.padding.vertical}
-							onChange={(value) =>
-								setAttributes({
-									padding: { ...attributes.padding, vertical: value },
-								})
-							}
-						/>
-						<UnitControl
-							label={__('Horizontal', 'maes-domain')}
-							value={attributes.padding.horizontal}
-							onChange={(value) =>
-								setAttributes({
-									padding: { ...attributes.padding, horizontal: value },
-								})
-							}
-						/>
+						<Stack gap='sm'>
+							<UnitControl
+								label={__('Vertical', 'maes-domain')}
+								value={attributes.padding.vertical}
+								onChange={(value) =>
+									setAttributes({
+										padding: { ...attributes.padding, vertical: value },
+									})
+								}
+							/>
+							<UnitControl
+								label={__('Horizontal', 'maes-domain')}
+								value={attributes.padding.horizontal}
+								onChange={(value) =>
+									setAttributes({
+										padding: { ...attributes.padding, horizontal: value },
+									})
+								}
+							/>
+						</Stack>
 					</Fieldset.Root>
 					<hr />
 					<UnitControl
