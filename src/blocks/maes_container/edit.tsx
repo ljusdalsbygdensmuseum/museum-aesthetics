@@ -100,9 +100,20 @@ export default function Edit({
 		) {
 			setAttributes({
 				inColumn: {
-					...attributes.inColumn,
+					isStackedOnMobile: columns.attibutes?.isStackedOnMobile
+						? true
+						: false,
 					atBeg: column.index === 0,
 					atEnd: column.index + 1 === columns.childLength,
+				},
+			})
+		}
+		if (!columns.block) {
+			setAttributes({
+				inColumn: {
+					isStackedOnMobile: false,
+					atBeg: false,
+					atEnd: false,
 				},
 			})
 		}

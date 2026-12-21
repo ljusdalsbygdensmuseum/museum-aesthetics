@@ -84,12 +84,23 @@ function Edit({
     });
   };
   const setColumnBegEnd = () => {
+    var _a;
     if (columns.block && (attributes.inColumn.atBeg != (column.index === 0) || attributes.inColumn.atEnd != (column.index + 1 === columns.childLength))) {
       setAttributes({
-        inColumn: Object.assign(Object.assign({}, attributes.inColumn), {
+        inColumn: {
+          isStackedOnMobile: ((_a = columns.attibutes) === null || _a === void 0 ? void 0 : _a.isStackedOnMobile) ? true : false,
           atBeg: column.index === 0,
           atEnd: column.index + 1 === columns.childLength
-        })
+        }
+      });
+    }
+    if (!columns.block) {
+      setAttributes({
+        inColumn: {
+          isStackedOnMobile: false,
+          atBeg: false,
+          atEnd: false
+        }
       });
     }
   };
