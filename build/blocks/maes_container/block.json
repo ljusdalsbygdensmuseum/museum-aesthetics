@@ -161,6 +161,25 @@
           }
         }
       }
+    },
+    "inColumn": {
+      "type": "object",
+      "default": {
+        "isStackedOnMobile": true,
+        "atBeg": false,
+        "atEnd": false
+      },
+      "properties": {
+        "isStackedOnMobile": {
+          "type": "boolean"
+        },
+        "atBeg": {
+          "type": "boolean"
+        },
+        "atEnd": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "example": {},

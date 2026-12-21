@@ -1,29 +1,71 @@
 import { useEffect, useRef, useState } from 'react'
-import { ContainerBackground } from '../types/container_types'
+import { ContainerAttributes } from '../types/container_types'
+import { useWindowSize } from '@reactuses/core'
 
 interface Props {
-	attributes: ContainerBackground
+	attributes: ContainerAttributes
+	index: number
 }
 
-function MAESContainerBackground({ attributes }: Props) {
-	const border = attributes.border
-	const offset = attributes.offset
-	const fade = attributes.fade
-	const shadow = attributes.shadow
+function MAESContainerBackground({ attributes, index }: Props) {
+	const invertMeasurement = (value: String | undefined) => {
+		if (value) {
+			return value.includes('-') ? value.slice(1) : `-${value}`
+		}
+		return value
+	}
 
-	const [height, setHeight] = useState(0)
+	const bgAttributes = attributes.backgrounds[index]
+
+	const border = bgAttributes.border
+	const offset = bgAttributes.offset
+	const fade = bgAttributes.fade
+	const shadow = bgAttributes.shadow
+
+	const { width, height } = useWindowSize()
+
+	const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
+	const [xPos, setXPos] = useState(0)
 
 	const contanierRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
 		if (contanierRef.current) {
-			setHeight(contanierRef.current.getBoundingClientRect().height)
+			setDimensions({
+				width: contanierRef.current.getBoundingClientRect().width,
+				height: contanierRef.current.getBoundingClientRect().height,
+			})
+			setXPos(contanierRef.current.getBoundingClientRect().x)
 		}
-	})
+	}, [width])
+
+	let backgroundWidth = '100vw'
+	let backgroundPosition = '50%'
+	let backgroundTranslation = '0'
+
+	if (attributes.inColumn.atBeg && !attributes.inColumn.atEnd) {
+		backgroundWidth = `${xPos + dimensions.width}px`
+		backgroundPosition = `-${xPos}px`
+		backgroundTranslation = '0'
+	}
+	if (!attributes.inColumn.atBeg && attributes.inColumn.atEnd) {
+		backgroundWidth = `(100vw - ${xPos}px)`
+		backgroundPosition = '0'
+		backgroundTranslation = '0'
+	}
+	if (
+		width <= 782 &&
+		bgAttributes.fullWidth &&
+		attributes.inColumn.isStackedOnMobile
+	) {
+		backgroundWidth = '100vw'
+		backgroundPosition = '50%'
+		backgroundTranslation = '-50%'
+	}
 
 	//Width when full width
 	//Making the angle go from 0-360 to 0-90-0-90-0 for the trigonometry to function
-	const angleRange = attributes.rotation / 90
+	const angleRange = bgAttributes.rotation / 90
 
 	let angle = angleRange * 90
 
@@ -38,16 +80,16 @@ function MAESContainerBackground({ attributes }: Props) {
 	}
 
 	//Said trigonometry, soh cah toa formula
-	const width = `calc((100vw / cos(${angle}deg) + (tan(${angle}deg)*(${height}px)))`
+	const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`
 
-	const widthStyle = attributes.fullWidth
+	const widthStyle = bgAttributes.fullWidth
 		? {
-				width: width,
-				left: '50%',
-		  }
+				width: calculatedWidth,
+				left: backgroundPosition,
+			}
 		: {
-				left: offset.left ? offset.left : 0,
-				right: offset.right ? offset.right : 0,
+				left: offset.left ? invertMeasurement(offset.left) : 0,
+				right: offset.right ? invertMeasurement(offset.right) : 0,
 
 				borderLeftWidth: border.left?.width,
 				borderLeftColor: border.left?.color,
@@ -58,31 +100,35 @@ function MAESContainerBackground({ attributes }: Props) {
 				borderRightStyle: border.right?.style,
 
 				transformOrigin: 'center',
-		  }
+			}
 
 	return (
 		<div
+			ref={contanierRef}
 			className='maes-container__background-wrap'
 			style={
 				shadow.toggle
 					? {
 							filter: `drop-shadow(${shadow.horizontal} ${shadow.vertical} ${shadow.size} ${shadow.color})`,
-					  }
+						}
 					: {}
 			}
 		>
 			<div
-				ref={contanierRef}
 				className='maes-container__background'
 				style={{
-					background: attributes.background,
-					opacity: attributes.opacity / 100,
+					background: bgAttributes.background,
+					opacity: bgAttributes.opacity / 100,
 
-					top: offset.top ? offset.top : 0,
-					bottom: offset.bottom ? offset.bottom : 0,
+					top: offset.top ? invertMeasurement(offset.top) : 0,
+					bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
 
-					transform: `rotate(${attributes.rotation}deg) ${
-						attributes.fullWidth ? `translate(-50%)` : ``
+					transform: `rotate(${bgAttributes.rotation}deg) ${
+						bgAttributes.fullWidth &&
+						!attributes.inColumn.atBeg &&
+						!attributes.inColumn.atEnd
+							? `translate(-50%)`
+							: `translate(${backgroundTranslation})`
 					}`,
 					transformOrigin: 'left',
 

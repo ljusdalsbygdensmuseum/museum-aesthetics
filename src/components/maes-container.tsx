@@ -10,8 +10,8 @@ function MAESContainer({ attributes, children }: Props) {
 	return (
 		<div className='maes-container__container'>
 			{children}
-			{attributes.backgrounds.map((item) => {
-				return <MAESContainerBackground attributes={item} />
+			{attributes.backgrounds.map((item, index) => {
+				return <MAESContainerBackground attributes={attributes} index={index} />
 			})}
 		</div>
 	)

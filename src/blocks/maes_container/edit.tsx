@@ -4,11 +4,14 @@ import {
 	InspectorControls,
 	useBlockProps,
 	useSettings,
+	store as blockEditStore,
 } from '@wordpress/block-editor'
 import { Button, PanelBody } from '@wordpress/components'
 import { create } from '@wordpress/icons'
 import { BlockEditProps } from '@wordpress/blocks'
+import { useSelect } from '@wordpress/data'
 
+import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
 import ContainerBackgroundControl from '../../components/sidebar/maes-container-background-control'
@@ -22,13 +25,38 @@ import {
 } from '../../types/container_types'
 
 import './editor.scss'
-import { useState } from 'react'
 
 export default function Edit({
 	attributes,
 	setAttributes,
+	clientId,
 }: BlockEditProps<ContainerAttributes>) {
-	const [visible, setVisible] = useState(true)
+	// Grab parents
+	const { columns, column } = useSelect((select) => {
+		const columns = select(blockEditStore).getBlockParentsByBlockName(
+			clientId,
+			'core/columns',
+			true,
+		)
+
+		const column = select(blockEditStore).getBlockParentsByBlockName(
+			clientId,
+			'core/column',
+			true,
+		)
+		return {
+			columns: {
+				block: columns[0],
+				attibutes: select(blockEditStore).getBlockAttributes(columns[0]),
+				childLength: select(blockEditStore).getBlock(columns[0])?.innerBlocks
+					.length,
+			},
+			column: {
+				block: column[0],
+				index: select(blockEditStore).getBlockIndex(column[0]),
+			},
+		}
+	})
 
 	// could be refactored to work with multiple palettes
 	const colorPalette: Color[] = useSettings('color.palette.theme')[0]
@@ -63,6 +91,61 @@ export default function Edit({
 			return newAttributes
 		})
 	}
+
+	const setColumnBegEnd = () => {
+		if (
+			columns.block &&
+			(attributes.inColumn.atBeg != (column.index === 0) ||
+				attributes.inColumn.atEnd != (column.index + 1 === columns.childLength))
+		) {
+			setAttributes({
+				inColumn: {
+					isStackedOnMobile: columns.attibutes?.isStackedOnMobile
+						? true
+						: false,
+					atBeg: column.index === 0,
+					atEnd: column.index + 1 === columns.childLength,
+				},
+			})
+		}
+		if (!columns.block) {
+			setAttributes({
+				inColumn: {
+					isStackedOnMobile: false,
+					atBeg: false,
+					atEnd: false,
+				},
+			})
+		}
+	}
+
+	const setColumnStackedOnMobile = () => {
+		if (
+			columns.block &&
+			columns.attibutes != null &&
+			columns.attibutes.isStackedOnMobile !=
+				attributes.inColumn.isStackedOnMobile
+		) {
+			setAttributes({
+				inColumn: {
+					...attributes.inColumn,
+					isStackedOnMobile: columns.attibutes.isStackedOnMobile,
+				},
+			})
+		}
+	}
+
+	// Stack on mobile in block & Parent column is at end or start on initial commit
+	useEffect(() => {
+		setColumnStackedOnMobile()
+		setColumnBegEnd()
+	}, [])
+
+	// Stack on mobile in block on columns attribute change
+	useEffect(() => setColumnStackedOnMobile(), [columns.attibutes])
+
+	// Parent column is at end or start on column index change
+	useEffect(() => setColumnBegEnd(), [column.index])
 
 	return (
 		<>
