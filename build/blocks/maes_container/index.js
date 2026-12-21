@@ -487,6 +487,13 @@ function MAESContainer({
 }) {
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
     className: 'maes-container__container',
+    style: {
+      marginBottom: attributes.margin,
+      paddingLeft: attributes.padding.horizontal,
+      paddingRight: attributes.padding.horizontal,
+      paddingTop: attributes.padding.vertical,
+      paddingBottom: attributes.padding.vertical
+    },
     children: [children, attributes.backgrounds.map((item, index) => {
       return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_container_background__WEBPACK_IMPORTED_MODULE_1__["default"], {
         attributes: attributes,
