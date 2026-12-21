@@ -6,7 +6,12 @@ import {
 	useSettings,
 	store as blockEditStore,
 } from '@wordpress/block-editor'
-import { Button, PanelBody } from '@wordpress/components'
+import {
+	Button,
+	PanelBody,
+	__experimentalUnitControl as UnitControl,
+} from '@wordpress/components'
+import { Fieldset } from '@wordpress/ui'
 import { create } from '@wordpress/icons'
 import { BlockEditProps } from '@wordpress/blocks'
 import { useSelect } from '@wordpress/data'
@@ -150,7 +155,36 @@ export default function Edit({
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={__('Style', 'maes-domain')}>
+				<PanelBody title={__('General', 'maes-domain')}>
+					<Fieldset.Root>
+						<Fieldset.Legend>{__('Padding', 'maes-domain')}</Fieldset.Legend>
+						<UnitControl
+							label={__('Vertical', 'maes-domain')}
+							value={attributes.padding.vertical}
+							onChange={(value) =>
+								setAttributes({
+									padding: { ...attributes.padding, vertical: value },
+								})
+							}
+						/>
+						<UnitControl
+							label={__('Horizontal', 'maes-domain')}
+							value={attributes.padding.horizontal}
+							onChange={(value) =>
+								setAttributes({
+									padding: { ...attributes.padding, horizontal: value },
+								})
+							}
+						/>
+					</Fieldset.Root>
+					<hr />
+					<UnitControl
+						label={__('Margin Bottom', 'maes-domain')}
+						value={attributes.margin}
+						onChange={(value) => setAttributes({ margin: value })}
+					/>
+				</PanelBody>
+				<PanelBody title={__('Backgrounds', 'maes-domain')}>
 					<AnimatePresence>
 						{attributes.backgrounds.map((item, index) => {
 							return (

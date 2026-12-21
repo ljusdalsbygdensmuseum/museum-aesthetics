@@ -180,6 +180,25 @@
           "type": "boolean"
         }
       }
+    },
+    "padding": {
+      "type": "object",
+      "default": {
+        "vertical": "0px",
+        "horizontal": "0px"
+      },
+      "properties": {
+        "vertical": {
+          "type": "string"
+        },
+        "horizontal": {
+          "type": "string"
+        }
+      }
+    },
+    "margin": {
+      "type": "string",
+      "default": "0px"
     }
   },
   "example": {},

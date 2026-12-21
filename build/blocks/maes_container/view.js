@@ -205,7 +205,12 @@ const ContainerAttributesSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
     isStackedOnMobile: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
     atBeg: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
     atEnd: zod__WEBPACK_IMPORTED_MODULE_0__.boolean()
-  })
+  }),
+  padding: zod__WEBPACK_IMPORTED_MODULE_0__.object({
+    vertical: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+    horizontal: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
+  }),
+  margin: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
 });
 
 /***/ },
