@@ -1,4 +1,10 @@
-import { CollapsibleCard, Card, Fieldset, Stack } from '@wordpress/ui'
+import {
+	CollapsibleCard,
+	Card,
+	Fieldset,
+	Stack,
+	IconButton,
+} from '@wordpress/ui'
 import {
 	Button,
 	RangeControl,
@@ -7,14 +13,7 @@ import {
 	ColorPalette,
 	GradientPicker,
 } from '@wordpress/components'
-import {
-	trash,
-	cornerBottomLeft,
-	cornerBottomRight,
-	cornerTopLeft,
-	cornerTopRight,
-	cornerAll,
-} from '@wordpress/icons'
+import { trash, link, linkOff } from '@wordpress/icons'
 import { __ } from '@wordpress/i18n'
 
 import { motion } from 'motion/react'
@@ -204,9 +203,28 @@ function ContainerBackgroundControl({
 				</Fieldset.Root>
 				<hr />
 				<Fieldset.Root>
-					<Fieldset.Legend>
-						{__('Corner radius', 'maes-domain')}
-					</Fieldset.Legend>
+					<Stack align='center' justify='space-between'>
+						<Fieldset.Legend>
+							{__('Corner radius', 'maes-domain')}
+						</Fieldset.Legend>
+						<Button
+							__next40pxDefaultSize
+							icon={attribute.corner.multiple ? linkOff : link}
+							onClick={() =>
+								setBackground(
+									{
+										...attribute,
+										corner: {
+											...attribute.corner,
+											multiple: !attribute.corner.multiple,
+										},
+									},
+									index,
+								)
+							}
+						/>
+					</Stack>
+
 					{!attribute.corner.multiple && (
 						<CornerRadiusControl
 							attribute={attribute}
