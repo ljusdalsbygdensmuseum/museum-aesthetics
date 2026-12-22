@@ -729,7 +729,8 @@ function ContainerBackgroundControl({
             }), index);
           }
         })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_16__["default"], {
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_16__["default"] //                             fix so that all shows when multiple is not selected
+      , {
         legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('Border', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           border: Object.assign(Object.assign({}, attribute.border), {

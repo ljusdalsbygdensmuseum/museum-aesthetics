@@ -171,7 +171,7 @@ function ContainerBackgroundControl({
 					)}
 				</Fieldset.Root>
 				<hr />
-				<MultipleChoiceSetting
+				<MultipleChoiceSetting //                             fix so that all shows when multiple is not selected
 					legend={__('Border', 'maes-domain')}
 					setMultiple={() =>
 						setBackground(
