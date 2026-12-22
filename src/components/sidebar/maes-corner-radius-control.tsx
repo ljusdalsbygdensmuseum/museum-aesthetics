@@ -14,7 +14,7 @@ interface Props {
 	attribute: ContainerBackground
 	setBackground: (item: ContainerBackground, index: number) => void
 	index: number
-	direction?: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight'
+	direction: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight' | 'all'
 }
 
 function CornerRadiusControl({
@@ -25,33 +25,16 @@ function CornerRadiusControl({
 }: Props) {
 	return (
 		<UnitControl
-			value={
-				!attribute.corner.multiple && direction
-					? attribute.corner[direction].size
-					: attribute.corner.topLeft.size
+			value={attribute.corner[direction].size}
+			onChange={(value) =>
+				setBackground(
+					{
+						...attribute,
+						corner: { ...attribute.corner, [direction]: { size: value } },
+					},
+					index,
+				)
 			}
-			onChange={(value) => {
-				if (!attribute.corner.multiple && direction) {
-					setBackground(
-						{
-							...attribute,
-							corner: { ...attribute.corner, [direction]: { size: value } },
-						},
-						index,
-					)
-				} else {
-					setBackground(
-						{
-							...attribute,
-							corner: {
-								...attribute.corner,
-								topLeft: { size: value },
-							},
-						},
-						index,
-					)
-				}
-			}}
 		/>
 	)
 }
