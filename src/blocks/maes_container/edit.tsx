@@ -248,6 +248,21 @@ export default function Edit({
 											style: '',
 										},
 									},
+									corner: {
+										multiple: false,
+										topLeft: {
+											size: '0px',
+										},
+										topRight: {
+											size: '0px',
+										},
+										bottomLeft: {
+											size: '0px',
+										},
+										bottomRight: {
+											size: '0px',
+										},
+									},
 									offset: {
 										top: '0px',
 										bottom: '0px',

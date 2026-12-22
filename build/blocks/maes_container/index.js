@@ -216,6 +216,21 @@ function Edit({
                     style: ''
                   }
                 },
+                corner: {
+                  multiple: false,
+                  topLeft: {
+                    size: '0px'
+                  },
+                  topRight: {
+                    size: '0px'
+                  },
+                  bottomLeft: {
+                    size: '0px'
+                  },
+                  bottomRight: {
+                    size: '0px'
+                  }
+                },
                 offset: {
                   top: '0px',
                   bottom: '0px',
@@ -728,7 +743,33 @@ function ContainerBackgroundControl({
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_3__.FieldsetRoot, {
         children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_4__.FieldsetLegend, {
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('Corner radius', 'maes-domain')
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_15__["default"], {})]
+        }), attribute.corner.multiple && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
+          attribute: attribute,
+          setBackground: setBackground,
+          index: index
+        }), !attribute.corner.multiple && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'topLeft'
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'topRight'
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'bottomLeft'
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'bottomRight'
+          })]
+        })]
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_12__["default"], {
         attribute: attribute,
         setBackground: setBackground,
@@ -761,6 +802,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+
 
 function CornerRadiusControl({
   attribute,
@@ -768,9 +811,27 @@ function CornerRadiusControl({
   index,
   direction
 }) {
-  const corner = attribute;
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("p", {
-    children: "test"
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalUnitControl, {
+    value: !attribute.corner.multiple && direction ? attribute.corner[direction].size : attribute.corner.topLeft.size,
+    onChange: value => {
+      if (!attribute.corner.multiple && direction) {
+        setBackground(Object.assign(Object.assign({}, attribute), {
+          corner: Object.assign(Object.assign({}, attribute.corner), {
+            [direction]: {
+              size: value
+            }
+          })
+        }), index);
+      } else {
+        setBackground(Object.assign(Object.assign({}, attribute), {
+          corner: Object.assign(Object.assign({}, attribute.corner), {
+            topLeft: {
+              size: value
+            }
+          })
+        }), index);
+      }
+    }
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CornerRadiusControl);

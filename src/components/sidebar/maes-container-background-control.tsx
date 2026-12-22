@@ -207,7 +207,41 @@ function ContainerBackgroundControl({
 					<Fieldset.Legend>
 						{__('Corner radius', 'maes-domain')}
 					</Fieldset.Legend>
-					<CornerRadiusControl />
+					{attribute.corner.multiple && (
+						<CornerRadiusControl
+							attribute={attribute}
+							setBackground={setBackground}
+							index={index}
+						/>
+					)}
+					{!attribute.corner.multiple && (
+						<>
+							<CornerRadiusControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='topLeft'
+							/>
+							<CornerRadiusControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='topRight'
+							/>
+							<CornerRadiusControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='bottomLeft'
+							/>
+							<CornerRadiusControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='bottomRight'
+							/>
+						</>
+					)}
 				</Fieldset.Root>
 
 				<hr />
