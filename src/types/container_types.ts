@@ -1,4 +1,4 @@
-import z from 'zod'
+import z, { boolean } from 'zod'
 
 // from wp components border
 export const BorderSchema = z.union([
@@ -9,6 +9,10 @@ export const BorderSchema = z.union([
 	}),
 	z.undefined(),
 ])
+
+export const cornerSchema = z.object({
+	size: z.union([z.string(), z.undefined()]),
+})
 
 export const FadeAttributeSchema = z.object({
 	toggle: z.boolean(),
@@ -21,6 +25,13 @@ export const ContainerBackgroundSchema = z.object({
 		bottom: BorderSchema,
 		left: BorderSchema,
 		right: BorderSchema,
+	}),
+	corner: z.object({
+		multiple: z.boolean(),
+		topLeft: cornerSchema,
+		topRight: cornerSchema,
+		bottomLeft: cornerSchema,
+		bottomRight: cornerSchema,
 	}),
 	offset: z.object({
 		top: z.union([z.string(), z.undefined()]),

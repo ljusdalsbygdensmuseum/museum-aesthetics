@@ -75,6 +75,46 @@
               }
             }
           },
+          "corner": {
+            "type": "object",
+            "properties": {
+              "multiple": {
+                "type": "boolean"
+              },
+              "topLeft": {
+                "type": "object",
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  }
+                }
+              },
+              "topRight": {
+                "type": "object",
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  }
+                }
+              },
+              "bottomLeft": {
+                "type": "object",
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  }
+                }
+              },
+              "bottomRight": {
+                "type": "object",
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
           "offset": {
             "type": "object",
             "properties": {

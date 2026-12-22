@@ -154,7 +154,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BorderSchema: () => (/* binding */ BorderSchema),
 /* harmony export */   ContainerAttributesSchema: () => (/* binding */ ContainerAttributesSchema),
 /* harmony export */   ContainerBackgroundSchema: () => (/* binding */ ContainerBackgroundSchema),
-/* harmony export */   FadeAttributeSchema: () => (/* binding */ FadeAttributeSchema)
+/* harmony export */   FadeAttributeSchema: () => (/* binding */ FadeAttributeSchema),
+/* harmony export */   cornerSchema: () => (/* binding */ cornerSchema)
 /* harmony export */ });
 /* harmony import */ var zod__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! zod */ "./node_modules/zod/v4/classic/schemas.js");
 
@@ -164,6 +165,9 @@ const BorderSchema = zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORT
   width: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
   style: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
 }), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]);
+const cornerSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
+  size: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
+});
 const FadeAttributeSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   toggle: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
   width: zod__WEBPACK_IMPORTED_MODULE_0__.number()
@@ -174,6 +178,13 @@ const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
     bottom: BorderSchema,
     left: BorderSchema,
     right: BorderSchema
+  }),
+  corner: zod__WEBPACK_IMPORTED_MODULE_0__.object({
+    multiple: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
+    topLeft: cornerSchema,
+    topRight: cornerSchema,
+    bottomLeft: cornerSchema,
+    bottomRight: cornerSchema
   }),
   offset: zod__WEBPACK_IMPORTED_MODULE_0__.object({
     top: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
