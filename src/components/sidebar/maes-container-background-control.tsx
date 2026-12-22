@@ -31,6 +31,7 @@ import {
 	ContainerAttributes,
 	ContainerBackground,
 } from '../../types/container_types'
+import CornerRadiusControl from './maes-corner-radius-control'
 
 interface Props {
 	attributes: ContainerAttributes
@@ -201,6 +202,14 @@ function ContainerBackgroundControl({
 						colors={colorPalette}
 					/>
 				</Fieldset.Root>
+				<hr />
+				<Fieldset.Root>
+					<Fieldset.Legend>
+						{__('Corner radius', 'maes-domain')}
+					</Fieldset.Legend>
+					<CornerRadiusControl />
+				</Fieldset.Root>
+
 				<hr />
 				<DropShadowControl
 					attribute={attribute}
