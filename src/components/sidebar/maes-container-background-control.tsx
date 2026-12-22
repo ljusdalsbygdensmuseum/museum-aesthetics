@@ -31,6 +31,7 @@ import {
 	ContainerBackground,
 } from '../../types/container_types'
 import CornerRadiusControl from './maes-corner-radius-control'
+import MultipleChoiceSetting from './maes-multiple-choice-setting'
 
 interface Props {
 	attributes: ContainerAttributes
@@ -202,38 +203,30 @@ function ContainerBackgroundControl({
 					/>
 				</Fieldset.Root>
 				<hr />
-				<Fieldset.Root>
-					<Stack align='center' justify='space-between'>
-						<Fieldset.Legend>
-							{__('Corner radius', 'maes-domain')}
-						</Fieldset.Legend>
-						<Button
-							__next40pxDefaultSize
-							icon={attribute.corner.multiple ? linkOff : link}
-							onClick={() =>
-								setBackground(
-									{
-										...attribute,
-										corner: {
-											...attribute.corner,
-											multiple: !attribute.corner.multiple,
-										},
-									},
-									index,
-								)
-							}
-						/>
-					</Stack>
-
-					{!attribute.corner.multiple && (
+				<MultipleChoiceSetting
+					legend={__('Corner radius', 'maes-domain')}
+					setMultiple={() =>
+						setBackground(
+							{
+								...attribute,
+								corner: {
+									...attribute.corner,
+									multiple: !attribute.corner.multiple,
+								},
+							},
+							index,
+						)
+					}
+					isMultiple={attribute.corner.multiple}
+					single={
 						<CornerRadiusControl
 							attribute={attribute}
 							setBackground={setBackground}
 							index={index}
 							direction='all'
 						/>
-					)}
-					{attribute.corner.multiple && (
+					}
+					multiple={
 						<>
 							<CornerRadiusControl
 								attribute={attribute}
@@ -260,9 +253,8 @@ function ContainerBackgroundControl({
 								direction='bottomRight'
 							/>
 						</>
-					)}
-				</Fieldset.Root>
-
+					}
+				/>
 				<hr />
 				<DropShadowControl
 					attribute={attribute}
