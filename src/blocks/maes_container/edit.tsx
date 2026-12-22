@@ -262,6 +262,9 @@ export default function Edit({
 										bottomRight: {
 											size: '0px',
 										},
+										all: {
+											size: '0px',
+										},
 									},
 									offset: {
 										top: '0px',

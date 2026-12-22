@@ -32,6 +32,7 @@ export const ContainerBackgroundSchema = z.object({
 		topRight: cornerSchema,
 		bottomLeft: cornerSchema,
 		bottomRight: cornerSchema,
+		all: cornerSchema,
 	}),
 	offset: z.object({
 		top: z.union([z.string(), z.undefined()]),

@@ -184,7 +184,8 @@ const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
     topLeft: cornerSchema,
     topRight: cornerSchema,
     bottomLeft: cornerSchema,
-    bottomRight: cornerSchema
+    bottomRight: cornerSchema,
+    all: cornerSchema
   }),
   offset: zod__WEBPACK_IMPORTED_MODULE_0__.object({
     top: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),

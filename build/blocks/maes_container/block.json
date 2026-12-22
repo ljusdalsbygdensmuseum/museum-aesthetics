@@ -112,6 +112,14 @@
                     "type": "string"
                   }
                 }
+              },
+              "all": {
+                "type": "object",
+                "properties": {
+                  "size": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
