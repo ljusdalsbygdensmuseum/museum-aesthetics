@@ -18,6 +18,7 @@ function MAESContainerBackground({ attributes, index }: Props) {
 	const bgAttributes = attributes.backgrounds[index]
 
 	const border = bgAttributes.border
+	const corner = bgAttributes.corner
 	const offset = bgAttributes.offset
 	const fade = bgAttributes.fade
 	const shadow = bgAttributes.shadow
@@ -102,6 +103,14 @@ function MAESContainerBackground({ attributes, index }: Props) {
 				transformOrigin: 'center',
 			}
 
+	const cornerStyle = corner.multiple
+		? {
+				borderRadius: `${corner.topLeft.size} ${corner.topRight.size} ${corner.bottomRight.size} ${corner.bottomLeft.size}`,
+			}
+		: {
+				borderRadius: corner.all.size,
+			}
+
 	return (
 		<div
 			ref={contanierRef}
@@ -141,6 +150,8 @@ function MAESContainerBackground({ attributes, index }: Props) {
 					borderBottomStyle: border.bottom?.style,
 
 					...widthStyle,
+
+					...cornerStyle,
 
 					maskImage: `${
 						fade.horizontal.toggle

@@ -31,6 +31,7 @@ function MAESContainerBackground({
   };
   const bgAttributes = attributes.backgrounds[index];
   const border = bgAttributes.border;
+  const corner = bgAttributes.corner;
   const offset = bgAttributes.offset;
   const fade = bgAttributes.fade;
   const shadow = bgAttributes.shadow;
@@ -100,6 +101,11 @@ function MAESContainerBackground({
     borderRightStyle: (_f = border.right) === null || _f === void 0 ? void 0 : _f.style,
     transformOrigin: 'center'
   };
+  const cornerStyle = corner.multiple ? {
+    borderRadius: `${corner.topLeft.size} ${corner.topRight.size} ${corner.bottomRight.size} ${corner.bottomLeft.size}`
+  } : {
+    borderRadius: corner.all.size
+  };
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
     ref: contanierRef,
     className: 'maes-container__background-wrap',
@@ -108,7 +114,7 @@ function MAESContainerBackground({
     } : {},
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
-      style: Object.assign(Object.assign({
+      style: Object.assign(Object.assign(Object.assign({
         background: bgAttributes.background,
         opacity: bgAttributes.opacity / 100,
         top: offset.top ? invertMeasurement(offset.top) : 0,
@@ -121,7 +127,7 @@ function MAESContainerBackground({
         borderBottomWidth: (_k = border.bottom) === null || _k === void 0 ? void 0 : _k.width,
         borderBottomColor: (_l = border.bottom) === null || _l === void 0 ? void 0 : _l.color,
         borderBottomStyle: (_m = border.bottom) === null || _m === void 0 ? void 0 : _m.style
-      }, widthStyle), {
+      }, widthStyle), cornerStyle), {
         maskImage: `${fade.horizontal.toggle ? `linear-gradient(
 								90deg,
 								rgba(0, 0, 0, 0) 0%,
