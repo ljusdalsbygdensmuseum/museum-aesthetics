@@ -98,7 +98,7 @@ function Edit({
         }
       });
     }
-    if (!columns.block) {
+    if (!columns.block && (attributes.inColumn.isStackedOnMobile || attributes.inColumn.atBeg || attributes.inColumn.atEnd)) {
       setAttributes({
         inColumn: {
           isStackedOnMobile: false,
