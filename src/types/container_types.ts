@@ -21,10 +21,12 @@ export const FadeAttributeSchema = z.object({
 
 export const ContainerBackgroundSchema = z.object({
 	border: z.object({
+		multiple: z.boolean(),
 		top: BorderSchema,
 		bottom: BorderSchema,
 		left: BorderSchema,
 		right: BorderSchema,
+		all: BorderSchema,
 	}),
 	corner: z.object({
 		multiple: z.boolean(),

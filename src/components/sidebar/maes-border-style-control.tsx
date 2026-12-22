@@ -9,7 +9,7 @@ interface Props {
 	attribute: ContainerBackground
 	setBackground: (item: ContainerBackground, index: number) => void
 	index: number
-	direction: 'top' | 'bottom' | 'left' | 'right'
+	direction: 'top' | 'bottom' | 'left' | 'right' | 'all'
 	colors: Color[]
 }
 

@@ -232,6 +232,7 @@ export default function Edit({
 
 								newAttributes.backgrounds.push({
 									border: {
+										multiple: false,
 										top: {
 											width: '0px',
 											color: '',
@@ -248,6 +249,11 @@ export default function Edit({
 											style: '',
 										},
 										right: {
+											width: '0px',
+											color: '',
+											style: '',
+										},
+										all: {
 											width: '0px',
 											color: '',
 											style: '',

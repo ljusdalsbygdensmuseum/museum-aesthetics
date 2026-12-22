@@ -171,37 +171,63 @@ function ContainerBackgroundControl({
 					)}
 				</Fieldset.Root>
 				<hr />
-				<Fieldset.Root>
-					<Fieldset.Legend>{__('Border', 'maes-domain')}</Fieldset.Legend>
-					<BorderStyleControl
-						attribute={attribute}
-						setBackground={setBackground}
-						index={index}
-						direction='top'
-						colors={colorPalette}
-					/>
-					<BorderStyleControl
-						attribute={attribute}
-						setBackground={setBackground}
-						index={index}
-						direction='bottom'
-						colors={colorPalette}
-					/>
-					<BorderStyleControl
-						attribute={attribute}
-						setBackground={setBackground}
-						index={index}
-						direction='left'
-						colors={colorPalette}
-					/>
-					<BorderStyleControl
-						attribute={attribute}
-						setBackground={setBackground}
-						index={index}
-						direction='right'
-						colors={colorPalette}
-					/>
-				</Fieldset.Root>
+				<MultipleChoiceSetting
+					legend={__('Border', 'maes-domain')}
+					setMultiple={() =>
+						setBackground(
+							{
+								...attribute,
+								border: {
+									...attribute.border,
+									multiple: !attribute.border.multiple,
+								},
+							},
+							index,
+						)
+					}
+					isMultiple={attribute.border.multiple}
+					single={
+						<BorderStyleControl
+							attribute={attribute}
+							setBackground={setBackground}
+							index={index}
+							direction='all'
+							colors={colorPalette}
+						/>
+					}
+					multiple={
+						<>
+							<BorderStyleControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='top'
+								colors={colorPalette}
+							/>
+							<BorderStyleControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='bottom'
+								colors={colorPalette}
+							/>
+							<BorderStyleControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='left'
+								colors={colorPalette}
+							/>
+							<BorderStyleControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='right'
+								colors={colorPalette}
+							/>
+						</>
+					}
+				/>
 				<hr />
 				<MultipleChoiceSetting
 					legend={__('Corner radius', 'maes-domain')}

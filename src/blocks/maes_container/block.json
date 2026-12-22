@@ -17,6 +17,9 @@
 					"border": {
 						"type": "object",
 						"properties": {
+							"multiple": {
+								"type": "boolean"
+							},
 							"top": {
 								"type": "object",
 								"properties": {
@@ -60,6 +63,20 @@
 								}
 							},
 							"right": {
+								"type": "object",
+								"properties": {
+									"width": {
+										"type": "string"
+									},
+									"color": {
+										"type": "string"
+									},
+									"style": {
+										"type": "string"
+									}
+								}
+							},
+							"all": {
 								"type": "object",
 								"properties": {
 									"width": {

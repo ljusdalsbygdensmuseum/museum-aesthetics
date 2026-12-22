@@ -180,10 +180,12 @@ const FadeAttributeSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
 });
 const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   border: zod__WEBPACK_IMPORTED_MODULE_0__.object({
+    multiple: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
     top: BorderSchema,
     bottom: BorderSchema,
     left: BorderSchema,
-    right: BorderSchema
+    right: BorderSchema,
+    all: BorderSchema
   }),
   corner: zod__WEBPACK_IMPORTED_MODULE_0__.object({
     multiple: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),

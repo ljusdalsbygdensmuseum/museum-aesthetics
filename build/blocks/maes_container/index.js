@@ -195,6 +195,7 @@ function Edit({
               const id = prevHighId ? prevHighId + 1 : 1;
               newAttributes.backgrounds.push({
                 border: {
+                  multiple: false,
                   top: {
                     width: '0px',
                     color: '',
@@ -211,6 +212,11 @@ function Edit({
                     style: ''
                   },
                   right: {
+                    width: '0px',
+                    color: '',
+                    style: ''
+                  },
+                  all: {
                     width: '0px',
                     color: '',
                     style: ''
@@ -723,34 +729,48 @@ function ContainerBackgroundControl({
             }), index);
           }
         })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_3__.FieldsetRoot, {
-        children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_4__.FieldsetLegend, {
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('Border', 'maes-domain')
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_16__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('Border', 'maes-domain'),
+        setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
+          border: Object.assign(Object.assign({}, attribute.border), {
+            multiple: !attribute.border.multiple
+          })
+        }), index),
+        isMultiple: attribute.border.multiple,
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
-          direction: 'top',
+          direction: 'all',
           colors: colorPalette
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
-          attribute: attribute,
-          setBackground: setBackground,
-          index: index,
-          direction: 'bottom',
-          colors: colorPalette
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
-          attribute: attribute,
-          setBackground: setBackground,
-          index: index,
-          direction: 'left',
-          colors: colorPalette
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
-          attribute: attribute,
-          setBackground: setBackground,
-          index: index,
-          direction: 'right',
-          colors: colorPalette
-        })]
+        }),
+        multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'top',
+            colors: colorPalette
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'bottom',
+            colors: colorPalette
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'left',
+            colors: colorPalette
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'right',
+            colors: colorPalette
+          })]
+        })
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_16__["default"], {
         legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_10__.__)('Corner radius', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
@@ -25715,7 +25735,7 @@ function warnOnce(condition, message, errorCode) {
   \**********************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"corner":{"type":"object","properties":{"multiple":{"type":"boolean"},"topLeft":{"type":"object","properties":{"size":{"type":"string"}}},"topRight":{"type":"object","properties":{"size":{"type":"string"}}},"bottomLeft":{"type":"object","properties":{"size":{"type":"string"}}},"bottomRight":{"type":"object","properties":{"size":{"type":"string"}}},"all":{"type":"object","properties":{"size":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"}}}},"inColumn":{"type":"object","default":{"isStackedOnMobile":true,"atBeg":false,"atEnd":false},"properties":{"isStackedOnMobile":{"type":"boolean"},"atBeg":{"type":"boolean"},"atEnd":{"type":"boolean"}}},"padding":{"type":"object","default":{"vertical":"0px","horizontal":"0px"},"properties":{"vertical":{"type":"string"},"horizontal":{"type":"string"}}},"margin":{"type":"string","default":"0px"}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"maes/container","version":"0.1.0","title":"Styled container","category":"design","icon":"tablet","description":"A styled and animated container","attributes":{"backgrounds":{"type":"array","default":[],"items":{"type":"object","properties":{"border":{"type":"object","properties":{"multiple":{"type":"boolean"},"top":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"bottom":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"left":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"right":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}},"all":{"type":"object","properties":{"width":{"type":"string"},"color":{"type":"string"},"style":{"type":"string"}}}}},"corner":{"type":"object","properties":{"multiple":{"type":"boolean"},"topLeft":{"type":"object","properties":{"size":{"type":"string"}}},"topRight":{"type":"object","properties":{"size":{"type":"string"}}},"bottomLeft":{"type":"object","properties":{"size":{"type":"string"}}},"bottomRight":{"type":"object","properties":{"size":{"type":"string"}}},"all":{"type":"object","properties":{"size":{"type":"string"}}}}},"offset":{"type":"object","properties":{"top":{"type":"string"},"bottom":{"type":"string"},"left":{"type":"string"},"right":{"type":"string"}}},"fade":{"type":"object","properties":{"horizontal":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}},"vertical":{"type":"object","properties":{"toggle":{"type":"boolean","default":false},"width":{"type":"number"}}}}},"shadow":{"type":"object","properties":{"toggle":{"type":"boolean"},"horizontal":{"type":"string"},"vertical":{"type":"string"},"size":{"type":"string"},"color":{"type":"string"}}},"fullWidth":{"type":"boolean"},"rotation":{"type":"number"},"opacity":{"type":"number"},"gradientBackground":{"type":"boolean"},"background":{"type":"string"},"id":{"type":"number"}}}},"inColumn":{"type":"object","default":{"isStackedOnMobile":true,"atBeg":false,"atEnd":false},"properties":{"isStackedOnMobile":{"type":"boolean"},"atBeg":{"type":"boolean"},"atEnd":{"type":"boolean"}}},"padding":{"type":"object","default":{"vertical":"0px","horizontal":"0px"},"properties":{"vertical":{"type":"string"},"horizontal":{"type":"string"}}},"margin":{"type":"string","default":"0px"}},"example":{},"supports":{"html":false},"textdomain":"maes-domain","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ }
 
