@@ -68,39 +68,60 @@ function ContainerBackgroundControl({
 					}}
 				/>
 				<hr />
-				<Fieldset.Root>
-					<Fieldset.Legend>{__('Offset', 'maes-domain')}</Fieldset.Legend>
-					<Stack gap='sm'>
+				<MultipleChoiceSetting
+					legend={__('Offset', 'maes-domain')}
+					setMultiple={() =>
+						setBackground(
+							{
+								...attribute,
+								offset: {
+									...attribute.offset,
+									multiple: !attribute.offset.multiple,
+								},
+							},
+							index,
+						)
+					}
+					isMultiple={attribute.offset.multiple}
+					single={
 						<OffsetControl
 							attribute={attribute}
 							setBackground={setBackground}
 							index={index}
-							direction='top'
+							direction='all'
 						/>
+					}
+					multiple={
+						<>
+							<OffsetControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='top'
+							/>
 
-						<OffsetControl
-							attribute={attribute}
-							setBackground={setBackground}
-							index={index}
-							direction='bottom'
-						/>
-					</Stack>
-					<Stack gap='sm'>
-						<OffsetControl
-							attribute={attribute}
-							setBackground={setBackground}
-							index={index}
-							direction='left'
-						/>
+							<OffsetControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='bottom'
+							/>
+							<OffsetControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='left'
+							/>
 
-						<OffsetControl
-							attribute={attribute}
-							setBackground={setBackground}
-							index={index}
-							direction='right'
-						/>
-					</Stack>
-				</Fieldset.Root>
+							<OffsetControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='right'
+							/>
+						</>
+					}
+				/>
 				<hr />
 				<AnglePickerControl
 					label={__('Rotation', 'maes-domain')}
