@@ -94,8 +94,12 @@ function MAESContainerBackground({ attributes, index }: Props) {
 
 	const borderStyle = border.multiple
 		? {
-				borderLeft: `${border.left?.width} ${border.left?.style} ${border.left?.color}`,
-				borderRight: `${border.right?.width} ${border.right?.style} ${border.right?.color}`,
+				borderLeft: !bgAttributes.fullWidth
+					? `${border.left?.width} ${border.left?.style} ${border.left?.color}`
+					: '',
+				borderRight: !bgAttributes.fullWidth
+					? `${border.right?.width} ${border.right?.style} ${border.right?.color}`
+					: '',
 				borderTop: `${border.top?.width} ${border.top?.style} ${border.top?.color}`,
 				borderBottom: `${border.bottom?.width} ${border.bottom?.style} ${border.bottom?.color}`,
 			}

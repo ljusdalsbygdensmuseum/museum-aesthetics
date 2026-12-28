@@ -94,8 +94,8 @@ function MAESContainerBackground({
     transformOrigin: 'center'
   };
   const borderStyle = border.multiple ? {
-    borderLeft: `${(_a = border.left) === null || _a === void 0 ? void 0 : _a.width} ${(_b = border.left) === null || _b === void 0 ? void 0 : _b.style} ${(_c = border.left) === null || _c === void 0 ? void 0 : _c.color}`,
-    borderRight: `${(_d = border.right) === null || _d === void 0 ? void 0 : _d.width} ${(_e = border.right) === null || _e === void 0 ? void 0 : _e.style} ${(_f = border.right) === null || _f === void 0 ? void 0 : _f.color}`,
+    borderLeft: !bgAttributes.fullWidth ? `${(_a = border.left) === null || _a === void 0 ? void 0 : _a.width} ${(_b = border.left) === null || _b === void 0 ? void 0 : _b.style} ${(_c = border.left) === null || _c === void 0 ? void 0 : _c.color}` : '',
+    borderRight: !bgAttributes.fullWidth ? `${(_d = border.right) === null || _d === void 0 ? void 0 : _d.width} ${(_e = border.right) === null || _e === void 0 ? void 0 : _e.style} ${(_f = border.right) === null || _f === void 0 ? void 0 : _f.color}` : '',
     borderTop: `${(_g = border.top) === null || _g === void 0 ? void 0 : _g.width} ${(_h = border.top) === null || _h === void 0 ? void 0 : _h.style} ${(_j = border.top) === null || _j === void 0 ? void 0 : _j.color}`,
     borderBottom: `${(_k = border.bottom) === null || _k === void 0 ? void 0 : _k.width} ${(_l = border.bottom) === null || _l === void 0 ? void 0 : _l.style} ${(_m = border.bottom) === null || _m === void 0 ? void 0 : _m.color}`
   } : {
