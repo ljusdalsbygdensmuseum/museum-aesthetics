@@ -725,7 +725,44 @@ function ContainerBackgroundControl({
           opacity: value ? value : 100
         }), index),
         initialPosition: 100
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_2__.FieldsetRoot, {
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_15__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Fade', 'maes-domain'),
+        setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
+          fade: Object.assign(Object.assign({}, attribute.fade), {
+            multiple: !attribute.fade.multiple
+          })
+        }), index),
+        isMultiple: attribute.fade.multiple,
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+          attribute: attribute,
+          setBackground: setBackground,
+          index: index,
+          direction: 'all'
+        }),
+        multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'top'
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'bottom'
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'left'
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+            attribute: attribute,
+            setBackground: setBackground,
+            index: index,
+            direction: 'right'
+          })]
+        })
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_2__.FieldsetRoot, {
         children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_3__.FieldsetLegend, {
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Fade', 'maes-domain')
         }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {

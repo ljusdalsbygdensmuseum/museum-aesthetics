@@ -140,6 +140,58 @@ function ContainerBackgroundControl({
 					initialPosition={100}
 				/>
 				<hr />
+				<MultipleChoiceSetting
+					legend={__('Fade', 'maes-domain')}
+					setMultiple={() =>
+						setBackground(
+							{
+								...attribute,
+								fade: {
+									...attribute.fade,
+									multiple: !attribute.fade.multiple,
+								},
+							},
+							index,
+						)
+					}
+					isMultiple={attribute.fade.multiple}
+					single={
+						<FadeControl
+							attribute={attribute}
+							setBackground={setBackground}
+							index={index}
+							direction='all'
+						/>
+					}
+					multiple={
+						<>
+							<FadeControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='top'
+							/>
+							<FadeControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='bottom'
+							/>
+							<FadeControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='left'
+							/>
+							<FadeControl
+								attribute={attribute}
+								setBackground={setBackground}
+								index={index}
+								direction='right'
+							/>
+						</>
+					}
+				/>
 				<Fieldset.Root>
 					<Fieldset.Legend>{__('Fade', 'maes-domain')}</Fieldset.Legend>
 					<FadeControl
