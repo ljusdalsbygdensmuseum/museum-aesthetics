@@ -1130,7 +1130,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/stack/stack.mjs");
+/* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/icon/icon.mjs");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/sides-all.mjs");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/sides-bottom.mjs");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/sides-left.mjs");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/sides-right.mjs");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/sides-top.mjs");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+
+
 
 
 
@@ -1141,9 +1150,28 @@ function OffsetControl({
   direction
 }) {
   const offset = attribute.offset[direction];
-  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-    children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(direction.charAt(0).toUpperCase() + direction.slice(1), 'maes-domain'),
+  const icons = {
+    top: _wordpress_icons__WEBPACK_IMPORTED_MODULE_8__["default"],
+    bottom: _wordpress_icons__WEBPACK_IMPORTED_MODULE_6__["default"],
+    left: _wordpress_icons__WEBPACK_IMPORTED_MODULE_5__["default"],
+    right: _wordpress_icons__WEBPACK_IMPORTED_MODULE_7__["default"],
+    all: _wordpress_icons__WEBPACK_IMPORTED_MODULE_4__["default"]
+  };
+  const label = {
+    top: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Top', 'maes-domain'),
+    bottom: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Bottom', 'maes-domain'),
+    left: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Left', 'maes-domain'),
+    right: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Right', 'maes-domain'),
+    all: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('All Offsets', 'maes-domain')
+  };
+  return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_2__.Stack, {
+    align: 'center',
+    gap: 'sm',
+    children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_3__.Icon, {
+      icon: icons[direction]
+    }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalUnitControl, {
+      label: label[direction],
+      hideLabelFromVision: true,
       value: offset,
       onChange: value => setBackground(Object.assign(Object.assign({}, attribute), {
         offset: Object.assign(Object.assign({}, attribute.offset), {
@@ -1151,7 +1179,7 @@ function OffsetControl({
         })
       }), index),
       className: attribute.fullWidth && (direction === 'left' || direction === 'right') ? 'maes-disabled' : ''
-    })
+    })]
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (OffsetControl);
