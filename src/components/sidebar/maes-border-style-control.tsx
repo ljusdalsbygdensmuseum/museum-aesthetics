@@ -1,5 +1,13 @@
 import { BorderControl } from '@wordpress/components'
+import { Icon, Stack } from '@wordpress/ui'
 import { __ } from '@wordpress/i18n'
+import {
+	sidesTop,
+	sidesBottom,
+	sidesLeft,
+	sidesRight,
+	sidesAll,
+} from '@wordpress/icons'
 
 import { Color } from '@wordpress/components/build-types/palette-edit/types'
 
@@ -22,34 +30,50 @@ function BorderStyleControl({
 }: Props) {
 	const border = attribute.border[direction]
 
+	const icons = {
+		top: sidesTop,
+		bottom: sidesLeft,
+		left: sidesBottom,
+		right: sidesRight,
+		all: sidesAll,
+	}
+	const label = {
+		top: __('Top', 'maes-domain'),
+		bottom: __('Bottom', 'maes-domain'),
+		left: __('Left', 'maes-domain'),
+		right: __('Right', 'maes-domain'),
+		all: __('All Borders', 'maes-domain'),
+	}
+
 	return (
-		<BorderControl
-			className={
-				attribute.fullWidth && (direction === 'left' || direction === 'right')
-					? 'maes-disabled'
-					: ''
-			}
-			label={__(
-				direction.charAt(0).toUpperCase() + direction.slice(1),
-				'maes-domain',
-			)}
-			value={border}
-			enableAlpha
-			enableStyle
-			onChange={(value) =>
-				setBackground(
-					{
-						...attribute,
-						border: {
-							...attribute.border,
-							[direction]: value,
+		<Stack align='center' gap='sm'>
+			<Icon icon={icons[direction]} />
+			<BorderControl
+				className={
+					attribute.fullWidth && (direction === 'left' || direction === 'right')
+						? 'maes-disabled'
+						: ''
+				}
+				label={label[direction]}
+				hideLabelFromVision
+				value={border}
+				enableAlpha
+				enableStyle
+				onChange={(value) =>
+					setBackground(
+						{
+							...attribute,
+							border: {
+								...attribute.border,
+								[direction]: value,
+							},
 						},
-					},
-					index,
-				)
-			}
-			colors={colors}
-		/>
+						index,
+					)
+				}
+				colors={colors}
+			/>
+		</Stack>
 	)
 }
 
