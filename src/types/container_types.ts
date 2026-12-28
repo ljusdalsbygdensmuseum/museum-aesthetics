@@ -37,10 +37,12 @@ export const ContainerBackgroundSchema = z.object({
 		all: cornerSchema,
 	}),
 	offset: z.object({
+		multiple: z.boolean(),
 		top: z.union([z.string(), z.undefined()]),
 		bottom: z.union([z.string(), z.undefined()]),
 		left: z.union([z.string(), z.undefined()]),
 		right: z.union([z.string(), z.undefined()]),
+		all: z.union([z.string(), z.undefined()]),
 	}),
 	fade: z.object({
 		horizontal: FadeAttributeSchema,

@@ -192,10 +192,12 @@ const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
     all: cornerSchema
   }),
   offset: zod__WEBPACK_IMPORTED_MODULE_0__.object({
+    multiple: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
     top: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
     bottom: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
     left: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
-    right: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
+    right: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+    all: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
   }),
   fade: zod__WEBPACK_IMPORTED_MODULE_0__.object({
     horizontal: FadeAttributeSchema,

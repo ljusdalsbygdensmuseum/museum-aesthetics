@@ -143,6 +143,9 @@
           "offset": {
             "type": "object",
             "properties": {
+              "multiple": {
+                "type": "boolean"
+              },
               "top": {
                 "type": "string"
               },
@@ -153,6 +156,9 @@
                 "type": "string"
               },
               "right": {
+                "type": "string"
+              },
+              "all": {
                 "type": "string"
               }
             }

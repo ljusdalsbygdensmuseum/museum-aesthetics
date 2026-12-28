@@ -278,10 +278,12 @@ export default function Edit({
 										},
 									},
 									offset: {
+										multiple: false,
 										top: '0px',
 										bottom: '0px',
 										left: '0px',
 										right: '0px',
+										all: '0px',
 									},
 									fade: {
 										horizontal: {
