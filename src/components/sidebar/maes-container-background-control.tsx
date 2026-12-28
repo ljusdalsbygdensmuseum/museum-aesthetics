@@ -192,21 +192,6 @@ function ContainerBackgroundControl({
 						</>
 					}
 				/>
-				<Fieldset.Root>
-					<Fieldset.Legend>{__('Fade', 'maes-domain')}</Fieldset.Legend>
-					<FadeControl
-						attribute={attribute}
-						setBackground={setBackground}
-						index={index}
-						direction='horizontal'
-					/>
-					<FadeControl
-						attribute={attribute}
-						setBackground={setBackground}
-						index={index}
-						direction='vertical'
-					/>
-				</Fieldset.Root>
 				<hr />
 				<Fieldset.Root>
 					<Fieldset.Legend>{__('Background', 'maes-domain')}</Fieldset.Legend>
