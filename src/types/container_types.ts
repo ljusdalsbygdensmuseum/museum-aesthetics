@@ -14,11 +14,6 @@ export const cornerSchema = z.object({
 	size: z.union([z.string(), z.undefined()]),
 })
 
-export const FadeAttributeSchema = z.object({
-	toggle: z.boolean(),
-	width: z.number(),
-})
-
 export const ContainerBackgroundSchema = z.object({
 	border: z.object({
 		multiple: z.boolean(),
@@ -45,8 +40,12 @@ export const ContainerBackgroundSchema = z.object({
 		all: z.union([z.string(), z.undefined()]),
 	}),
 	fade: z.object({
-		horizontal: FadeAttributeSchema,
-		vertical: FadeAttributeSchema,
+		multiple: z.boolean(),
+		top: z.union([z.number(), z.undefined()]),
+		bottom: z.union([z.number(), z.undefined()]),
+		left: z.union([z.number(), z.undefined()]),
+		right: z.union([z.number(), z.undefined()]),
+		all: z.union([z.number(), z.undefined()]),
 	}),
 	shadow: z.object({
 		toggle: z.boolean(),

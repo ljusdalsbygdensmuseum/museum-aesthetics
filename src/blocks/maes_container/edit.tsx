@@ -286,14 +286,12 @@ export default function Edit({
 										all: '0px',
 									},
 									fade: {
-										horizontal: {
-											toggle: false,
-											width: 15,
-										},
-										vertical: {
-											toggle: false,
-											width: 15,
-										},
+										multiple: false,
+										top: 0,
+										bottom: 0,
+										left: 0,
+										right: 0,
+										all: 0,
 									},
 									shadow: {
 										toggle: false,

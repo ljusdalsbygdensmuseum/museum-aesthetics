@@ -166,29 +166,23 @@
 					"fade": {
 						"type": "object",
 						"properties": {
-							"horizontal": {
-								"type": "object",
-								"properties": {
-									"toggle": {
-										"type": "boolean",
-										"default": false
-									},
-									"width": {
-										"type": "number"
-									}
-								}
+							"multiple": {
+								"type": "boolean"
 							},
-							"vertical": {
-								"type": "object",
-								"properties": {
-									"toggle": {
-										"type": "boolean",
-										"default": false
-									},
-									"width": {
-										"type": "number"
-									}
-								}
+							"top": {
+								"type": "number"
+							},
+							"bottom": {
+								"type": "number"
+							},
+							"left": {
+								"type": "number"
+							},
+							"right": {
+								"type": "number"
+							},
+							"all": {
+								"type": "number"
 							}
 						}
 					},
