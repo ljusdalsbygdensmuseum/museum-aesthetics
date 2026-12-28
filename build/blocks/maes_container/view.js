@@ -22,7 +22,7 @@ function MAESContainerBackground({
   attributes,
   index
 }) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
   const invertMeasurement = value => {
     if (value) {
       return value.includes('-') ? value.slice(1) : `-${value}`;
@@ -91,15 +91,15 @@ function MAESContainerBackground({
     width: calculatedWidth,
     left: backgroundPosition
   } : {
-    left: offset.left ? invertMeasurement(offset.left) : 0,
-    right: offset.right ? invertMeasurement(offset.right) : 0,
-    borderLeftWidth: (_a = border.left) === null || _a === void 0 ? void 0 : _a.width,
-    borderLeftColor: (_b = border.left) === null || _b === void 0 ? void 0 : _b.color,
-    borderLeftStyle: (_c = border.left) === null || _c === void 0 ? void 0 : _c.style,
-    borderRightWidth: (_d = border.right) === null || _d === void 0 ? void 0 : _d.width,
-    borderRightColor: (_e = border.right) === null || _e === void 0 ? void 0 : _e.color,
-    borderRightStyle: (_f = border.right) === null || _f === void 0 ? void 0 : _f.style,
     transformOrigin: 'center'
+  };
+  const borderStyle = border.multiple ? {
+    borderLeft: `${(_a = border.left) === null || _a === void 0 ? void 0 : _a.width} ${(_b = border.left) === null || _b === void 0 ? void 0 : _b.style} ${(_c = border.left) === null || _c === void 0 ? void 0 : _c.color}`,
+    borderRight: `${(_d = border.right) === null || _d === void 0 ? void 0 : _d.width} ${(_e = border.right) === null || _e === void 0 ? void 0 : _e.style} ${(_f = border.right) === null || _f === void 0 ? void 0 : _f.color}`,
+    borderTop: `${(_g = border.top) === null || _g === void 0 ? void 0 : _g.width} ${(_h = border.top) === null || _h === void 0 ? void 0 : _h.style} ${(_j = border.top) === null || _j === void 0 ? void 0 : _j.color}`,
+    borderBottom: `${(_k = border.bottom) === null || _k === void 0 ? void 0 : _k.width} ${(_l = border.bottom) === null || _l === void 0 ? void 0 : _l.style} ${(_m = border.bottom) === null || _m === void 0 ? void 0 : _m.color}`
+  } : {
+    border: `${(_o = border.all) === null || _o === void 0 ? void 0 : _o.width} ${(_p = border.all) === null || _p === void 0 ? void 0 : _p.style} ${(_q = border.all) === null || _q === void 0 ? void 0 : _q.color}`
   };
   const cornerStyle = corner.multiple ? {
     borderRadius: `${corner.topLeft.size} ${corner.topRight.size} ${corner.bottomRight.size} ${corner.bottomLeft.size}`
@@ -114,20 +114,16 @@ function MAESContainerBackground({
     } : {},
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
-      style: Object.assign(Object.assign(Object.assign({
+      style: Object.assign(Object.assign(Object.assign(Object.assign({
         background: bgAttributes.background,
         opacity: bgAttributes.opacity / 100,
+        left: offset.left ? invertMeasurement(offset.left) : 0,
+        right: offset.right ? invertMeasurement(offset.right) : 0,
         top: offset.top ? invertMeasurement(offset.top) : 0,
         bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
         transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
-        transformOrigin: 'left',
-        borderTopWidth: (_g = border.top) === null || _g === void 0 ? void 0 : _g.width,
-        borderTopColor: (_h = border.top) === null || _h === void 0 ? void 0 : _h.color,
-        borderTopStyle: (_j = border.top) === null || _j === void 0 ? void 0 : _j.style,
-        borderBottomWidth: (_k = border.bottom) === null || _k === void 0 ? void 0 : _k.width,
-        borderBottomColor: (_l = border.bottom) === null || _l === void 0 ? void 0 : _l.color,
-        borderBottomStyle: (_m = border.bottom) === null || _m === void 0 ? void 0 : _m.style
-      }, widthStyle), cornerStyle), {
+        transformOrigin: 'left'
+      }, widthStyle), borderStyle), cornerStyle), {
         maskImage: `${fade.horizontal.toggle ? `linear-gradient(
 								90deg,
 								rgba(0, 0, 0, 0) 0%,

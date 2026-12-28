@@ -89,18 +89,18 @@ function MAESContainerBackground({ attributes, index }: Props) {
 				left: backgroundPosition,
 			}
 		: {
-				left: offset.left ? invertMeasurement(offset.left) : 0,
-				right: offset.right ? invertMeasurement(offset.right) : 0,
-
-				borderLeftWidth: border.left?.width,
-				borderLeftColor: border.left?.color,
-				borderLeftStyle: border.left?.style,
-
-				borderRightWidth: border.right?.width,
-				borderRightColor: border.right?.color,
-				borderRightStyle: border.right?.style,
-
 				transformOrigin: 'center',
+			}
+
+	const borderStyle = border.multiple
+		? {
+				borderLeft: `${border.left?.width} ${border.left?.style} ${border.left?.color}`,
+				borderRight: `${border.right?.width} ${border.right?.style} ${border.right?.color}`,
+				borderTop: `${border.top?.width} ${border.top?.style} ${border.top?.color}`,
+				borderBottom: `${border.bottom?.width} ${border.bottom?.style} ${border.bottom?.color}`,
+			}
+		: {
+				border: `${border.all?.width} ${border.all?.style} ${border.all?.color}`,
 			}
 
 	const cornerStyle = corner.multiple
@@ -129,6 +129,8 @@ function MAESContainerBackground({ attributes, index }: Props) {
 					background: bgAttributes.background,
 					opacity: bgAttributes.opacity / 100,
 
+					left: offset.left ? invertMeasurement(offset.left) : 0,
+					right: offset.right ? invertMeasurement(offset.right) : 0,
 					top: offset.top ? invertMeasurement(offset.top) : 0,
 					bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
 
@@ -141,15 +143,9 @@ function MAESContainerBackground({ attributes, index }: Props) {
 					}`,
 					transformOrigin: 'left',
 
-					borderTopWidth: border.top?.width,
-					borderTopColor: border.top?.color,
-					borderTopStyle: border.top?.style,
-
-					borderBottomWidth: border.bottom?.width,
-					borderBottomColor: border.bottom?.color,
-					borderBottomStyle: border.bottom?.style,
-
 					...widthStyle,
+
+					...borderStyle,
 
 					...cornerStyle,
 
