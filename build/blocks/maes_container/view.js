@@ -87,6 +87,17 @@ function MAESContainerBackground({
   }
   //Said trigonometry, soh cah toa formula
   const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`;
+  const offsetStyle = offset.multiple ? {
+    left: offset.left ? invertMeasurement(offset.left) : 0,
+    right: offset.right ? invertMeasurement(offset.right) : 0,
+    top: offset.top ? invertMeasurement(offset.top) : 0,
+    bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0
+  } : {
+    left: offset.left ? invertMeasurement(offset.all) : 0,
+    right: offset.right ? invertMeasurement(offset.all) : 0,
+    top: offset.top ? invertMeasurement(offset.all) : 0,
+    bottom: offset.bottom ? invertMeasurement(offset.all) : 0
+  };
   const widthStyle = bgAttributes.fullWidth ? {
     width: calculatedWidth,
     left: backgroundPosition
@@ -114,16 +125,12 @@ function MAESContainerBackground({
     } : {},
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
-      style: Object.assign(Object.assign(Object.assign(Object.assign({
+      style: Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({
         background: bgAttributes.background,
         opacity: bgAttributes.opacity / 100,
-        left: offset.left ? invertMeasurement(offset.left) : 0,
-        right: offset.right ? invertMeasurement(offset.right) : 0,
-        top: offset.top ? invertMeasurement(offset.top) : 0,
-        bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
         transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left'
-      }, widthStyle), borderStyle), cornerStyle), {
+      }, offsetStyle), widthStyle), borderStyle), cornerStyle), {
         maskImage: `${fade.horizontal.toggle ? `linear-gradient(
 								90deg,
 								rgba(0, 0, 0, 0) 0%,

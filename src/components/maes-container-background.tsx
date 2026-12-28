@@ -83,6 +83,20 @@ function MAESContainerBackground({ attributes, index }: Props) {
 	//Said trigonometry, soh cah toa formula
 	const calculatedWidth = `calc((${backgroundWidth} / cos(${angle}deg) + (tan(${angle}deg)*(${dimensions.height}px + ${offset.top} + ${offset.bottom})))`
 
+	const offsetStyle = offset.multiple
+		? {
+				left: offset.left ? invertMeasurement(offset.left) : 0,
+				right: offset.right ? invertMeasurement(offset.right) : 0,
+				top: offset.top ? invertMeasurement(offset.top) : 0,
+				bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
+			}
+		: {
+				left: offset.left ? invertMeasurement(offset.all) : 0,
+				right: offset.right ? invertMeasurement(offset.all) : 0,
+				top: offset.top ? invertMeasurement(offset.all) : 0,
+				bottom: offset.bottom ? invertMeasurement(offset.all) : 0,
+			}
+
 	const widthStyle = bgAttributes.fullWidth
 		? {
 				width: calculatedWidth,
@@ -133,11 +147,6 @@ function MAESContainerBackground({ attributes, index }: Props) {
 					background: bgAttributes.background,
 					opacity: bgAttributes.opacity / 100,
 
-					left: offset.left ? invertMeasurement(offset.left) : 0,
-					right: offset.right ? invertMeasurement(offset.right) : 0,
-					top: offset.top ? invertMeasurement(offset.top) : 0,
-					bottom: offset.bottom ? invertMeasurement(offset.bottom) : 0,
-
 					transform: `rotate(${bgAttributes.rotation}deg) ${
 						bgAttributes.fullWidth &&
 						!attributes.inColumn.atBeg &&
@@ -146,6 +155,8 @@ function MAESContainerBackground({ attributes, index }: Props) {
 							: `translate(${backgroundTranslation})`
 					}`,
 					transformOrigin: 'left',
+
+					...offsetStyle,
 
 					...widthStyle,
 
