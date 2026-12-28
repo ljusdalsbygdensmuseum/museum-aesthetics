@@ -128,7 +128,7 @@ function MAESContainerBackground({ attributes, index }: Props) {
 		: {
 				borderRadius: corner.all.size,
 			}
-
+	console.log(fade)
 	return (
 		<div
 			ref={contanierRef}
@@ -165,24 +165,33 @@ function MAESContainerBackground({ attributes, index }: Props) {
 					...cornerStyle,
 
 					maskImage: `${
-						fade.horizontal.toggle
+						fade.multiple
 							? `linear-gradient(
 								90deg,
 								rgba(0, 0, 0, 0) 0%,
-								rgba(0, 0, 0, 1) ${fade.horizontal.width / 2}%,
-								rgba(0, 0, 0, 1) ${100 - fade.horizontal.width / 2}%,
+								rgba(0, 0, 0, 1) ${fade.left ? fade.left : 0}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.right ? fade.right : 0)}%,
 								rgba(0, 0, 0, 0) 100%
-							)`
-							: ``
-					}${fade.horizontal.toggle && fade.vertical.toggle ? ',' : ''} ${
-						fade.vertical.toggle
-							? `linear-gradient(
+							), 
+							linear-gradient(
 								rgba(0, 0, 0, 0) 0%,
-								rgba(0, 0, 0, 1) ${fade.vertical.width / 2}%,
-								rgba(0, 0, 0, 1) ${100 - fade.vertical.width / 2}%,
+								rgba(0, 0, 0, 1) ${fade.top ? fade.top : 0}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.bottom ? fade.bottom : 0)}%,
 								rgba(0, 0, 0, 0) 100%
 							)`
-							: ``
+							: `linear-gradient(
+								90deg,
+								rgba(0, 0, 0, 0) 0%,
+								rgba(0, 0, 0, 1) ${(fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 0) 100%
+							), 
+							linear-gradient(
+								rgba(0, 0, 0, 0) 0%,
+								rgba(0, 0, 0, 1) ${(fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 0) 100%
+							)`
 					}`,
 					maskComposite: 'intersect',
 				}}

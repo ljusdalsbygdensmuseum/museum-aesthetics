@@ -117,6 +117,7 @@ function MAESContainerBackground({
   } : {
     borderRadius: corner.all.size
   };
+  console.log(fade);
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
     ref: contanierRef,
     className: 'maes-container__background-wrap',
@@ -131,18 +132,31 @@ function MAESContainerBackground({
         transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left'
       }, offsetStyle), widthStyle), borderStyle), cornerStyle), {
-        maskImage: `${fade.horizontal.toggle ? `linear-gradient(
+        maskImage: `${fade.multiple ? `linear-gradient(
 								90deg,
 								rgba(0, 0, 0, 0) 0%,
-								rgba(0, 0, 0, 1) ${fade.horizontal.width / 2}%,
-								rgba(0, 0, 0, 1) ${100 - fade.horizontal.width / 2}%,
+								rgba(0, 0, 0, 1) ${fade.left ? fade.left : 0}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.right ? fade.right : 0)}%,
 								rgba(0, 0, 0, 0) 100%
-							)` : ``}${fade.horizontal.toggle && fade.vertical.toggle ? ',' : ''} ${fade.vertical.toggle ? `linear-gradient(
+							), 
+							linear-gradient(
 								rgba(0, 0, 0, 0) 0%,
-								rgba(0, 0, 0, 1) ${fade.vertical.width / 2}%,
-								rgba(0, 0, 0, 1) ${100 - fade.vertical.width / 2}%,
+								rgba(0, 0, 0, 1) ${fade.top ? fade.top : 0}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.bottom ? fade.bottom : 0)}%,
 								rgba(0, 0, 0, 0) 100%
-							)` : ``}`,
+							)` : `linear-gradient(
+								90deg,
+								rgba(0, 0, 0, 0) 0%,
+								rgba(0, 0, 0, 1) ${(fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 0) 100%
+							), 
+							linear-gradient(
+								rgba(0, 0, 0, 0) 0%,
+								rgba(0, 0, 0, 1) ${(fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 1) ${100 - (fade.all ? fade.all : 0) / 2}%,
+								rgba(0, 0, 0, 0) 100%
+							)`}`,
         maskComposite: 'intersect'
       })
     })
