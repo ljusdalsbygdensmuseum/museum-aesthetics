@@ -192,11 +192,11 @@ const BorderSchema = zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORT
   style: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
 }), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]);
 const backgroundImageSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
-  url: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
-  size: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
-  repeat: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
-  attatchment: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
-  position: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
+  url: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
+  size: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
+  repeat: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
+  attatchment: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
+  position: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish()
 });
 const cornerSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   size: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])

@@ -11,11 +11,11 @@ export const BorderSchema = z.union([
 ])
 
 export const backgroundImageSchema = z.object({
-	url: z.union([z.string(), z.undefined()]),
-	size: z.union([z.string(), z.undefined()]),
-	repeat: z.union([z.string(), z.undefined()]),
-	attatchment: z.union([z.string(), z.undefined()]),
-	position: z.union([z.string(), z.undefined()]),
+	url: z.string().nullish(),
+	size: z.string().nullish(),
+	repeat: z.string().nullish(),
+	attatchment: z.string().nullish(),
+	position: z.string().nullish(),
 })
 
 export const cornerSchema = z.object({
