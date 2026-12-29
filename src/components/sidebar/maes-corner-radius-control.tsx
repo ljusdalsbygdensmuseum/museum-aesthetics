@@ -5,7 +5,6 @@ import {
 	cornerTopLeft,
 	cornerTopRight,
 	cornerAll,
-	link,
 } from '@wordpress/icons'
 import { ContainerBackground } from '../../types/container_types'
 import { __experimentalUnitControl as UnitControl } from '@wordpress/components'

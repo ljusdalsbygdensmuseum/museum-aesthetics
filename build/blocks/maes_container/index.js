@@ -469,7 +469,6 @@ function MAESContainerBackground({
   } : {
     borderRadius: corner.all.size
   };
-  console.log(fade);
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
     ref: contanierRef,
     className: 'maes-container__background-wrap',

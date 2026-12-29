@@ -1,10 +1,4 @@
-import {
-	CollapsibleCard,
-	Card,
-	Fieldset,
-	Stack,
-	IconButton,
-} from '@wordpress/ui'
+import { CollapsibleCard, Card, Fieldset } from '@wordpress/ui'
 import {
 	Button,
 	RangeControl,
@@ -13,7 +7,7 @@ import {
 	ColorPalette,
 	GradientPicker,
 } from '@wordpress/components'
-import { trash, link, linkOff } from '@wordpress/icons'
+import { trash } from '@wordpress/icons'
 import { __ } from '@wordpress/i18n'
 
 import { motion } from 'motion/react'

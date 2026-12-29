@@ -128,7 +128,7 @@ function MAESContainerBackground({ attributes, index }: Props) {
 		: {
 				borderRadius: corner.all.size,
 			}
-	console.log(fade)
+
 	return (
 		<div
 			ref={contanierRef}
