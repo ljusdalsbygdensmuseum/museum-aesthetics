@@ -230,6 +230,13 @@ export default function Edit({
 								const id = prevHighId ? prevHighId + 1 : 1
 
 								newAttributes.backgrounds.push({
+									background: {
+										cat: 0,
+										color: 'rgba(0, 0, 0, .5)',
+										gradient:
+											'linear-gradient(0deg, #000 0%, transparent 100%)',
+										image: undefined,
+									},
 									border: {
 										multiple: false,
 										top: {
@@ -302,8 +309,6 @@ export default function Edit({
 									fullWidth: false,
 									opacity: 100,
 									rotation: 0,
-									gradientBackground: false,
-									background: 'rgba(0, 0, 0, .5)',
 									id: id,
 								})
 
