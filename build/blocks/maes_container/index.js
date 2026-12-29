@@ -782,6 +782,12 @@ function ContainerBackgroundControl({
         children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_3__.FieldsetLegend, {
           children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Background', 'maes-domain')
         }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_7__.Root, {
+          value: attribute.background.cat,
+          onValueChange: value => setBackground(Object.assign(Object.assign({}, attribute), {
+            background: Object.assign(Object.assign({}, attribute.background), {
+              cat: value
+            })
+          }), index),
           children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_8__.List, {
             children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_9__.Tab, {
               value: 0,

@@ -187,7 +187,18 @@ function ContainerBackgroundControl({
 				<hr />
 				<Fieldset.Root>
 					<Fieldset.Legend>{__('Background', 'maes-domain')}</Fieldset.Legend>
-					<Tabs.Root>
+					<Tabs.Root
+						value={attribute.background.cat}
+						onValueChange={(value) =>
+							setBackground(
+								{
+									...attribute,
+									background: { ...attribute.background, cat: value },
+								},
+								index,
+							)
+						}
+					>
 						<Tabs.List>
 							<Tabs.Tab value={0}>col</Tabs.Tab>
 							<Tabs.Tab value={1}>grad</Tabs.Tab>
