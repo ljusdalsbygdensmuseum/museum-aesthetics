@@ -200,7 +200,6 @@ export default function Edit({
 									exit={{ opacity: 0 }}
 									animate={{ opacity: 1 }}
 									key={item.id}
-									layout
 								>
 									<ContainerBackgroundControl
 										attributes={attributes}

@@ -174,7 +174,6 @@ function Edit({
               animate: {
                 opacity: 1
               },
-              layout: true,
               children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_container_background_control__WEBPACK_IMPORTED_MODULE_12__["default"], {
                 attributes: attributes,
                 setBackground: setBackground,
