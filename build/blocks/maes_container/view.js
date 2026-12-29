@@ -104,6 +104,11 @@ function MAESContainerBackground({
   } : {
     transformOrigin: 'center'
   };
+  const backgroundStyle = bgAttributes.background.cat === 2 ? {
+    background: 'blue'
+  } : {
+    background: bgAttributes.background.cat ? bgAttributes.background.gradient : bgAttributes.background.color
+  };
   const borderStyle = border.multiple ? {
     borderLeft: !bgAttributes.fullWidth ? `${(_a = border.left) === null || _a === void 0 ? void 0 : _a.width} ${(_b = border.left) === null || _b === void 0 ? void 0 : _b.style} ${(_c = border.left) === null || _c === void 0 ? void 0 : _c.color}` : '',
     borderRight: !bgAttributes.fullWidth ? `${(_d = border.right) === null || _d === void 0 ? void 0 : _d.width} ${(_e = border.right) === null || _e === void 0 ? void 0 : _e.style} ${(_f = border.right) === null || _f === void 0 ? void 0 : _f.color}` : '',
@@ -125,12 +130,11 @@ function MAESContainerBackground({
     } : {},
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
-      style: Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({
-        background: bgAttributes.background.color,
+      style: Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({
         opacity: bgAttributes.opacity / 100,
         transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left'
-      }, offsetStyle), widthStyle), borderStyle), cornerStyle), {
+      }, offsetStyle), widthStyle), backgroundStyle), borderStyle), cornerStyle), {
         maskImage: `${fade.multiple ? `linear-gradient(
 								90deg,
 								rgba(0, 0, 0, 0) 0%,

@@ -106,6 +106,17 @@ function MAESContainerBackground({ attributes, index }: Props) {
 				transformOrigin: 'center',
 			}
 
+	const backgroundStyle =
+		bgAttributes.background.cat === 2
+			? {
+					background: 'blue',
+				}
+			: {
+					background: bgAttributes.background.cat
+						? bgAttributes.background.gradient
+						: bgAttributes.background.color,
+				}
+
 	const borderStyle = border.multiple
 		? {
 				borderLeft: !bgAttributes.fullWidth
@@ -144,7 +155,6 @@ function MAESContainerBackground({ attributes, index }: Props) {
 			<div
 				className='maes-container__background'
 				style={{
-					background: bgAttributes.background.color,
 					opacity: bgAttributes.opacity / 100,
 
 					transform: `rotate(${bgAttributes.rotation}deg) ${
@@ -159,6 +169,8 @@ function MAESContainerBackground({ attributes, index }: Props) {
 					...offsetStyle,
 
 					...widthStyle,
+
+					...backgroundStyle,
 
 					...borderStyle,
 
