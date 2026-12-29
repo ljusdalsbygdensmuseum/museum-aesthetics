@@ -1,4 +1,4 @@
-import { CollapsibleCard, Card, Fieldset } from '@wordpress/ui'
+import { CollapsibleCard, Card, Fieldset, Tabs } from '@wordpress/ui'
 import {
 	Button,
 	RangeControl,
@@ -187,6 +187,16 @@ function ContainerBackgroundControl({
 				<hr />
 				<Fieldset.Root>
 					<Fieldset.Legend>{__('Background', 'maes-domain')}</Fieldset.Legend>
+					<Tabs.Root>
+						<Tabs.List>
+							<Tabs.Tab value={0}>col</Tabs.Tab>
+							<Tabs.Tab value={1}>grad</Tabs.Tab>
+							<Tabs.Tab value={2}>img</Tabs.Tab>
+						</Tabs.List>
+						<Tabs.Panel value={0}>color</Tabs.Panel>
+						<Tabs.Panel value={1}>gradient</Tabs.Panel>
+						<Tabs.Panel value={2}>image</Tabs.Panel>
+					</Tabs.Root>
 					<ToggleControl
 						label={__('Gradient background')}
 						checked={attribute.gradientBackground}

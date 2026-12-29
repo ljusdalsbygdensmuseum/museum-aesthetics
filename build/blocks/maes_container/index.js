@@ -644,15 +644,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/collapsible-card/root.mjs");
 /* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/collapsible-card/header.mjs");
 /* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/collapsible-card/content.mjs");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/trash.mjs");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../components/sidebar/maes-fade-control */ "./src/components/sidebar/maes-fade-control.tsx");
-/* harmony import */ var _components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../components/sidebar/maes-drop-shadow-control */ "./src/components/sidebar/maes-drop-shadow-control.tsx");
-/* harmony import */ var _components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../components/sidebar/maes-offset-control */ "./src/components/sidebar/maes-offset-control.tsx");
-/* harmony import */ var _components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../components/sidebar/maes-border-style-control */ "./src/components/sidebar/maes-border-style-control.tsx");
-/* harmony import */ var _maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./maes-corner-radius-control */ "./src/components/sidebar/maes-corner-radius-control.tsx");
-/* harmony import */ var _maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./maes-multiple-choice-setting */ "./src/components/sidebar/maes-multiple-choice-setting.tsx");
+/* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/tabs/root.mjs");
+/* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/tabs/list.mjs");
+/* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/tabs/tab.mjs");
+/* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/tabs/panel.mjs");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/trash.mjs");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../components/sidebar/maes-fade-control */ "./src/components/sidebar/maes-fade-control.tsx");
+/* harmony import */ var _components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../components/sidebar/maes-drop-shadow-control */ "./src/components/sidebar/maes-drop-shadow-control.tsx");
+/* harmony import */ var _components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../components/sidebar/maes-offset-control */ "./src/components/sidebar/maes-offset-control.tsx");
+/* harmony import */ var _components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../components/sidebar/maes-border-style-control */ "./src/components/sidebar/maes-border-style-control.tsx");
+/* harmony import */ var _maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./maes-corner-radius-control */ "./src/components/sidebar/maes-corner-radius-control.tsx");
+/* harmony import */ var _maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./maes-multiple-choice-setting */ "./src/components/sidebar/maes-multiple-choice-setting.tsx");
 
 
 
@@ -676,98 +680,98 @@ function ContainerBackgroundControl({
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_4__.Root, {
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_5__.Header, {
       children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_1__.Title, {
-        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Background', 'maes-domain'), " ", attribute.id]
+        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Background', 'maes-domain'), " ", attribute.id]
       })
     }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_6__.Content, {
-      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_7__.ToggleControl, {
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Full width', 'maes-domain'),
+      children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.ToggleControl, {
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Full width', 'maes-domain'),
         checked: attribute.fullWidth,
         onChange: value => {
           setBackground(Object.assign(Object.assign({}, attribute), {
             fullWidth: value
           }), index);
         }
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_15__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Offset', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Offset', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           offset: Object.assign(Object.assign({}, attribute.offset), {
             multiple: !attribute.offset.multiple
           })
         }), index),
         isMultiple: attribute.offset.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_12__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
           direction: 'all'
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'top'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottom'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'left'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_12__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'right'
           })]
         })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_7__.AnglePickerControl, {
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Rotation', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.AnglePickerControl, {
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Rotation', 'maes-domain'),
         value: attribute.rotation,
         onChange: value => setBackground(Object.assign(Object.assign({}, attribute), {
           rotation: value
         }), index)
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_7__.RangeControl, {
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Opacity', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.RangeControl, {
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Opacity', 'maes-domain'),
         value: attribute.opacity,
         onChange: value => setBackground(Object.assign(Object.assign({}, attribute), {
           opacity: value ? value : 100
         }), index),
         initialPosition: 100
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_15__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Fade', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Fade', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           fade: Object.assign(Object.assign({}, attribute.fade), {
             multiple: !attribute.fade.multiple
           })
         }), index),
         isMultiple: attribute.fade.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
           direction: 'all'
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'top'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottom'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'left'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_10__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
@@ -776,16 +780,38 @@ function ContainerBackgroundControl({
         })
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_2__.FieldsetRoot, {
         children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_3__.FieldsetLegend, {
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Background', 'maes-domain')
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_7__.ToggleControl, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Gradient background'),
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Background', 'maes-domain')
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_7__.Root, {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_8__.List, {
+            children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_9__.Tab, {
+              value: 0,
+              children: "col"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_9__.Tab, {
+              value: 1,
+              children: "grad"
+            }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_9__.Tab, {
+              value: 2,
+              children: "img"
+            })]
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_10__.Panel, {
+            value: 0,
+            children: "color"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_10__.Panel, {
+            value: 1,
+            children: "gradient"
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_10__.Panel, {
+            value: 2,
+            children: "image"
+          })]
+        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.ToggleControl, {
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Gradient background'),
           checked: attribute.gradientBackground,
           onChange: value => {
             setBackground(Object.assign(Object.assign({}, attribute), {
               gradientBackground: value
             }), index);
           }
-        }), !attribute.gradientBackground && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_7__.ColorPalette, {
+        }), !attribute.gradientBackground && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.ColorPalette, {
           colors: colorPalette,
           enableAlpha: true,
           value: attribute.background,
@@ -794,7 +820,7 @@ function ContainerBackgroundControl({
               background: value ? value : ''
             }), index);
           }
-        }), attribute.gradientBackground && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_7__.GradientPicker, {
+        }), attribute.gradientBackground && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.GradientPicker, {
           gradients: gradientPalette,
           value: attribute.background,
           onChange: value => {
@@ -803,15 +829,15 @@ function ContainerBackgroundControl({
             }), index);
           }
         })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_15__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Border', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Border', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           border: Object.assign(Object.assign({}, attribute.border), {
             multiple: !attribute.border.multiple
           })
         }), index),
         isMultiple: attribute.border.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_13__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
@@ -819,25 +845,25 @@ function ContainerBackgroundControl({
           colors: colorPalette
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_13__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'top',
             colors: colorPalette
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_13__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottom',
             colors: colorPalette
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_13__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'left',
             colors: colorPalette
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_13__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
@@ -845,56 +871,56 @@ function ContainerBackgroundControl({
             colors: colorPalette
           })]
         })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_15__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Corner radius', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Corner radius', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           corner: Object.assign(Object.assign({}, attribute.corner), {
             multiple: !attribute.corner.multiple
           })
         }), index),
         isMultiple: attribute.corner.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
           direction: 'all'
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'topLeft'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'topRight'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottomLeft'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottomRight'
           })]
         })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_11__["default"], {
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
         attribute: attribute,
         setBackground: setBackground,
         index: index,
         colors: colorPalette
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_7__.Button, {
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.Button, {
         __next40pxDefaultSize: true,
-        icon: _wordpress_icons__WEBPACK_IMPORTED_MODULE_8__["default"],
+        icon: _wordpress_icons__WEBPACK_IMPORTED_MODULE_12__["default"],
         isDestructive: true,
         onClick: () => {
           removeBackground(index);
         },
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_9__.__)('Delete', 'maes-domain')
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Delete', 'maes-domain')
       })]
     })]
   });
@@ -2494,6 +2520,45 @@ const panelOpen = 'data-panel-open';
 
 /***/ },
 
+/***/ "./node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs"
+/*!******************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs ***!
+  \******************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DirectionProvider: () => (/* binding */ DirectionProvider)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _internals_direction_context_DirectionContext_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../internals/direction-context/DirectionContext.mjs */ "./node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+'use client';
+
+
+
+
+/**
+ * Enables RTL behavior for Base UI components.
+ *
+ * Documentation: [Base UI Direction Provider](https://base-ui.com/react/utils/direction-provider)
+ */
+const DirectionProvider = function DirectionProvider(props) {
+  const {
+    direction = 'ltr'
+  } = props;
+  const contextValue = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => ({
+    direction
+  }), [direction]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_internals_direction_context_DirectionContext_mjs__WEBPACK_IMPORTED_MODULE_1__.DirectionContext.Provider, {
+    value: contextValue,
+    children: props.children
+  });
+};
+if (true) DirectionProvider.displayName = "DirectionProvider";
+
+/***/ },
+
 /***/ "./node_modules/@base-ui/react/fieldset/legend/FieldsetLegend.mjs"
 /*!************************************************************************!*\
   !*** ./node_modules/@base-ui/react/fieldset/legend/FieldsetLegend.mjs ***!
@@ -2641,6 +2706,633 @@ function useFieldsetRootContext(optional = false) {
 
 /***/ },
 
+/***/ "./node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs"
+/*!***************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs ***!
+  \***************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createGridCellMap: () => (/* binding */ createGridCellMap),
+/* harmony export */   findNonDisabledListIndex: () => (/* binding */ findNonDisabledListIndex),
+/* harmony export */   getGridCellIndexOfCorner: () => (/* binding */ getGridCellIndexOfCorner),
+/* harmony export */   getGridCellIndices: () => (/* binding */ getGridCellIndices),
+/* harmony export */   getGridNavigatedIndex: () => (/* binding */ getGridNavigatedIndex),
+/* harmony export */   getMaxListIndex: () => (/* binding */ getMaxListIndex),
+/* harmony export */   getMinListIndex: () => (/* binding */ getMinListIndex),
+/* harmony export */   getNextListIndex: () => (/* binding */ getNextListIndex),
+/* harmony export */   isDifferentGridRow: () => (/* binding */ isDifferentGridRow),
+/* harmony export */   isElementVisible: () => (/* binding */ isElementVisible),
+/* harmony export */   isHiddenByStyles: () => (/* binding */ isHiddenByStyles),
+/* harmony export */   isIndexOutOfListBounds: () => (/* binding */ isIndexOutOfListBounds),
+/* harmony export */   isListIndexDisabled: () => (/* binding */ isListIndexDisabled)
+/* harmony export */ });
+/* harmony import */ var _floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @floating-ui/utils */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs");
+/* harmony import */ var _floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @floating-ui/utils/dom */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+/* harmony import */ var _event_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./event.mjs */ "./node_modules/@base-ui/react/floating-ui-react/utils/event.mjs");
+/* harmony import */ var _constants_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./constants.mjs */ "./node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs");
+/* harmony import */ var _element_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./element.mjs */ "./node_modules/@base-ui/utils/shadowDom.mjs");
+
+
+
+
+
+function isDifferentGridRow(index, cols, prevRow) {
+  return Math.floor(index / cols) !== prevRow;
+}
+function isIndexOutOfListBounds(list, index) {
+  return index < 0 || index >= list.length;
+}
+function getMinListIndex(listRef, disabledIndices) {
+  return findNonDisabledListIndex(listRef.current, {
+    disabledIndices
+  });
+}
+function getMaxListIndex(listRef, disabledIndices) {
+  return findNonDisabledListIndex(listRef.current, {
+    decrement: true,
+    startingIndex: listRef.current.length,
+    disabledIndices
+  });
+}
+/**
+ * The index one arrow step moves the highlight to from `currentIndex`, or `-1` when the step
+ * leaves the list. `wrapped` reports a jump from one end of the list to the other.
+ */
+function getNextListIndex(list, currentIndex, options) {
+  const {
+    decrement,
+    loopFocus,
+    allowEscape,
+    disabledIndices,
+    minIndex,
+    maxIndex
+  } = options;
+  const step = () => findNonDisabledListIndex(list, {
+    startingIndex: currentIndex,
+    decrement,
+    disabledIndices
+  });
+  let index;
+  let wrapped = false;
+  if (!loopFocus) {
+    index = decrement ? Math.max(minIndex, step()) : Math.min(maxIndex, step());
+  } else if (decrement ? currentIndex <= minIndex : currentIndex >= maxIndex) {
+    // Escaping is only possible from inside the list: from outside it, a step enters at the far
+    // end.
+    const outside = decrement ? -1 : list.length;
+    if (allowEscape && currentIndex !== outside) {
+      index = -1;
+    } else {
+      index = decrement ? maxIndex : minIndex;
+      wrapped = true;
+    }
+  } else {
+    index = step();
+  }
+  return {
+    index: isIndexOutOfListBounds(list, index) ? -1 : index,
+    wrapped
+  };
+}
+function findNonDisabledListIndex(list, {
+  startingIndex = -1,
+  decrement = false,
+  disabledIndices,
+  amount = 1
+} = {}) {
+  let index = startingIndex;
+  do {
+    index += decrement ? -amount : amount;
+  } while (index >= 0 && index <= list.length - 1 && isListIndexDisabled(list, index, disabledIndices));
+  return index;
+}
+function getGridNavigatedIndex(list, {
+  event,
+  orientation,
+  loopFocus,
+  onLoop,
+  rtl,
+  cols,
+  disabledIndices,
+  minIndex,
+  maxIndex,
+  prevIndex,
+  stopEvent: stop = false
+}) {
+  let nextIndex = prevIndex;
+  let verticalDirection;
+  if (event.key === _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_UP) {
+    verticalDirection = 'up';
+  } else if (event.key === _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_DOWN) {
+    verticalDirection = 'down';
+  }
+  if (verticalDirection) {
+    // -------------------------------------------------------------------------
+    // Detect row structure only when handling vertical navigation. This keeps
+    // the non-vertical key paths free from row inference work.
+    // -------------------------------------------------------------------------
+    const rows = [];
+    const rowIndexMap = [];
+    let hasRoleRow = false;
+    let visibleItemCount = 0;
+    {
+      let currentRowEl = null;
+      let currentRowIndex = -1;
+      list.forEach((el, idx) => {
+        if (el == null) {
+          return;
+        }
+        visibleItemCount += 1;
+        const rowEl = (0,_element_mjs__WEBPACK_IMPORTED_MODULE_4__.closest)(el, '[role="row"]');
+        if (rowEl) {
+          hasRoleRow = true;
+        }
+        if (rowEl !== currentRowEl || currentRowIndex === -1) {
+          currentRowEl = rowEl;
+          currentRowIndex += 1;
+          rows[currentRowIndex] = [];
+        }
+        rows[currentRowIndex].push(idx);
+        rowIndexMap[idx] = currentRowIndex;
+      });
+    }
+    let hasDomRows = false;
+    let inferredDomCols = 0;
+    if (hasRoleRow) {
+      for (const row of rows) {
+        const rowLength = row.length;
+        if (rowLength > inferredDomCols) {
+          inferredDomCols = rowLength;
+        }
+        if (rowLength !== cols) {
+          hasDomRows = true;
+        }
+      }
+    }
+    const hasVirtualizedGaps = hasDomRows && visibleItemCount < list.length;
+    const verticalCols = inferredDomCols || cols;
+    const navigateVertically = direction => {
+      if (!hasDomRows || prevIndex === -1) {
+        return undefined;
+      }
+      const currentRow = rowIndexMap[prevIndex];
+      if (currentRow == null) {
+        return undefined;
+      }
+      const colInRow = rows[currentRow].indexOf(prevIndex);
+      const step = direction === 'up' ? -1 : 1;
+      for (let nextRow = currentRow + step, i = 0; i < rows.length; i += 1, nextRow += step) {
+        if (nextRow < 0 || nextRow >= rows.length) {
+          if (!loopFocus || hasVirtualizedGaps) {
+            return undefined;
+          }
+          nextRow = nextRow < 0 ? rows.length - 1 : 0;
+          if (onLoop) {
+            const clampedCol = Math.min(colInRow, rows[nextRow].length - 1);
+            const targetItemIndex = rows[nextRow][clampedCol] ?? rows[nextRow][0];
+            const returnedItemIndex = onLoop(event, prevIndex, targetItemIndex);
+            nextRow = rowIndexMap[returnedItemIndex] ?? nextRow;
+          }
+        }
+        const targetRow = rows[nextRow];
+        for (let col = Math.min(colInRow, targetRow.length - 1); col >= 0; col -= 1) {
+          const candidate = targetRow[col];
+          if (!isListIndexDisabled(list, candidate, disabledIndices)) {
+            return candidate;
+          }
+        }
+      }
+      return undefined;
+    };
+    const navigateVerticallyWithInferredRows = direction => {
+      if (!hasVirtualizedGaps || prevIndex === -1) {
+        return undefined;
+      }
+      const colInRow = prevIndex % verticalCols;
+      const rowStep = direction === 'up' ? -verticalCols : verticalCols;
+      const lastRowStart = maxIndex - maxIndex % verticalCols;
+      const rowCount = (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__.floor)(maxIndex / verticalCols) + 1;
+      for (let rowStart = prevIndex - colInRow + rowStep, i = 0; i < rowCount; i += 1, rowStart += rowStep) {
+        if (rowStart < 0 || rowStart > maxIndex) {
+          if (!loopFocus) {
+            return undefined;
+          }
+          rowStart = rowStart < 0 ? lastRowStart : 0;
+        }
+        const rowEnd = Math.min(rowStart + verticalCols - 1, maxIndex);
+        for (let candidate = Math.min(rowStart + colInRow, rowEnd); candidate >= rowStart; candidate -= 1) {
+          if (!isListIndexDisabled(list, candidate, disabledIndices)) {
+            return candidate;
+          }
+        }
+      }
+      return undefined;
+    };
+    if (stop) {
+      (0,_event_mjs__WEBPACK_IMPORTED_MODULE_2__.stopEvent)(event);
+    }
+    const verticalCandidate = navigateVertically(verticalDirection) ?? navigateVerticallyWithInferredRows(verticalDirection);
+    if (verticalCandidate !== undefined) {
+      nextIndex = verticalCandidate;
+    } else if (prevIndex === -1) {
+      nextIndex = verticalDirection === 'up' ? maxIndex : minIndex;
+    } else {
+      nextIndex = findNonDisabledListIndex(list, {
+        startingIndex: prevIndex,
+        amount: verticalCols,
+        decrement: verticalDirection === 'up',
+        disabledIndices
+      });
+      if (loopFocus) {
+        if (verticalDirection === 'up' && (prevIndex - verticalCols < minIndex || nextIndex < 0)) {
+          const col = prevIndex % verticalCols;
+          const maxCol = maxIndex % verticalCols;
+          const offset = maxIndex - (maxCol - col);
+          if (maxCol === col) {
+            nextIndex = maxIndex;
+          } else {
+            nextIndex = maxCol > col ? offset : offset - verticalCols;
+          }
+          if (onLoop) {
+            nextIndex = onLoop(event, prevIndex, nextIndex);
+          }
+        }
+        if (verticalDirection === 'down' && prevIndex + verticalCols > maxIndex) {
+          nextIndex = findNonDisabledListIndex(list, {
+            startingIndex: prevIndex % verticalCols - verticalCols,
+            amount: verticalCols,
+            disabledIndices
+          });
+          if (onLoop) {
+            nextIndex = onLoop(event, prevIndex, nextIndex);
+          }
+        }
+      }
+    }
+    if (isIndexOutOfListBounds(list, nextIndex)) {
+      nextIndex = prevIndex;
+    }
+  }
+
+  // Remains on the same row/column.
+  if (orientation === 'both') {
+    const prevRow = (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__.floor)(prevIndex / cols);
+    if (event.key === (rtl ? _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_LEFT : _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_RIGHT)) {
+      if (stop) {
+        (0,_event_mjs__WEBPACK_IMPORTED_MODULE_2__.stopEvent)(event);
+      }
+      if (prevIndex % cols !== cols - 1) {
+        nextIndex = findNonDisabledListIndex(list, {
+          startingIndex: prevIndex,
+          disabledIndices
+        });
+        if (loopFocus && isDifferentGridRow(nextIndex, cols, prevRow)) {
+          nextIndex = findNonDisabledListIndex(list, {
+            startingIndex: prevIndex - prevIndex % cols - 1,
+            disabledIndices
+          });
+          if (onLoop) {
+            nextIndex = onLoop(event, prevIndex, nextIndex);
+          }
+        }
+      } else if (loopFocus) {
+        nextIndex = findNonDisabledListIndex(list, {
+          startingIndex: prevIndex - prevIndex % cols - 1,
+          disabledIndices
+        });
+        if (onLoop) {
+          nextIndex = onLoop(event, prevIndex, nextIndex);
+        }
+      }
+      if (isDifferentGridRow(nextIndex, cols, prevRow)) {
+        nextIndex = prevIndex;
+      }
+    }
+    if (event.key === (rtl ? _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_RIGHT : _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_LEFT)) {
+      if (stop) {
+        (0,_event_mjs__WEBPACK_IMPORTED_MODULE_2__.stopEvent)(event);
+      }
+      if (prevIndex % cols !== 0) {
+        nextIndex = findNonDisabledListIndex(list, {
+          startingIndex: prevIndex,
+          decrement: true,
+          disabledIndices
+        });
+        if (loopFocus && isDifferentGridRow(nextIndex, cols, prevRow)) {
+          nextIndex = findNonDisabledListIndex(list, {
+            startingIndex: prevIndex + (cols - prevIndex % cols),
+            decrement: true,
+            disabledIndices
+          });
+          if (onLoop) {
+            nextIndex = onLoop(event, prevIndex, nextIndex);
+          }
+        }
+      } else if (loopFocus) {
+        nextIndex = findNonDisabledListIndex(list, {
+          startingIndex: prevIndex + (cols - prevIndex % cols),
+          decrement: true,
+          disabledIndices
+        });
+        if (onLoop) {
+          nextIndex = onLoop(event, prevIndex, nextIndex);
+        }
+      }
+      if (isDifferentGridRow(nextIndex, cols, prevRow)) {
+        nextIndex = prevIndex;
+      }
+    }
+    const lastRow = (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__.floor)(maxIndex / cols) === prevRow;
+    if (isIndexOutOfListBounds(list, nextIndex)) {
+      if (loopFocus && lastRow) {
+        nextIndex = event.key === (rtl ? _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_RIGHT : _constants_mjs__WEBPACK_IMPORTED_MODULE_3__.ARROW_LEFT) ? maxIndex : findNonDisabledListIndex(list, {
+          startingIndex: prevIndex - prevIndex % cols - 1,
+          disabledIndices
+        });
+        if (onLoop) {
+          nextIndex = onLoop(event, prevIndex, nextIndex);
+        }
+      } else {
+        nextIndex = prevIndex;
+      }
+    }
+  }
+  return nextIndex;
+}
+
+/** For each cell index, gets the item index that occupies that cell */
+function createGridCellMap(sizes, cols, dense) {
+  const cellMap = [];
+  let startIndex = 0;
+  sizes.forEach(({
+    width,
+    height
+  }, index) => {
+    if (width > cols) {
+      if (true) {
+        // TODO: fix mui/no-guarded-throw
+        // eslint-disable-next-line mui/no-guarded-throw
+        throw new Error(`[Floating UI]: Invalid grid - item width at index ${index} is greater than grid columns`);
+      }
+    }
+    let itemPlaced = false;
+    if (dense) {
+      startIndex = 0;
+    }
+    while (!itemPlaced) {
+      const targetCells = [];
+      for (let i = 0; i < width; i += 1) {
+        for (let j = 0; j < height; j += 1) {
+          targetCells.push(startIndex + i + j * cols);
+        }
+      }
+      if (startIndex % cols + width <= cols && targetCells.every(cell => cellMap[cell] == null)) {
+        targetCells.forEach(cell => {
+          cellMap[cell] = index;
+        });
+        itemPlaced = true;
+      } else {
+        startIndex += 1;
+      }
+    }
+  });
+
+  // convert into a non-sparse array
+  return [...cellMap];
+}
+
+/** Gets cell index of an item's corner or -1 when index is -1. */
+function getGridCellIndexOfCorner(index, sizes, cellMap, cols, corner) {
+  if (index === -1) {
+    return -1;
+  }
+  const firstCellIndex = cellMap.indexOf(index);
+  const sizeItem = sizes[index];
+  switch (corner) {
+    case 'tl':
+      return firstCellIndex;
+    case 'tr':
+      if (!sizeItem) {
+        return firstCellIndex;
+      }
+      return firstCellIndex + sizeItem.width - 1;
+    case 'bl':
+      if (!sizeItem) {
+        return firstCellIndex;
+      }
+      return firstCellIndex + (sizeItem.height - 1) * cols;
+    case 'br':
+      return cellMap.lastIndexOf(index);
+    default:
+      return -1;
+  }
+}
+
+/** Gets all cell indices that correspond to the specified indices */
+function getGridCellIndices(indices, cellMap) {
+  return cellMap.flatMap((index, cellIndex) => indices.includes(index) ? [cellIndex] : []);
+}
+function isListIndexDisabled(list, index, disabledIndices) {
+  const isExplicitlyDisabled = typeof disabledIndices === 'function' ? disabledIndices(index) : disabledIndices?.includes(index) ?? false;
+  if (isExplicitlyDisabled) {
+    return true;
+  }
+  const element = list[index];
+  if (!element) {
+    return false;
+  }
+  if (!isElementVisible(element)) {
+    return true;
+  }
+
+  // A natively disabled element can never receive focus, so it must always be
+  // skipped, even when `disabledIndices` marks it as enabled. Only
+  // `aria-disabled` items can be focusable-while-disabled.
+  if (element.matches(':disabled')) {
+    return true;
+  }
+  return !disabledIndices && (element.hasAttribute('disabled') || element.getAttribute('aria-disabled') === 'true');
+}
+function isHiddenByStyles(styles) {
+  return styles.visibility === 'hidden' || styles.visibility === 'collapse';
+}
+function isElementVisible(element, styles = element ? (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.getComputedStyle)(element) : null) {
+  if (!element || !element.isConnected || !styles || isHiddenByStyles(styles)) {
+    return false;
+  }
+  if (typeof element.checkVisibility === 'function') {
+    return element.checkVisibility();
+  }
+  return styles.display !== 'none' && styles.display !== 'contents';
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs"
+/*!***************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs ***!
+  \***************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ACTIVE_KEY: () => (/* binding */ ACTIVE_KEY),
+/* harmony export */   ARROW_DOWN: () => (/* binding */ ARROW_DOWN),
+/* harmony export */   ARROW_LEFT: () => (/* binding */ ARROW_LEFT),
+/* harmony export */   ARROW_RIGHT: () => (/* binding */ ARROW_RIGHT),
+/* harmony export */   ARROW_UP: () => (/* binding */ ARROW_UP),
+/* harmony export */   FOCUSABLE_ATTRIBUTE: () => (/* binding */ FOCUSABLE_ATTRIBUTE),
+/* harmony export */   SELECTED_KEY: () => (/* binding */ SELECTED_KEY),
+/* harmony export */   TYPEABLE_SELECTOR: () => (/* binding */ TYPEABLE_SELECTOR)
+/* harmony export */ });
+const FOCUSABLE_ATTRIBUTE = 'data-base-ui-focusable';
+const ACTIVE_KEY = 'active';
+const SELECTED_KEY = 'selected';
+const TYPEABLE_SELECTOR = "input:not([type='hidden']):not([disabled])," + "[contenteditable]:not([contenteditable='false']),textarea:not([disabled])";
+const ARROW_LEFT = 'ArrowLeft';
+const ARROW_RIGHT = 'ArrowRight';
+const ARROW_UP = 'ArrowUp';
+const ARROW_DOWN = 'ArrowDown';
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/floating-ui-react/utils/event.mjs"
+/*!***********************************************************************!*\
+  !*** ./node_modules/@base-ui/react/floating-ui-react/utils/event.mjs ***!
+  \***********************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isClickLikeEvent: () => (/* binding */ isClickLikeEvent),
+/* harmony export */   isMouseLikePointerType: () => (/* binding */ isMouseLikePointerType),
+/* harmony export */   isReactEvent: () => (/* binding */ isReactEvent),
+/* harmony export */   isVirtualClick: () => (/* binding */ isVirtualClick),
+/* harmony export */   isVirtualPointerEvent: () => (/* binding */ isVirtualPointerEvent),
+/* harmony export */   stopEvent: () => (/* binding */ stopEvent)
+/* harmony export */ });
+/* harmony import */ var _base_ui_utils_platform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @base-ui/utils/platform */ "./node_modules/@base-ui/utils/platform/os.mjs");
+/* harmony import */ var _base_ui_utils_platform__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/platform */ "./node_modules/@base-ui/utils/platform/env.mjs");
+
+function stopEvent(event) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+function isReactEvent(event) {
+  return 'nativeEvent' in event;
+}
+
+// License: https://github.com/adobe/react-spectrum/blob/main/packages/@react-aria/utils/src/isVirtualEvent.ts
+function isVirtualClick(event) {
+  if (event.pointerType === '' && event.isTrusted) {
+    return true;
+  }
+  if (_base_ui_utils_platform__WEBPACK_IMPORTED_MODULE_0__.android && event.pointerType) {
+    return event.type === 'click' && event.buttons === 1;
+  }
+  return event.detail === 0 && !event.pointerType;
+}
+function isVirtualPointerEvent(event) {
+  if (_base_ui_utils_platform__WEBPACK_IMPORTED_MODULE_1__.jsdom) {
+    return false;
+  }
+  return !_base_ui_utils_platform__WEBPACK_IMPORTED_MODULE_0__.android && event.width === 0 && event.height === 0 ||
+  // Chrome synthesizes a screen reader press (TalkBack, VoiceOver, NVDA) as a 1x1 mouse
+  // `pointerdown` with no pressure. TalkBack can report a pressed button, while desktop
+  // mouse presses can report no pressure, so only require no pressed button off Android.
+  event.type === 'pointerdown' && event.width === 1 && event.height === 1 && event.pressure === 0 && event.detail === 0 && event.pointerType === 'mouse' && (_base_ui_utils_platform__WEBPACK_IMPORTED_MODULE_0__.android || event.buttons === 0) ||
+  // iOS VoiceOver returns 0.333• for width/height.
+  event.width < 1 && event.height < 1 && event.pressure === 0 && event.detail === 0 && event.pointerType === 'touch';
+}
+function isMouseLikePointerType(pointerType, strict) {
+  // On some Linux machines with Chromium, mouse inputs return a `pointerType`
+  // of "pen": https://github.com/floating-ui/floating-ui/issues/2015
+  const values = ['mouse', 'pen'];
+  if (!strict) {
+    values.push('', undefined);
+  }
+  return values.includes(pointerType);
+}
+function isClickLikeEvent(event) {
+  const type = event.type;
+  return type === 'click' || type === 'mousedown' || type === 'keydown' || type === 'keyup';
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/PrehydrationScript.mjs"
+/*!**********************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/PrehydrationScript.mjs ***!
+  \**********************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PrehydrationScript: () => (/* binding */ PrehydrationScript)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _utils_useIsHydrating_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/useIsHydrating.mjs */ "./node_modules/@base-ui/utils/hydration.mjs");
+/* harmony import */ var _csp_context_CSPContext_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./csp-context/CSPContext.mjs */ "./node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+'use client';
+
+
+
+
+
+/**
+ * Renders an inline script that runs before React hydrates, used by components that need
+ * to position server-rendered content ahead of hydration (e.g. `Tabs.Indicator`,
+ * `Slider.Thumb`).
+ *
+ * The `script` source is imported by the caller through the package's `#prehydration/*`
+ * subpath import, whose `browser` condition resolves to a stub module exporting an empty
+ * string — so the script body is excluded from client bundles. It only ever executes from
+ * server-rendered HTML.
+ *
+ * Render this only when the script should be emitted (i.e. gate `renderBeforeHydration`
+ * and any structural conditions at the call site). The element is still rendered (with
+ * empty content) on the client during the hydration pass so the React tree matches the
+ * server markup; `suppressHydrationWarning` bridges the content difference and React keeps
+ * the already-executed server script. Once `isHydrating` flips to `false` the element
+ * unmounts.
+ *
+ * The component must stay in client bundles: returning `null` on the client (e.g. by
+ * stubbing the whole component) would drop an element the server emitted and trigger a
+ * recoverable hydration error (React #418) in consumers' apps. Only the script body is
+ * excluded from client bundles, via the `#prehydration/*` `browser` condition.
+ *
+ * When adding a new consumer, register a matching `#prehydration/*` entry (with `browser`
+ * and `default` conditions) in `packages/react/package.json` `imports`; the `browser`
+ * condition reuses the shared `internals/prehydrationScript.stub.ts`.
+ */
+
+function PrehydrationScript(props) {
+  const {
+    script
+  } = props;
+  const {
+    nonce
+  } = (0,_csp_context_CSPContext_mjs__WEBPACK_IMPORTED_MODULE_2__.useCSPContext)();
+  const isHydrating = (0,_utils_useIsHydrating_mjs__WEBPACK_IMPORTED_MODULE_1__.useIsHydrating)();
+  if (!isHydrating) {
+    return null;
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("script", {
+    nonce: nonce
+    // eslint-disable-next-line react/no-danger
+    ,
+    dangerouslySetInnerHTML: {
+      __html: script
+    },
+    suppressHydrationWarning: true
+  });
+}
+
+/***/ },
+
 /***/ "./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs"
 /*!**********************************************************************************!*\
   !*** ./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs ***!
@@ -2661,6 +3353,699 @@ const startingStyle = 'data-starting-style';
  * Present when the component is animating out.
  */
 const endingStyle = 'data-ending-style';
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/composite.mjs"
+/*!***********************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/composite.mjs ***!
+  \***********************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ARROW_DOWN: () => (/* binding */ ARROW_DOWN),
+/* harmony export */   ARROW_LEFT: () => (/* binding */ ARROW_LEFT),
+/* harmony export */   ARROW_RIGHT: () => (/* binding */ ARROW_RIGHT),
+/* harmony export */   ARROW_UP: () => (/* binding */ ARROW_UP),
+/* harmony export */   COMPOSITE_KEYS: () => (/* binding */ COMPOSITE_KEYS),
+/* harmony export */   END: () => (/* binding */ END),
+/* harmony export */   HOME: () => (/* binding */ HOME),
+/* harmony export */   MODIFIER_KEYS: () => (/* binding */ MODIFIER_KEYS),
+/* harmony export */   PAGE_DOWN: () => (/* binding */ PAGE_DOWN),
+/* harmony export */   PAGE_UP: () => (/* binding */ PAGE_UP),
+/* harmony export */   SHIFT: () => (/* binding */ SHIFT),
+/* harmony export */   findNonDisabledListIndex: () => (/* reexport safe */ _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_2__.findNonDisabledListIndex),
+/* harmony export */   getMaxListIndex: () => (/* reexport safe */ _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_2__.getMaxListIndex),
+/* harmony export */   getMinListIndex: () => (/* reexport safe */ _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_2__.getMinListIndex),
+/* harmony export */   isIndexOutOfListBounds: () => (/* reexport safe */ _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_2__.isIndexOutOfListBounds),
+/* harmony export */   isListIndexDisabled: () => (/* reexport safe */ _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_2__.isListIndexDisabled),
+/* harmony export */   isNativeInput: () => (/* binding */ isNativeInput),
+/* harmony export */   scrollIntoViewIfNeeded: () => (/* binding */ scrollIntoViewIfNeeded),
+/* harmony export */   stopEvent: () => (/* reexport safe */ _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_1__.stopEvent)
+/* harmony export */ });
+/* harmony import */ var _floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @floating-ui/utils/dom */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+/* harmony import */ var _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../floating-ui-react/utils.mjs */ "./node_modules/@base-ui/react/floating-ui-react/utils/event.mjs");
+/* harmony import */ var _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../floating-ui-react/utils.mjs */ "./node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs");
+
+
+const ARROW_UP = 'ArrowUp';
+const ARROW_DOWN = 'ArrowDown';
+const ARROW_LEFT = 'ArrowLeft';
+const ARROW_RIGHT = 'ArrowRight';
+const HOME = 'Home';
+const END = 'End';
+const PAGE_UP = 'PageUp';
+const PAGE_DOWN = 'PageDown';
+const COMPOSITE_KEYS = new Set([ARROW_UP, ARROW_DOWN, ARROW_LEFT, ARROW_RIGHT, HOME, END]);
+const SHIFT = 'Shift';
+const MODIFIER_KEYS = [SHIFT, 'Control', 'Alt', 'Meta'];
+function isInputElement(element) {
+  return (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.isHTMLElement)(element) && element.tagName === 'INPUT';
+}
+function isNativeInput(element) {
+  if (isInputElement(element) && element.selectionStart != null) {
+    return true;
+  }
+  if ((0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.isHTMLElement)(element) && element.tagName === 'TEXTAREA') {
+    return true;
+  }
+  return false;
+}
+function scrollIntoViewIfNeeded(scrollContainer, element, direction, orientation) {
+  if (!scrollContainer || !element || !element.scrollTo) {
+    return;
+  }
+  let targetX = scrollContainer.scrollLeft;
+  let targetY = scrollContainer.scrollTop;
+  const isOverflowingX = scrollContainer.clientWidth < scrollContainer.scrollWidth;
+  const isOverflowingY = scrollContainer.clientHeight < scrollContainer.scrollHeight;
+  if (isOverflowingX && orientation !== 'vertical') {
+    const elementOffsetLeft = getOffset(scrollContainer, element, 'left');
+    const containerStyles = getStyles(scrollContainer);
+    const elementStyles = getStyles(element);
+    if (direction === 'ltr') {
+      if (elementOffsetLeft + element.offsetWidth + elementStyles.scrollMarginRight > scrollContainer.scrollLeft + scrollContainer.clientWidth - containerStyles.scrollPaddingRight) {
+        // overflow to the right, scroll to align right edges
+        targetX = elementOffsetLeft + element.offsetWidth + elementStyles.scrollMarginRight - scrollContainer.clientWidth + containerStyles.scrollPaddingRight;
+      } else if (elementOffsetLeft - elementStyles.scrollMarginLeft < scrollContainer.scrollLeft + containerStyles.scrollPaddingLeft) {
+        // overflow to the left, scroll to align left edges
+        targetX = elementOffsetLeft - elementStyles.scrollMarginLeft - containerStyles.scrollPaddingLeft;
+      }
+    }
+    if (direction === 'rtl') {
+      if (elementOffsetLeft - elementStyles.scrollMarginLeft < scrollContainer.scrollLeft + containerStyles.scrollPaddingLeft) {
+        // overflow to the left, scroll to align left edges
+        targetX = elementOffsetLeft - elementStyles.scrollMarginLeft - containerStyles.scrollPaddingLeft;
+      } else if (elementOffsetLeft + element.offsetWidth + elementStyles.scrollMarginRight > scrollContainer.scrollLeft + scrollContainer.clientWidth - containerStyles.scrollPaddingRight) {
+        // overflow to the right, scroll to align right edges
+        targetX = elementOffsetLeft + element.offsetWidth + elementStyles.scrollMarginRight - scrollContainer.clientWidth + containerStyles.scrollPaddingRight;
+      }
+    }
+  }
+  if (isOverflowingY && orientation !== 'horizontal') {
+    const elementOffsetTop = getOffset(scrollContainer, element, 'top');
+    const containerStyles = getStyles(scrollContainer);
+    const elementStyles = getStyles(element);
+    if (elementOffsetTop - elementStyles.scrollMarginTop < scrollContainer.scrollTop + containerStyles.scrollPaddingTop) {
+      // overflow upwards, align top edges
+      targetY = elementOffsetTop - elementStyles.scrollMarginTop - containerStyles.scrollPaddingTop;
+    } else if (elementOffsetTop + element.offsetHeight + elementStyles.scrollMarginBottom > scrollContainer.scrollTop + scrollContainer.clientHeight - containerStyles.scrollPaddingBottom) {
+      // overflow downwards, align bottom edges
+      targetY = elementOffsetTop + element.offsetHeight + elementStyles.scrollMarginBottom - scrollContainer.clientHeight + containerStyles.scrollPaddingBottom;
+    }
+  }
+  scrollContainer.scrollTo({
+    left: targetX,
+    top: targetY,
+    behavior: 'auto'
+  });
+}
+function getOffset(ancestor, element, side) {
+  const propName = side === 'left' ? 'offsetLeft' : 'offsetTop';
+  let result = 0;
+  while (element.offsetParent) {
+    result += element[propName];
+    if (element.offsetParent === ancestor) {
+      break;
+    }
+    element = element.offsetParent;
+  }
+  return result;
+}
+function getStyles(element) {
+  const styles = getComputedStyle(element);
+  return {
+    scrollMarginTop: parseFloat(styles.scrollMarginTop) || 0,
+    scrollMarginRight: parseFloat(styles.scrollMarginRight) || 0,
+    scrollMarginBottom: parseFloat(styles.scrollMarginBottom) || 0,
+    scrollMarginLeft: parseFloat(styles.scrollMarginLeft) || 0,
+    scrollPaddingTop: parseFloat(styles.scrollPaddingTop) || 0,
+    scrollPaddingRight: parseFloat(styles.scrollPaddingRight) || 0,
+    scrollPaddingBottom: parseFloat(styles.scrollPaddingBottom) || 0,
+    scrollPaddingLeft: parseFloat(styles.scrollPaddingLeft) || 0
+  };
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/constants.mjs"
+/*!***********************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/constants.mjs ***!
+  \***********************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ACTIVE_COMPOSITE_ITEM: () => (/* binding */ ACTIVE_COMPOSITE_ITEM)
+/* harmony export */ });
+const ACTIVE_COMPOSITE_ITEM = 'data-composite-item-active';
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs"
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs ***!
+  \***********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useCompositeItem: () => (/* binding */ useCompositeItem)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_useMergedRefs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/useMergedRefs */ "./node_modules/@base-ui/utils/useMergedRefs.mjs");
+/* harmony import */ var _root_CompositeRootContext_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../root/CompositeRootContext.mjs */ "./node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs");
+/* harmony import */ var _list_useCompositeListItem_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../list/useCompositeListItem.mjs */ "./node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs");
+'use client';
+
+
+
+
+
+function useCompositeItem(params = {}) {
+  const {
+    highlightItemOnHover,
+    highlightedIndex,
+    onHighlightedIndexChange
+  } = (0,_root_CompositeRootContext_mjs__WEBPACK_IMPORTED_MODULE_2__.useCompositeRootContext)();
+  const {
+    ref,
+    index
+  } = (0,_list_useCompositeListItem_mjs__WEBPACK_IMPORTED_MODULE_3__.useCompositeListItem)(params);
+  const isHighlighted = highlightedIndex === index;
+  const itemRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+  const mergedRef = (0,_base_ui_utils_useMergedRefs__WEBPACK_IMPORTED_MODULE_1__.useMergedRefs)(ref, itemRef);
+  const compositeProps = {
+    tabIndex: isHighlighted ? 0 : -1,
+    onFocus() {
+      onHighlightedIndexChange(index);
+    },
+    onMouseMove() {
+      const item = itemRef.current;
+      if (!highlightItemOnHover || !item) {
+        return;
+      }
+      const disabled = item.hasAttribute('disabled') || item.ariaDisabled === 'true';
+      if (!isHighlighted && !disabled) {
+        item.focus();
+      }
+    }
+  };
+  return {
+    compositeProps,
+    compositeRef: mergedRef,
+    index
+  };
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs"
+/*!********************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CompositeList: () => (/* binding */ CompositeList)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_useRefWithInit__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/useRefWithInit */ "./node_modules/@base-ui/utils/useRefWithInit.mjs");
+/* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
+/* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
+/* harmony import */ var _CompositeListContext_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CompositeListContext.mjs */ "./node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* eslint-disable no-bitwise */
+'use client';
+
+
+
+
+
+
+
+/**
+ * Provides context for a list of items in a composite component.
+ */
+function CompositeList(props) {
+  const {
+    children,
+    elementsRef,
+    labelsRef,
+    onMapChange: onMapChangeProp
+  } = props;
+  const onMapChange = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(onMapChangeProp);
+  const [, setMapTick] = react__WEBPACK_IMPORTED_MODULE_0__.useState(0);
+  const listeners = (0,_base_ui_utils_useRefWithInit__WEBPACK_IMPORTED_MODULE_1__.useRefWithInit)(createListeners).current;
+  const map = (0,_base_ui_utils_useRefWithInit__WEBPACK_IMPORTED_MODULE_1__.useRefWithInit)(createMap).current;
+  const nextIndexRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(0);
+  const isDirtyRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(true);
+  const itemsRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+  const mutationObserverRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+
+  // Item effects can run without their parent rendering. Schedule one synchronous
+  // parent update for the whole commit so refs are rebuilt before paint and while
+  // the originating React event is still inside `act()` in tests.
+  const scheduleMapUpdate = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(() => {
+    if (isDirtyRef.current) {
+      return;
+    }
+    isDirtyRef.current = true;
+    setMapTick(tick => tick + 1);
+  });
+  const register = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)((node, registration) => {
+    map.set(node, registration);
+    scheduleMapUpdate();
+  });
+  const unregister = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(node => {
+    map.delete(node);
+    scheduleMapUpdate();
+  });
+  const syncRefs = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(items => {
+    const nextMap = new Map();
+    elementsRef.current.length = 0;
+    if (labelsRef) {
+      labelsRef.current.length = 0;
+    }
+    items.forEach(item => {
+      nextMap.set(item.element, {
+        ...(item.registration.metadata ?? {}),
+        index: item.index
+      });
+      elementsRef.current[item.index] = item.element;
+      if (labelsRef) {
+        labelsRef.current[item.index] = item.registration.label !== undefined ? item.registration.label : item.registration.textRef?.current?.textContent ?? item.element.textContent;
+      }
+    });
+    nextIndexRef.current = elementsRef.current.length;
+    return nextMap;
+  });
+  function observe(sortedNodes) {
+    mutationObserverRef.current?.disconnect();
+    mutationObserverRef.current = null;
+
+    // A single item can't reorder.
+    if (typeof MutationObserver !== 'function' || sortedNodes.length < 2) {
+      return;
+    }
+    const mutationObserver = new MutationObserver(entries => {
+      // Only verify the order after a move: a node that was removed and later
+      // re-added within the same batch. Additions and removals alone can't
+      // change the relative order of the remaining items, and items that mount
+      // or unmount re-sort through `register`/`unregister`.
+      if (!hasMovedNode(entries)) {
+        return;
+      }
+      let previousConnectedNode = null;
+
+      // If any connected node now appears before the previous connected node,
+      // wrappers/items moved and the index map needs to be rebuilt.
+      for (const node of sortedNodes) {
+        if (!node.isConnected) {
+          continue;
+        }
+        if (previousConnectedNode && sortByDocumentPosition(previousConnectedNode, node) > 0) {
+          mutationObserver.disconnect();
+          scheduleMapUpdate();
+          return;
+        }
+        previousConnectedNode = node;
+      }
+    });
+    mutationObserverRef.current = mutationObserver;
+
+    // A reorder that changes item indexes must invert at least one adjacent pair
+    // from the previous sorted order. Observing each pair's common parent catches
+    // both direct item moves and ancestor wrapper moves at the boundary.
+    const roots = new Set();
+    for (let i = 1; i < sortedNodes.length; i += 1) {
+      const root = getCommonAncestor(sortedNodes[i - 1], sortedNodes[i]);
+      if (root) {
+        roots.add(root);
+      }
+    }
+    roots.forEach(root => mutationObserver.observe(root, {
+      childList: true
+    }));
+  }
+  const flush = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(() => {
+    const [items, automaticNodes] = getCompositeListSnapshot(map);
+    const nextMap = syncRefs(items);
+    const previousItems = itemsRef.current;
+    const changed = !previousItems || previousItems.length !== items.length || items.some((item, index) => {
+      const previousItem = previousItems[index];
+      return item.index !== previousItem.index || item.element !== previousItem.element || item.registration.index !== previousItem.registration.index || item.registration.metadata !== previousItem.registration.metadata;
+    });
+    observe(automaticNodes);
+    itemsRef.current = items;
+    isDirtyRef.current = false;
+    if (!changed) {
+      return;
+    }
+    listeners.forEach(listener => listener(nextMap));
+    onMapChange(nextMap);
+  });
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_3__.useIsoLayoutEffect)(() => {
+    // Re-copy the last committed snapshot when the ref objects change or Strict Mode replays
+    // effects without reattaching callback refs.
+    if (!isDirtyRef.current && itemsRef.current) {
+      syncRefs(itemsRef.current);
+    }
+    return () => {
+      elementsRef.current = [];
+      if (labelsRef) {
+        labelsRef.current = [];
+      }
+    };
+  }, [elementsRef, labelsRef, syncRefs]);
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_3__.useIsoLayoutEffect)(() => {
+    if (isDirtyRef.current) {
+      flush();
+    }
+  });
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_3__.useIsoLayoutEffect)(() => {
+    return () => {
+      mutationObserverRef.current?.disconnect();
+      // React 18 Strict Mode replays effects without replaying callback refs.
+      // Mark the retained map dirty so the replay rebuilds refs and observation.
+      isDirtyRef.current = true;
+    };
+  }, []);
+  const subscribeMapChange = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(fn => {
+    listeners.add(fn);
+    return () => {
+      listeners.delete(fn);
+    };
+  });
+  const contextValue = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => ({
+    register,
+    unregister,
+    subscribeMapChange,
+    nextIndexRef
+  }), [register, unregister, subscribeMapChange, nextIndexRef]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CompositeListContext_mjs__WEBPACK_IMPORTED_MODULE_4__.CompositeListContext.Provider, {
+    value: contextValue,
+    children: children
+  });
+}
+function createMap() {
+  return new Map();
+}
+function createListeners() {
+  return new Set();
+}
+function getCompositeListSnapshot(map) {
+  const reservedIndices = new Set();
+  const items = [];
+  const automaticItems = [];
+  map.forEach((registration, node) => {
+    if (!node.isConnected) {
+      return;
+    }
+    const index = registration.index;
+    const item = {
+      index: index ?? -1,
+      element: node,
+      registration
+    };
+    if (index === null) {
+      automaticItems.push(item);
+    } else if (index >= 0) {
+      reservedIndices.add(index);
+      items.push(item);
+    }
+  });
+  let nextAutomaticIndex = 0;
+  automaticItems.sort((a, b) => sortByDocumentPosition(a.element, b.element));
+  automaticItems.forEach(item => {
+    while (reservedIndices.has(nextAutomaticIndex)) {
+      nextAutomaticIndex += 1;
+    }
+    item.index = nextAutomaticIndex;
+    items.push(item);
+    nextAutomaticIndex += 1;
+  });
+  if (reservedIndices.size > 0) {
+    items.sort((a, b) => a.index - b.index);
+  }
+  return [items, automaticItems.map(item => item.element)];
+}
+function getCommonAncestor(firstNode, lastNode) {
+  let ancestor = firstNode.parentElement;
+
+  // The `parentElement` walk cannot cross shadow boundaries, so the native
+  // `contains` is sufficient here.
+  while (ancestor && !ancestor.contains(lastNode)) {
+    ancestor = ancestor.parentElement;
+  }
+  return ancestor;
+}
+function hasMovedNode(entries) {
+  for (const entry of entries) {
+    for (let i = 0; i < entry.removedNodes.length; i += 1) {
+      if (entry.removedNodes[i].isConnected) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+function sortByDocumentPosition(a, b) {
+  // Adjacent siblings are the common case for lists that are already in order, and
+  // `compareDocumentPosition` scans siblings from the parent's first child, so sorting
+  // a long flat list would otherwise be quadratic.
+  if (a.nextElementSibling === b) {
+    return -1;
+  }
+  if (b.nextElementSibling === a) {
+    return 1;
+  }
+  // `DOCUMENT_POSITION_CONTAINED_BY` is always reported alongside `FOLLOWING`, and `CONTAINS`
+  // alongside `PRECEDING`, so testing `FOLLOWING` alone orders siblings and nested items alike.
+  return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CompositeListContext: () => (/* binding */ CompositeListContext),
+/* harmony export */   useCompositeListContext: () => (/* binding */ useCompositeListContext)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+'use client';
+
+
+const CompositeListContext = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createContext({
+  register: () => {},
+  unregister: () => {},
+  subscribeMapChange: () => () => {},
+  nextIndexRef: {
+    current: 0
+  }
+});
+if (true) CompositeListContext.displayName = "CompositeListContext";
+function useCompositeListContext() {
+  return react__WEBPACK_IMPORTED_MODULE_0__.useContext(CompositeListContext);
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs"
+/*!***************************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useCompositeListItem: () => (/* binding */ useCompositeListItem)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
+/* harmony import */ var _CompositeListContext_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CompositeListContext.mjs */ "./node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs");
+'use client';
+
+
+
+
+/**
+ * Used to register a list item and its index (DOM position) in the `CompositeList`.
+ */
+function useCompositeListItem(params = {}) {
+  const {
+    guess,
+    label,
+    metadata,
+    textRef,
+    index: externalIndex
+  } = params;
+  const {
+    register,
+    unregister,
+    subscribeMapChange,
+    nextIndexRef
+  } = (0,_CompositeListContext_mjs__WEBPACK_IMPORTED_MODULE_2__.useCompositeListContext)();
+
+  // Guess the index from the render order. This avoids a re-render after mount for
+  // flat lists rendered in DOM order; when the guess is wrong (grouped or out-of-order
+  // rendering), the commit flush corrects it before paint.
+  const indexRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(-1);
+  const [internalIndex, setInternalIndex] = react__WEBPACK_IMPORTED_MODULE_0__.useState(externalIndex == null && guess ? () => {
+    if (indexRef.current === -1) {
+      const newIndex = nextIndexRef.current;
+      nextIndexRef.current += 1;
+      indexRef.current = newIndex;
+    }
+    return indexRef.current;
+  } : -1);
+  const index = externalIndex ?? internalIndex;
+  const componentRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+
+  // Deliberately identity-sensitive: nested items sharing one DOM node rely on ref attachment
+  // order to decide which registration wins, and republishing from an effect instead would let
+  // an inner item's later update silently take ownership from the outer one.
+  const ref = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(node => {
+    const previousNode = componentRef.current;
+    if (previousNode) {
+      unregister(previousNode);
+    }
+    componentRef.current = node;
+    if (node) {
+      register(node, {
+        metadata: metadata ?? null,
+        index: externalIndex ?? null,
+        label,
+        textRef
+      });
+    }
+  }, [externalIndex, register, unregister, metadata, label, textRef]);
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_1__.useIsoLayoutEffect)(() => {
+    if (externalIndex != null) {
+      return undefined;
+    }
+    return subscribeMapChange(map => {
+      const i = componentRef.current ? map.get(componentRef.current)?.index : null;
+      if (i != null) {
+        setInternalIndex(i);
+      }
+    });
+  }, [externalIndex, subscribeMapChange]);
+  return {
+    ref,
+    index
+  };
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs"
+/*!********************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CompositeRoot: () => (/* binding */ CompositeRoot)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/empty */ "./node_modules/@base-ui/utils/empty.mjs");
+/* harmony import */ var _list_CompositeList_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../list/CompositeList.mjs */ "./node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs");
+/* harmony import */ var _useCompositeRoot_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useCompositeRoot.mjs */ "./node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs");
+/* harmony import */ var _CompositeRootContext_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CompositeRootContext.mjs */ "./node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs");
+/* harmony import */ var _useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../useRenderElement.mjs */ "./node_modules/@base-ui/react/internals/useRenderElement.mjs");
+/* harmony import */ var _direction_context_DirectionContext_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../direction-context/DirectionContext.mjs */ "./node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+'use client';
+
+
+
+
+
+
+
+
+
+function CompositeRoot(componentProps) {
+  const {
+    render,
+    className,
+    style,
+    refs = _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_1__.EMPTY_ARRAY,
+    props = _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_1__.EMPTY_ARRAY,
+    state = _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_1__.EMPTY_OBJECT,
+    stateAttributesMapping,
+    highlightedIndex: highlightedIndexProp,
+    onHighlightedIndexChange: onHighlightedIndexChangeProp,
+    orientation,
+    grid,
+    loopFocus,
+    onLoop,
+    enableHomeAndEndKeys,
+    onMapChange: onMapChangeProp,
+    stopEventPropagation = true,
+    rootRef,
+    disabledIndices,
+    modifierKeys,
+    highlightItemOnHover = false,
+    tag = 'div',
+    ...elementProps
+  } = componentProps;
+  const direction = (0,_direction_context_DirectionContext_mjs__WEBPACK_IMPORTED_MODULE_6__.useDirection)();
+  const {
+    props: defaultProps,
+    highlightedIndex,
+    onHighlightedIndexChange,
+    elementsRef,
+    onMapChange: onMapChangeUnwrapped,
+    relayKeyboardEvent
+  } = (0,_useCompositeRoot_mjs__WEBPACK_IMPORTED_MODULE_3__.useCompositeRoot)({
+    grid,
+    loopFocus,
+    onLoop,
+    orientation,
+    highlightedIndex: highlightedIndexProp,
+    onHighlightedIndexChange: onHighlightedIndexChangeProp,
+    rootRef,
+    stopEventPropagation,
+    enableHomeAndEndKeys,
+    direction,
+    disabledIndices,
+    modifierKeys
+  });
+  const element = (0,_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_5__.useRenderElement)(tag, componentProps, {
+    state,
+    ref: refs,
+    props: [defaultProps, ...props, elementProps],
+    stateAttributesMapping
+  });
+  const contextValue = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => ({
+    highlightedIndex,
+    onHighlightedIndexChange,
+    highlightItemOnHover,
+    relayKeyboardEvent
+  }), [highlightedIndex, onHighlightedIndexChange, highlightItemOnHover, relayKeyboardEvent]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_CompositeRootContext_mjs__WEBPACK_IMPORTED_MODULE_4__.CompositeRootContext.Provider, {
+    value: contextValue,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_list_CompositeList_mjs__WEBPACK_IMPORTED_MODULE_2__.CompositeList, {
+      elementsRef: elementsRef,
+      onMapChange: newMap => {
+        onMapChangeProp?.(newMap);
+        onMapChangeUnwrapped(newMap);
+      },
+      children: element
+    })
+  });
+}
 
 /***/ },
 
@@ -2688,6 +4073,296 @@ function useCompositeRootContext(optional = false) {
     throw new Error( true ? 'Base UI: CompositeRootContext is missing. Composite parts must be placed within <Composite.Root>.' : 0);
   }
   return context;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs"
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs ***!
+  \***********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useCompositeRoot: () => (/* binding */ useCompositeRoot)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_isElementDisabled__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/isElementDisabled */ "./node_modules/@base-ui/utils/isElementDisabled.mjs");
+/* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
+/* harmony import */ var _base_ui_utils_useMergedRefs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/utils/useMergedRefs */ "./node_modules/@base-ui/utils/useMergedRefs.mjs");
+/* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
+/* harmony import */ var _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @base-ui/utils/empty */ "./node_modules/@base-ui/utils/empty.mjs");
+/* harmony import */ var _composite_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../composite.mjs */ "./node_modules/@base-ui/react/internals/composite/composite.mjs");
+/* harmony import */ var _composite_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../composite.mjs */ "./node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs");
+/* harmony import */ var _constants_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../constants.mjs */ "./node_modules/@base-ui/react/internals/composite/constants.mjs");
+/* harmony import */ var _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../floating-ui-react/utils.mjs */ "./node_modules/@base-ui/utils/shadowDom.mjs");
+'use client';
+
+
+
+
+
+
+
+
+
+
+function useCompositeRoot(params) {
+  const {
+    loopFocus = true,
+    orientation = 'both',
+    grid,
+    onLoop,
+    direction,
+    highlightedIndex: externalHighlightedIndex,
+    onHighlightedIndexChange: externalSetHighlightedIndex,
+    rootRef: externalRef,
+    enableHomeAndEndKeys = false,
+    stopEventPropagation,
+    disabledIndices,
+    modifierKeys = _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_5__.EMPTY_ARRAY
+  } = params;
+  const [internalHighlightedIndex, internalSetHighlightedIndex] = react__WEBPACK_IMPORTED_MODULE_0__.useState(0);
+  const isGrid = grid != null;
+  const rootRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+  const mergedRef = (0,_base_ui_utils_useMergedRefs__WEBPACK_IMPORTED_MODULE_3__.useMergedRefs)(rootRef, externalRef);
+  const elementsRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef([]);
+  const hasSetDefaultIndexRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(false);
+  const highlightedElementRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+  const highlightedIndex = externalHighlightedIndex ?? internalHighlightedIndex;
+  const onHighlightedIndexChange = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)((index, shouldScrollIntoView = false) => {
+    highlightedElementRef.current = elementsRef.current[index] ?? null;
+    (externalSetHighlightedIndex ?? internalSetHighlightedIndex)(index);
+    if (shouldScrollIntoView) {
+      const newActiveItem = elementsRef.current[index];
+      (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_6__.scrollIntoViewIfNeeded)(rootRef.current, newActiveItem, direction, orientation);
+    }
+  });
+  const onMapChange = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(map => {
+    if (map.size === 0) {
+      return;
+    }
+    if (hasSetDefaultIndexRef.current) {
+      const elements = elementsRef.current;
+      // Items added or removed around the highlighted one shift its index, so the tab stop would
+      // otherwise move to a different item and navigation would resume from the wrong position.
+      const nextIndex = elements.indexOf(highlightedElementRef.current);
+      if (nextIndex === -1) {
+        // A replacement at the same index can keep the tab stop. Otherwise move it to an
+        // eligible item so a missing, hidden, or disabled replacement does not take the
+        // composite out of the tab order.
+        const replacement = elements[highlightedIndex];
+        if (!replacement || (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.isListIndexDisabled)(elements, highlightedIndex, disabledIndices)) {
+          onHighlightedIndexChange(getFallbackIndex(elements, disabledIndices));
+        } else {
+          highlightedElementRef.current = replacement;
+        }
+      } else if (nextIndex !== highlightedIndex) {
+        onHighlightedIndexChange(nextIndex);
+      }
+      return;
+    }
+    hasSetDefaultIndexRef.current = true;
+    const sortedElements = Array.from(map.keys());
+    const activeItem = sortedElements.find(compositeElement => compositeElement?.hasAttribute(_constants_mjs__WEBPACK_IMPORTED_MODULE_8__.ACTIVE_COMPOSITE_ITEM)) ?? null;
+    // Set the default highlighted index of an arbitrary composite item. The map value carries
+    // the item's own index, which is not its position among the keys once a list mixes explicit
+    // and automatic indexes and leaves gaps.
+    const activeIndex = activeItem ? map.get(activeItem)?.index ?? -1 : -1;
+    if (activeIndex !== -1) {
+      onHighlightedIndexChange(activeIndex);
+    } else if ((0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.isListIndexDisabled)(sortedElements, highlightedIndex, disabledIndices)) {
+      // The default highlighted item is disabled, so it should not hold the single
+      // roving tab stop: a natively disabled element is removed from the tab order,
+      // and an aria-disabled one should not be the entry point. Move the tab stop
+      // to the first enabled item. If every item is disabled, keep the current
+      // highlighted index.
+      const firstEnabledIndex = (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.findNonDisabledListIndex)(sortedElements, {
+        disabledIndices
+      });
+      if (!(0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.isIndexOutOfListBounds)(sortedElements, firstEnabledIndex)) {
+        onHighlightedIndexChange(firstEnabledIndex);
+      }
+    }
+    ;(0,_composite_mjs__WEBPACK_IMPORTED_MODULE_6__.scrollIntoViewIfNeeded)(rootRef.current, activeItem, direction, orientation);
+  });
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_4__.useIsoLayoutEffect)(() => {
+    // `disabledIndices` can resolve a render after the initial map population
+    // (e.g. Toolbar derives it from item metadata through a state update), so the
+    // default tab stop at index 0 may now point at a disabled item, leaving the
+    // composite without a reachable tab stop. Re-validate and move it to the first
+    // enabled item. Gated on `disabledIndices` being provided so composites that
+    // rely on the DOM disabled fallback keep their existing behavior.
+    if (disabledIndices == null || externalHighlightedIndex != null || !hasSetDefaultIndexRef.current) {
+      return;
+    }
+    const elements = elementsRef.current;
+    if ((0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.isListIndexDisabled)(elements, highlightedIndex, disabledIndices)) {
+      const firstEnabledIndex = (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.findNonDisabledListIndex)(elements, {
+        disabledIndices
+      });
+      if (!(0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.isIndexOutOfListBounds)(elements, firstEnabledIndex)) {
+        onHighlightedIndexChange(firstEnabledIndex);
+      }
+    }
+  }, [disabledIndices, externalHighlightedIndex, highlightedIndex, elementsRef, onHighlightedIndexChange]);
+  const wrappedOnLoop = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)((event, prevIndex, nextIndex) => {
+    if (!onLoop) {
+      return nextIndex;
+    }
+    return onLoop(event, prevIndex, nextIndex, elementsRef);
+  });
+
+  // Stable so that `relayKeyboardEvent` does not invalidate identity-sensitive
+  // consumers (the `CompositeRootContext` value and trigger data forwarding).
+  const onKeyDown = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_2__.useStableCallback)(event => {
+    const isHomeOrEnd = event.key === _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.HOME || event.key === _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.END;
+    if (!_composite_mjs__WEBPACK_IMPORTED_MODULE_6__.COMPOSITE_KEYS.has(event.key) || !enableHomeAndEndKeys && isHomeOrEnd) {
+      return;
+    }
+    if (isModifierKeySet(event, modifierKeys)) {
+      return;
+    }
+    const element = rootRef.current;
+    if (!element) {
+      return;
+    }
+    const isRtl = direction === 'rtl';
+    const horizontalForwardKey = isRtl ? _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_LEFT : _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_RIGHT;
+    const horizontalBackwardKey = isRtl ? _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_RIGHT : _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_LEFT;
+    const forwardKey = orientation === 'vertical' ? _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_DOWN : horizontalForwardKey;
+    const backwardKey = orientation === 'vertical' ? _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_UP : horizontalBackwardKey;
+    const target = (0,_floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_9__.getTarget)(event.nativeEvent);
+    if (target != null && (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_6__.isNativeInput)(target) && !(0,_base_ui_utils_isElementDisabled__WEBPACK_IMPORTED_MODULE_1__.isElementDisabled)(target)) {
+      const selectionStart = target.selectionStart;
+      const selectionEnd = target.selectionEnd;
+      const textContent = target.value;
+      // return to native textbox behavior when
+      // 1 - Shift is held to make a text selection, or if there already is a text selection
+      if (selectionStart == null || event.shiftKey || selectionStart !== selectionEnd) {
+        return;
+      }
+      // 2 - arrow-ing forward and not in the last position of the text
+      if (event.key !== backwardKey && selectionStart < textContent.length) {
+        return;
+      }
+      // 3 -arrow-ing backward and not in the first position of the text
+      if (event.key !== forwardKey && selectionStart > 0) {
+        return;
+      }
+    }
+    let nextIndex = highlightedIndex;
+    const minIndex = (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.getMinListIndex)(elementsRef, disabledIndices);
+    const maxIndex = (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.getMaxListIndex)(elementsRef, disabledIndices);
+    if (grid != null) {
+      nextIndex = grid({
+        disabledIndices,
+        elementsRef,
+        event,
+        highlightedIndex,
+        loopFocus,
+        maxIndex,
+        minIndex,
+        onLoop: wrappedOnLoop,
+        orientation,
+        rtl: isRtl
+      });
+    }
+    const isForwardKey = orientation !== 'vertical' && event.key === horizontalForwardKey || orientation !== 'horizontal' && event.key === _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_DOWN;
+    const isBackwardKey = orientation !== 'vertical' && event.key === horizontalBackwardKey || orientation !== 'horizontal' && event.key === _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.ARROW_UP;
+    if (enableHomeAndEndKeys) {
+      if (event.key === _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.HOME) {
+        nextIndex = minIndex;
+      } else if (event.key === _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.END) {
+        nextIndex = maxIndex;
+      }
+    }
+    if (nextIndex === highlightedIndex && (isForwardKey || isBackwardKey)) {
+      if (loopFocus && nextIndex === maxIndex && isForwardKey) {
+        nextIndex = minIndex;
+        if (onLoop) {
+          nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
+        }
+      } else if (loopFocus && nextIndex === minIndex && isBackwardKey) {
+        nextIndex = maxIndex;
+        if (onLoop) {
+          nextIndex = onLoop(event, highlightedIndex, nextIndex, elementsRef);
+        }
+      } else {
+        nextIndex = (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.findNonDisabledListIndex)(elementsRef.current, {
+          startingIndex: nextIndex,
+          decrement: isBackwardKey,
+          disabledIndices
+        });
+      }
+    }
+    if (nextIndex !== highlightedIndex && !(0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.isIndexOutOfListBounds)(elementsRef.current, nextIndex)) {
+      if (stopEventPropagation) {
+        event.stopPropagation();
+      }
+      if (isGrid || isHomeOrEnd || isForwardKey || isBackwardKey) {
+        event.preventDefault();
+      }
+      onHighlightedIndexChange(nextIndex, true);
+
+      // Wait for FocusManager `returnFocus` to execute.
+      queueMicrotask(() => {
+        elementsRef.current[nextIndex]?.focus();
+      });
+    }
+  });
+  const props = {
+    ref: mergedRef,
+    onFocus(event) {
+      const element = rootRef.current;
+      const target = (0,_floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_9__.getTarget)(event.nativeEvent);
+      if (!element || target == null || !(0,_composite_mjs__WEBPACK_IMPORTED_MODULE_6__.isNativeInput)(target)) {
+        return;
+      }
+      target.setSelectionRange(0, target.value.length);
+    },
+    onKeyDown
+  };
+  return {
+    props,
+    highlightedIndex,
+    onHighlightedIndexChange,
+    elementsRef,
+    onMapChange,
+    relayKeyboardEvent: onKeyDown
+  };
+}
+
+// Resolves the item that should hold the tab stop: the active item when it can take focus,
+// otherwise the first item that can. Falls back to index 0 so an all-disabled composite keeps the
+// index in range and regains a tab stop as soon as one of its items becomes focusable.
+function getFallbackIndex(elements, disabledIndices) {
+  let fallbackIndex = -1;
+  for (let index = 0; index < elements.length; index += 1) {
+    const element = elements[index];
+    if (!element || (0,_composite_mjs__WEBPACK_IMPORTED_MODULE_7__.isListIndexDisabled)(elements, index, disabledIndices)) {
+      continue;
+    }
+    if (element.hasAttribute(_constants_mjs__WEBPACK_IMPORTED_MODULE_8__.ACTIVE_COMPOSITE_ITEM)) {
+      return index;
+    }
+    if (fallbackIndex === -1) {
+      fallbackIndex = index;
+    }
+  }
+  return Math.max(fallbackIndex, 0);
+}
+function isModifierKeySet(event, ignoredModifierKeys) {
+  for (const key of _composite_mjs__WEBPACK_IMPORTED_MODULE_6__.MODIFIER_KEYS) {
+    if (ignoredModifierKeys.includes(key)) {
+      continue;
+    }
+    if (event.getModifierState(key)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /***/ },
@@ -2760,6 +4435,56 @@ function createGenericEventDetails(reason, event, customProperties) {
 
 /***/ },
 
+/***/ "./node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs"
+/*!**************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs ***!
+  \**************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CSPContext: () => (/* binding */ CSPContext),
+/* harmony export */   useCSPContext: () => (/* binding */ useCSPContext)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+'use client';
+
+
+const CSPContext = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createContext(undefined);
+if (true) CSPContext.displayName = "CSPContext";
+const DEFAULT_CSP_CONTEXT_VALUE = {
+  disableStyleElements: false
+};
+function useCSPContext() {
+  return react__WEBPACK_IMPORTED_MODULE_0__.useContext(CSPContext) ?? DEFAULT_CSP_CONTEXT_VALUE;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs"
+/*!**************************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs ***!
+  \**************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DirectionContext: () => (/* binding */ DirectionContext),
+/* harmony export */   useDirection: () => (/* binding */ useDirection)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+'use client';
+
+
+const DirectionContext = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createContext(undefined);
+if (true) DirectionContext.displayName = "DirectionContext";
+function useDirection() {
+  const context = react__WEBPACK_IMPORTED_MODULE_0__.useContext(DirectionContext);
+  return context?.direction ?? 'ltr';
+}
+
+/***/ },
+
 /***/ "./node_modules/@base-ui/react/internals/getStateAttributesProps.mjs"
 /*!***************************************************************************!*\
   !*** ./node_modules/@base-ui/react/internals/getStateAttributesProps.mjs ***!
@@ -2791,6 +4516,25 @@ function getStateAttributesProps(state, customMapping) {
   }
   return props;
 }
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/internals/prehydrationScript.stub.mjs"
+/*!***************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/internals/prehydrationScript.stub.mjs ***!
+  \***************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   script: () => (/* binding */ script)
+/* harmony export */ });
+// Shared browser-bundle replacement for the per-component `prehydrationScript.min.ts` files,
+// selected via the `browser` condition of every `#prehydration/*` entry in package.json
+// `imports`. The real scripts only ever execute from server-rendered HTML, so client bundles
+// don't need their contents. See `internals/PrehydrationScript.tsx` for why an empty script is
+// still rendered during hydration.
+const script = '';
 
 /***/ },
 
@@ -3872,6 +5616,1266 @@ function isSyntheticEvent(event) {
 
 /***/ },
 
+/***/ "./node_modules/@base-ui/react/tabs/indicator/TabsIndicator.mjs"
+/*!**********************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/indicator/TabsIndicator.mjs ***!
+  \**********************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsIndicator: () => (/* binding */ TabsIndicator)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/owner */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+/* harmony import */ var _base_ui_utils_useForcedRerendering__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useForcedRerendering */ "./node_modules/@base-ui/utils/useForcedRerendering.mjs");
+/* harmony import */ var _prehydration_tabs_indicator__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! #prehydration/tabs/indicator */ "./node_modules/@base-ui/react/internals/prehydrationScript.stub.mjs");
+/* harmony import */ var _internals_PrehydrationScript_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../internals/PrehydrationScript.mjs */ "./node_modules/@base-ui/react/internals/PrehydrationScript.mjs");
+/* harmony import */ var _internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../internals/useRenderElement.mjs */ "./node_modules/@base-ui/react/internals/useRenderElement.mjs");
+/* harmony import */ var _utils_getCssDimensions_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/getCssDimensions.mjs */ "./node_modules/@base-ui/react/utils/getCssDimensions.mjs");
+/* harmony import */ var _utils_getElementTransform_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/getElementTransform.mjs */ "./node_modules/@base-ui/react/utils/getElementTransform.mjs");
+/* harmony import */ var _root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../root/TabsRootContext.mjs */ "./node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs");
+/* harmony import */ var _root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../root/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs");
+/* harmony import */ var _list_TabsListContext_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../list/TabsListContext.mjs */ "./node_modules/@base-ui/react/tabs/list/TabsListContext.mjs");
+/* harmony import */ var _TabsIndicatorCssVars_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./TabsIndicatorCssVars.mjs */ "./node_modules/@base-ui/react/tabs/indicator/TabsIndicatorCssVars.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+'use client';
+
+var _PrehydrationScript;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const stateAttributesMapping = {
+  ..._root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_9__.tabsStateAttributesMapping,
+  activeTabPosition: () => null,
+  activeTabSize: () => null
+};
+
+// `offsetLeft`/`offsetTop` are rounded to whole pixels and the error can compound
+// across the offset parent chain.
+const MAX_LAYOUT_ROUNDING_ERROR = 2;
+
+/**
+ * A visual indicator that can be styled to match the position of the currently active tab.
+ * Renders a `<span>` element.
+ *
+ * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
+ */
+const TabsIndicator = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.forwardRef(function TabsIndicator(componentProps, forwardedRef) {
+  const {
+    className,
+    render,
+    renderBeforeHydration = false,
+    style: styleProp,
+    ...elementProps
+  } = componentProps;
+  const {
+    getTabElementBySelectedValue,
+    orientation,
+    tabActivationDirection,
+    value
+  } = (0,_root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_8__.useTabsRootContext)();
+  const {
+    tabsListElement,
+    registerIndicatorUpdateListener
+  } = (0,_list_TabsListContext_mjs__WEBPACK_IMPORTED_MODULE_10__.useTabsListContext)();
+  const rerender = (0,_base_ui_utils_useForcedRerendering__WEBPACK_IMPORTED_MODULE_2__.useForcedRerendering)();
+  react__WEBPACK_IMPORTED_MODULE_0__.useEffect(() => {
+    return registerIndicatorUpdateListener(rerender);
+  }, [registerIndicatorUpdateListener, rerender]);
+  let left = 0;
+  let right = 0;
+  let top = 0;
+  let bottom = 0;
+  let width = 0;
+  let height = 0;
+  let isTabSelected = false;
+  if (value != null && tabsListElement != null) {
+    const activeTab = getTabElementBySelectedValue(value);
+    if (activeTab != null) {
+      isTabSelected = true;
+      const {
+        width: computedWidth,
+        height: computedHeight
+      } = (0,_utils_getCssDimensions_mjs__WEBPACK_IMPORTED_MODULE_6__.getCssDimensions)(activeTab);
+      const {
+        width: tabListWidth,
+        height: tabListHeight
+      } = (0,_utils_getCssDimensions_mjs__WEBPACK_IMPORTED_MODULE_6__.getCssDimensions)(tabsListElement);
+      const tabRect = activeTab.getBoundingClientRect();
+      const tabsListRect = tabsListElement.getBoundingClientRect();
+      const scaleX = tabListWidth > 0 ? tabsListRect.width / tabListWidth : 1;
+      const scaleY = tabListHeight > 0 ? tabsListRect.height / tabListHeight : 1;
+
+      // Layout offsets are immune to transforms, but lose sub-pixel precision.
+      const layoutOffset = getLayoutOffset(activeTab, tabsListElement);
+      left = layoutOffset.left;
+      top = layoutOffset.top;
+      const rectLeft = (tabRect.left - tabsListRect.left) / scaleX + tabsListElement.scrollLeft - tabsListElement.clientLeft;
+      const rectTop = (tabRect.top - tabsListRect.top) / scaleY + tabsListElement.scrollTop - tabsListElement.clientTop;
+
+      // The rect-based offset is sub-pixel-precise but is derived from projected viewport
+      // geometry: a rotation, skew, flip, perspective, or 3D transform on the tab or any
+      // ancestor warps it beyond what the scale division can undo. When it agrees with the
+      // layout offset (up to layout rounding), no distortion is in effect and the more
+      // precise value is safe to use. A tab list scaled to zero divides by zero just above,
+      // and the resulting `NaN`/`Infinity` fails this same check, leaving the layout offset
+      // in place — so a degenerate scale needs no guard of its own.
+      //
+      // The active tab's own translation moves the rect but not the layout offset, so
+      // strip it from the comparison. This lets the indicator follow tab-local animations
+      // (e.g. `transform: translateX(12px)` on the selected tab) — the indicator is a
+      // sibling of the tab and does not inherit its transform.
+      const tabTranslation = getActiveTabTranslation(activeTab);
+      if (Math.abs(rectLeft - tabTranslation.x - left) <= MAX_LAYOUT_ROUNDING_ERROR && Math.abs(rectTop - tabTranslation.y - top) <= MAX_LAYOUT_ROUNDING_ERROR) {
+        left = rectLeft;
+        top = rectTop;
+      }
+      width = computedWidth;
+      height = computedHeight;
+      right = tabsListElement.scrollWidth - left - width;
+      bottom = tabsListElement.scrollHeight - top - height;
+    }
+  }
+  const activeTabPosition = isTabSelected ? {
+    left,
+    right,
+    top,
+    bottom
+  } : null;
+  const activeTabSize = isTabSelected ? {
+    width,
+    height
+  } : null;
+  const style = isTabSelected ? {
+    [_TabsIndicatorCssVars_mjs__WEBPACK_IMPORTED_MODULE_11__.activeTabLeft]: `${left}px`,
+    [_TabsIndicatorCssVars_mjs__WEBPACK_IMPORTED_MODULE_11__.activeTabRight]: `${right}px`,
+    [_TabsIndicatorCssVars_mjs__WEBPACK_IMPORTED_MODULE_11__.activeTabTop]: `${top}px`,
+    [_TabsIndicatorCssVars_mjs__WEBPACK_IMPORTED_MODULE_11__.activeTabBottom]: `${bottom}px`,
+    [_TabsIndicatorCssVars_mjs__WEBPACK_IMPORTED_MODULE_11__.activeTabWidth]: `${width}px`,
+    [_TabsIndicatorCssVars_mjs__WEBPACK_IMPORTED_MODULE_11__.activeTabHeight]: `${height}px`
+  } : undefined;
+  const displayIndicator = isTabSelected && width > 0 && height > 0;
+  const state = {
+    orientation,
+    activeTabPosition,
+    activeTabSize,
+    tabActivationDirection
+  };
+  const element = (0,_internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_5__.useRenderElement)('span', componentProps, {
+    state,
+    ref: forwardedRef,
+    props: [{
+      role: 'presentation',
+      style,
+      hidden: !displayIndicator // do not display the indicator before the layout is settled
+    }, elementProps, {
+      suppressHydrationWarning: true
+    }],
+    stateAttributesMapping
+  });
+  if (value == null) {
+    return null;
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+    children: [element, renderBeforeHydration && (_PrehydrationScript || (_PrehydrationScript = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_internals_PrehydrationScript_mjs__WEBPACK_IMPORTED_MODULE_4__.PrehydrationScript, {
+      script: _prehydration_tabs_indicator__WEBPACK_IMPORTED_MODULE_3__.script
+    })))]
+  });
+});
+if (true) TabsIndicator.displayName = "TabsIndicator";
+function getLayoutOffset(element, ancestor) {
+  const elementOffset = getCumulativeOffset(element);
+  const ancestorOffset = getCumulativeOffset(ancestor);
+  let left = elementOffset.left - ancestorOffset.left - ancestor.clientLeft;
+  let top = elementOffset.top - ancestorOffset.top - ancestor.clientTop;
+
+  // `offsetLeft`/`offsetTop` describe layout, and scrolling doesn't change layout: a scroll
+  // container between the tab and the list moves the tab on screen while its layout slot stays
+  // put. Subtract that scroll so this offset remains comparable with the rect-based one below —
+  // otherwise the difference reads as transform distortion, the rect offset is rejected, and the
+  // indicator is left behind by the full scroll amount. The list's own scroll is deliberately
+  // excluded: the indicator sits inside it and scrolls along with the tab.
+  //
+  // `getParentNode` crosses shadow boundaries (and slots), so a tab inside a shadow root still
+  // reaches the scroll containers between it and the list.
+  let node = (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.getParentNode)(element);
+  while ((0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.isHTMLElement)(node) && node !== ancestor && !(0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.isLastTraversableNode)(node)) {
+    left -= node.scrollLeft;
+    top -= node.scrollTop;
+    node = (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.getParentNode)(node);
+  }
+  return {
+    left,
+    top
+  };
+}
+function getCumulativeOffset(element) {
+  let left = 0;
+  let top = 0;
+  let currentElement = element;
+  while (currentElement != null) {
+    left += currentElement.offsetLeft;
+    top += currentElement.offsetTop;
+    const offsetParent = currentElement.offsetParent;
+    if (offsetParent != null) {
+      left += offsetParent.clientLeft;
+      top += offsetParent.clientTop;
+    }
+    currentElement = offsetParent;
+  }
+  return {
+    left,
+    top
+  };
+}
+
+// Returns the active tab's own 2D translation, in CSS pixels: the translation component of
+// the computed `transform` matrix plus the `translate` longhand. CSS composes the two as
+// `translate → rotate → scale → transform`, so adding them is only exact when no rotation or
+// scale is in play. That is enough here: with either of those present the caller's agreement
+// check rejects the rect-based offset regardless of the translation, and the tab's layout
+// slot is used instead.
+function getActiveTabTranslation(element) {
+  const computedStyle = (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.getWindow)(element).getComputedStyle(element);
+  const {
+    x,
+    y
+  } = (0,_utils_getElementTransform_mjs__WEBPACK_IMPORTED_MODULE_7__.getElementTransform)(element, computedStyle);
+  let translateX = x;
+  let translateY = y;
+
+  // The `translate` longhand is a separate property and is not reflected in the
+  // computed `transform` matrix that `getElementTransform` reads. `getComputedStyle`
+  // resolves absolute and font-relative lengths to pixels but keeps percentages, which
+  // resolve against the tab's border box.
+  const {
+    translate
+  } = computedStyle;
+  if (translate && translate !== 'none') {
+    const parts = translate.split(' ');
+    translateX += resolveTranslateLength(parts[0], element.offsetWidth);
+    translateY += resolveTranslateLength(parts[1], element.offsetHeight);
+  }
+  return {
+    x: translateX,
+    y: translateY
+  };
+}
+
+// Resolves a single `translate` longhand component to pixels. Percentages resolve against
+// the given border-box size; anything that isn't a plain number or percentage (e.g.
+// `calc(...)`) is treated as no translation, so the indicator falls back to the tab's
+// layout slot rather than guessing.
+function resolveTranslateLength(value, referenceSize) {
+  if (!value) {
+    return 0;
+  }
+  const numeric = parseFloat(value);
+  if (!Number.isFinite(numeric)) {
+    return 0;
+  }
+  return value.endsWith('%') ? numeric / 100 * referenceSize : numeric;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/indicator/TabsIndicatorCssVars.mjs"
+/*!*****************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/indicator/TabsIndicatorCssVars.mjs ***!
+  \*****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   activeTabBottom: () => (/* binding */ activeTabBottom),
+/* harmony export */   activeTabHeight: () => (/* binding */ activeTabHeight),
+/* harmony export */   activeTabLeft: () => (/* binding */ activeTabLeft),
+/* harmony export */   activeTabRight: () => (/* binding */ activeTabRight),
+/* harmony export */   activeTabTop: () => (/* binding */ activeTabTop),
+/* harmony export */   activeTabWidth: () => (/* binding */ activeTabWidth)
+/* harmony export */ });
+/**
+ * Indicates the distance on the left side from the parent's container if the tab is active.
+ * @type {number}
+ */
+const activeTabLeft = '--active-tab-left';
+/**
+ * Indicates the distance on the right side from the parent's container if the tab is active.
+ * @type {number}
+ */
+const activeTabRight = '--active-tab-right';
+/**
+ * Indicates the distance on the top side from the parent's container if the tab is active.
+ * @type {number}
+ */
+const activeTabTop = '--active-tab-top';
+/**
+ * Indicates the distance on the bottom side from the parent's container if the tab is active.
+ * @type {number}
+ */
+const activeTabBottom = '--active-tab-bottom';
+/**
+ * Indicates the width of the tab if it is active.
+ * @type {number}
+ */
+const activeTabWidth = '--active-tab-width';
+/**
+ * Indicates the height of the tab if it is active.
+ * @type {number}
+ */
+const activeTabHeight = '--active-tab-height';
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/list/TabsList.mjs"
+/*!************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/list/TabsList.mjs ***!
+  \************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsList: () => (/* binding */ TabsList)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
+/* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
+/* harmony import */ var _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/utils/empty */ "./node_modules/@base-ui/utils/empty.mjs");
+/* harmony import */ var _internals_composite_root_CompositeRoot_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../internals/composite/root/CompositeRoot.mjs */ "./node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs");
+/* harmony import */ var _root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../root/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs");
+/* harmony import */ var _root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../root/TabsRootContext.mjs */ "./node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs");
+/* harmony import */ var _TabsListContext_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./TabsListContext.mjs */ "./node_modules/@base-ui/react/tabs/list/TabsListContext.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+'use client';
+
+
+
+
+
+
+
+
+
+
+/**
+ * Groups the individual tab buttons.
+ * Renders a `<div>` element.
+ *
+ * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
+ */
+
+const TabsList = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.forwardRef(function TabsList(componentProps, forwardedRef) {
+  const {
+    activateOnFocus = false,
+    className,
+    loopFocus = true,
+    render,
+    style,
+    ...elementProps
+  } = componentProps;
+  const {
+    orientation,
+    setTabMap,
+    tabActivationDirection
+  } = (0,_root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_6__.useTabsRootContext)();
+  const [highlightedTabIndex, setHighlightedTabIndex] = react__WEBPACK_IMPORTED_MODULE_0__.useState(0);
+  const [tabsListElement, setTabsListElement] = react__WEBPACK_IMPORTED_MODULE_0__.useState(null);
+  const indicatorUpdateListenersRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(new Set());
+  const tabResizeObserverElementsRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(new Set());
+  const resizeObserverRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__.useIsoLayoutEffect)(() => {
+    if (typeof ResizeObserver === 'undefined') {
+      return undefined;
+    }
+    const resizeObserver = new ResizeObserver(() => {
+      indicatorUpdateListenersRef.current.forEach(listener => {
+        listener();
+      });
+    });
+    resizeObserverRef.current = resizeObserver;
+    if (tabsListElement) {
+      resizeObserver.observe(tabsListElement);
+    }
+    tabResizeObserverElementsRef.current.forEach(element => {
+      resizeObserver.observe(element);
+    });
+    return () => {
+      resizeObserver.disconnect();
+      resizeObserverRef.current = null;
+    };
+  }, [tabsListElement]);
+  const registerIndicatorUpdateListener = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_1__.useStableCallback)(listener => {
+    indicatorUpdateListenersRef.current.add(listener);
+    return () => {
+      indicatorUpdateListenersRef.current.delete(listener);
+    };
+  });
+  const registerTabResizeObserverElement = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_1__.useStableCallback)(element => {
+    tabResizeObserverElementsRef.current.add(element);
+    resizeObserverRef.current?.observe(element);
+    return () => {
+      tabResizeObserverElementsRef.current.delete(element);
+      resizeObserverRef.current?.unobserve(element);
+    };
+  });
+  const state = {
+    orientation,
+    tabActivationDirection
+  };
+  const defaultProps = {
+    'aria-orientation': orientation === 'vertical' ? 'vertical' : undefined,
+    role: 'tablist'
+  };
+  const tabsListContextValue = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => ({
+    activateOnFocus,
+    registerIndicatorUpdateListener,
+    registerTabResizeObserverElement,
+    tabsListElement
+  }), [activateOnFocus, registerIndicatorUpdateListener, registerTabResizeObserverElement, tabsListElement]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_TabsListContext_mjs__WEBPACK_IMPORTED_MODULE_7__.TabsListContext.Provider, {
+    value: tabsListContextValue,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_internals_composite_root_CompositeRoot_mjs__WEBPACK_IMPORTED_MODULE_4__.CompositeRoot, {
+      render: render,
+      className: className,
+      style: style,
+      state: state,
+      refs: [forwardedRef, setTabsListElement],
+      props: [defaultProps, elementProps],
+      stateAttributesMapping: _root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_5__.tabsStateAttributesMapping,
+      highlightedIndex: highlightedTabIndex,
+      enableHomeAndEndKeys: true,
+      loopFocus: loopFocus,
+      orientation: orientation,
+      onHighlightedIndexChange: setHighlightedTabIndex,
+      onMapChange: setTabMap,
+      disabledIndices: _base_ui_utils_empty__WEBPACK_IMPORTED_MODULE_3__.EMPTY_ARRAY
+    })
+  });
+});
+if (true) TabsList.displayName = "TabsList";
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/list/TabsListContext.mjs"
+/*!*******************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/list/TabsListContext.mjs ***!
+  \*******************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsListContext: () => (/* binding */ TabsListContext),
+/* harmony export */   useTabsListContext: () => (/* binding */ useTabsListContext)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+'use client';
+
+
+
+const TabsListContext = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createContext(undefined);
+if (true) TabsListContext.displayName = "TabsListContext";
+function useTabsListContext() {
+  const context = react__WEBPACK_IMPORTED_MODULE_0__.useContext(TabsListContext);
+  if (context === undefined) {
+    throw new Error( true ? 'Base UI: TabsListContext is missing. TabsList parts must be placed within <Tabs.List>.' : 0);
+  }
+  return context;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs"
+/*!**************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs ***!
+  \**************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsPanel: () => (/* binding */ TabsPanel)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_inertValue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/inertValue */ "./node_modules/@base-ui/utils/inertValue.mjs");
+/* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
+/* harmony import */ var _internals_useBaseUiId_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../internals/useBaseUiId.mjs */ "./node_modules/@base-ui/react/internals/useBaseUiId.mjs");
+/* harmony import */ var _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../internals/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/internals/stateAttributesMapping.mjs");
+/* harmony import */ var _internals_useOpenChangeComplete_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../internals/useOpenChangeComplete.mjs */ "./node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs");
+/* harmony import */ var _internals_useTransitionStatus_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../internals/useTransitionStatus.mjs */ "./node_modules/@base-ui/react/internals/useTransitionStatus.mjs");
+/* harmony import */ var _internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../internals/useRenderElement.mjs */ "./node_modules/@base-ui/react/internals/useRenderElement.mjs");
+/* harmony import */ var _internals_composite_list_useCompositeListItem_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../internals/composite/list/useCompositeListItem.mjs */ "./node_modules/@base-ui/react/internals/composite/list/useCompositeListItem.mjs");
+/* harmony import */ var _root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../root/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs");
+/* harmony import */ var _root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../root/TabsRootContext.mjs */ "./node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs");
+/* harmony import */ var _TabsPanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./TabsPanelDataAttributes.mjs */ "./node_modules/@base-ui/react/tabs/panel/TabsPanelDataAttributes.mjs");
+'use client';
+
+
+
+
+
+
+
+
+
+
+
+
+
+const stateAttributesMapping = {
+  ..._root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_9__.tabsStateAttributesMapping,
+  ..._internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_4__.transitionStatusMapping
+};
+
+/**
+ * A panel displayed when the corresponding tab is active.
+ * Renders a `<div>` element.
+ *
+ * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
+ */
+const TabsPanel = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.forwardRef(function TabsPanel(componentProps, forwardedRef) {
+  const {
+    className,
+    value,
+    render,
+    keepMounted = false,
+    style,
+    ...elementProps
+  } = componentProps;
+  const {
+    value: selectedValue,
+    getTabIdByPanelValue,
+    orientation,
+    tabActivationDirection,
+    registerMountedTabPanel
+  } = (0,_root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_10__.useTabsRootContext)();
+  const id = (0,_internals_useBaseUiId_mjs__WEBPACK_IMPORTED_MODULE_3__.useBaseUiId)();
+  const {
+    ref: listItemRef,
+    index
+  } = (0,_internals_composite_list_useCompositeListItem_mjs__WEBPACK_IMPORTED_MODULE_8__.useCompositeListItem)();
+  const open = value === selectedValue;
+  const {
+    mounted,
+    transitionStatus,
+    setMounted
+  } = (0,_internals_useTransitionStatus_mjs__WEBPACK_IMPORTED_MODULE_6__.useTransitionStatus)(open);
+  const hidden = !mounted;
+  const correspondingTabId = getTabIdByPanelValue(value);
+  const state = {
+    hidden,
+    orientation,
+    tabActivationDirection,
+    transitionStatus
+  };
+  const panelRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+  const element = (0,_internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_7__.useRenderElement)('div', componentProps, {
+    state,
+    ref: [forwardedRef, listItemRef, panelRef],
+    props: [{
+      'aria-labelledby': correspondingTabId,
+      hidden,
+      id,
+      role: 'tabpanel',
+      tabIndex: open ? 0 : -1,
+      inert: (0,_base_ui_utils_inertValue__WEBPACK_IMPORTED_MODULE_1__.inertValue)(!open),
+      // Computed key: a plain literal key fails the DOM-props excess property check.
+      [_TabsPanelDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_11__.index]: index
+    }, elementProps],
+    stateAttributesMapping
+  });
+  (0,_internals_useOpenChangeComplete_mjs__WEBPACK_IMPORTED_MODULE_5__.useOpenChangeComplete)({
+    open,
+    ref: panelRef,
+    onComplete() {
+      if (!open) {
+        setMounted(false);
+      }
+    }
+  });
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__.useIsoLayoutEffect)(() => {
+    // On React 17 `useId` resolves in a passive effect, so `id` is still
+    // undefined during this layout effect on the first commit. Skip the
+    // registration until the effect re-runs with the resolved id.
+    if (id == null || hidden && !keepMounted) {
+      return undefined;
+    }
+    return registerMountedTabPanel(value, id);
+  }, [hidden, keepMounted, value, id, registerMountedTabPanel]);
+  const shouldRender = keepMounted || mounted;
+  if (!shouldRender) {
+    return null;
+  }
+  return element;
+});
+if (true) TabsPanel.displayName = "TabsPanel";
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/panel/TabsPanelDataAttributes.mjs"
+/*!****************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/panel/TabsPanelDataAttributes.mjs ***!
+  \****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   activationDirection: () => (/* binding */ activationDirection),
+/* harmony export */   endingStyle: () => (/* binding */ endingStyle),
+/* harmony export */   hidden: () => (/* binding */ hidden),
+/* harmony export */   index: () => (/* binding */ index),
+/* harmony export */   orientation: () => (/* binding */ orientation),
+/* harmony export */   startingStyle: () => (/* binding */ startingStyle)
+/* harmony export */ });
+/* harmony import */ var _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../internals/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs");
+
+
+/**
+ * Indicates the index of the tab panel.
+ */
+const index = 'data-index';
+/**
+ * Indicates the direction of the activation (based on the previous active tab).
+ * @type {'left' | 'right' | 'up' | 'down' | 'none'}
+ */
+const activationDirection = 'data-activation-direction';
+/**
+ * Indicates the orientation of the tabs.
+ * @type {'horizontal' | 'vertical'}
+ */
+const orientation = 'data-orientation';
+/**
+ * Present when the panel is hidden.
+ */
+const hidden = 'data-hidden';
+/**
+ * Present when the panel begins animating in.
+ */
+const startingStyle = _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__.startingStyle;
+/**
+ * Present when the panel is animating out.
+ */
+const endingStyle = _internals_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_0__.endingStyle;
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/root/TabsRoot.mjs"
+/*!************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/root/TabsRoot.mjs ***!
+  \************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsRoot: () => (/* binding */ TabsRoot)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_useControlled__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/useControlled */ "./node_modules/@base-ui/utils/useControlled.mjs");
+/* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
+/* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
+/* harmony import */ var _internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../internals/useRenderElement.mjs */ "./node_modules/@base-ui/react/internals/useRenderElement.mjs");
+/* harmony import */ var _internals_composite_list_CompositeList_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../internals/composite/list/CompositeList.mjs */ "./node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs");
+/* harmony import */ var _TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./TabsRootContext.mjs */ "./node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs");
+/* harmony import */ var _stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs");
+/* harmony import */ var _internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../internals/createBaseUIEventDetails.mjs */ "./node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs");
+/* harmony import */ var _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../internals/reasons.mjs */ "./node_modules/@base-ui/react/internals/reason-parts.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+'use client';
+
+
+
+
+
+
+
+
+
+
+
+
+/**
+ * Groups the tabs and the corresponding panels.
+ * Renders a `<div>` element.
+ *
+ * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
+ */
+
+const TabsRoot = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.forwardRef(function TabsRoot(componentProps, forwardedRef) {
+  const {
+    className,
+    defaultValue: defaultValueProp = 0,
+    onValueChange: onValueChangeProp,
+    orientation = 'horizontal',
+    render,
+    value: valueProp,
+    style,
+    ...elementProps
+  } = componentProps;
+
+  // Track whether the user explicitly provided a defined `defaultValue` prop.
+  // Used to determine if we should honor a disabled tab selection.
+  const hasExplicitDefaultValueProp = componentProps.defaultValue !== undefined;
+  const tabPanelRefs = react__WEBPACK_IMPORTED_MODULE_0__.useRef([]);
+  const [mountedTabPanels, setMountedTabPanels] = react__WEBPACK_IMPORTED_MODULE_0__.useState(() => new Map());
+  const [value, setValue] = (0,_base_ui_utils_useControlled__WEBPACK_IMPORTED_MODULE_1__.useControlled)({
+    controlled: valueProp,
+    default: defaultValueProp,
+    name: 'Tabs',
+    state: 'value'
+  });
+  const isControlled = valueProp !== undefined;
+  const [tabMap, setTabMap] = react__WEBPACK_IMPORTED_MODULE_0__.useState(() => new Map());
+  const lastKnownTabElementRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(undefined);
+
+  // Used for activation direction detection via tab element positions.
+  const getTabElementBySelectedValue = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(selectedValue => findTabElement(tabMap, selectedValue), [tabMap]);
+  const [activationDirectionState, setActivationDirectionState] = react__WEBPACK_IMPORTED_MODULE_0__.useState(() => ({
+    previousValue: value,
+    tabActivationDirection: 'none'
+  }));
+  const {
+    previousValue,
+    tabActivationDirection: committedTabActivationDirection
+  } = activationDirectionState;
+  let tabActivationDirection = committedTabActivationDirection;
+  let directionComputationIncomplete = false;
+
+  // Compute activation direction during render when value changes so children see
+  // the correct direction on their very first render after the selection update.
+  // The previous value snapshot is stored in state and synced after commit.
+  // https://github.com/mui/base-ui/issues/3873
+  if (previousValue !== value) {
+    tabActivationDirection = computeActivationDirection(previousValue, value, orientation, tabMap);
+
+    // When a new tab is added and selected in the same controlled update,
+    // the tab element may not yet be registered in tabMap, so direction was
+    // computed from a value-based fallback. Keep the previous value snapshot
+    // stale so we re-compute from DOM positions once tabMap is up to date.
+    directionComputationIncomplete = previousValue != null && value != null && getTabElementBySelectedValue(value) == null;
+  }
+  const nextPreviousValue = directionComputationIncomplete ? previousValue : value;
+  const shouldSyncActivationDirectionState = previousValue !== nextPreviousValue || committedTabActivationDirection !== tabActivationDirection;
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__.useIsoLayoutEffect)(() => {
+    if (!shouldSyncActivationDirectionState) {
+      return;
+    }
+    setActivationDirectionState({
+      previousValue: nextPreviousValue,
+      tabActivationDirection
+    });
+  }, [nextPreviousValue, shouldSyncActivationDirectionState, tabActivationDirection]);
+  const onValueChange = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_3__.useStableCallback)((newValue, eventDetails) => {
+    const activationDirection = computeActivationDirection(value, newValue, orientation, tabMap);
+    eventDetails.activationDirection = activationDirection;
+    onValueChangeProp?.(newValue, eventDetails);
+    if (eventDetails.isCanceled) {
+      return;
+    }
+
+    // Tab values can be functions, which React would otherwise call as state updaters.
+    setValue(() => newValue);
+  });
+  const notifyAutomaticValueChange = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_3__.useStableCallback)((nextValue, reason) => {
+    onValueChangeProp?.(nextValue, (0,_internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_8__.createChangeEventDetails)(reason, undefined, undefined, {
+      activationDirection: 'none'
+    }));
+  });
+  const registerMountedTabPanel = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_3__.useStableCallback)((panelValue, panelId) => {
+    setMountedTabPanels(prev => {
+      const next = new Map(prev);
+      next.set(panelValue, panelId);
+      return next;
+    });
+    return () => {
+      setMountedTabPanels(prev => {
+        // Another panel with the same value took ownership in the meantime;
+        // leave its registration in place.
+        if (prev.get(panelValue) !== panelId) {
+          return prev;
+        }
+        const next = new Map(prev);
+        next.delete(panelValue);
+        return next;
+      });
+    };
+  });
+
+  // get the `id` attribute of <Tabs.Panel> to set as the value of `aria-controls` on <Tabs.Tab>
+  const getTabPanelIdByValue = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(tabValue => {
+    return mountedTabPanels.get(tabValue);
+  }, [mountedTabPanels]);
+
+  // get the `id` attribute of <Tabs.Tab> to set as the value of `aria-labelledby` on <Tabs.Panel>
+  const getTabIdByPanelValue = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(tabPanelValue => {
+    for (const tabMetadata of tabMap.values()) {
+      if (tabPanelValue === tabMetadata.value) {
+        return tabMetadata.id;
+      }
+    }
+    return undefined;
+  }, [tabMap]);
+  const tabsContextValue = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => ({
+    getTabElementBySelectedValue,
+    getTabIdByPanelValue,
+    getTabPanelIdByValue,
+    onValueChange,
+    orientation,
+    registerMountedTabPanel,
+    setTabMap,
+    tabActivationDirection,
+    value
+  }), [getTabElementBySelectedValue, getTabIdByPanelValue, getTabPanelIdByValue, onValueChange, orientation, registerMountedTabPanel, setTabMap, tabActivationDirection, value]);
+  const selectedTabMetadata = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => {
+    for (const tabMetadata of tabMap.values()) {
+      if (tabMetadata.value === value) {
+        return tabMetadata;
+      }
+    }
+    return undefined;
+  }, [tabMap, value]);
+
+  // Find the first non-disabled tab value.
+  // Used as a fallback when the current selection is disabled or missing.
+  const firstEnabledTabValue = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => {
+    for (const tabMetadata of tabMap.values()) {
+      if (!tabMetadata.disabled) {
+        return tabMetadata.value;
+      }
+    }
+    return undefined;
+  }, [tabMap]);
+
+  // Implicit uncontrolled selections are still automatic changes, so notify
+  // once when the tabs first register. Explicit defaults are treated as user-owned.
+  const shouldNotifyInitialValueChangeRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(!hasExplicitDefaultValueProp);
+  // useControlled warns if defaultValue changes after mount, but the
+  // disabled-default honor policy below still needs a stable initial value.
+  const initialDefaultValueRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(defaultValueProp);
+  // An explicit defaultValue can intentionally point at a disabled tab on mount.
+  // Once that selection becomes valid, later disabled states should fall back.
+  const shouldHonorDisabledDefaultValueRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(hasExplicitDefaultValueProp);
+  const didRegisterTabsRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(false);
+
+  // Uncontrolled roots own automatic fallback. Controlled roots keep the exact
+  // value supplied by the parent, even when that tab is disabled or missing.
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__.useIsoLayoutEffect)(() => {
+    if (isControlled) {
+      return;
+    }
+    function commitAutomaticValueChange(fallbackValue, fallbackReason) {
+      setValue(() => fallbackValue);
+      // Automatic fallbacks are not directional transitions; reset the direction
+      // alongside the value so the batched commit keeps both in sync.
+      setActivationDirectionState({
+        previousValue: fallbackValue,
+        tabActivationDirection: 'none'
+      });
+      notifyAutomaticValueChange(fallbackValue, fallbackReason);
+      // Mark the initial notification as delivered only after the consumer
+      // callback returns. The fallback value is queued first so automatic
+      // consistency updates are not cancelable through a throwing handler.
+      shouldNotifyInitialValueChangeRef.current = false;
+    }
+    if (tabMap.size === 0) {
+      // A Suspense boundary outside the root can clean up layout effects while
+      // keeping the previous tabs connected. Don't treat that as removal.
+      if (didRegisterTabsRef.current && value !== null && !lastKnownTabElementRef.current?.isConnected) {
+        commitAutomaticValueChange(null, _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_9__.missing);
+      }
+      return;
+    }
+    didRegisterTabsRef.current = true;
+    lastKnownTabElementRef.current = tabMap.keys().next().value;
+    const selectionIsDisabled = selectedTabMetadata?.disabled;
+    const selectionIsMissing = selectedTabMetadata == null && value !== null;
+    if (!selectionIsDisabled && value === initialDefaultValueRef.current) {
+      shouldHonorDisabledDefaultValueRef.current = false;
+    }
+    if (shouldHonorDisabledDefaultValueRef.current && selectionIsDisabled && value === initialDefaultValueRef.current) {
+      return;
+    }
+    const shouldNotifyInitialValueChange = shouldNotifyInitialValueChangeRef.current;
+    if (selectionIsDisabled || selectionIsMissing) {
+      const fallbackValue = firstEnabledTabValue ?? null;
+      if (value === fallbackValue) {
+        // Already at the fallback value; no commit or notification needed,
+        // but record that the implicit-initial transition has resolved.
+        shouldNotifyInitialValueChangeRef.current = false;
+        return;
+      }
+      let fallbackReason = _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_9__.missing;
+      if (shouldNotifyInitialValueChange) {
+        fallbackReason = _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_9__.initial;
+      } else if (selectionIsDisabled) {
+        fallbackReason = _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_9__.disabled;
+      }
+      commitAutomaticValueChange(fallbackValue, fallbackReason);
+      return;
+    }
+    if (shouldNotifyInitialValueChange && selectedTabMetadata != null) {
+      notifyAutomaticValueChange(value, _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_9__.initial);
+      shouldNotifyInitialValueChangeRef.current = false;
+    }
+  }, [firstEnabledTabValue, isControlled, notifyAutomaticValueChange, selectedTabMetadata, setValue, tabMap, value]);
+  const state = {
+    orientation,
+    tabActivationDirection
+  };
+  const element = (0,_internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_4__.useRenderElement)('div', componentProps, {
+    state,
+    ref: forwardedRef,
+    props: elementProps,
+    stateAttributesMapping: _stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_7__.tabsStateAttributesMapping
+  });
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_6__.TabsRootContext.Provider, {
+    value: tabsContextValue,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_internals_composite_list_CompositeList_mjs__WEBPACK_IMPORTED_MODULE_5__.CompositeList, {
+      elementsRef: tabPanelRefs,
+      children: element
+    })
+  });
+});
+if (true) TabsRoot.displayName = "TabsRoot";
+function findTabElement(tabMap, value) {
+  for (const [tabElement, tabMetadata] of tabMap.entries()) {
+    if (value === tabMetadata.value) {
+      return tabElement;
+    }
+  }
+  return null;
+}
+function computeActivationDirection(oldValue, newValue, orientation, tabMap) {
+  if (oldValue == null || newValue == null) {
+    return 'none';
+  }
+  const [positionProp, backward, forward] = orientation === 'horizontal' ? ['left', 'left', 'right'] : ['top', 'up', 'down'];
+  const oldTab = findTabElement(tabMap, oldValue);
+  const newTab = findTabElement(tabMap, newValue);
+  if (oldTab == null || newTab == null) {
+    // Fallback for dynamic tabs: when a tab element isn't registered yet
+    // (e.g. added and selected in the same update), infer direction from
+    // the values themselves. Works for comparable types (numbers, strings).
+    if (oldTab !== newTab && (typeof oldValue === 'number' || typeof oldValue === 'string') && typeof oldValue === typeof newValue) {
+      return newValue > oldValue ? forward : backward;
+    }
+    return 'none';
+  }
+  const oldPosition = oldTab.getBoundingClientRect()[positionProp];
+  const newPosition = newTab.getBoundingClientRect()[positionProp];
+  if (newPosition < oldPosition) {
+    return backward;
+  }
+  if (newPosition > oldPosition) {
+    return forward;
+  }
+  return 'none';
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs"
+/*!*******************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs ***!
+  \*******************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsRootContext: () => (/* binding */ TabsRootContext),
+/* harmony export */   useTabsRootContext: () => (/* binding */ useTabsRootContext)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+'use client';
+
+
+
+/**
+ * @internal
+ */
+const TabsRootContext = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createContext(undefined);
+if (true) TabsRootContext.displayName = "TabsRootContext";
+function useTabsRootContext() {
+  const context = react__WEBPACK_IMPORTED_MODULE_0__.useContext(TabsRootContext);
+  if (context === undefined) {
+    throw new Error( true ? 'Base UI: TabsRootContext is missing. Tabs parts must be placed within <Tabs.Root>.' : 0);
+  }
+  return context;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs"
+/*!**************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs ***!
+  \**************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   activationDirection: () => (/* binding */ activationDirection),
+/* harmony export */   orientation: () => (/* binding */ orientation)
+/* harmony export */ });
+/**
+ * Indicates the direction of the activation (based on the previous active tab).
+ * @type {'left' | 'right' | 'up' | 'down' | 'none'}
+ */
+const activationDirection = 'data-activation-direction';
+/**
+ * Indicates the orientation of the tabs.
+ * @type {'horizontal' | 'vertical'}
+ */
+const orientation = 'data-orientation';
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs"
+/*!**************************************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs ***!
+  \**************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   tabsStateAttributesMapping: () => (/* binding */ tabsStateAttributesMapping)
+/* harmony export */ });
+/* harmony import */ var _TabsRootDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TabsRootDataAttributes.mjs */ "./node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs");
+
+const tabsStateAttributesMapping = {
+  tabActivationDirection: dir => ({
+    [_TabsRootDataAttributes_mjs__WEBPACK_IMPORTED_MODULE_0__.activationDirection]: dir
+  })
+};
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/tabs/tab/TabsTab.mjs"
+/*!**********************************************************!*\
+  !*** ./node_modules/@base-ui/react/tabs/tab/TabsTab.mjs ***!
+  \**********************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsTab: () => (/* binding */ TabsTab)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var _base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/utils/owner */ "./node_modules/@base-ui/utils/owner.mjs");
+/* harmony import */ var _base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/utils/useIsoLayoutEffect */ "./node_modules/@base-ui/utils/useIsoLayoutEffect.mjs");
+/* harmony import */ var _base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/utils/useStableCallback */ "./node_modules/@base-ui/utils/useStableCallback.mjs");
+/* harmony import */ var _internals_useBaseUiId_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../internals/useBaseUiId.mjs */ "./node_modules/@base-ui/react/internals/useBaseUiId.mjs");
+/* harmony import */ var _internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../internals/useRenderElement.mjs */ "./node_modules/@base-ui/react/internals/useRenderElement.mjs");
+/* harmony import */ var _internals_use_button_index_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../internals/use-button/index.mjs */ "./node_modules/@base-ui/react/internals/use-button/useButton.mjs");
+/* harmony import */ var _internals_composite_constants_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../internals/composite/constants.mjs */ "./node_modules/@base-ui/react/internals/composite/constants.mjs");
+/* harmony import */ var _internals_composite_item_useCompositeItem_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../internals/composite/item/useCompositeItem.mjs */ "./node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs");
+/* harmony import */ var _internals_composite_root_CompositeRootContext_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../internals/composite/root/CompositeRootContext.mjs */ "./node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs");
+/* harmony import */ var _root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../root/TabsRootContext.mjs */ "./node_modules/@base-ui/react/tabs/root/TabsRootContext.mjs");
+/* harmony import */ var _root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../root/stateAttributesMapping.mjs */ "./node_modules/@base-ui/react/tabs/root/stateAttributesMapping.mjs");
+/* harmony import */ var _list_TabsListContext_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../list/TabsListContext.mjs */ "./node_modules/@base-ui/react/tabs/list/TabsListContext.mjs");
+/* harmony import */ var _internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../internals/createBaseUIEventDetails.mjs */ "./node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs");
+/* harmony import */ var _internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../internals/reasons.mjs */ "./node_modules/@base-ui/react/internals/reason-parts.mjs");
+/* harmony import */ var _floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../floating-ui-react/utils.mjs */ "./node_modules/@base-ui/utils/shadowDom.mjs");
+'use client';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/**
+ * An individual interactive tab button that toggles the corresponding panel.
+ * Renders a `<button>` element.
+ *
+ * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
+ */
+const TabsTab = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.forwardRef(function TabsTab(componentProps, forwardedRef) {
+  const {
+    className,
+    disabled = false,
+    render,
+    value,
+    id: idProp,
+    nativeButton = true,
+    style,
+    ...elementProps
+  } = componentProps;
+  const {
+    value: activeTabValue,
+    getTabPanelIdByValue,
+    onValueChange,
+    orientation,
+    tabActivationDirection
+  } = (0,_root_TabsRootContext_mjs__WEBPACK_IMPORTED_MODULE_10__.useTabsRootContext)();
+  const {
+    activateOnFocus,
+    registerTabResizeObserverElement,
+    tabsListElement
+  } = (0,_list_TabsListContext_mjs__WEBPACK_IMPORTED_MODULE_12__.useTabsListContext)();
+  const {
+    highlightedIndex,
+    onHighlightedIndexChange
+  } = (0,_internals_composite_root_CompositeRootContext_mjs__WEBPACK_IMPORTED_MODULE_9__.useCompositeRootContext)();
+  const id = (0,_internals_useBaseUiId_mjs__WEBPACK_IMPORTED_MODULE_4__.useBaseUiId)(idProp);
+  const tabMetadata = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() => ({
+    disabled,
+    id,
+    value
+  }), [disabled, id, value]);
+  const {
+    compositeProps,
+    compositeRef,
+    index
+    // hook is used instead of the CompositeItem component
+    // because the index is needed for Tab internals
+  } = (0,_internals_composite_item_useCompositeItem_mjs__WEBPACK_IMPORTED_MODULE_8__.useCompositeItem)({
+    metadata: tabMetadata
+  });
+  const active = value === activeTabValue;
+  const isNavigatingRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(false);
+  const unobserveTabElementRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+
+  // Registered from the ref callback rather than an effect so the observer
+  // follows the rendered element when the `render` prop swaps the host element.
+  const observeTabElement = (0,_base_ui_utils_useStableCallback__WEBPACK_IMPORTED_MODULE_3__.useStableCallback)(element => {
+    unobserveTabElementRef.current?.();
+    unobserveTabElementRef.current = element ? registerTabResizeObserverElement(element) : null;
+  });
+
+  // Keep the highlighted item in sync with the currently active tab
+  // when the value prop changes externally (controlled mode)
+  (0,_base_ui_utils_useIsoLayoutEffect__WEBPACK_IMPORTED_MODULE_2__.useIsoLayoutEffect)(() => {
+    if (isNavigatingRef.current) {
+      isNavigatingRef.current = false;
+      return;
+    }
+    if (!(active && index > -1 && highlightedIndex !== index)) {
+      return;
+    }
+
+    // If focus is currently within the tabs list, don't override the roving
+    // focus highlight. This keeps keyboard navigation relative to the focused
+    // item after an external/asynchronous selection change.
+    const listElement = tabsListElement;
+    if (listElement != null) {
+      const activeEl = (0,_floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_15__.activeElement)((0,_base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_1__.ownerDocument)(listElement));
+      if (activeEl && (0,_floating_ui_react_utils_mjs__WEBPACK_IMPORTED_MODULE_15__.contains)(listElement, activeEl)) {
+        return;
+      }
+    }
+
+    // Don't highlight disabled tabs to prevent them from interfering with keyboard navigation.
+    // Keyboard focus (tabIndex) should remain on an enabled tab even when a disabled tab is selected.
+    if (!disabled) {
+      onHighlightedIndexChange(index);
+    }
+  }, [active, index, highlightedIndex, onHighlightedIndexChange, disabled, tabsListElement]);
+  const {
+    getButtonProps,
+    buttonRef
+  } = (0,_internals_use_button_index_mjs__WEBPACK_IMPORTED_MODULE_6__.useButton)({
+    disabled,
+    native: nativeButton,
+    focusableWhenDisabled: true
+  });
+  const tabPanelId = getTabPanelIdByValue(value);
+  const isPressingRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(false);
+  const isMainButtonRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(false);
+
+  // Both callers guard on `!active`, so the current value is never re-committed.
+  function activate(event) {
+    onValueChange(value, (0,_internals_createBaseUIEventDetails_mjs__WEBPACK_IMPORTED_MODULE_13__.createChangeEventDetails)(_internals_reasons_mjs__WEBPACK_IMPORTED_MODULE_14__.none, event.nativeEvent, undefined, {
+      activationDirection: 'none'
+    }));
+  }
+  function onClick(event) {
+    if (active || disabled) {
+      return;
+    }
+    activate(event);
+  }
+  function onFocus(event) {
+    if (active || disabled) {
+      return;
+    }
+    if (activateOnFocus && (!isPressingRef.current ||
+    // keyboard or touch focus
+    isMainButtonRef.current) // main mouse button focus
+    ) {
+      activate(event);
+    }
+  }
+  function onPointerDown(event) {
+    if (active || disabled) {
+      return;
+    }
+    isPressingRef.current = true;
+    // Secondary presses (context menu, middle click) may focus the tab, but
+    // must not activate it with `activateOnFocus`.
+    isMainButtonRef.current = event.button === 0;
+
+    // Registered for every button so a secondary press doesn't leave the tab
+    // stuck in the pressing state, which would suppress later focus activation.
+    const doc = (0,_base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_1__.ownerDocument)(event.currentTarget);
+    function handlePointerEnd() {
+      isPressingRef.current = false;
+      isMainButtonRef.current = false;
+      doc.removeEventListener('pointerup', handlePointerEnd);
+      doc.removeEventListener('pointercancel', handlePointerEnd);
+    }
+    doc.addEventListener('pointerup', handlePointerEnd);
+    doc.addEventListener('pointercancel', handlePointerEnd);
+  }
+  const state = {
+    disabled,
+    active,
+    orientation,
+    tabActivationDirection
+  };
+  const element = (0,_internals_useRenderElement_mjs__WEBPACK_IMPORTED_MODULE_5__.useRenderElement)('button', componentProps, {
+    state,
+    ref: [forwardedRef, buttonRef, compositeRef, observeTabElement],
+    props: [compositeProps, {
+      role: 'tab',
+      'aria-controls': tabPanelId,
+      'aria-selected': active,
+      id,
+      onClick,
+      onFocus,
+      onPointerDown,
+      [_internals_composite_constants_mjs__WEBPACK_IMPORTED_MODULE_7__.ACTIVE_COMPOSITE_ITEM]: active ? '' : undefined,
+      onKeyDownCapture() {
+        isNavigatingRef.current = true;
+      }
+    }, elementProps, getButtonProps],
+    stateAttributesMapping: _root_stateAttributesMapping_mjs__WEBPACK_IMPORTED_MODULE_11__.tabsStateAttributesMapping
+  });
+  return element;
+});
+if (true) TabsTab.displayName = "TabsTab";
+
+/***/ },
+
 /***/ "./node_modules/@base-ui/react/use-render/useRender.mjs"
 /*!**************************************************************!*\
   !*** ./node_modules/@base-ui/react/use-render/useRender.mjs ***!
@@ -3974,6 +6978,91 @@ function dispatchClickWithModifiers(target, sourceEvent, {
     altKey: sourceEvent.altKey,
     metaKey: sourceEvent.metaKey
   }));
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/utils/getCssDimensions.mjs"
+/*!****************************************************************!*\
+  !*** ./node_modules/@base-ui/react/utils/getCssDimensions.mjs ***!
+  \****************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getCssDimensions: () => (/* binding */ getCssDimensions)
+/* harmony export */ });
+/* harmony import */ var _floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @floating-ui/utils */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs");
+/* harmony import */ var _floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @floating-ui/utils/dom */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+
+
+function getCssDimensions(element) {
+  const css = (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.getComputedStyle)(element);
+  // In testing environments, the `width` and `height` properties are empty
+  // strings for SVG elements, returning NaN. Fallback to `0` in this case.
+  let width = parseFloat(css.width) || 0;
+  let height = parseFloat(css.height) || 0;
+  const hasOffset = (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_1__.isHTMLElement)(element);
+  const offsetWidth = hasOffset ? element.offsetWidth : width;
+  const offsetHeight = hasOffset ? element.offsetHeight : height;
+  const shouldFallback = (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__.round)(width) !== offsetWidth || (0,_floating_ui_utils__WEBPACK_IMPORTED_MODULE_0__.round)(height) !== offsetHeight;
+  if (shouldFallback) {
+    width = offsetWidth;
+    height = offsetHeight;
+  }
+  return {
+    width,
+    height
+  };
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/react/utils/getElementTransform.mjs"
+/*!*******************************************************************!*\
+  !*** ./node_modules/@base-ui/react/utils/getElementTransform.mjs ***!
+  \*******************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getElementTransform: () => (/* binding */ getElementTransform)
+/* harmony export */ });
+/* harmony import */ var _base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @base-ui/utils/owner */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+
+
+/**
+ * Extracts the 2D translation and scale from the element's computed `transform` matrix.
+ * Note that the `translate`, `rotate`, and `scale` longhands are separate properties and
+ * are not reflected in the computed `transform` value.
+ *
+ * Pass `computedStyle` when the caller has already resolved it to avoid a second lookup.
+ */
+function getElementTransform(element, computedStyle) {
+  const transform = (computedStyle ?? (0,_base_ui_utils_owner__WEBPACK_IMPORTED_MODULE_0__.getWindow)(element).getComputedStyle(element)).transform;
+  let translateX = 0;
+  let translateY = 0;
+  let scale = 1;
+  if (transform && transform !== 'none') {
+    const matrix = transform.match(/matrix(?:3d)?\(([^)]+)\)/);
+    if (matrix) {
+      const values = matrix[1].split(', ').map(parseFloat);
+      if (values.length === 6) {
+        translateX = values[4];
+        translateY = values[5];
+        scale = Math.sqrt(values[0] * values[0] + values[1] * values[1]);
+      } else if (values.length === 16) {
+        translateX = values[12];
+        translateY = values[13];
+        scale = values[0];
+      }
+    }
+  }
+  return {
+    x: translateX,
+    y: translateY,
+    scale
+  };
 }
 
 /***/ },
@@ -4286,6 +7375,104 @@ function getReactElementRef(element) {
 
 /***/ },
 
+/***/ "./node_modules/@base-ui/utils/hydration.mjs"
+/*!***************************************************!*\
+  !*** ./node_modules/@base-ui/utils/hydration.mjs ***!
+  \***************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useIsHydrated: () => (/* binding */ useIsHydrated),
+/* harmony export */   useIsHydrating: () => (/* binding */ useIsHydrating)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var use_sync_external_store_shim__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! use-sync-external-store/shim */ "./node_modules/use-sync-external-store/shim/index.js");
+/* harmony import */ var _reactVersion_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./reactVersion.mjs */ "./node_modules/@base-ui/utils/reactVersion.mjs");
+'use client';
+
+
+/* We need to import the shim because React 17 does not support the `useSyncExternalStore` API. */
+
+
+const emptySubscribe = () => () => {};
+const getTrue = () => true;
+const getFalse = () => false;
+function useIsHydratedModern() {
+  // The server snapshot is what React renders with while hydrating, so this
+  // distinguishes a hydration pass from a client-only mount, which reads the
+  // client snapshot straight away.
+  return (0,use_sync_external_store_shim__WEBPACK_IMPORTED_MODULE_1__.useSyncExternalStore)(emptySubscribe, getTrue, getFalse);
+}
+
+/**
+ * React 17 path. The shim only forwards to React's own implementation when
+ * there is one; its fallback takes `(subscribe, getSnapshot)` and drops
+ * `getServerSnapshot`, so a shim-based hook would report `true` on the server —
+ * the opposite of what this exists for.
+ *
+ * `useState` cannot tell hydration from a client-only mount, so both report
+ * "not hydrated" for one render before settling.
+ */
+function useIsHydratedLegacy() {
+  const [hydrated, setHydrated] = react__WEBPACK_IMPORTED_MODULE_0__.useState(false);
+  react__WEBPACK_IMPORTED_MODULE_0__.useEffect(() => {
+    setHydrated(true);
+  }, []);
+  return hydrated;
+}
+
+/** Returns `true` once React has taken over on the client. */
+const useIsHydrated = (0,_reactVersion_mjs__WEBPACK_IMPORTED_MODULE_2__.isReactVersionAtLeast)(18) ? useIsHydratedModern : useIsHydratedLegacy;
+
+/**
+ * Returns `true` while React is hydrating server-rendered markup and `false`
+ * for fresh client-only mounts — the exact inverse of {@link useIsHydrated}.
+ */
+function useIsHydrating() {
+  return !useIsHydrated();
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/utils/inertValue.mjs"
+/*!****************************************************!*\
+  !*** ./node_modules/@base-ui/utils/inertValue.mjs ***!
+  \****************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   inertValue: () => (/* binding */ inertValue)
+/* harmony export */ });
+/* harmony import */ var _reactVersion_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./reactVersion.mjs */ "./node_modules/@base-ui/utils/reactVersion.mjs");
+
+function inertValue(value) {
+  if ((0,_reactVersion_mjs__WEBPACK_IMPORTED_MODULE_0__.isReactVersionAtLeast)(19)) {
+    return value;
+  }
+  // compatibility with React < 19
+  return value ? 'true' : undefined;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/utils/isElementDisabled.mjs"
+/*!***********************************************************!*\
+  !*** ./node_modules/@base-ui/utils/isElementDisabled.mjs ***!
+  \***********************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isElementDisabled: () => (/* binding */ isElementDisabled)
+/* harmony export */ });
+function isElementDisabled(element) {
+  return element == null || element.hasAttribute('disabled') || element.getAttribute('aria-disabled') === 'true';
+}
+
+/***/ },
+
 /***/ "./node_modules/@base-ui/utils/mergeObjects.mjs"
 /*!******************************************************!*\
   !*** ./node_modules/@base-ui/utils/mergeObjects.mjs ***!
@@ -4311,6 +7498,145 @@ function mergeObjects(a, b) {
   }
   return undefined;
 }
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/utils/owner.mjs"
+/*!***********************************************!*\
+  !*** ./node_modules/@base-ui/utils/owner.mjs ***!
+  \***********************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ownerDocument: () => (/* binding */ ownerDocument),
+/* harmony export */   ownerWindow: () => (/* reexport safe */ _floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.getWindow)
+/* harmony export */ });
+/* harmony import */ var _floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @floating-ui/utils/dom */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+
+function ownerDocument(node) {
+  return node?.ownerDocument || document;
+}
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/utils/platform/env.mjs"
+/*!******************************************************!*\
+  !*** ./node_modules/@base-ui/utils/platform/env.mjs ***!
+  \******************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   jsdom: () => (/* binding */ jsdom)
+/* harmony export */ });
+/* harmony import */ var _shared_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./shared.mjs */ "./node_modules/@base-ui/utils/platform/shared.mjs");
+
+
+/** Running in jsdom or HappyDOM (used by unit tests). */
+const jsdom = /jsdom|happydom/.test(_shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerUserAgent);
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/utils/platform/os.mjs"
+/*!*****************************************************!*\
+  !*** ./node_modules/@base-ui/utils/platform/os.mjs ***!
+  \*****************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   android: () => (/* binding */ android),
+/* harmony export */   apple: () => (/* binding */ apple),
+/* harmony export */   ios: () => (/* binding */ ios),
+/* harmony export */   linux: () => (/* binding */ linux),
+/* harmony export */   mac: () => (/* binding */ mac),
+/* harmony export */   windows: () => (/* binding */ windows)
+/* harmony export */ });
+/* harmony import */ var _shared_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./shared.mjs */ "./node_modules/@base-ui/utils/platform/shared.mjs");
+
+
+// iPadOS 13+ reports `MacIntel` for `navigator.platform`; disambiguated via
+// `maxTouchPoints` so iPad is classified as iOS, not macOS.
+// https://github.com/mui/base-ui/issues/1309
+/** iPhone, iPad (including iPadOS 13+ reporting as macOS), iPod. */
+const ios = /^i(os$|p)/.test(_shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerPlatform) || _shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerPlatform === 'macintel' && _shared_mjs__WEBPACK_IMPORTED_MODULE_0__.maxTouchPoints > 1;
+
+/** Android phones, tablets, and embedded Android browsers. */
+const ANDROID_STRING = 'android';
+const android = _shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerPlatform === ANDROID_STRING || _shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerUserAgent.includes(ANDROID_STRING);
+
+/** macOS desktop. Excludes iPadOS, which reports as `MacIntel`. */
+const mac = !ios && _shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerPlatform.startsWith('mac');
+
+/** Windows desktop. */
+const windows = _shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerPlatform.startsWith('win');
+
+/** Linux desktop (including Chrome OS). */
+const linux = !android && /^(linux|chrome os)/.test(_shared_mjs__WEBPACK_IMPORTED_MODULE_0__.lowerPlatform);
+
+/** Any Apple OS (`mac || ios`). */
+const apple = mac || ios;
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/utils/platform/shared.mjs"
+/*!*********************************************************!*\
+  !*** ./node_modules/@base-ui/utils/platform/shared.mjs ***!
+  \*********************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   lowerPlatform: () => (/* binding */ lowerPlatform),
+/* harmony export */   lowerUserAgent: () => (/* binding */ lowerUserAgent),
+/* harmony export */   maxTouchPoints: () => (/* binding */ maxTouchPoints)
+/* harmony export */ });
+/**
+ * Reads `navigator.userAgent` / `navigator.platform` (legacy but universally
+ * supported) into a normalized shape. In development, prefers the modern
+ * `navigator.userAgentData` API on Chromium to avoid DevTools warnings about
+ * the deprecated reads; that branch is dead-code-eliminated in production
+ * builds to keep the bundle small.
+ *
+ * Returns empty/zero values when `navigator` is undefined (SSR), so every
+ * derived flag safely evaluates to `false`.
+ */
+function readRawData() {
+  if (typeof navigator === 'undefined') {
+    return {
+      userAgent: '',
+      platform: '',
+      maxTouchPoints: 0
+    };
+  }
+  if (true) {
+    const uaData = navigator.userAgentData;
+    if (uaData && Array.isArray(uaData.brands)) {
+      return {
+        userAgent: uaData.brands.map(({
+          brand,
+          version
+        }) => `${brand}/${version}`).join(' '),
+        platform: uaData.platform ?? navigator.platform ?? '',
+        maxTouchPoints: navigator.maxTouchPoints ?? 0
+      };
+    }
+  }
+  return {
+    userAgent: navigator.userAgent,
+    platform: navigator.platform ?? '',
+    maxTouchPoints: navigator.maxTouchPoints ?? 0
+  };
+}
+const {
+  userAgent,
+  platform,
+  maxTouchPoints
+} = readRawData();
+const lowerUserAgent = userAgent.toLowerCase();
+const lowerPlatform = platform.toLowerCase();
+
 
 /***/ },
 
@@ -4358,6 +7684,81 @@ __webpack_require__.r(__webpack_exports__);
 const SafeReact = {
   ... /*#__PURE__*/ (react__WEBPACK_IMPORTED_MODULE_0___namespace_cache || (react__WEBPACK_IMPORTED_MODULE_0___namespace_cache = __webpack_require__.t(react__WEBPACK_IMPORTED_MODULE_0__, 2)))
 };
+
+/***/ },
+
+/***/ "./node_modules/@base-ui/utils/shadowDom.mjs"
+/*!***************************************************!*\
+  !*** ./node_modules/@base-ui/utils/shadowDom.mjs ***!
+  \***************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   activeElement: () => (/* binding */ activeElement),
+/* harmony export */   closest: () => (/* binding */ closest),
+/* harmony export */   contains: () => (/* binding */ contains),
+/* harmony export */   getTarget: () => (/* binding */ getTarget)
+/* harmony export */ });
+/* harmony import */ var _floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @floating-ui/utils/dom */ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs");
+
+function activeElement(doc) {
+  let element = doc.activeElement;
+  while (element?.shadowRoot?.activeElement != null) {
+    element = element.shadowRoot.activeElement;
+  }
+  return element;
+}
+function contains(parent, child) {
+  if (!parent || !child) {
+    return false;
+  }
+  const rootNode = child.getRootNode?.();
+
+  // First, attempt with the faster native method.
+  if (parent.contains(child)) {
+    return true;
+  }
+
+  // Then fall back to traversing out of shadow roots when needed.
+  if (rootNode && (0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.isShadowRoot)(rootNode)) {
+    let next = child;
+    while (next) {
+      if (parent === next) {
+        return true;
+      }
+      next = next.parentNode || next.host;
+    }
+  }
+  return false;
+}
+
+/**
+ * Finds the closest matching element in the composed tree, crossing slots and shadow roots.
+ * `:scope` is not supported.
+ */
+
+function closest(node, selector) {
+  let current = node;
+  while (current) {
+    if ((0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.isElement)(current) && current.matches(selector)) {
+      return current;
+    }
+    current = current.assignedSlot ?? current.parentNode ?? ((0,_floating_ui_utils_dom__WEBPACK_IMPORTED_MODULE_0__.isShadowRoot)(current) ? current.host : null);
+  }
+  return null;
+}
+function getTarget(event) {
+  if ('composedPath' in event) {
+    // The composed path is empty once the event is no longer being dispatched,
+    // so fall back to `target` for handlers running after dispatch completes.
+    return event.composedPath()[0] ?? event.target;
+  }
+
+  // TS assumes `composedPath()` always exists, but older browsers without
+  // shadow DOM support still fall back to `target`.
+  return event.target;
+}
 
 /***/ },
 
@@ -5266,6 +8667,179 @@ function getOverflowAncestors(node, list, traverseIframes) {
 }
 function getFrameElement(win) {
   return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
+}
+
+;
+
+
+/***/ },
+
+/***/ "./node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs"
+/*!********************************************************************!*\
+  !*** ./node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs ***!
+  \********************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   alignments: () => (/* binding */ alignments),
+/* harmony export */   clamp: () => (/* binding */ clamp),
+/* harmony export */   createCoords: () => (/* binding */ createCoords),
+/* harmony export */   evaluate: () => (/* binding */ evaluate),
+/* harmony export */   expandPaddingObject: () => (/* binding */ expandPaddingObject),
+/* harmony export */   floor: () => (/* binding */ floor),
+/* harmony export */   getAlignment: () => (/* binding */ getAlignment),
+/* harmony export */   getAlignmentAxis: () => (/* binding */ getAlignmentAxis),
+/* harmony export */   getAlignmentSides: () => (/* binding */ getAlignmentSides),
+/* harmony export */   getAxisLength: () => (/* binding */ getAxisLength),
+/* harmony export */   getExpandedPlacements: () => (/* binding */ getExpandedPlacements),
+/* harmony export */   getOppositeAlignmentPlacement: () => (/* binding */ getOppositeAlignmentPlacement),
+/* harmony export */   getOppositeAxis: () => (/* binding */ getOppositeAxis),
+/* harmony export */   getOppositeAxisPlacements: () => (/* binding */ getOppositeAxisPlacements),
+/* harmony export */   getOppositePlacement: () => (/* binding */ getOppositePlacement),
+/* harmony export */   getPaddingObject: () => (/* binding */ getPaddingObject),
+/* harmony export */   getSide: () => (/* binding */ getSide),
+/* harmony export */   getSideAxis: () => (/* binding */ getSideAxis),
+/* harmony export */   max: () => (/* binding */ max),
+/* harmony export */   min: () => (/* binding */ min),
+/* harmony export */   placements: () => (/* binding */ placements),
+/* harmony export */   rectToClientRect: () => (/* binding */ rectToClientRect),
+/* harmony export */   round: () => (/* binding */ round),
+/* harmony export */   sides: () => (/* binding */ sides)
+/* harmony export */ });
+/**
+ * Custom positioning reference element.
+ * @see https://floating-ui.com/docs/virtual-elements
+ */
+
+const sides = ['top', 'right', 'bottom', 'left'];
+const alignments = ['start', 'end'];
+const placements = /*#__PURE__*/sides.reduce((acc, side) => acc.concat(side, side + "-" + alignments[0], side + "-" + alignments[1]), []);
+const min = Math.min;
+const max = Math.max;
+const round = Math.round;
+const floor = Math.floor;
+const createCoords = v => ({
+  x: v,
+  y: v
+});
+const oppositeSideMap = {
+  left: 'right',
+  right: 'left',
+  bottom: 'top',
+  top: 'bottom'
+};
+function clamp(start, value, end) {
+  return max(start, min(value, end));
+}
+function evaluate(value, param) {
+  return typeof value === 'function' ? value(param) : value;
+}
+function getSide(placement) {
+  return placement.split('-')[0];
+}
+function getAlignment(placement) {
+  return placement.split('-')[1];
+}
+function getOppositeAxis(axis) {
+  return axis === 'x' ? 'y' : 'x';
+}
+function getAxisLength(axis) {
+  return axis === 'y' ? 'height' : 'width';
+}
+function getSideAxis(placement) {
+  const firstChar = placement[0];
+  return firstChar === 't' || firstChar === 'b' ? 'y' : 'x';
+}
+function getAlignmentAxis(placement) {
+  return getOppositeAxis(getSideAxis(placement));
+}
+function getAlignmentSides(placement, rects, rtl) {
+  if (rtl === void 0) {
+    rtl = false;
+  }
+  const alignment = getAlignment(placement);
+  const alignmentAxis = getAlignmentAxis(placement);
+  const length = getAxisLength(alignmentAxis);
+  let mainAlignmentSide = alignmentAxis === 'x' ? alignment === (rtl ? 'end' : 'start') ? 'right' : 'left' : alignment === 'start' ? 'bottom' : 'top';
+  if (rects.reference[length] > rects.floating[length]) {
+    mainAlignmentSide = getOppositePlacement(mainAlignmentSide);
+  }
+  return [mainAlignmentSide, getOppositePlacement(mainAlignmentSide)];
+}
+function getExpandedPlacements(placement) {
+  const oppositePlacement = getOppositePlacement(placement);
+  return [getOppositeAlignmentPlacement(placement), oppositePlacement, getOppositeAlignmentPlacement(oppositePlacement)];
+}
+function getOppositeAlignmentPlacement(placement) {
+  return placement.includes('start') ? placement.replace('start', 'end') : placement.replace('end', 'start');
+}
+const lrPlacement = ['left', 'right'];
+const rlPlacement = ['right', 'left'];
+const tbPlacement = ['top', 'bottom'];
+const btPlacement = ['bottom', 'top'];
+function getSideList(side, isStart, rtl) {
+  switch (side) {
+    case 'top':
+    case 'bottom':
+      if (rtl) return isStart ? rlPlacement : lrPlacement;
+      return isStart ? lrPlacement : rlPlacement;
+    case 'left':
+    case 'right':
+      return isStart ? tbPlacement : btPlacement;
+    default:
+      return [];
+  }
+}
+function getOppositeAxisPlacements(placement, flipAlignment, direction, rtl) {
+  const alignment = getAlignment(placement);
+  let list = getSideList(getSide(placement), direction === 'start', rtl);
+  if (alignment) {
+    list = list.map(side => side + "-" + alignment);
+    if (flipAlignment) {
+      list = list.concat(list.map(getOppositeAlignmentPlacement));
+    }
+  }
+  return list;
+}
+function getOppositePlacement(placement) {
+  const side = getSide(placement);
+  return oppositeSideMap[side] + placement.slice(side.length);
+}
+function expandPaddingObject(padding) {
+  var _padding$top, _padding$right, _padding$bottom, _padding$left;
+  return {
+    top: (_padding$top = padding.top) != null ? _padding$top : 0,
+    right: (_padding$right = padding.right) != null ? _padding$right : 0,
+    bottom: (_padding$bottom = padding.bottom) != null ? _padding$bottom : 0,
+    left: (_padding$left = padding.left) != null ? _padding$left : 0
+  };
+}
+function getPaddingObject(padding) {
+  return typeof padding !== 'number' ? expandPaddingObject(padding) : {
+    top: padding,
+    right: padding,
+    bottom: padding,
+    left: padding
+  };
+}
+function rectToClientRect(rect) {
+  const {
+    x,
+    y,
+    width,
+    height
+  } = rect;
+  return {
+    width,
+    height,
+    top: y,
+    left: x,
+    right: x + width,
+    bottom: y + height,
+    x,
+    y
+  };
 }
 
 ;
@@ -7100,6 +10674,630 @@ var Stack = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.forwardRef)(funct
 
 /***/ },
 
+/***/ "./node_modules/@wordpress/ui/build-module/tabs/context.mjs"
+/*!******************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/build-module/tabs/context.mjs ***!
+  \******************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabsValidationProvider: () => (/* binding */ TabsValidationProvider),
+/* harmony export */   useRegisterPanel: () => (/* binding */ useRegisterPanel),
+/* harmony export */   useRegisterTab: () => (/* binding */ useRegisterTab)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _utils_use_schedule_validation_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/use-schedule-validation.mjs */ "./node_modules/@wordpress/ui/build-module/utils/use-schedule-validation.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+// packages/ui/src/tabs/context.tsx
+
+
+
+var VALIDATION_ENABLED = "development" !== "production";
+var TabsValidationContext = VALIDATION_ENABLED ? (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createContext)(null) : null;
+function useRegisterTabDev() {
+  const context = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useContext)(TabsValidationContext);
+  (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (context) {
+      return context.registerTab();
+    }
+    return void 0;
+  }, [context]);
+}
+function useRegisterTabProd() {
+}
+var useRegisterTab = VALIDATION_ENABLED ? useRegisterTabDev : useRegisterTabProd;
+function useRegisterPanelDev() {
+  const context = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useContext)(TabsValidationContext);
+  (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (context) {
+      return context.registerPanel();
+    }
+    return void 0;
+  }, [context]);
+}
+function useRegisterPanelProd() {
+}
+var useRegisterPanel = VALIDATION_ENABLED ? useRegisterPanelDev : useRegisterPanelProd;
+function TabsValidationProviderDev({
+  children
+}) {
+  const tabCountRef = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useRef)(0);
+  const panelCountRef = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useRef)(0);
+  const scheduleValidation = (0,_utils_use_schedule_validation_mjs__WEBPACK_IMPORTED_MODULE_1__.useScheduleValidation)(() => {
+    const tabCount = tabCountRef.current;
+    const panelCount = panelCountRef.current;
+    if (tabCount !== panelCount) {
+      throw new Error(
+        `Tabs: Tab/Panel count mismatch (${tabCount} Tabs, ${panelCount} Panels). Each Tab must be associated with exactly one Panel. Mismatched or missing associations can break screen reader navigation and violate WAI-ARIA Tabs pattern requirements.`
+      );
+    }
+  });
+  const registerTab = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)(() => {
+    tabCountRef.current += 1;
+    scheduleValidation();
+    return () => {
+      tabCountRef.current -= 1;
+      scheduleValidation();
+    };
+  }, [scheduleValidation]);
+  const registerPanel = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)(() => {
+    panelCountRef.current += 1;
+    scheduleValidation();
+    return () => {
+      panelCountRef.current -= 1;
+      scheduleValidation();
+    };
+  }, [scheduleValidation]);
+  const contextValue = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useMemo)(
+    () => ({
+      registerTab,
+      registerPanel
+    }),
+    [registerTab, registerPanel]
+  );
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(TabsValidationContext.Provider, { value: contextValue, children });
+}
+function TabsValidationProviderProd({
+  children
+}) {
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, { children });
+}
+var TabsValidationProvider = VALIDATION_ENABLED ? TabsValidationProviderDev : TabsValidationProviderProd;
+
+//# sourceMappingURL=context.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/@wordpress/ui/build-module/tabs/list.mjs"
+/*!***************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/build-module/tabs/list.mjs ***!
+  \***************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   List: () => (/* binding */ List)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! clsx */ "./node_modules/clsx/dist/clsx.mjs");
+/* harmony import */ var _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/react/tabs */ "./node_modules/@base-ui/react/tabs/list/TabsList.mjs");
+/* harmony import */ var _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @base-ui/react/tabs */ "./node_modules/@base-ui/react/tabs/indicator/TabsIndicator.mjs");
+/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/compose */ "@wordpress/compose");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+// packages/ui/src/tabs/list.tsx
+
+
+
+
+
+// packages/style-runtime/src/index.ts
+var STYLE_HASH_ATTRIBUTE = "data-wp-hash";
+function getRuntime() {
+  const globalScope = globalThis;
+  if (globalScope.__wpStyleRuntime) {
+    return globalScope.__wpStyleRuntime;
+  }
+  globalScope.__wpStyleRuntime = {
+    documents: /* @__PURE__ */ new Map(),
+    styles: /* @__PURE__ */ new Map(),
+    injectedStyles: /* @__PURE__ */ new WeakMap()
+  };
+  if (typeof document !== "undefined") {
+    registerDocument(document);
+  }
+  return globalScope.__wpStyleRuntime;
+}
+function documentContainsStyleHash(targetDocument, hash) {
+  if (!targetDocument.head) {
+    return false;
+  }
+  for (const style of targetDocument.head.querySelectorAll(
+    `style[${STYLE_HASH_ATTRIBUTE}]`
+  )) {
+    if (style.getAttribute(STYLE_HASH_ATTRIBUTE) === hash) {
+      return true;
+    }
+  }
+  return false;
+}
+function injectStyle(targetDocument, hash, css) {
+  if (!targetDocument.head) {
+    return;
+  }
+  const runtime = getRuntime();
+  let injectedStyles = runtime.injectedStyles.get(targetDocument);
+  if (!injectedStyles) {
+    injectedStyles = /* @__PURE__ */ new Set();
+    runtime.injectedStyles.set(targetDocument, injectedStyles);
+  }
+  if (injectedStyles.has(hash)) {
+    return;
+  }
+  if (documentContainsStyleHash(targetDocument, hash)) {
+    injectedStyles.add(hash);
+    return;
+  }
+  const style = targetDocument.createElement("style");
+  style.setAttribute(STYLE_HASH_ATTRIBUTE, hash);
+  style.appendChild(targetDocument.createTextNode(css));
+  targetDocument.head.appendChild(style);
+  injectedStyles.add(hash);
+}
+function registerDocument(targetDocument) {
+  const runtime = getRuntime();
+  runtime.documents.set(
+    targetDocument,
+    (runtime.documents.get(targetDocument) ?? 0) + 1
+  );
+  for (const [hash, css] of runtime.styles) {
+    injectStyle(targetDocument, hash, css);
+  }
+  return () => {
+    const count = runtime.documents.get(targetDocument);
+    if (count === void 0) {
+      return;
+    }
+    if (count <= 1) {
+      runtime.documents.delete(targetDocument);
+      return;
+    }
+    runtime.documents.set(targetDocument, count - 1);
+  };
+}
+function registerStyle(hash, css) {
+  const runtime = getRuntime();
+  runtime.styles.set(hash, css);
+  for (const targetDocument of runtime.documents.keys()) {
+    injectStyle(targetDocument, hash, css);
+  }
+}
+
+// packages/ui/src/tabs/style.module.css
+if (typeof process === "undefined" || "development" !== "test") {
+  registerStyle("54ae3f4680", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._7313adbc8a112e90__tablist{--direction-start:left;--direction-end:right;align-items:stretch;display:flex;overflow-inline:auto;overscroll-behavior-inline:none;position:relative;&:dir(rtl){--direction-start:right;--direction-end:left}&[data-orientation=horizontal]{--fade-width:4rem;--fade-gradient-base:transparent 0%,#000 var(--fade-width);--fade-gradient-composed:var(--fade-gradient-base),#000 60%,transparent 50%;width:fit-content;&._9f2ac729c68a735a__is-overflowing-first{mask-image:linear-gradient(to var(--direction-end),var(--fade-gradient-base))}&._81c799c1f3cdd261__is-overflowing-last{mask-image:linear-gradient(to var(--direction-start),var(--fade-gradient-base))}&._9f2ac729c68a735a__is-overflowing-first._81c799c1f3cdd261__is-overflowing-last{mask-image:linear-gradient(to right,var(--fade-gradient-composed)),linear-gradient(to left,var(--fade-gradient-composed))}&._59228b5227f38a99__is-minimal-variant{gap:1rem}}&[data-orientation=vertical]{flex-direction:column}}._1c37dcfaa1ad8cda__indicator{@media not (prefers-reduced-motion){transition-duration:.2s;transition-property:translate,width,height,border-radius,border-block;transition-timing-function:ease-out}outline:2px solid transparent;outline-offset:-1px;pointer-events:none;position:absolute;&[data-orientation=horizontal]{background-color:var(--wpds-color-stroke-interactive-neutral-strong,#6e6e6e);bottom:0;height:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));left:0;translate:var(--active-tab-left) 0;width:var(--active-tab-width);z-index:1}&[data-orientation=vertical]{background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);border-radius:var(--wpds-border-radius-sm,2px);height:var(--active-tab-height);left:50%;top:0;translate:-50% var(--active-tab-top);width:100%;z-index:0}._7313adbc8a112e90__tablist[data-select-on-move=true]:has(:focus-visible)\n			&[data-orientation=vertical]{border:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9));box-sizing:border-box}}.a5fd8814f195aa5e__tab{align-items:center;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:var(--wpds-cursor-control,pointer);display:flex;flex:1 0 auto;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:400;line-height:1.2;outline:none;padding:0;position:relative;white-space:nowrap;z-index:1;&[data-disabled]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);cursor:default;@media (forced-colors:active){color:GrayText}}&:not([data-disabled]):is(:hover,:focus-visible){color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}&:after{border-radius:var(--wpds-border-radius-sm,2px);opacity:0;outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9));pointer-events:none;position:absolute;z-index:-1;@media not (prefers-reduced-motion){transition:opacity .1s linear}}&:focus-visible:after{opacity:1}[data-orientation=horizontal] &{height:48px;padding-inline:var(--wpds-dimension-padding-lg,16px);scroll-margin:24px;&:after{content:"";inset:var(--wpds-dimension-padding-md,12px)}}._59228b5227f38a99__is-minimal-variant[data-orientation=horizontal] &{padding-inline:0;&:after{inset-inline:round(up,var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)),1px)}}[data-orientation=vertical] &{min-height:var(--wpds-dimension-size-lg,40px);padding:var(--wpds-dimension-padding-sm,8px) var(--wpds-dimension-padding-md,12px)}[data-orientation=vertical][data-select-on-move=false] &:after{content:"";inset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}}._5dfc77e6edd345d4__tab-children{align-items:center;display:flex;flex-grow:1;[data-orientation=horizontal] &{justify-content:center}[data-orientation=vertical] &{justify-content:start}}._4a20e969d15e5ac1__tab-chevron{flex-shrink:0;margin-inline-end:calc(var(--wpds-dimension-gap-xs, 4px)*-1);opacity:0;[data-orientation=horizontal] &{display:none}[role=tab]:is([aria-selected=true],:focus-visible,:hover) &{opacity:1}@media not (prefers-reduced-motion){[data-select-on-move=true]\n				[role=tab]:is([aria-selected=true])\n				&{transition:opacity .15s linear .15s}}&:dir(rtl){rotate:180deg}}}}');
+}
+var style_default = { "tablist": "_7313adbc8a112e90__tablist", "is-overflowing-first": "_9f2ac729c68a735a__is-overflowing-first", "is-overflowing-last": "_81c799c1f3cdd261__is-overflowing-last", "is-minimal-variant": "_59228b5227f38a99__is-minimal-variant", "indicator": "_1c37dcfaa1ad8cda__indicator", "tab": "a5fd8814f195aa5e__tab", "tab-children": "_5dfc77e6edd345d4__tab-children", "tab-chevron": "_4a20e969d15e5ac1__tab-chevron" };
+
+// packages/ui/src/tabs/list.tsx
+
+var SCROLL_EPSILON = 1;
+var List = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.forwardRef)(
+  function TabList({
+    children,
+    variant = "default",
+    className,
+    activateOnFocus,
+    ...otherProps
+  }, forwardedRef) {
+    const [listEl, setListEl] = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+    const [overflow, setOverflow] = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      first: false,
+      last: false,
+      isScrolling: false
+    });
+    (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+      if (!listEl) {
+        return;
+      }
+      const measureOverflow = () => {
+        const { scrollWidth, clientWidth, scrollLeft } = listEl;
+        const maxScroll = Math.max(scrollWidth - clientWidth, 0);
+        const direction = listEl.dir || (typeof window !== "undefined" ? window.getComputedStyle(listEl).direction : "ltr");
+        const scrollFromStart = direction === "rtl" && scrollLeft < 0 ? (
+          // In RTL layouts, scrollLeft is typically 0 at the visual "start"
+          // (right edge) and becomes negative toward the "end" (left edge).
+          // Normalize value for correct first/last detection logic.
+          -scrollLeft
+        ) : scrollLeft;
+        const next = {
+          first: scrollFromStart > SCROLL_EPSILON,
+          last: scrollFromStart < maxScroll - SCROLL_EPSILON,
+          isScrolling: scrollWidth > clientWidth
+        };
+        setOverflow(
+          (prev) => prev.first === next.first && prev.last === next.last && prev.isScrolling === next.isScrolling ? prev : next
+        );
+      };
+      const resizeObserver = new ResizeObserver(measureOverflow);
+      const observeTabs = () => {
+        resizeObserver.disconnect();
+        resizeObserver.observe(listEl);
+        listEl.querySelectorAll('[role="tab"]').forEach((tab) => resizeObserver.observe(tab));
+      };
+      const mutationObserver = new MutationObserver(observeTabs);
+      mutationObserver.observe(listEl, {
+        childList: true,
+        subtree: true
+      });
+      let scrollTick = false;
+      const throttleMeasureOverflowOnScroll = () => {
+        if (!scrollTick) {
+          requestAnimationFrame(() => {
+            measureOverflow();
+            scrollTick = false;
+          });
+          scrollTick = true;
+        }
+      };
+      listEl.addEventListener(
+        "scroll",
+        throttleMeasureOverflowOnScroll,
+        { passive: true }
+      );
+      observeTabs();
+      measureOverflow();
+      return () => {
+        listEl.removeEventListener(
+          "scroll",
+          throttleMeasureOverflowOnScroll
+        );
+        resizeObserver.disconnect();
+        mutationObserver.disconnect();
+      };
+    }, [listEl]);
+    const mergedListRef = (0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_4__.useMergeRefs)([
+      forwardedRef,
+      (el) => setListEl(el)
+    ]);
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(
+      _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_2__.TabsList,
+      {
+        ref: mergedListRef,
+        activateOnFocus,
+        "data-select-on-move": activateOnFocus ? "true" : "false",
+        className: (0,clsx__WEBPACK_IMPORTED_MODULE_1__["default"])(
+          style_default.tablist,
+          overflow.first && style_default["is-overflowing-first"],
+          overflow.last && style_default["is-overflowing-last"],
+          style_default[`is-${variant}-variant`],
+          className
+        ),
+        ...otherProps,
+        tabIndex: otherProps.tabIndex ?? (overflow.isScrolling ? -1 : void 0),
+        children: [
+          children,
+          /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_3__.TabsIndicator, { className: style_default.indicator })
+        ]
+      }
+    );
+  }
+);
+
+//# sourceMappingURL=list.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/@wordpress/ui/build-module/tabs/panel.mjs"
+/*!****************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/build-module/tabs/panel.mjs ***!
+  \****************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Panel: () => (/* binding */ Panel)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! clsx */ "./node_modules/clsx/dist/clsx.mjs");
+/* harmony import */ var _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/react/tabs */ "./node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs");
+/* harmony import */ var _context_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./context.mjs */ "./node_modules/@wordpress/ui/build-module/tabs/context.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+// packages/ui/src/tabs/panel.tsx
+
+
+
+
+
+// packages/style-runtime/src/index.ts
+var STYLE_HASH_ATTRIBUTE = "data-wp-hash";
+function getRuntime() {
+  const globalScope = globalThis;
+  if (globalScope.__wpStyleRuntime) {
+    return globalScope.__wpStyleRuntime;
+  }
+  globalScope.__wpStyleRuntime = {
+    documents: /* @__PURE__ */ new Map(),
+    styles: /* @__PURE__ */ new Map(),
+    injectedStyles: /* @__PURE__ */ new WeakMap()
+  };
+  if (typeof document !== "undefined") {
+    registerDocument(document);
+  }
+  return globalScope.__wpStyleRuntime;
+}
+function documentContainsStyleHash(targetDocument, hash) {
+  if (!targetDocument.head) {
+    return false;
+  }
+  for (const style of targetDocument.head.querySelectorAll(
+    `style[${STYLE_HASH_ATTRIBUTE}]`
+  )) {
+    if (style.getAttribute(STYLE_HASH_ATTRIBUTE) === hash) {
+      return true;
+    }
+  }
+  return false;
+}
+function injectStyle(targetDocument, hash, css) {
+  if (!targetDocument.head) {
+    return;
+  }
+  const runtime = getRuntime();
+  let injectedStyles = runtime.injectedStyles.get(targetDocument);
+  if (!injectedStyles) {
+    injectedStyles = /* @__PURE__ */ new Set();
+    runtime.injectedStyles.set(targetDocument, injectedStyles);
+  }
+  if (injectedStyles.has(hash)) {
+    return;
+  }
+  if (documentContainsStyleHash(targetDocument, hash)) {
+    injectedStyles.add(hash);
+    return;
+  }
+  const style = targetDocument.createElement("style");
+  style.setAttribute(STYLE_HASH_ATTRIBUTE, hash);
+  style.appendChild(targetDocument.createTextNode(css));
+  targetDocument.head.appendChild(style);
+  injectedStyles.add(hash);
+}
+function registerDocument(targetDocument) {
+  const runtime = getRuntime();
+  runtime.documents.set(
+    targetDocument,
+    (runtime.documents.get(targetDocument) ?? 0) + 1
+  );
+  for (const [hash, css] of runtime.styles) {
+    injectStyle(targetDocument, hash, css);
+  }
+  return () => {
+    const count = runtime.documents.get(targetDocument);
+    if (count === void 0) {
+      return;
+    }
+    if (count <= 1) {
+      runtime.documents.delete(targetDocument);
+      return;
+    }
+    runtime.documents.set(targetDocument, count - 1);
+  };
+}
+function registerStyle(hash, css) {
+  const runtime = getRuntime();
+  runtime.styles.set(hash, css);
+  for (const targetDocument of runtime.documents.keys()) {
+    injectStyle(targetDocument, hash, css);
+  }
+}
+
+// packages/ui/src/utils/css/global-css-defense.module.css
+if (typeof process === "undefined" || "development" !== "test") {
+  registerStyle("e8e31009f5", "._6defc79820e382c6__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}.d2cff2e5dea83bd1__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#707070))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}}._547d86373d02e108__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}._8c15fd0ed9f28ba4__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._43cec3e1eec1066d__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6).e97669c6d9a38497__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}._2c0831b0499dbd6e__a,._2c0831b0499dbd6e__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}.c59a0ebebd71fa4a__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}._46b5cb0c8e24e8c9__li{margin:var(--_gcd-li-margin,0)}");
+}
+var global_css_defense_default = { "button": "_6defc79820e382c6__button", "input": "d2cff2e5dea83bd1__input", "textarea": "_547d86373d02e108__textarea", "div": "_8c15fd0ed9f28ba4__div", "p": "_43cec3e1eec1066d__p", "heading": "e97669c6d9a38497__heading", "a": "_2c0831b0499dbd6e__a", "ol": "c59a0ebebd71fa4a__ol", "li": "_46b5cb0c8e24e8c9__li" };
+
+// packages/ui/src/utils/css/focus.module.scss
+if (typeof process === "undefined" || "development" !== "test") {
+  registerStyle("08122b3d53", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.af79fb116edb0dd7__outset-ring--focus:focus,.dfcfdc28396e5d98__outset-ring--focus-visible:focus-visible,.e5cd9ee879f6403a__outset-ring--focus-within:focus-within,:focus-visible ._81935a08e952f267__outset-ring--focus-parent-visible{--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}._3c9f5ee9fc9c136d__outset-ring--focus-within-except-active:focus-within,.abc777e9713fa711__outset-ring--focus-except-active:focus{outline:none}._3c9f5ee9fc9c136d__outset-ring--focus-within-except-active:focus-within:not(:has(:active)),.abc777e9713fa711__outset-ring--focus-except-active:focus:not(:active){--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}}}");
+}
+var focus_module_default = { "outset-ring--focus": "af79fb116edb0dd7__outset-ring--focus", "outset-ring--focus-visible": "dfcfdc28396e5d98__outset-ring--focus-visible", "outset-ring--focus-within": "e5cd9ee879f6403a__outset-ring--focus-within", "outset-ring--focus-parent-visible": "_81935a08e952f267__outset-ring--focus-parent-visible", "outset-ring--focus-except-active": "abc777e9713fa711__outset-ring--focus-except-active", "outset-ring--focus-within-except-active": "_3c9f5ee9fc9c136d__outset-ring--focus-within-except-active" };
+
+// packages/ui/src/tabs/panel.tsx
+
+var Panel = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.forwardRef)(
+  function TabPanel({ className, ...otherProps }, forwardedRef) {
+    (0,_context_mjs__WEBPACK_IMPORTED_MODULE_3__.useRegisterPanel)();
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+      _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_2__.TabsPanel,
+      {
+        ref: forwardedRef,
+        className: (0,clsx__WEBPACK_IMPORTED_MODULE_1__["default"])(
+          global_css_defense_default.div,
+          focus_module_default["outset-ring--focus-visible"],
+          className
+        ),
+        ...otherProps
+      }
+    );
+  }
+);
+
+//# sourceMappingURL=panel.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/@wordpress/ui/build-module/tabs/root.mjs"
+/*!***************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/build-module/tabs/root.mjs ***!
+  \***************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Root: () => (/* binding */ Root)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @base-ui/react/tabs */ "./node_modules/@base-ui/react/tabs/root/TabsRoot.mjs");
+/* harmony import */ var _context_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./context.mjs */ "./node_modules/@wordpress/ui/build-module/tabs/context.mjs");
+/* harmony import */ var _utils_direction_provider_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/direction-provider.mjs */ "./node_modules/@wordpress/ui/build-module/utils/direction-provider.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+// packages/ui/src/tabs/root.tsx
+
+
+
+
+
+var Root = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.forwardRef)(
+  function TabsRoot({ ...otherProps }, forwardedRef) {
+    return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_utils_direction_provider_mjs__WEBPACK_IMPORTED_MODULE_3__.DirectionProvider, { children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_context_mjs__WEBPACK_IMPORTED_MODULE_2__.TabsValidationProvider, { children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_1__.TabsRoot, { ref: forwardedRef, ...otherProps }) }) });
+  }
+);
+
+//# sourceMappingURL=root.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/@wordpress/ui/build-module/tabs/tab.mjs"
+/*!**************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/build-module/tabs/tab.mjs ***!
+  \**************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Tab: () => (/* binding */ Tab)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! clsx */ "./node_modules/clsx/dist/clsx.mjs");
+/* harmony import */ var _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @base-ui/react/tabs */ "./node_modules/@base-ui/react/tabs/tab/TabsTab.mjs");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/ui/node_modules/@wordpress/icons/build-module/library/chevron-right.mjs");
+/* harmony import */ var _icon_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../icon/index.mjs */ "./node_modules/@wordpress/ui/build-module/icon/icon.mjs");
+/* harmony import */ var _context_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./context.mjs */ "./node_modules/@wordpress/ui/build-module/tabs/context.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+// packages/ui/src/tabs/tab.tsx
+
+
+
+
+
+
+
+// packages/style-runtime/src/index.ts
+var STYLE_HASH_ATTRIBUTE = "data-wp-hash";
+function getRuntime() {
+  const globalScope = globalThis;
+  if (globalScope.__wpStyleRuntime) {
+    return globalScope.__wpStyleRuntime;
+  }
+  globalScope.__wpStyleRuntime = {
+    documents: /* @__PURE__ */ new Map(),
+    styles: /* @__PURE__ */ new Map(),
+    injectedStyles: /* @__PURE__ */ new WeakMap()
+  };
+  if (typeof document !== "undefined") {
+    registerDocument(document);
+  }
+  return globalScope.__wpStyleRuntime;
+}
+function documentContainsStyleHash(targetDocument, hash) {
+  if (!targetDocument.head) {
+    return false;
+  }
+  for (const style of targetDocument.head.querySelectorAll(
+    `style[${STYLE_HASH_ATTRIBUTE}]`
+  )) {
+    if (style.getAttribute(STYLE_HASH_ATTRIBUTE) === hash) {
+      return true;
+    }
+  }
+  return false;
+}
+function injectStyle(targetDocument, hash, css) {
+  if (!targetDocument.head) {
+    return;
+  }
+  const runtime = getRuntime();
+  let injectedStyles = runtime.injectedStyles.get(targetDocument);
+  if (!injectedStyles) {
+    injectedStyles = /* @__PURE__ */ new Set();
+    runtime.injectedStyles.set(targetDocument, injectedStyles);
+  }
+  if (injectedStyles.has(hash)) {
+    return;
+  }
+  if (documentContainsStyleHash(targetDocument, hash)) {
+    injectedStyles.add(hash);
+    return;
+  }
+  const style = targetDocument.createElement("style");
+  style.setAttribute(STYLE_HASH_ATTRIBUTE, hash);
+  style.appendChild(targetDocument.createTextNode(css));
+  targetDocument.head.appendChild(style);
+  injectedStyles.add(hash);
+}
+function registerDocument(targetDocument) {
+  const runtime = getRuntime();
+  runtime.documents.set(
+    targetDocument,
+    (runtime.documents.get(targetDocument) ?? 0) + 1
+  );
+  for (const [hash, css] of runtime.styles) {
+    injectStyle(targetDocument, hash, css);
+  }
+  return () => {
+    const count = runtime.documents.get(targetDocument);
+    if (count === void 0) {
+      return;
+    }
+    if (count <= 1) {
+      runtime.documents.delete(targetDocument);
+      return;
+    }
+    runtime.documents.set(targetDocument, count - 1);
+  };
+}
+function registerStyle(hash, css) {
+  const runtime = getRuntime();
+  runtime.styles.set(hash, css);
+  for (const targetDocument of runtime.documents.keys()) {
+    injectStyle(targetDocument, hash, css);
+  }
+}
+
+// packages/ui/src/tabs/style.module.css
+if (typeof process === "undefined" || "development" !== "test") {
+  registerStyle("54ae3f4680", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._7313adbc8a112e90__tablist{--direction-start:left;--direction-end:right;align-items:stretch;display:flex;overflow-inline:auto;overscroll-behavior-inline:none;position:relative;&:dir(rtl){--direction-start:right;--direction-end:left}&[data-orientation=horizontal]{--fade-width:4rem;--fade-gradient-base:transparent 0%,#000 var(--fade-width);--fade-gradient-composed:var(--fade-gradient-base),#000 60%,transparent 50%;width:fit-content;&._9f2ac729c68a735a__is-overflowing-first{mask-image:linear-gradient(to var(--direction-end),var(--fade-gradient-base))}&._81c799c1f3cdd261__is-overflowing-last{mask-image:linear-gradient(to var(--direction-start),var(--fade-gradient-base))}&._9f2ac729c68a735a__is-overflowing-first._81c799c1f3cdd261__is-overflowing-last{mask-image:linear-gradient(to right,var(--fade-gradient-composed)),linear-gradient(to left,var(--fade-gradient-composed))}&._59228b5227f38a99__is-minimal-variant{gap:1rem}}&[data-orientation=vertical]{flex-direction:column}}._1c37dcfaa1ad8cda__indicator{@media not (prefers-reduced-motion){transition-duration:.2s;transition-property:translate,width,height,border-radius,border-block;transition-timing-function:ease-out}outline:2px solid transparent;outline-offset:-1px;pointer-events:none;position:absolute;&[data-orientation=horizontal]{background-color:var(--wpds-color-stroke-interactive-neutral-strong,#6e6e6e);bottom:0;height:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px));left:0;translate:var(--active-tab-left) 0;width:var(--active-tab-width);z-index:1}&[data-orientation=vertical]{background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ededed);border-radius:var(--wpds-border-radius-sm,2px);height:var(--active-tab-height);left:50%;top:0;translate:-50% var(--active-tab-top);width:100%;z-index:0}._7313adbc8a112e90__tablist[data-select-on-move=true]:has(:focus-visible)\n			&[data-orientation=vertical]{border:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9));box-sizing:border-box}}.a5fd8814f195aa5e__tab{align-items:center;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:var(--wpds-cursor-control,pointer);display:flex;flex:1 0 auto;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:400;line-height:1.2;outline:none;padding:0;position:relative;white-space:nowrap;z-index:1;&[data-disabled]{color:var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d);cursor:default;@media (forced-colors:active){color:GrayText}}&:not([data-disabled]):is(:hover,:focus-visible){color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}&:after{border-radius:var(--wpds-border-radius-sm,2px);opacity:0;outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9));pointer-events:none;position:absolute;z-index:-1;@media not (prefers-reduced-motion){transition:opacity .1s linear}}&:focus-visible:after{opacity:1}[data-orientation=horizontal] &{height:48px;padding-inline:var(--wpds-dimension-padding-lg,16px);scroll-margin:24px;&:after{content:"";inset:var(--wpds-dimension-padding-md,12px)}}._59228b5227f38a99__is-minimal-variant[data-orientation=horizontal] &{padding-inline:0;&:after{inset-inline:round(up,var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)),1px)}}[data-orientation=vertical] &{min-height:var(--wpds-dimension-size-lg,40px);padding:var(--wpds-dimension-padding-sm,8px) var(--wpds-dimension-padding-md,12px)}[data-orientation=vertical][data-select-on-move=false] &:after{content:"";inset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}}._5dfc77e6edd345d4__tab-children{align-items:center;display:flex;flex-grow:1;[data-orientation=horizontal] &{justify-content:center}[data-orientation=vertical] &{justify-content:start}}._4a20e969d15e5ac1__tab-chevron{flex-shrink:0;margin-inline-end:calc(var(--wpds-dimension-gap-xs, 4px)*-1);opacity:0;[data-orientation=horizontal] &{display:none}[role=tab]:is([aria-selected=true],:focus-visible,:hover) &{opacity:1}@media not (prefers-reduced-motion){[data-select-on-move=true]\n				[role=tab]:is([aria-selected=true])\n				&{transition:opacity .15s linear .15s}}&:dir(rtl){rotate:180deg}}}}');
+}
+var style_default = { "tablist": "_7313adbc8a112e90__tablist", "is-overflowing-first": "_9f2ac729c68a735a__is-overflowing-first", "is-overflowing-last": "_81c799c1f3cdd261__is-overflowing-last", "is-minimal-variant": "_59228b5227f38a99__is-minimal-variant", "indicator": "_1c37dcfaa1ad8cda__indicator", "tab": "a5fd8814f195aa5e__tab", "tab-children": "_5dfc77e6edd345d4__tab-children", "tab-chevron": "_4a20e969d15e5ac1__tab-chevron" };
+
+// packages/ui/src/tabs/tab.tsx
+
+var Tab = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.forwardRef)(function Tab2({ className, children, ...otherProps }, forwardedRef) {
+  (0,_context_mjs__WEBPACK_IMPORTED_MODULE_5__.useRegisterTab)();
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(
+    _base_ui_react_tabs__WEBPACK_IMPORTED_MODULE_2__.TabsTab,
+    {
+      ref: forwardedRef,
+      className: (0,clsx__WEBPACK_IMPORTED_MODULE_1__["default"])(style_default.tab, className),
+      ...otherProps,
+      children: [
+        /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", { className: style_default["tab-children"], children }),
+        /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_icon_index_mjs__WEBPACK_IMPORTED_MODULE_4__.Icon, { icon: _wordpress_icons__WEBPACK_IMPORTED_MODULE_3__["default"], className: style_default["tab-chevron"] })
+      ]
+    }
+  );
+});
+
+//# sourceMappingURL=tab.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/@wordpress/ui/build-module/text/text.mjs"
 /*!***************************************************************!*\
   !*** ./node_modules/@wordpress/ui/build-module/text/text.mjs ***!
@@ -7233,6 +11431,80 @@ var Text = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_3__.forwardRef)(functi
 });
 
 //# sourceMappingURL=text.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/@wordpress/ui/build-module/utils/direction-provider.mjs"
+/*!******************************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/build-module/utils/direction-provider.mjs ***!
+  \******************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DirectionProvider: () => (/* binding */ DirectionProvider)
+/* harmony export */ });
+/* harmony import */ var _base_ui_react_direction_provider__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @base-ui/react/direction-provider */ "./node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+// packages/ui/src/utils/direction-provider.tsx
+
+
+
+function DirectionProvider({ children }) {
+  return /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_base_ui_react_direction_provider__WEBPACK_IMPORTED_MODULE_0__.DirectionProvider, { direction: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.isRTL)() ? "rtl" : "ltr", children });
+}
+;
+//# sourceMappingURL=direction-provider.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/@wordpress/ui/build-module/utils/use-schedule-validation.mjs"
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/build-module/utils/use-schedule-validation.mjs ***!
+  \***********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useScheduleValidation: () => (/* binding */ useScheduleValidation)
+/* harmony export */ });
+/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/compose */ "@wordpress/compose");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+// packages/ui/src/utils/use-schedule-validation.ts
+
+
+function useScheduleValidation(validate) {
+  const validateEvent = (0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_0__.useEvent)(validate);
+  const timerRef = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useRef)(null);
+  const unmountedRef = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useRef)(false);
+  const scheduleValidation = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useCallback)(() => {
+    if (unmountedRef.current) {
+      return;
+    }
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+    timerRef.current = setTimeout(() => {
+      validateEvent();
+      timerRef.current = null;
+    }, 0);
+  }, [validateEvent]);
+  (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+    unmountedRef.current = false;
+    return () => {
+      unmountedRef.current = true;
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+  return scheduleValidation;
+}
+;
+//# sourceMappingURL=use-schedule-validation.mjs.map
 
 
 /***/ },
@@ -7384,6 +11656,28 @@ __webpack_require__.r(__webpack_exports__);
 var chevron_down_default = /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_primitives__WEBPACK_IMPORTED_MODULE_0__.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", style: { fill: "none" }, stroke: "currentColor", strokeWidth: "1.5", children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_primitives__WEBPACK_IMPORTED_MODULE_0__.Path, { d: "M7 11L12 15L17 11", vectorEffect: "non-scaling-stroke" }) });
 
 //# sourceMappingURL=chevron-down.mjs.map
+
+
+/***/ },
+
+/***/ "./node_modules/@wordpress/ui/node_modules/@wordpress/icons/build-module/library/chevron-right.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ./node_modules/@wordpress/ui/node_modules/@wordpress/icons/build-module/library/chevron-right.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ chevron_right_default)
+/* harmony export */ });
+/* harmony import */ var _wordpress_primitives__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/primitives */ "@wordpress/primitives");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+// packages/icons/src/library/chevron-right.tsx
+
+
+var chevron_right_default = /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_primitives__WEBPACK_IMPORTED_MODULE_0__.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", style: { fill: "none" }, stroke: "currentColor", strokeWidth: "1.5", children: /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_primitives__WEBPACK_IMPORTED_MODULE_0__.Path, { d: "M10 6.5L15 12L10 17.5", vectorEffect: "non-scaling-stroke" }) });
+
+//# sourceMappingURL=chevron-right.mjs.map
 
 
 /***/ },

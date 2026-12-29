@@ -58,7 +58,11 @@ export const ContainerBackgroundSchema = z.object({
 	rotation: z.number(),
 	opacity: z.number(),
 	gradientBackground: z.boolean(),
-	background: z.string(),
+	background: z.object({
+		type: z.number(),
+		color: z.union([z.string(), z.undefined()]),
+		gradient: z.union([z.string(), z.undefined()]),
+	}),
 	id: z.number(),
 })
 
