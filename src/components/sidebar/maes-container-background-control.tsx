@@ -255,6 +255,17 @@ function ContainerBackgroundControl({
 										index,
 									)
 								}
+								mediaPreview={
+									<>
+										<img
+											src={
+												attribute.background.image?.url
+													? attribute.background.image.url
+													: undefined
+											}
+										/>
+									</>
+								}
 							/>
 						</Tabs.Panel>
 					</Tabs.Root>

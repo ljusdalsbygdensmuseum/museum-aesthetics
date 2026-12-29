@@ -686,6 +686,7 @@ function ContainerBackgroundControl({
   colorPalette,
   gradientPalette
 }) {
+  var _a;
   const attribute = attributes.backgrounds[index];
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_4__.Root, {
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_5__.Header, {
@@ -847,7 +848,12 @@ function ContainerBackgroundControl({
                     url: value.url
                   })
                 })
-              }), index)
+              }), index),
+              mediaPreview: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+                children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("img", {
+                  src: ((_a = attribute.background.image) === null || _a === void 0 ? void 0 : _a.url) ? attribute.background.image.url : undefined
+                })
+              })
             })
           })]
         })]
