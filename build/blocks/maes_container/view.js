@@ -206,7 +206,7 @@ const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
     cat: zod__WEBPACK_IMPORTED_MODULE_0__.number(),
     color: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
     gradient: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
-    image: zod__WEBPACK_IMPORTED_MODULE_0__.union([backgroundImageSchema, zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
+    image: backgroundImageSchema.nullish()
   }),
   border: zod__WEBPACK_IMPORTED_MODULE_0__.object({
     multiple: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),

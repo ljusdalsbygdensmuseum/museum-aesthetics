@@ -27,7 +27,7 @@ export const ContainerBackgroundSchema = z.object({
 		cat: z.number(),
 		color: z.union([z.string(), z.undefined()]),
 		gradient: z.union([z.string(), z.undefined()]),
-		image: z.union([backgroundImageSchema, z.undefined()]),
+		image: backgroundImageSchema.nullish(),
 	}),
 	border: z.object({
 		multiple: z.boolean(),
