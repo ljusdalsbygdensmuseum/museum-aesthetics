@@ -590,8 +590,8 @@ function BorderStyleControl({
   const border = attribute.border[direction];
   const icons = {
     top: _wordpress_icons__WEBPACK_IMPORTED_MODULE_9__["default"],
-    bottom: _wordpress_icons__WEBPACK_IMPORTED_MODULE_7__["default"],
-    left: _wordpress_icons__WEBPACK_IMPORTED_MODULE_6__["default"],
+    bottom: _wordpress_icons__WEBPACK_IMPORTED_MODULE_6__["default"],
+    left: _wordpress_icons__WEBPACK_IMPORTED_MODULE_7__["default"],
     right: _wordpress_icons__WEBPACK_IMPORTED_MODULE_8__["default"],
     all: _wordpress_icons__WEBPACK_IMPORTED_MODULE_5__["default"]
   };

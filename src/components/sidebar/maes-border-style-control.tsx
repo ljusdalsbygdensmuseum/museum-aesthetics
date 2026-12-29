@@ -32,8 +32,8 @@ function BorderStyleControl({
 
 	const icons = {
 		top: sidesTop,
-		bottom: sidesLeft,
-		left: sidesBottom,
+		bottom: sidesBottom,
+		left: sidesLeft,
 		right: sidesRight,
 		all: sidesAll,
 	}
