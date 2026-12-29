@@ -657,14 +657,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/tabs/tab.mjs");
 /* harmony import */ var _wordpress_ui__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @wordpress/ui */ "./node_modules/@wordpress/ui/build-module/tabs/panel.mjs");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/trash.mjs");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../components/sidebar/maes-fade-control */ "./src/components/sidebar/maes-fade-control.tsx");
-/* harmony import */ var _components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../components/sidebar/maes-drop-shadow-control */ "./src/components/sidebar/maes-drop-shadow-control.tsx");
-/* harmony import */ var _components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../components/sidebar/maes-offset-control */ "./src/components/sidebar/maes-offset-control.tsx");
-/* harmony import */ var _components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../components/sidebar/maes-border-style-control */ "./src/components/sidebar/maes-border-style-control.tsx");
-/* harmony import */ var _maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./maes-corner-radius-control */ "./src/components/sidebar/maes-corner-radius-control.tsx");
-/* harmony import */ var _maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./maes-multiple-choice-setting */ "./src/components/sidebar/maes-multiple-choice-setting.tsx");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/trash.mjs");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../components/sidebar/maes-fade-control */ "./src/components/sidebar/maes-fade-control.tsx");
+/* harmony import */ var _components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../components/sidebar/maes-drop-shadow-control */ "./src/components/sidebar/maes-drop-shadow-control.tsx");
+/* harmony import */ var _components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../components/sidebar/maes-offset-control */ "./src/components/sidebar/maes-offset-control.tsx");
+/* harmony import */ var _components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../components/sidebar/maes-border-style-control */ "./src/components/sidebar/maes-border-style-control.tsx");
+/* harmony import */ var _maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./maes-corner-radius-control */ "./src/components/sidebar/maes-corner-radius-control.tsx");
+/* harmony import */ var _maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./maes-multiple-choice-setting */ "./src/components/sidebar/maes-multiple-choice-setting.tsx");
+
 
 
 
@@ -688,48 +690,48 @@ function ContainerBackgroundControl({
   return (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_4__.Root, {
     children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_5__.Header, {
       children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_1__.Title, {
-        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Background', 'maes-domain'), " ", attribute.id]
+        children: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Background', 'maes-domain'), " ", attribute.id]
       })
     }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_6__.Content, {
       children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.ToggleControl, {
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Full width', 'maes-domain'),
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Full width', 'maes-domain'),
         checked: attribute.fullWidth,
         onChange: value => {
           setBackground(Object.assign(Object.assign({}, attribute), {
             fullWidth: value
           }), index);
         }
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Offset', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_20__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Offset', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           offset: Object.assign(Object.assign({}, attribute.offset), {
             multiple: !attribute.offset.multiple
           })
         }), index),
         isMultiple: attribute.offset.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
           direction: 'all'
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'top'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottom'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'left'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_offset_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
@@ -737,49 +739,49 @@ function ContainerBackgroundControl({
           })]
         })
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.AnglePickerControl, {
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Rotation', 'maes-domain'),
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Rotation', 'maes-domain'),
         value: attribute.rotation,
         onChange: value => setBackground(Object.assign(Object.assign({}, attribute), {
           rotation: value
         }), index)
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.RangeControl, {
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Opacity', 'maes-domain'),
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Opacity', 'maes-domain'),
         value: attribute.opacity,
         onChange: value => setBackground(Object.assign(Object.assign({}, attribute), {
           opacity: value ? value : 100
         }), index),
         initialPosition: 100
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Fade', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_20__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Fade', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           fade: Object.assign(Object.assign({}, attribute.fade), {
             multiple: !attribute.fade.multiple
           })
         }), index),
         isMultiple: attribute.fade.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
           direction: 'all'
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'top'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottom'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'left'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_14__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_fade_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
@@ -788,7 +790,7 @@ function ContainerBackgroundControl({
         })
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_2__.FieldsetRoot, {
         children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_3__.FieldsetLegend, {
-          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Background', 'maes-domain')
+          children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Background', 'maes-domain')
         }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_7__.Root, {
           value: attribute.background.cat,
           onValueChange: value => setBackground(Object.assign(Object.assign({}, attribute), {
@@ -836,18 +838,28 @@ function ContainerBackgroundControl({
             })
           }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_10__.Panel, {
             value: 2,
-            children: "image"
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_12__.MediaPlaceholder, {
+              allowedTypes: ['image'],
+              multiple: false,
+              onSelect: value => setBackground(Object.assign(Object.assign({}, attribute), {
+                background: Object.assign(Object.assign({}, attribute.background), {
+                  image: Object.assign(Object.assign({}, attribute.background.image), {
+                    url: value.url
+                  })
+                })
+              }), index)
+            })
           })]
         })]
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Border', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_20__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Border', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           border: Object.assign(Object.assign({}, attribute.border), {
             multiple: !attribute.border.multiple
           })
         }), index),
         isMultiple: attribute.border.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
@@ -855,25 +867,25 @@ function ContainerBackgroundControl({
           colors: colorPalette
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'top',
             colors: colorPalette
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottom',
             colors: colorPalette
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'left',
             colors: colorPalette
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_17__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_border_style_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
@@ -881,56 +893,56 @@ function ContainerBackgroundControl({
             colors: colorPalette
           })]
         })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
-        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Corner radius', 'maes-domain'),
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_20__["default"], {
+        legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Corner radius', 'maes-domain'),
         setMultiple: () => setBackground(Object.assign(Object.assign({}, attribute), {
           corner: Object.assign(Object.assign({}, attribute.corner), {
             multiple: !attribute.corner.multiple
           })
         }), index),
         isMultiple: attribute.corner.multiple,
-        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
+        single: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_19__["default"], {
           attribute: attribute,
           setBackground: setBackground,
           index: index,
           direction: 'all'
         }),
         multiple: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
-          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
+          children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_19__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'topLeft'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_19__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'topRight'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_19__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottomLeft'
-          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_18__["default"], {
+          }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_corner_radius_control__WEBPACK_IMPORTED_MODULE_19__["default"], {
             attribute: attribute,
             setBackground: setBackground,
             index: index,
             direction: 'bottomRight'
           })]
         })
-      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_15__["default"], {
+      }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_components_sidebar_maes_drop_shadow_control__WEBPACK_IMPORTED_MODULE_16__["default"], {
         attribute: attribute,
         setBackground: setBackground,
         index: index,
         colors: colorPalette
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.Button, {
         __next40pxDefaultSize: true,
-        icon: _wordpress_icons__WEBPACK_IMPORTED_MODULE_12__["default"],
+        icon: _wordpress_icons__WEBPACK_IMPORTED_MODULE_13__["default"],
         isDestructive: true,
         onClick: () => {
           removeBackground(index);
         },
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Delete', 'maes-domain')
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_14__.__)('Delete', 'maes-domain')
       })]
     })]
   });

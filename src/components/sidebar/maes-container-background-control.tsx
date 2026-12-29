@@ -7,6 +7,7 @@ import {
 	ColorPalette,
 	GradientPicker,
 } from '@wordpress/components'
+import { MediaPlaceholder } from '@wordpress/block-editor'
 import { trash } from '@wordpress/icons'
 import { __ } from '@wordpress/i18n'
 
@@ -235,7 +236,27 @@ function ContainerBackgroundControl({
 								}}
 							/>
 						</Tabs.Panel>
-						<Tabs.Panel value={2}>image</Tabs.Panel>
+						<Tabs.Panel value={2}>
+							<MediaPlaceholder
+								allowedTypes={['image']}
+								multiple={false}
+								onSelect={(value) =>
+									setBackground(
+										{
+											...attribute,
+											background: {
+												...attribute.background,
+												image: {
+													...attribute.background.image,
+													url: value.url,
+												},
+											},
+										},
+										index,
+									)
+								}
+							/>
+						</Tabs.Panel>
 					</Tabs.Root>
 				</Fieldset.Root>
 				<hr />
