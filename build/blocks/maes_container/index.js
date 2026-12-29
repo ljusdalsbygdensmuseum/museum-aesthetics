@@ -477,7 +477,7 @@ function MAESContainerBackground({
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
       style: Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({
-        background: bgAttributes.background,
+        background: bgAttributes.background.color,
         opacity: bgAttributes.opacity / 100,
         transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left'
@@ -795,39 +795,35 @@ function ContainerBackgroundControl({
             })]
           }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_10__.Panel, {
             value: 0,
-            children: "color"
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.ColorPalette, {
+              colors: colorPalette,
+              enableAlpha: true,
+              value: attribute.background.color,
+              onChange: value => {
+                setBackground(Object.assign(Object.assign({}, attribute), {
+                  background: Object.assign(Object.assign({}, attribute.background), {
+                    color: value
+                  })
+                }), index);
+              }
+            })
           }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_10__.Panel, {
             value: 1,
-            children: "gradient"
+            children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.GradientPicker, {
+              gradients: gradientPalette,
+              value: attribute.background.gradient,
+              onChange: value => {
+                setBackground(Object.assign(Object.assign({}, attribute), {
+                  background: Object.assign(Object.assign({}, attribute.background), {
+                    gradient: value
+                  })
+                }), index);
+              }
+            })
           }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_ui__WEBPACK_IMPORTED_MODULE_10__.Panel, {
             value: 2,
             children: "image"
           })]
-        }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.ToggleControl, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Gradient background'),
-          checked: attribute.gradientBackground,
-          onChange: value => {
-            setBackground(Object.assign(Object.assign({}, attribute), {
-              gradientBackground: value
-            }), index);
-          }
-        }), !attribute.gradientBackground && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.ColorPalette, {
-          colors: colorPalette,
-          enableAlpha: true,
-          value: attribute.background,
-          onChange: value => {
-            setBackground(Object.assign(Object.assign({}, attribute), {
-              background: value ? value : ''
-            }), index);
-          }
-        }), attribute.gradientBackground && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_11__.GradientPicker, {
-          gradients: gradientPalette,
-          value: attribute.background,
-          onChange: value => {
-            setBackground(Object.assign(Object.assign({}, attribute), {
-              background: value ? value : ''
-            }), index);
-          }
         })]
       }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("hr", {}), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_maes_multiple_choice_setting__WEBPACK_IMPORTED_MODULE_19__["default"], {
         legend: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)('Border', 'maes-domain'),

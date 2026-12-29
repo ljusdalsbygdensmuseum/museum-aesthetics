@@ -144,7 +144,7 @@ function MAESContainerBackground({ attributes, index }: Props) {
 			<div
 				className='maes-container__background'
 				style={{
-					background: bgAttributes.background,
+					background: bgAttributes.background.color,
 					opacity: bgAttributes.opacity / 100,
 
 					transform: `rotate(${bgAttributes.rotation}deg) ${

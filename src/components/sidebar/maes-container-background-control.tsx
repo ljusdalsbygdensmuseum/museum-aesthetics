@@ -193,42 +193,39 @@ function ContainerBackgroundControl({
 							<Tabs.Tab value={1}>grad</Tabs.Tab>
 							<Tabs.Tab value={2}>img</Tabs.Tab>
 						</Tabs.List>
-						<Tabs.Panel value={0}>color</Tabs.Panel>
-						<Tabs.Panel value={1}>gradient</Tabs.Panel>
+						<Tabs.Panel value={0}>
+							<ColorPalette
+								colors={colorPalette}
+								enableAlpha
+								value={attribute.background.color}
+								onChange={(value) => {
+									setBackground(
+										{
+											...attribute,
+											background: { ...attribute.background, color: value },
+										},
+										index,
+									)
+								}}
+							/>
+						</Tabs.Panel>
+						<Tabs.Panel value={1}>
+							<GradientPicker
+								gradients={gradientPalette}
+								value={attribute.background.gradient}
+								onChange={(value) => {
+									setBackground(
+										{
+											...attribute,
+											background: { ...attribute.background, gradient: value },
+										},
+										index,
+									)
+								}}
+							/>
+						</Tabs.Panel>
 						<Tabs.Panel value={2}>image</Tabs.Panel>
 					</Tabs.Root>
-					<ToggleControl
-						label={__('Gradient background')}
-						checked={attribute.gradientBackground}
-						onChange={(value) => {
-							setBackground({ ...attribute, gradientBackground: value }, index)
-						}}
-					/>
-					{!attribute.gradientBackground && (
-						<ColorPalette
-							colors={colorPalette}
-							enableAlpha
-							value={attribute.background}
-							onChange={(value) => {
-								setBackground(
-									{ ...attribute, background: value ? value : '' },
-									index,
-								)
-							}}
-						/>
-					)}
-					{attribute.gradientBackground && (
-						<GradientPicker
-							gradients={gradientPalette}
-							value={attribute.background}
-							onChange={(value) => {
-								setBackground(
-									{ ...attribute, background: value ? value : '' },
-									index,
-								)
-							}}
-						/>
-					)}
 				</Fieldset.Root>
 				<hr />
 				<MultipleChoiceSetting

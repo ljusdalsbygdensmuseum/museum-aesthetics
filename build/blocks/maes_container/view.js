@@ -126,7 +126,7 @@ function MAESContainerBackground({
     children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
       className: 'maes-container__background',
       style: Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({
-        background: bgAttributes.background,
+        background: bgAttributes.background.color,
         opacity: bgAttributes.opacity / 100,
         transform: `rotate(${bgAttributes.rotation}deg) ${bgAttributes.fullWidth && !attributes.inColumn.atBeg && !attributes.inColumn.atEnd ? `translate(-50%)` : `translate(${backgroundTranslation})`}`,
         transformOrigin: 'left'
