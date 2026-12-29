@@ -194,6 +194,7 @@ const BorderSchema = zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORT
 const backgroundImageSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   url: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
   size: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
+  customSize: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
   repeat: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
   attatchment: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish(),
   position: zod__WEBPACK_IMPORTED_MODULE_0__.string().nullish()

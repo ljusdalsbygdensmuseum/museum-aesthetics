@@ -13,6 +13,7 @@ export const BorderSchema = z.union([
 export const backgroundImageSchema = z.object({
 	url: z.string().nullish(),
 	size: z.string().nullish(),
+	customSize: z.string().nullish(),
 	repeat: z.string().nullish(),
 	attatchment: z.string().nullish(),
 	position: z.string().nullish(),

@@ -1,4 +1,11 @@
-import { CollapsibleCard, Card, Fieldset, Tabs } from '@wordpress/ui'
+import {
+	CollapsibleCard,
+	Card,
+	Fieldset,
+	Tabs,
+	SelectControl,
+	InputControl,
+} from '@wordpress/ui'
 import {
 	Button,
 	RangeControl,
@@ -267,6 +274,56 @@ function ContainerBackgroundControl({
 									</>
 								}
 							/>
+							<SelectControl
+								label={__('Size', 'maes-domain')}
+								items={[
+									{ label: __('Default', 'maes-domain'), value: 'default' },
+									{ label: __('Cover', 'maes-domain'), value: 'cover' },
+									{ label: __('Contain', 'maes-domain'), value: 'contain' },
+									{ label: __('Custom', 'maes-domain'), value: 'custom' },
+								]}
+								value={attribute.background.image?.size} //           needs an object {label, value}
+								onValueChange={(value) =>
+									setBackground(
+										{
+											...attribute,
+											background: {
+												...attribute.background,
+												image: {
+													...attribute.background.image,
+													size: value?.value,
+												},
+											},
+										},
+										index,
+									)
+								}
+							/>
+							{attribute.background.image?.size == 'custom' && (
+								<InputControl
+									label={__('Custom size', 'maes-domain')}
+									value={
+										attribute.background.image.customSize
+											? attribute.background.image.customSize
+											: ''
+									}
+									onValueChange={(value) =>
+										setBackground(
+											{
+												...attribute,
+												background: {
+													...attribute.background,
+													image: {
+														...attribute.background.image,
+														customSize: value,
+													},
+												},
+											},
+											index,
+										)
+									}
+								/>
+							)}
 						</Tabs.Panel>
 					</Tabs.Root>
 				</Fieldset.Root>

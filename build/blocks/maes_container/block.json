@@ -35,6 +35,9 @@
                   "size": {
                     "type": "string"
                   },
+                  "customSize": {
+                    "type": "string"
+                  },
                   "repeat": {
                     "type": "string"
                   },
