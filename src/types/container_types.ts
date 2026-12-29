@@ -1,4 +1,4 @@
-import z, { boolean } from 'zod'
+import z, { boolean, size } from 'zod'
 
 // from wp components border
 export const BorderSchema = z.union([
@@ -10,11 +10,25 @@ export const BorderSchema = z.union([
 	z.undefined(),
 ])
 
+export const backgroundImageSchema = z.object({
+	url: z.union([z.string(), z.undefined()]),
+	size: z.union([z.string(), z.undefined()]),
+	repeat: z.union([z.string(), z.undefined()]),
+	attatchment: z.union([z.string(), z.undefined()]),
+	position: z.union([z.string(), z.undefined()]),
+})
+
 export const cornerSchema = z.object({
 	size: z.union([z.string(), z.undefined()]),
 })
 
 export const ContainerBackgroundSchema = z.object({
+	background: z.object({
+		cat: z.number(),
+		color: z.union([z.string(), z.undefined()]),
+		gradient: z.union([z.string(), z.undefined()]),
+		image: z.union([backgroundImageSchema, z.undefined()]),
+	}),
 	border: z.object({
 		multiple: z.boolean(),
 		top: BorderSchema,
@@ -57,12 +71,6 @@ export const ContainerBackgroundSchema = z.object({
 	fullWidth: z.boolean(),
 	rotation: z.number(),
 	opacity: z.number(),
-	gradientBackground: z.boolean(),
-	background: z.object({
-		type: z.number(),
-		color: z.union([z.string(), z.undefined()]),
-		gradient: z.union([z.string(), z.undefined()]),
-	}),
 	id: z.number(),
 })
 

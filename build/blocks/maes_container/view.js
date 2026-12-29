@@ -176,6 +176,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BorderSchema: () => (/* binding */ BorderSchema),
 /* harmony export */   ContainerAttributesSchema: () => (/* binding */ ContainerAttributesSchema),
 /* harmony export */   ContainerBackgroundSchema: () => (/* binding */ ContainerBackgroundSchema),
+/* harmony export */   backgroundImageSchema: () => (/* binding */ backgroundImageSchema),
 /* harmony export */   cornerSchema: () => (/* binding */ cornerSchema)
 /* harmony export */ });
 /* harmony import */ var zod__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! zod */ "./node_modules/zod/v4/classic/schemas.js");
@@ -186,10 +187,23 @@ const BorderSchema = zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORT
   width: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
   style: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
 }), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]);
+const backgroundImageSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
+  url: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+  size: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+  repeat: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+  attatchment: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+  position: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
+});
 const cornerSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   size: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
 });
 const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
+  background: zod__WEBPACK_IMPORTED_MODULE_0__.object({
+    cat: zod__WEBPACK_IMPORTED_MODULE_0__.number(),
+    color: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+    gradient: zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]),
+    image: zod__WEBPACK_IMPORTED_MODULE_0__.union([backgroundImageSchema, zod__WEBPACK_IMPORTED_MODULE_0__.undefined()])
+  }),
   border: zod__WEBPACK_IMPORTED_MODULE_0__.object({
     multiple: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
     top: BorderSchema,
@@ -232,8 +246,6 @@ const ContainerBackgroundSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
   fullWidth: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
   rotation: zod__WEBPACK_IMPORTED_MODULE_0__.number(),
   opacity: zod__WEBPACK_IMPORTED_MODULE_0__.number(),
-  gradientBackground: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
-  background: zod__WEBPACK_IMPORTED_MODULE_0__.string(),
   id: zod__WEBPACK_IMPORTED_MODULE_0__.number()
 });
 const ContainerAttributesSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
